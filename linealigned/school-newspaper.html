@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学級新聞・PTA広報紙・学校だよりの縦書きレイアウト作成 | テンプレート付・箱組みWebエディタ</title>
+  <meta name="description" content="Wordのテキストボックスではズレやすい「縦書き記事＋横書き囲みコラム＋写真回り込み＋上下2・3段組＋予定表」の学級新聞・PTA広報紙・町内会報を、ブラウザだけでピタッと箱組みできるWebエディタ。Chromebook・Windows・Mac対応、登録不要で完成テンプレートを今すぐ無料体験できます。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/school-newspaper.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/school-newspaper.html">
+  <meta property="og:title" content="学級新聞・PTA広報紙・会報の縦書きレイアウト作成 | 完成見本1クリック体験">
+  <meta property="og:description" content="縦書き本文・横書き囲み枠・写真回り込み・段組・行事表をズレずに箱組み。登録不要でブラウザからすぐ試せます。">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wordで縦書きの学級新聞やPTA広報紙を作るとき、テキストボックスや写真がズレるのを防ぐ方法はありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Line-aligned 新聞・紙面エディタでは、自由浮動のテキストボックスを手作業で並べる代わりに、7mm等の基準グリッドに吸着する「長方形の箱組み（空き箱積み）」方式を採用しています。縦書き記事の下の空きスペースをクリックするだけで横書きコラムや写真・表がピタッと収まり、文字を増減しても全体の枠が崩れません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "学校のChromebookや校務用PCでもインストール不要で学級新聞を作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。Chrome や Edge などの標準ブラウザだけで動作するため、ソフトのインストール権限がない校務用PCや児童・生徒用の Chromebook、自宅の Mac でも同じ操作で新聞・広報紙を作成できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "低学年向けのふりがな（ルビ）や、月間行事予定表も入れられますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。漢字へのふりがな（ルビ）付与はもちろん、セル結合や網掛けに対応した「行事予定表（縦書き転置表・横書き表）」や、カットイラストを文字の上下に重ねられる「前面・背面シール機能」も標準搭載しています。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Multi-language Dynamic Visibility */
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+  <style>
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 1rem 0 1.2rem;
+    }
+    .pain-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .pain-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .pain-card p {
+      font-size: 0.87rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+    .scene-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .scene-table th, .scene-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .scene-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; }
+    .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; }
+    .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; }
+    .amz-btn:hover { background: #ffefc7; }
+    .amz-pr { font-size: 0.65rem; color: #8c7b65; }
+    .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
+    .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; }
+    .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; }
+    .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; }
+    @media (max-width: 767px) { .admax-pc-box { display: none; } }
+    @media (min-width: 768px) { .admax-sp-box { display: none; } }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 トップ</a>
+      <a href="paper-editor.html" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned 紙面エディタ</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="paper-editor.html" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📰 紙面エディタ総合案内</a>
+      <a href="kanbun-print.html" class="nav-pill" style="background: #fef3c7; color: #92400e;">📜 漢文プリント作成</a>
+      <a href="/linealigned/" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">🚀 無料版スタジオ</a>
+    </div>
+  </header>
+
+  <style>
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📰 学級通信・学校だより・PTA広報紙・部活新聞・町内会報に（Chromebook・PC対応）</div>
+      <h1>学級新聞・PTA広報紙の縦書きレイアウト作成<br><span style="font-size: 0.7em; color: #1e3a8a;">縦書き記事＋横書き囲み枠＋写真回り込み＋段組をズレずに箱組み</span></h1>
+      <p class="hero-lead">
+        Word のテキストボックス配置では何度もズレて苦労する<strong>「新聞らしい白抜き題字・上下2/3段組の縦書き記事・横書きコラム・写真の回り込み・行事予定表」</strong>を、ブラウザ上で長方形の箱を積むだけでピタッと整列。完成テンプレートから文字と写真を差し替えるだけで本格的な新聞が完成します。
+      </p>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 登録・インストール不要！1クリックで新聞テンプレートをブラウザに読み込んで今すぐ試せます</div>
+        <div class="cta-grid">
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            📰 学級新聞・広報紙テンプレートを開く（無料）
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=wrap_vertical" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            🖼️ 写真回り込み見本を試す（無料）
+          </a>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（買い切り 2,980円）
+          </a>
+        </div>
+      </div>
+
+      <div style="max-width: 920px; margin: 1.1rem auto 0; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/01_paper_margin.png')">
+        <img src="../images/paper-editor/01_paper_margin.png" alt="学級新聞・広報紙の縦書き箱組みテンプレート画面" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+        <div style="font-size: 0.8rem; color: #475569; margin-top: 6px; font-weight: 700;">
+          ▲ 1クリックで開く新聞見本（<code>?sample=newspaper</code>：クリックで原寸拡大）
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">解決</span>
+        <div><h2 class="phase-title">Word や Canva で「縦書き新聞・広報紙」を作るときの3つの悩みを一掃</h2></div>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <h3>① テキストボックスが1ミリずつズレて揃わない</h3>
+          <p>Word で縦書きボックスと横書きボックスを手で並べると、印刷時に罫線や余白がガタガタになりがちです。本エディタは<strong>すべての箱が行間グリッド（6/7/8mm）の整数倍に自動吸着</strong>するため、誰が作ってもプロ紙面のように端がピシッと揃います。</p>
+        </div>
+        <div class="pain-card">
+          <h3>② 文章を直すと溢れて消える・レイアウトが崩壊する</h3>
+          <p>固定枠に文字を詰め込む方式と違い、空きスペースに入りきらなかった文章は<strong>消えずに自動で左隣の列へ「（続き）」として流し込まれる</strong>ため、後から原稿を書き足しても枠を作り直す手間がありません。</p>
+        </div>
+        <div class="pain-card">
+          <h3>③ デザインツールだと日本語の禁則・ふりがなが弱い</h3>
+          <p>海外製デザインツールでは行頭に句読点「、」「。」が来たり、漢字ごとのふりがな（ルビ）や縦書きの英数字混在が崩れがちです。本エディタは<strong>JIS X 4051 禁則処理・ふりがな・圏点・縦書き表</strong>を標準搭載しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">紙面構成</span>
+        <div><h2 class="phase-title">用途別おすすめレイアウトと実機プレビュー（クリックで拡大）</h2></div>
+      </div>
+
+      <table class="scene-table">
+        <thead>
+          <tr>
+            <th>作りたい紙面</th>
+            <th>おすすめの用紙・段組設定</th>
+            <th>よく使うパーツの組み合わせ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>学級新聞・学年だより・生徒会新聞</strong></td>
+            <td>A4横（37列）または A4縦 ／ 行間7mm</td>
+            <td>右端に黒背景・白抜きの題字 ＋ 縦書き記事 ＋ 写真回り込み ＋ 低学年向けふりがな ＋ 下段に横書き連絡枠</td>
+          </tr>
+          <tr>
+            <td><strong>PTA広報紙・部活保護者会だより</strong></td>
+            <td>A4縦（見開き対応） ／ 上下2段・3段組</td>
+            <td>行事スナップ写真（<code>Ctrl+V</code> 貼付・回り込み） ＋ 会長挨拶（縦書き） ＋ 今後の予定表（横書き表・網掛け）</td>
+          </tr>
+          <tr>
+            <td><strong>町内会報・お寺／神社の寺報・同人ペーパー</strong></td>
+            <td>A4横 または A4縦 ／ 余白12.7〜18mm</td>
+            <td>上下2・3段組（段間水平線） ＋ 囲み記事（四辺罫線・背景色） ＋ 背面透かしイラスト・落款印シール</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="feature-shot-grid" style="margin-top: 1.2rem;">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">01</span>
+            <div class="phone-step-title">赤い「空き箱」をクリックして横書き囲み枠や表を積む</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/02_vertical_horizontal_stack.png')">
+            <img src="../images/paper-editor/02_vertical_horizontal_stack.png" alt="縦書き段落と横書きコラムの空き箱積み" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            短い段落の下に自動で現れる赤枠をクリックするだけで、そこにぴったり収まる横書きコラムや編集後記・予定表を積み重ねられます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">02</span>
+            <div class="phone-step-title">運動会・行事写真の回り込み＆上下2・3段組</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/12_images_wrap_updown.png')">
+            <img src="../images/paper-editor/12_images_wrap_updown.png" alt="行事写真の縦書き回り込み配置" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            写真をコピー＆ペースト（<code>Ctrl+V</code>）で貼り付け、「回り込み」を選ぶだけで写真の周囲を避けて縦書きの本文が自然に流れます。
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.4rem;">
+        <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald" style="display: inline-flex; max-width: 460px; width: 100%;">
+          📰 学級新聞・広報紙テンプレートを開いて無料で触ってみる
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div>
+          <h2 class="phase-title">
+            <span class="lang-content ja">無料お試し範囲と製品版ライセンス（買い切り 2,980円・月額費用なし）</span>
+            <span class="lang-content en">Free Trial Scope &amp; One-Time Full License (¥2,980 — No Subscription)</span>
+            <span class="lang-content zh">免費試用範圍與正式版買斷授權（2,980日圓・無月費）</span>
+            <span class="lang-content ko">무료 체험 범위 및 정식판 영구 라이선스 (2,980엔 · 월정액 없음)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja">全編集機能（箱組み・ルビ・訓読・段組・表・画像・シール）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, image, and sticker editing tools</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片、印章）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지·스티커 편집 기능 무제한 체험</span></li>
+            <li><span class="lang-content ja">完成見本 5種類のワンクリック読み込み・編集</span><span class="lang-content en">One-click loading and editing of all 5 built-in sample pages</span><span class="lang-content zh">內建 5 種完成範例一鍵載入與修改</span><span class="lang-content ko">완성 샘플 5종 원클릭 불러오기 및 편집</span></li>
+            <li><span class="lang-content ja"><strong>1枚以内の原稿データ（.json）の手元保存・再読み込み</strong></span><span class="lang-content en">Local JSON file saving &amp; reloading (up to 1 page)</span><span class="lang-content zh">支援 1 頁以內原稿檔案（.json）本機儲存與重新開啟</span><span class="lang-content ko">1페이지 이내 원고 파일(.json) 저장 및 다시 열기</span></li>
+          </ul>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ <span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
+          <div class="price-tag">2,980<small> 円（税込・買い切り／追加課金なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja"><strong>印刷用ベクター PDF 出力</strong>（文字が拡大してもぼやけないくっきり品質）</span><span class="lang-content en"><strong>Crisp Vector PDF Export</strong> ready for home, school, or print-shop printing</span><span class="lang-content zh">解鎖<strong>印刷級向量 PDF 匯出</strong>（文字放大依然銳利清晰）</span><span class="lang-content ko"><strong>인쇄용 벡터 PDF 출력</strong> (확대해도 깨지지 않는 선명한 품질)</span></li>
+            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力</strong>（A4実寸 3508×2480px・Web配布やSNS掲載にもそのまま使える高精細画像）</span><span class="lang-content en"><strong>High-Resolution 300 dpi PNG Export</strong> (3508×2480 px per A4 sheet)</span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 圖片匯出</strong>（每頁 3508×2480px）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 이미지 출력</strong> (A4 3508×2480px)</span></li>
+            <li><span class="lang-content ja"><strong>2枚以上の複数ページ原稿（.json）の無制限保存</strong></span><span class="lang-content en"><strong>Unlimited Multi-Page JSON Saving</strong></span><span class="lang-content zh">解鎖<strong>多頁原稿（.json）無頁數限制儲存</strong></span><span class="lang-content ko"><strong>다페이지 원고(.json) 무제한 저장</strong></span></li>
+            <li><span class="lang-content ja">Google アカウントに1対1で永久紐づけ：一度登録すれば、<strong>職場PC・自宅PC・Mac・Chromebook をまたいでも買い直し不要</strong>でそのまま使えます。</span><span class="lang-content en">Bound permanently to your Google account—use across work PC, home PC, Mac, or Chromebook with no re-purchase needed.</span><span class="lang-content zh">綁定您的 Google 帳號永久有效，跨辦公室電腦、家用電腦、Mac 或 Chromebook 登入即可直接使用。</span><span class="lang-content ko">Google 계정에 영구 연동되어 직장 PC·집 PC·Mac·Chromebook 어디서든 추가 구매 없이 그대로 사용할 수 있습니다.</span></li>
+          </ul>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            🔑 <span class="lang-content ja">Gumroad 公式ページでライセンスキーを購入（即時発行）</span><span class="lang-content en">Get Instant License Key on Gumroad</span><span class="lang-content zh">前往 Gumroad 購買授權碼（即時自動發送）</span><span class="lang-content ko">Gumroad 공식 페이지에서 라이선스 키 구매 (즉시 발급)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="alert-box alert-emerald" style="margin-top: 1.15rem; margin-bottom: 0;">
+        <strong>💡 <span class="lang-content ja">有効化は30秒で完了：</span><span class="lang-content en">30-Second Activation:</span><span class="lang-content zh">30秒完成啟用：</span><span class="lang-content ko">30초 만에 인증 완료:</span></strong>
+        <span class="lang-content ja">購入完了画面（および自動送信メール）に表示される固有ライセンスキーをコピーし、エディタ画面右上の<strong>「🔑 製品版キー登録」</strong>ボタンから Google ログインして貼り付けるだけでその場で永久解除されます。まずは上の見本リンクから実際の使い心地をじっくりお試しください。</span>
+        <span class="lang-content en">After purchase on Gumroad, copy your instant license key, click <strong>"🔑 製品版キー登録"</strong> in the top bar of the editor, sign in with Google, and paste your key once to unlock permanently.</span>
+        <span class="lang-content zh">於 Gumroad 完成購買後複製畫面上的專屬授權碼，點擊編輯器右上角<strong>「🔑 製品版キー登録」</strong>並以 Google 帳號登入貼上，即可立即永久解鎖。</span>
+        <span class="lang-content ko">Gumroad 결제 직후 발급되는 라이선스 키를 복사해 에디터 우측 상단 <strong>「🔑 製品版キー登録」</strong>에서 Google 로그인 후 붙여넣으면 즉시 영구 해제됩니다.</span>
+      </div>
+    </section>
+
+    <div id="admaxFooterSlot" class="admax-slim-slot">
+      <div class="amz-bar">
+        <span class="amz-pr">[PR]</span>
+        <a class="amz-btn" href="https://www.amazon.co.jp/s?k=%E5%AD%A6%E7%B4%9A%E9%80%9A%E4%BF%A1+%E5%BA%83%E5%A0%B1%E7%B4%99+%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88&tag=wasabikaras00-22" target="_blank" rel="sponsored noopener noreferrer">📚 Amazonで学級通信・広報紙づくりの本を見る</a>
+        <a class="amz-btn" href="https://www.amazon.co.jp/b?node=7471076051&tag=wasabikaras00-22" target="_blank" rel="sponsored noopener noreferrer">🎧 Audible（聴く読書）無料体験</a>
+      </div>
+      <div class="rakuten-slim-box">
+        <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="5903aff8.5da70048.5903aff9.ac983a56";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="320x48";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1795919939707";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
+      </div>
+      <div class="admax-sp-box"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
+      <div class="admax-pc-box"><!-- admax --><script src="https://adm.shinobi.jp/s/68e4ed41980b71d9bcd6297d1f452a19"></script><!-- admax --></div>
+    </div>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="paper-editor.html">Line-aligned 新聞・紙面エディタ総合案内</a>
+      <a href="kanbun-print.html">漢文プリント・返り点作成ガイド</a>
+      <a href="/linealigned/">Line-aligned Studio（無料版）</a>
+      <a href="guide.html">Line-aligned 総合機能ガイド</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p style="font-size: 0.78rem; margin-bottom: 0.4rem;">Amazonのアソシエイトとして、わさびとからしは適格販売により収入を得ています。</p>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
