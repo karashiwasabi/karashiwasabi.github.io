@@ -99,7 +99,7 @@
       '.bc-crumb-btn:hover { background: #5d4037; color: #ffffff; border-color: #ffd54f; }',
       '.bc-crumb-btn.is-current { background: #b3392b; color: #ffffff; border-color: #ffe082; }',
       '.bc-sep { color: #3d2f1d; font-weight: 900; font-size: 0.76rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; user-select: none; }',
-      '.reopen-index-floating-btn { position: absolute; top: 82px; left: 10px; z-index: 1200; background: rgba(62, 39, 35, 0.95); color: #ffe082; border: 1.5px solid #d4af37; border-radius: 5px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.38); display: none; white-space: nowrap; }',
+      '.reopen-index-floating-btn { position: absolute; top: 50px; left: 50px; z-index: 1200; background: rgba(62, 39, 35, 0.95); color: #ffe082; border: 1.5px solid #d4af37; border-radius: 5px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.38); display: none; white-space: nowrap; }',
       '.reopen-index-floating-btn:hover { background: #5d4037; color: #fff; }',
       '.transparent-box { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }',
       '.transparent-box::before { display: none !important; }',
@@ -232,20 +232,8 @@
       autoScaleTileEnabled = false;
     });
 
-    // 地図左上：階層パンくずバーの生成
-    const mapContainerEl = document.getElementById(containerId);
-    const leftPaneEl = mapContainerEl ? mapContainerEl.parentElement : null;
+    // 地図上部のパンくずボタン列は地図やピンと重なって視認性を損ねるため生成しない（『正史三國志』完成形と同一のスッキリした地図画面に統一）
     let breadcrumbBarEl = null;
-    if (leftPaneEl) {
-      breadcrumbBarEl = document.createElement('div');
-      breadcrumbBarEl.className = 'hierarchy-breadcrumb-bar';
-      breadcrumbBarEl.setAttribute('aria-label', 'Geographic hierarchy');
-      leftPaneEl.appendChild(breadcrumbBarEl);
-      if (L.DomEvent) {
-        L.DomEvent.disableClickPropagation(breadcrumbBarEl);
-        L.DomEvent.disableScrollPropagation(breadcrumbBarEl);
-      }
-    }
 
     const protectedIds = Array.isArray(cfg.protectedControlIds)
       ? cfg.protectedControlIds
