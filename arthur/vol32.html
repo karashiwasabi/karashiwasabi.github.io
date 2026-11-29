@@ -165,7 +165,7 @@
       font-size: 0.88rem;
       font-weight: bold;
       cursor: pointer;
-      text-align: center;
+      text-align: left;
       font-family: "Yu Mincho", "MS PMincho", serif;
       letter-spacing: 0.05em;
       min-width: 0;
@@ -1681,7 +1681,7 @@
       const cardEl = document.getElementById("card-" + recId) ||
         recordsContainerEl.querySelector('[data-para-index="' + paraNum + '"]');
       if (cardEl) {
-        cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        recordsScrollEl.scrollTop = Math.max(0, cardEl.offsetTop - recordsScrollEl.offsetTop - 10);
       }
     }
 
@@ -1722,7 +1722,7 @@
         mapCtrl.renderPlaceKeys(collectPlaceKeysFromRecords(paraRecs), false);
         const targetEl = recordsContainerEl.querySelector('[data-para-index="' + chosen + '"]');
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          recordsScrollEl.scrollTop = Math.max(0, targetEl.offsetTop - recordsScrollEl.offsetTop - 10);
         }
         updateParaControlsState();
       } else {

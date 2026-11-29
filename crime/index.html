@@ -164,7 +164,7 @@
       font-size: 0.88rem;
       font-weight: bold;
       cursor: pointer;
-      text-align: center;
+      text-align: left;
       font-family: "Yu Mincho", "MS PMincho", serif;
       letter-spacing: 0.05em;
       min-width: 0;
@@ -913,6 +913,7 @@
     } catch (e) {}
     </script>
       <div id="map"></div>
+      <button type="button" id="reopenIndexBtn" class="reopen-index-floating-btn">📑 索引</button>
 
       <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
 
@@ -920,7 +921,7 @@
       <div id="indexOverlay" class="index-overlay">
         <div class="index-top-controls">
           <input type="search" id="indexSearchInput" class="index-search-input" placeholder="人物・地名・部族・用語を検索…" aria-label="用語検索">
-          <button type="button" id="hideIndexViewMapBtn" class="view-map-btn">🗺️ 地図を見る</button>
+          <button type="button" id="hideIndexViewMapBtn" class="view-map-btn">🗺️ 地図</button>
         </div>
         <div class="index-cat-tabs" role="tablist">
           <button type="button" class="cat-tab-btn is-active" data-cat="person">👤 人物</button>
@@ -1332,7 +1333,7 @@
     const GLOSS_I18N = {
       ja: {
         tabPerson: "👤 人物", tabPlace: "🗺️ 地名", tabOffice: "👑 称号", tabSpecial: "🔖 用語",
-        searchPh: "人物・地名・称号・用語を検索…", viewMap: "🗺️ 地図を見る", back: "← 索引一覧に戻る",
+        searchPh: "人物・地名・称号・用語を検索…", viewMap: "🗺️ 地図", reopenIndex: "📑 索引", back: "← 索引一覧に戻る",
         open: "📖 本編で開く", source: "📜 原典（英語底本）を表示", noMatch: "該当する項目がありません。",
         noRec: "現在の公開範囲には該当する本文カードがまだありません。", startVol: "📖 本編へ",
         typeProse: "本文", typeVerse: "詩篇",
@@ -1341,7 +1342,7 @@
       },
       en: {
         tabPerson: "👤 People", tabPlace: "🗺️ Places", tabOffice: "👑 Titles", tabSpecial: "🔖 Terms",
-        searchPh: "Search people, places, titles, terms…", viewMap: "🗺️ View map", back: "← Back to index list",
+        searchPh: "Search people, places, titles, terms…", viewMap: "🗺️ Map", reopenIndex: "📑 Index", back: "← Back to index list",
         open: "📖 Open in story", source: "📜 Show English source", noMatch: "No matching entries.",
         noRec: "No story card in the published range yet.", startVol: "📖 Read",
         typeProse: "Prose", typeVerse: "Verse",
@@ -1350,7 +1351,7 @@
       },
       zh_tw: {
         tabPerson: "👤 人物", tabPlace: "🗺️ 地名", tabOffice: "👑 稱號", tabSpecial: "🔖 用語",
-        searchPh: "搜尋人物、地名、稱號、用語…", viewMap: "🗺️ 查看地圖", back: "← 返回索引列表",
+        searchPh: "搜尋人物、地名、稱號、用語…", viewMap: "🗺️ 地圖", reopenIndex: "📑 索引", back: "← 返回索引列表",
         open: "📖 在本篇開啟", source: "📜 顯示英文底本", noMatch: "沒有符合的項目。",
         noRec: "目前公開範圍內尚無相關正文卡片。", startVol: "📖 閱讀本篇",
         typeProse: "正文", typeVerse: "詩篇",
@@ -1359,7 +1360,7 @@
       },
       zh_cn: {
         tabPerson: "👤 人物", tabPlace: "🗺️ 地名", tabOffice: "👑 称号", tabSpecial: "🔖 用语",
-        searchPh: "搜索人物、地名、称号、用语…", viewMap: "🗺️ 查看地图", back: "← 返回索引列表",
+        searchPh: "搜索人物、地名、称号、用语…", viewMap: "🗺️ 地图", reopenIndex: "📑 索引", back: "← 返回索引列表",
         open: "📖 在本篇打开", source: "📜 显示英文底本", noMatch: "没有符合的项目。",
         noRec: "目前公开范围内尚无相关正文卡片。", startVol: "📖 阅读本篇",
         typeProse: "正文", typeVerse: "诗篇",
@@ -1368,7 +1369,7 @@
       },
       ko: {
         tabPerson: "👤 인물", tabPlace: "🗺️ 지명", tabOffice: "👑 칭호", tabSpecial: "🔖 용어",
-        searchPh: "인물·지명·칭호·용어 검색…", viewMap: "🗺️ 지도 보기", back: "← 색인 목록으로 돌아가기",
+        searchPh: "인물·지명·칭호·용어 검색…", viewMap: "🗺️ 지도", reopenIndex: "📑 색인", back: "← 색인 목록으로 돌아가기",
         open: "📖 본편에서 열기", source: "📜 영문 저본 보기", noMatch: "해당하는 항목이 없습니다.",
         noRec: "현재 공개 범위에는 해당하는 본문 카드가 아직 없습니다.", startVol: "📖 본편 읽기",
         typeProse: "본문", typeVerse: "시편",
@@ -1885,6 +1886,7 @@
       document.documentElement.lang = currentLang === "zh_tw" ? "zh-Hant" : (currentLang === "zh_cn" ? "zh-Hans" : currentLang);
       searchInputEl.placeholder = dict.searchPh;
       hideIndexViewMapBtn.textContent = dict.viewMap;
+      if (reopenIndexBtn && dict.reopenIndex) reopenIndexBtn.textContent = dict.reopenIndex;
       const tabText = { person: dict.tabPerson, place: dict.tabPlace, office: dict.tabOffice, special: dict.tabSpecial };
       document.querySelectorAll(".cat-tab-btn").forEach(function(b) {
         b.textContent = tabText[b.getAttribute("data-cat")];

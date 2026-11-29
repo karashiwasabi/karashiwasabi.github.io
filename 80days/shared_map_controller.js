@@ -84,9 +84,12 @@
     const indexTopPx = TOP_NAV_BAR_HEIGHT_PX + INDEX_OVERLAY_MARGIN_PX;
     const bcTopPx = TOP_NAV_BAR_HEIGHT_PX + BREADCRUMB_TOP_OFFSET_PX;
     styleEl.textContent = [
-      '.left-pane { display: flex !important; flex-direction: column !important; overflow: hidden !important; }',
-      `.vol-nav-bar { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; max-width: none !important; height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; min-height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; flex-shrink: 0 !important; background: #2c241b !important; border: none !important; border-bottom: 1.5px solid #8c6d46 !important; border-radius: 0 !important; box-shadow: none !important; justify-content: center !important; padding: 0 10px !important; gap: 8px !important; }`,
-      '#map { flex: 1 1 0% !important; width: 100% !important; height: auto !important; min-height: 0 !important; }',
+      'html, body { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; height: 100dvh !important; overflow: hidden !important; overscroll-behavior: none !important; }',
+      '.app-shell { width: 100% !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      '.left-pane { display: flex !important; flex-direction: column !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      '.right-pane { height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      `.vol-nav-bar { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; max-width: none !important; height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; min-height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; flex-shrink: 0 !important; background: #2c241b !important; border: none !important; border-bottom: 1.5px solid #8c6d46 !important; border-radius: 0 !important; box-shadow: none !important; justify-content: center !important; padding: 0 10px !important; gap: 8px !important; overflow: hidden !important; }`,
+      '#map { flex: 1 1 0% !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: hidden !important; }',
       `.modal-overlay { top: ${TOP_NAV_BAR_HEIGHT_PX}px !important; }`,
       `.index-overlay { top: ${indexTopPx}px !important; left: ${INDEX_OVERLAY_MARGIN_PX}px !important; right: ${INDEX_OVERLAY_MARGIN_PX}px !important; bottom: ${INDEX_OVERLAY_MARGIN_PX}px !important; }`,
       `.hierarchy-breadcrumb-bar { position: absolute; top: ${bcTopPx}px; left: ${BREADCRUMB_SIDE_OFFSET_PX}px; right: ${BREADCRUMB_SIDE_OFFSET_PX}px; z-index: ${BREADCRUMB_BAR_Z_INDEX}; display: flex; align-items: center; flex-wrap: wrap; gap: 3px; pointer-events: none; font-family: system-ui, -apple-system, sans-serif; }`,
@@ -94,6 +97,8 @@
       '.bc-crumb-btn:hover { background: #5d4037; color: #ffffff; border-color: #ffd54f; }',
       '.bc-crumb-btn.is-current { background: #b3392b; color: #ffffff; border-color: #ffe082; }',
       '.bc-sep { color: #3d2f1d; font-weight: 900; font-size: 0.76rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; user-select: none; }',
+      '.reopen-index-floating-btn { position: absolute; top: 82px; left: 10px; z-index: 1200; background: rgba(62, 39, 35, 0.95); color: #ffe082; border: 1.5px solid #d4af37; border-radius: 5px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.38); display: none; white-space: nowrap; }',
+      '.reopen-index-floating-btn:hover { background: #5d4037; color: #fff; }',
       '.transparent-box { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }',
       '.transparent-box::before { display: none !important; }',
       '.custom-label { display: inline-block; background: rgba(44, 36, 27, 0.92); color: #fffdf8; border: 1px solid #d4b483; border-radius: 4px; padding: 1px 6px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.74rem; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer; white-space: nowrap; }',
@@ -102,8 +107,8 @@
       '.area-banner-label { display: inline-block; background: rgba(216, 67, 21, 0.92); color: #ffffff; border: 1px solid #fff3e0; border-radius: 5px; padding: 2px 8px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.76rem; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.28); }',
       '.nature-label-mountain, .nat-Geo-label.mountain { color: #5c4328; font-size: 0.72rem; font-weight: 700; text-shadow: 1px 1px 2px rgba(255,255,255,0.94), -1px -1px 2px rgba(255,255,255,0.94); white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; text-align: center; }',
       '.nature-label-river, .nat-Geo-label { color: #155799; font-size: 0.72rem; font-weight: 700; text-shadow: 1px 1px 2px rgba(255,255,255,0.94), -1px -1px 2px rgba(255,255,255,0.94); white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; text-align: center; }',
-      `@media (min-width: ${MOBILE_BREAKPOINT_PX + 1}px) { .right-pane { height: 100vh; height: 100dvh; max-height: 100dvh; } }`,
-      `@media (max-width: ${MOBILE_BREAKPOINT_PX}px) { .left-pane { flex: 0 0 ${MOBILE_MAP_PANE_DVH}vh !important; flex-basis: ${MOBILE_MAP_PANE_DVH}dvh !important; height: ${MOBILE_MAP_PANE_DVH}vh !important; height: ${MOBILE_MAP_PANE_DVH}dvh !important; min-height: ${MOBILE_MAP_PANE_DVH}vh !important; min-height: ${MOBILE_MAP_PANE_DVH}dvh !important; max-height: ${MOBILE_MAP_PANE_DVH}dvh !important; } .right-pane { flex: 1 1 ${MOBILE_READER_PANE_DVH}vh !important; flex-basis: ${MOBILE_READER_PANE_DVH}dvh !important; height: ${MOBILE_READER_PANE_DVH}vh !important; height: ${MOBILE_READER_PANE_DVH}dvh !important; max-height: ${MOBILE_READER_PANE_DVH}dvh !important; min-height: 0 !important; } }`
+      `@media (min-width: ${MOBILE_BREAKPOINT_PX + 1}px) { .right-pane { height: 100% !important; max-height: 100% !important; } }`,
+      `@media (max-width: ${MOBILE_BREAKPOINT_PX}px) { .left-pane { flex: 0 0 ${MOBILE_MAP_PANE_DVH}% !important; height: ${MOBILE_MAP_PANE_DVH}% !important; min-height: 0 !important; max-height: ${MOBILE_MAP_PANE_DVH}% !important; } .right-pane { flex: 1 1 ${MOBILE_READER_PANE_DVH}% !important; height: ${MOBILE_READER_PANE_DVH}% !important; max-height: ${MOBILE_READER_PANE_DVH}% !important; min-height: 0 !important; } }`
     ].join('\n');
     document.head.appendChild(styleEl);
   }
