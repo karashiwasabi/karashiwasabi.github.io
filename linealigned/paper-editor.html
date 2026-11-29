@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-4382223240782332">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
+  <title>Line-aligned 新聞・紙面エディタ | 学級新聞・PTA広報紙・会報・漢文プリントの縦横箱組みWebスタジオ</title>
+  <meta name="description" content="縦書きの本文と横書きの囲み記事・写真・表・漢文訓読（合体返り点対応）を「長方形の箱組み」で自在にレイアウトできるWeb紙面エディタ。学級新聞・PTA広報紙・会報・同人ペーパー・国語教材プリント作成に対応。登録不要で完成見本5種と全編集機能を今すぐ無料でお試しいただけます。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/paper-editor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/paper-editor.html">
+  <meta property="og:title" content="Line-aligned 新聞・紙面エディタ | 縦書き・横書き混在の箱組みWebスタジオ">
+  <meta property="og:description" content="学級新聞・PTA広報紙・会報・漢文訓読プリントをブラウザ上でズレなく箱組み。完成見本5種を登録不要・1クリックで無料体験できます。">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Line-aligned 新聞・紙面エディタ",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web, Windows, macOS, ChromeOS, Linux",
+    "url": "https://wasabikarashi.com/linealigned/paper-editor.html",
+    "offers": [
+      { "@type": "Offer", "name": "無料お試し版（画面編集・見本体験・1枚保存）", "price": "0", "priceCurrency": "JPY" },
+      { "@type": "Offer", "name": "製品版永久ライセンス（買い切り・PDF/300dpi PNG出力・無制限保存）", "price": "2980", "priceCurrency": "JPY", "url": "https://karashiwasabi.gumroad.com/l/vhrfbz" }
+    ],
+    "description": "縦書き本文と横書き囲み記事・写真・表・漢文訓読を長方形の箱組みでレイアウトし、ベクターPDF・300dpi PNGを出力するWeb紙面エディタ。"
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Multi-language Dynamic Visibility */
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- Sticky Header -->
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">
+        🏠 <span class="lang-content ja">トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">首頁</span><span class="lang-content ko">홈</span>
+      </a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="guide.html" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">
+        📖 <span class="lang-content ja">総合機能ガイド</span><span class="lang-content en">Full Guide</span><span class="lang-content zh">完整功能指南</span><span class="lang-content ko">전체 기능 가이드</span>
+      </a>
+      <a href="/linealigned/" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">
+        🚀 <span class="lang-content ja">スタジオを開く</span><span class="lang-content en">Open Studio</span><span class="lang-content zh">開啟工作室</span><span class="lang-content ko">스튜디오 열기</span>
+      </a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Hero & 1-Click Live Sample Launcher -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        📰 <span class="lang-content ja">縦書き×横書き「箱組み」専用 Web スタジオ（Windows・Mac・Chromebook 対応）</span>
+        <span class="lang-content en">Vertical &amp; Horizontal Box-Layout Web Studio (Windows, Mac &amp; Chromebook)</span>
+        <span class="lang-content zh">直書×橫書「方塊排版」專用 Web 工作室（支援 Windows・Mac・Chromebook）</span>
+        <span class="lang-content ko">세로쓰기×가로쓰기 「박스 조판」 전용 웹 스튜디오 (Windows·Mac·Chromebook 지원)</span>
+      </div>
+
+      <h1>
+        <span class="lang-content ja">Line-aligned 新聞・紙面エディタ<br><span style="font-size: 0.72em; color: #1e3a8a;">学級新聞・PTA広報紙・会報・漢文プリントをズレずに箱組み</span></span>
+        <span class="lang-content en">Line-aligned Newspaper &amp; Page Layout Editor<br><span style="font-size: 0.72em; color: #1e3a8a;">Mix Vertical Columns, Callout Boxes, Tables, Photos &amp; Kanbun Cleanly</span></span>
+        <span class="lang-content zh">Line-aligned 報刊・版面編輯器<br><span style="font-size: 0.72em; color: #1e3a8a;">班刊、宣傳報、會訊與漢文訓讀講義的直橫混排工具</span></span>
+        <span class="lang-content ko">Line-aligned 신문·지면 에디터<br><span style="font-size: 0.72em; color: #1e3a8a;">학급신문·소식지·회보·한문 교재를 어긋남 없이 박스 조판</span></span>
+      </h1>
+
+      <p class="hero-lead">
+        <span class="lang-content ja">Word や Google ドキュメント™ ではテキストボックスが崩れやすい<strong>「縦書き記事＋下の空きスペースに横書きコラムや写真・表」</strong>の紙面レイアウトを、長方形の箱を積むだけでピタッと整列。JIS禁則・ルビ・合体返り点（一レ・二レ）まで標準搭載し、<strong>登録・ログイン不要で今すぐブラウザから無料体験</strong>できます。</span>
+        <span class="lang-content en">Build multi-box Japanese pages—vertical articles stacked with horizontal callouts, tables, wrapped photos, seals, and Kanbun annotations—right in Chrome or Edge with zero installation or login required to try.</span>
+        <span class="lang-content zh">解決一般文書軟體文字方塊容易跑版的困擾，只需堆疊長方形區塊即可精準排出「直書報導＋下方橫書專欄、表格、圖片繞排與漢文返點」，免註冊即可在瀏覽器免費試用。</span>
+        <span class="lang-content ko">일반 워드프로세서에서 틀어지기 쉬운 「세로 기사 + 하단 빈 공간의 가로 상자·사진·표」 레이아웃을 직사각형 박스를 쌓는 것만으로 정확히 정렬합니다. 가입 없이 브라우저에서 바로 무료 체험할 수 있습니다.</span>
+      </p>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">
+          👇 <span class="lang-content ja">登録・ログイン不要！1クリックで完成見本を盤面に読み込んで今すぐ触れます</span>
+          <span class="lang-content en">No sign-up needed — Click any sample below to open &amp; edit live in your browser</span>
+          <span class="lang-content zh">免註冊登入！點擊下方任一範例即可直接在畫面中試用編輯</span>
+          <span class="lang-content ko">가입 불필요! 아래 샘플을 클릭하면 브라우저에서 바로 열어 편집해 볼 수 있습니다</span>
+        </div>
+
+        <div class="sample-grid">
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">📰 <span class="lang-content ja">学級新聞・広報紙（箱組み）</span><span class="lang-content en">School &amp; Club Newspaper</span><span class="lang-content zh">班刊・宣傳報（直橫混排）</span><span class="lang-content ko">학급신문·홍보지 (박스 조판)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">白抜き題字＋縦書き記事＋横書き囲み枠＋空き箱積み</span><span class="lang-content en">Masthead + vertical columns + stacked horizontal box</span><span class="lang-content zh">白字報頭＋直書內文＋橫書框＋下方空位堆疊</span><span class="lang-content ko">제호 + 세로 본문 + 가로 글상자 + 빈칸 쌓기</span></span>
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=kundoku" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">📜 <span class="lang-content ja">漢文訓読プリント（合体返り点）</span><span class="lang-content en">Kanbun Kundoku Worksheet</span><span class="lang-content zh">漢文訓讀講義（合體返點）</span><span class="lang-content ko">한문 훈독 프린트 (합체 반점)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">ふりがな・送り仮名・「一レ」「二レ」1マス収容</span><span class="lang-content en">Furigana, okurigana &amp; compound kaeriten marks</span><span class="lang-content zh">振假名、送假名與「一レ」「二レ」單格收納</span><span class="lang-content ko">후리가나·오쿠리가나·「一レ」 반점 수납</span></span>
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=all_tags" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">🗂️ <span class="lang-content ja">全機能総合見本（段組・表・脚注）</span><span class="lang-content en">All-Features Showcase</span><span class="lang-content zh">全功能綜合範例（多欄・表格・腳註）</span><span class="lang-content ko">전체 기능 종합 샘플 (다단·표·각주)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">上下2・3段組、90度転置表、セル結合、自動脚注</span><span class="lang-content en">2/3-tier columns, vertical/horizontal tables &amp; footnotes</span><span class="lang-content zh">上下2・3欄、直書轉置表、儲存格合併與自動腳註</span><span class="lang-content ko">상하 2·3단, 세로 전치 표, 셀 병합, 자동 각주</span></span>
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=wrap_vertical" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">🖼️ <span class="lang-content ja">写真の回り込み（縦書き）</span><span class="lang-content en">Vertical Photo Text-Wrap</span><span class="lang-content zh">圖片繞排（直書）</span><span class="lang-content ko">사진 텍스트 둘러싸기 (세로쓰기)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">写真の大きさに合わせて縦書き本文が自動で避ける</span><span class="lang-content en">Vertical columns automatically flow around photos</span><span class="lang-content zh">直書文字自動避開圖片範圍流暢換列</span><span class="lang-content ko">사진 크기에 맞춰 세로 본문이 자동으로 회피</span></span>
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=sticker" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">🏷️ <span class="lang-content ja">前面・背面シール配置</span><span class="lang-content en">Front &amp; Back Stickers / Seals</span><span class="lang-content zh">前景印章與背景浮水印配置</span><span class="lang-content ko">전면·배면 스티커 및 직인 배치</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">文字の組版を動かさず印章や背景透かしを重ねる</span><span class="lang-content en">Overlay stamps or watermarks without shifting text</span><span class="lang-content zh">不影響文字排版自由疊加印章或背景插圖</span><span class="lang-content ko">조판을 유지한 채 직인·배경 일러스트 겹치기</span></span>
+          </a>
+        </div>
+
+        <div class="cta-grid">
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            ✏️ <span class="lang-content ja">白紙からエディタを開く（無料お試し）</span><span class="lang-content en">Open Blank Editor (Free Trial)</span><span class="lang-content zh">開啟空白編輯器（免費試用）</span><span class="lang-content ko">빈 화면으로 에디터 열기 (무료 체험)</span>
+          </a>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/manual/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📘 <span class="lang-content ja">全14章の使い方説明書（画像付き）</span><span class="lang-content en">14-Chapter Visual Manual</span><span class="lang-content zh">全14章圖解使用說明書</span><span class="lang-content ko">전 14장 사진 사용 설명서</span>
+          </a>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" class="cta-btn cta-btn-primary">
+            🔑 <span class="lang-content ja">製品版キーを購入（買い切り 2,980円）</span><span class="lang-content en">Buy Full License (¥2,980 One-Time)</span><span class="lang-content zh">購買正式版授權碼（買斷 2,980日圓）</span><span class="lang-content ko">정식판 라이선스 구매 (영구 2,980엔)</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="max-width: 920px; margin: 1.1rem auto 0; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/01_paper_margin.png')">
+        <img src="../images/paper-editor/01_paper_margin.png" alt="Line-aligned 新聞・紙面エディタの実機画面（学級新聞・広報紙見本）" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+        <div style="font-size: 0.8rem; color: #475569; margin-top: 6px; font-weight: 700;">
+          ▲ <span class="lang-content ja">実際のエディタ画面（<code>?sample=newspaper</code>：クリックで原寸拡大）</span>
+          <span class="lang-content en">Actual Editor Screen (<code>?sample=newspaper</code> — Click to enlarge)</span>
+          <span class="lang-content zh">實際編輯器畫面（<code>?sample=newspaper</code>：點擊放大）</span>
+          <span class="lang-content ko">실제 에디터 화면 (<code>?sample=newspaper</code>: 클릭 시 확대)</span>
+        </div>
+      </div>
+
+      <nav class="step-jump-nav" aria-label="ページ内移動" style="margin-top: 1.1rem;">
+        <a href="#which-tool" class="step-jump-link"><span class="lang-content ja">無料版 Line-aligned との違い</span><span class="lang-content en">Free Studio vs. Page Editor</span><span class="lang-content zh">與免費版 Line-aligned 的差異</span><span class="lang-content ko">무료판 Line-aligned와의 차이</span></a>
+        <a href="#features" class="step-jump-link"><span class="lang-content ja">実機で見る6つの機能</span><span class="lang-content en">6 Key Capabilities</span><span class="lang-content zh">6大實機排版功能</span><span class="lang-content ko">6가지 핵심 조판 기능</span></a>
+        <a href="#license" class="step-jump-link"><span class="lang-content ja">無料お試し範囲と製品版（2,980円）</span><span class="lang-content en">Free Trial &amp; One-Time License</span><span class="lang-content zh">免費試用範圍與買斷版說明</span><span class="lang-content ko">무료 체험 범위 및 영구 라이선스</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Section 1: Difference from Free Line-aligned -->
+    <section id="which-tool" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">比較</span>
+        <div>
+          <h2 class="phase-title">
+            <span class="lang-content ja">無料版『Line-aligned』と『新聞・紙面エディタ』の使い分け</span>
+            <span class="lang-content en">How It Differs from the Free "Line-aligned Studio"</span>
+            <span class="lang-content zh">免費版『Line-aligned』與『報刊・版面編輯器』如何選擇？</span>
+            <span class="lang-content ko">무료판 『Line-aligned』와 『신문·지면 에디터』의 역할 구분</span>
+          </h2>
+        </div>
+      </div>
+      <p class="phase-desc">
+        <span class="lang-content ja">どちらも同じ精密組版ルール（罫線ピッチ整数倍・JIS X 4051 禁則・ルビ・漢文訓読）を備えていますが、<strong>「1本の原稿を流し込むか」「1枚の紙面に縦書き・横書き・写真・表を箱組みするか」</strong>で役割が分かれています。</span>
+        <span class="lang-content en">Both share the same grid-locked Japanese typesetting engine, but serve two distinct workflows: single-flow document conversion vs. 2D multi-box page layout.</span>
+        <span class="lang-content zh">兩者共用相同的格線整數倍與避頭尾排版核心，但依「單篇長文自動轉換」或「單頁多區塊自由混排」明確分工。</span>
+        <span class="lang-content ko">두 도구 모두 동일한 정밀 조판 규칙을 공유하지만, 「단일 원고 자동 변환」과 「2차원 다중 박스 지면 편집」으로 용도가 나뉩니다.</span>
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>📄 <span class="lang-content ja">本家『Line-aligned スタジオ』（完全無料）</span><span class="lang-content en">Line-aligned Studio (100% Free)</span><span class="lang-content zh">本家『Line-aligned 工作室』（完全免費）</span><span class="lang-content ko">본가 『Line-aligned 스튜디오』 (완전 무료)</span></h3>
+          <ul>
+            <li><span class="lang-content ja"><strong>得意なこと：</strong>手持ちの Google ドキュメント™・Word（.docx）・PDF を、ルーズリーフ罫線や <strong>A4 四百字詰め原稿用紙（20×20）</strong>・見開きノートへ<strong>1本の流れとして一発変換</strong></span><span class="lang-content en"><strong>Best for:</strong> Converting existing Google Docs™, Word (.docx), or PDF files into ruled/grid study notes or 20×20 manuscript paper in one click.</span><span class="lang-content zh"><strong>適合用途：</strong>將現有的 Google 文件™、Word（.docx）或 PDF 一鍵轉為格線筆記或 A4 四百字稿紙。</span><span class="lang-content ko"><strong>추천 용도:</strong> 기존의 Google 문서™·Word(.docx)·PDF를 줄공책이나 400자 원고지로 원클릭 일괄 변환.</span></li>
+            <li><span class="lang-content ja">小説原稿・作文・通常の授業プリント・論文ノート化なら、こちらで100%無料で完結します。</span><span class="lang-content en">Ideal for novels, essays, standard handouts, and iPad Goodnotes study spreads.</span><span class="lang-content zh">小說原稿、作文、一般講義轉換使用免費版即可完整滿足。</span><span class="lang-content ko">소설 원고, 작문, 일반 수업 유인물 변환은 무료 스튜디오만으로 충분합니다.</span></li>
+          </ul>
+          <a href="/linealigned/" class="cta-btn cta-btn-outline" style="padding: 10px 14px; font-size: 0.88rem;">
+            🚀 <span class="lang-content ja">無料版スタジオを開く</span><span class="lang-content en">Open Free Studio</span><span class="lang-content zh">開啟免費版工作室</span><span class="lang-content ko">무료 스튜디오 열기</span>
+          </a>
+        </div>
+
+        <div class="compare-box is-editor">
+          <h3>📰 <span class="lang-content ja">『Line-aligned 新聞・紙面エディタ』（お試し無料 ／ 製品版 2,980円）</span><span class="lang-content en">Newspaper &amp; Page Editor (Free Trial / ¥2,980 Full)</span><span class="lang-content zh">『報刊・版面編輯器』（免費試用 ／ 買斷 2,980日圓）</span><span class="lang-content ko">『신문·지면 에디터』 (무료 체험 / 정식판 2,980엔)</span></h3>
+          <ul>
+            <li><span class="lang-content ja"><strong>得意なこと：</strong>1本の流し込みでは作れない<strong>「右上に縦書き記事、下の空きに横書きの囲み枠や写真・表、左に上下2・3段組や漢文問題」</strong>といった<strong>2次元の紙面レイアウト（箱組み）</strong></span><span class="lang-content en"><strong>Best for:</strong> 2D box-based layouts mixing vertical articles, stacked horizontal callouts, tables, wrapped photos, seals, and Kanbun problems on a single sheet.</span><span class="lang-content zh"><strong>適合用途：</strong>在單張紙面上自由混排「直書報導＋下方橫書專欄、表格、圖片繞排、上下多欄與漢文返點」。</span><span class="lang-content ko"><strong>추천 용도:</strong> 세로 기사 아래 빈 공간에 가로 상자·표·사진을 쌓고 다단·한문 훈독까지 한 장에 배치하는 2차원 지면 편집.</span></li>
+            <li><span class="lang-content ja">学級新聞・学校だより・PTA広報紙・会報・同人ペーパー・国語／古典の試験問題づくりに最適です（Google ドキュメント連携不要で単体動作）。</span><span class="lang-content en">Built for school newspapers, newsletters, club zines, and Japanese/Kanbun exam sheets.</span><span class="lang-content zh">最適合製作班刊、家長會報、社團會訊、同人摺頁與國語文考卷。</span><span class="lang-content ko">학급신문, 학교 소식지, 회보, 동인 페이퍼, 국어·한문 시험지 제작에 최적화되어 있습니다.</span></li>
+          </ul>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald" style="padding: 10px 14px; font-size: 0.88rem;">
+            📰 <span class="lang-content ja">新聞見本を開いて試す（無料）</span><span class="lang-content en">Try Newspaper Sample (Free)</span><span class="lang-content zh">免費試用報刊範例</span><span class="lang-content ko">신문 샘플 무료 체험하기</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 6 Real Screenshots -->
+    <section id="features" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">機能</span>
+        <div>
+          <h2 class="phase-title">
+            <span class="lang-content ja">実機スクリーンショットで見る 6つの特長（画像クリックで拡大）</span>
+            <span class="lang-content en">6 Key Capabilities — Actual Editor Screenshots (Click to Zoom)</span>
+            <span class="lang-content zh">實機畫面一覽：6大核心排版功能（點擊圖片放大）</span>
+            <span class="lang-content ko">실제 화면으로 보는 6가지 핵심 기능 (클릭 시 확대)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="feature-shot-grid">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">01</span>
+            <div class="phone-step-title"><span class="lang-content ja">縦書き×横書きの「空き箱積み」と自動続き流し込み</span><span class="lang-content en">Vertical &amp; Horizontal Box Stacking</span><span class="lang-content zh">直書×橫書「下方空位堆疊」與自動續排</span><span class="lang-content ko">세로×가로 「빈칸 쌓기」 및 자동 이어쓰기</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/02_vertical_horizontal_stack.png')">
+            <img src="../images/paper-editor/02_vertical_horizontal_stack.png" alt="縦書き段落と横書き囲み枠の空き箱積みレイアウト" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">短い横書き囲み枠の下にできる赤い「空き段落」をクリックするだけで、その真下に別の縦書き・横書き段落や表をピタッと積めます。入りきらない文章は消えずに自動で左隣のレーンへ回り込み、<code>⠿</code> ハンドルのドラッグで順番入れ替えも自在です。</span>
+            <span class="lang-content en">Click the red free-space box beneath any short block to stack another vertical/horizontal block or table right underneath; overflow flows cleanly into the next column to the left.</span>
+            <span class="lang-content zh">點擊短段落下方自動產生的紅色空位框，即可在正下方堆疊新的直書／橫書段落或表格；超出高度的文字會自動延續至左側欄位。</span>
+            <span class="lang-content ko">짧은 가로 단락 아래에 생기는 빨간 빈칸을 클릭하면 그 바로 아래에 세로·가로 단락이나 표를 쌓을 수 있으며, 넘치는 글은 왼쪽 열로 자동 연결됩니다.</span>
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">02</span>
+            <div class="phone-step-title"><span class="lang-content ja">ふりがな・送り仮名・合体返り点（一レ・二レ）完全対応</span><span class="lang-content en">Furigana, Okurigana &amp; Compound Kaeriten</span><span class="lang-content zh">支援振假名、送假名與合體返點（一レ・二レ）</span><span class="lang-content ko">후리가나·오쿠리가나·합체 반점(一レ·二レ) 완벽 지원</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/05_ruby_kundoku.png')">
+            <img src="../images/paper-editor/05_ruby_kundoku.png" alt="ふりがな・送り仮名・合体返り点の漢文訓読組版" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">選択文字へのボタン入力と <code>{親|ふりがな|送り仮名|返り点}</code> 記法の両方に対応。「一レ」「二レ」「上レ」などの合体返り点も左罫線を飛び出さず親文字直下の二分枠1マスに美しく収まり、国語・古典の試験問題や教材プリントがそのまま作れます。</span>
+            <span class="lang-content en">Supports full Kanbun Kundoku annotations—including compound kaeriten marks like 一レ and 二レ fitted cleanly inside a half-em cell without crossing column rules.</span>
+            <span class="lang-content zh">同時支援按鈕輸入與 <code>{漢字|注音|送假名|返點}</code> 語法，「一レ」「二レ」等合體返點精準收於親文字左下二分格內不超出格線。</span>
+            <span class="lang-content ko">버튼 입력과 <code>{한자|후리가나|오쿠리가나|반점}</code> 표기법을 모두 지원하며, 「一レ」「二レ」 등 합체 반점도 줄 밖으로 삐져나오지 않고 깔끔하게 조판됩니다.</span>
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">03</span>
+            <div class="phone-step-title"><span class="lang-content ja">上下2・3段組（段間水平線・均等配分）＆ JIS禁則処理</span><span class="lang-content en">2 &amp; 3-Tier Newspaper Columns &amp; JIS Kinsoku</span><span class="lang-content zh">報紙上下2・3欄（欄間線・均等分配）與避頭尾</span><span class="lang-content ko">상하 2·3단 신문 다단(단간선·균등 배분) 및 금칙처리</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/09_columns_pagebreak.png')">
+            <img src="../images/paper-editor/09_columns_pagebreak.png" alt="縦書き上下2段組・3段組と段間水平線" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">新聞紙面に欠かせない上下2段組・3段組（段間水平区切り線・最終ページの列数自動バランシング・段区切り対応）を搭載。句読点や括弧の行頭・行末禁則（JIS X 4051）、14書体、圏点、囲み枠・網掛け、多形式リスト、末尾自動展開の脚注も完備しています。</span>
+            <span class="lang-content en">Includes authentic 2-tier and 3-tier vertical newspaper columns with horizontal dividers, automatic column balancing, JIS X 4051 line-breaking rules, 14 fonts, callout borders, lists, and auto-numbered footnotes.</span>
+            <span class="lang-content zh">內建報刊必備的上下2欄／3欄排版（含欄間水平分隔線與自動欄寬平衡）、JIS X 4051 避頭尾禁則、14種字體、框線網底、多樣式編號與文末自動腳註。</span>
+            <span class="lang-content ko">신문 지면에 필수적인 상하 2·3단 다단 조판(단간 수평선 및 자동 균등 배분), JIS 금칙처리, 14종 글꼴, 테두리·음영, 다형식 목록, 문말 자동 각주를 모두 갖추고 있습니다.</span>
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">04</span>
+            <div class="phone-step-title"><span class="lang-content ja">縦書き90度転置表・横書き表（セル結合・網掛け対応）</span><span class="lang-content en">Vertical &amp; Horizontal Tables with Merged Cells</span><span class="lang-content zh">直書90度轉置表格與橫書表格（支援合併儲存格）</span><span class="lang-content ko">세로 90도 전치 표·가로 표 (셀 병합·배경색 지원)</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/11_tables.png')">
+            <img src="../images/paper-editor/11_tables.png" alt="縦書き転置表・横書き表とセル結合エディタ" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">行事予定表や時間割・人物対照表を、縦書き紙面に馴染む「縦書き転置表」としても「横書き表」としても配置可能。専用セルエディタで右結合・下結合・セル塗り・垂直揃えを直感的に編集でき、行間ピッチの整数倍に自動で揃います。</span>
+            <span class="lang-content en">Insert schedules or comparison tables in either vertical-transposed or horizontal orientation with row/column merging, cell shading, and automatic grid-pitch snapping.</span>
+            <span class="lang-content zh">支援將行程表或對照表以「直書轉置表」或「橫書表」置入版面，內建儲存格合併、底色與對齊編輯器，並自動對齊格線整數倍。</span>
+            <span class="lang-content ko">행사 일정표나 대조표를 세로 전치 표 또는 가로 표로 자유롭게 배치할 수 있으며, 셀 병합·배경색·수직 정렬을 직관적으로 편집할 수 있습니다.</span>
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">05</span>
+            <div class="phone-step-title"><span class="lang-content ja">写真の回り込み・行内・上下配置（Ctrl+V 貼り付け対応）</span><span class="lang-content en">Photo Text-Wrapping, Inline &amp; Top/Bottom Placement</span><span class="lang-content zh">圖片文字繞排、行內與上下配置（支援 Ctrl+V 貼上）</span><span class="lang-content ko">사진 둘러싸기·줄 안·상하 배치 (Ctrl+V 붙여넣기 지원)</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/12_images_wrap_updown.png')">
+            <img src="../images/paper-editor/12_images_wrap_updown.png" alt="縦書き・横書きでの写真回り込みと上下配置" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">手元の写真やイラストをドラッグ＆ドロップまたは <code>Ctrl+V</code> で挿入し、「行内 ／ 回り込み ／ 上下」をワンクリック切替。縦書きでも横書きでも、写真の大きさ（1mm刻み調整可）を避けて本文が自然に流れます。</span>
+            <span class="lang-content en">Drop or paste images via <code>Ctrl+V</code> and switch between Inline, Square Wrap, and Top/Bottom modes in both vertical and horizontal blocks.</span>
+            <span class="lang-content zh">支援拖曳或 <code>Ctrl+V</code> 貼上圖片，一鍵切換「行內／文字繞排／上下」三種配置，直書與橫書皆能自動避開圖片流暢換行。</span>
+            <span class="lang-content ko">사진을 드래그하거나 <code>Ctrl+V</code>로 붙여넣고 「줄 안 / 둘러싸기 / 상하」 배치를 원클릭 전환할 수 있습니다.</span>
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">06</span>
+            <div class="phone-step-title"><span class="lang-content ja">前面・背面シール（印章・透かし）＆ A4縦横 PDF／300dpi PNG出力</span><span class="lang-content en">Front/Back Stickers &amp; Vector PDF / 300 dpi PNG Export</span><span class="lang-content zh">前景印章・背景浮水印與向量 PDF／300dpi PNG 匯出</span><span class="lang-content ko">전면·배면 스티커 및 벡터 PDF / 300dpi PNG 출력</span></div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/13_stickers_front_back.png')">
+            <img src="../images/paper-editor/13_stickers_front_back.png" alt="前面・背面シールのマウス移動とサイズ調整" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            <span class="lang-content ja">文字の組版を一切動かさずに、上から落款印やカット絵を重ねたり、文字の背面に透かしイラストを敷いたりできます（マウスドラッグ・不透明度調整対応）。用紙は A4横／A4縦・四辺余白（0〜30mm）・行間（6／7／8mm）をいつでも切替可能です。</span>
+            <span class="lang-content en">Freely drag stamps in front of text or watermarks behind text with opacity control, and switch anytime between A4 Landscape/Portrait, 0–30 mm margins, and 6/7/8 mm pitches.</span>
+            <span class="lang-content zh">可在不改變文字排版的狀態下自由拖曳前景印章或背景浮水印（支援透明度調整），並隨時切換 A4 橫／直向、0〜30mm 邊距與 6／7／8mm 行距。</span>
+            <span class="lang-content ko">글자 조판을 건드리지 않고 직인이나 배경 워터마크를 마우스로 자유롭게 배치할 수 있으며, A4 가로/세로·여백(0~30mm)·줄간격(6/7/8mm)을 언제든 전환할 수 있습니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Free Trial vs One-Time License -->
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div>
+          <h2 class="phase-title">
+            <span class="lang-content ja">無料お試し範囲と製品版ライセンス（買い切り 2,980円・月額費用なし）</span>
+            <span class="lang-content en">Free Trial Scope &amp; One-Time Full License (¥2,980 — No Subscription)</span>
+            <span class="lang-content zh">免費試用範圍與正式版買斷授權（2,980日圓・無月費）</span>
+            <span class="lang-content ko">무료 체험 범위 및 정식판 영구 라이선스 (2,980엔 · 월정액 없음)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja">全編集機能（箱組み・ルビ・訓読・段組・表・画像・シール）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, image, and sticker editing tools</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片、印章）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지·스티커 편집 기능 무제한 체험</span></li>
+            <li><span class="lang-content ja">完成見本 5種類のワンクリック読み込み・編集</span><span class="lang-content en">One-click loading and editing of all 5 built-in sample pages</span><span class="lang-content zh">內建 5 種完成範例一鍵載入與修改</span><span class="lang-content ko">완성 샘플 5종 원클릭 불러오기 및 편집</span></li>
+            <li><span class="lang-content ja"><strong>1枚以内の原稿データ（.json）の手元保存・再読み込み</strong></span><span class="lang-content en">Local JSON file saving &amp; reloading (up to 1 page)</span><span class="lang-content zh">支援 1 頁以內原稿檔案（.json）本機儲存與重新開啟</span><span class="lang-content ko">1페이지 이내 원고 파일(.json) 저장 및 다시 열기</span></li>
+          </ul>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ <span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
+          <div class="price-tag">2,980<small> 円（税込・買い切り／追加課金なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja"><strong>印刷用ベクター PDF 出力</strong>（文字が拡大してもぼやけないくっきり品質）</span><span class="lang-content en"><strong>Crisp Vector PDF Export</strong> ready for home, school, or print-shop printing</span><span class="lang-content zh">解鎖<strong>印刷級向量 PDF 匯出</strong>（文字放大依然銳利清晰）</span><span class="lang-content ko"><strong>인쇄용 벡터 PDF 출력</strong> (확대해도 깨지지 않는 선명한 품질)</span></li>
+            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力</strong>（A4実寸 3508×2480px・Web配布やSNS掲載にもそのまま使える高精細画像）</span><span class="lang-content en"><strong>High-Resolution 300 dpi PNG Export</strong> (3508×2480 px per A4 sheet)</span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 圖片匯出</strong>（每頁 3508×2480px）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 이미지 출력</strong> (A4 3508×2480px)</span></li>
+            <li><span class="lang-content ja"><strong>2枚以上の複数ページ原稿（.json）の無制限保存</strong></span><span class="lang-content en"><strong>Unlimited Multi-Page JSON Saving</strong></span><span class="lang-content zh">解鎖<strong>多頁原稿（.json）無頁數限制儲存</strong></span><span class="lang-content ko"><strong>다페이지 원고(.json) 무제한 저장</strong></span></li>
+            <li><span class="lang-content ja">Google アカウントに1対1で永久紐づけ：一度登録すれば、<strong>職場PC・自宅PC・Mac・Chromebook をまたいでも買い直し不要</strong>でそのまま使えます。</span><span class="lang-content en">Bound permanently to your Google account—use across work PC, home PC, Mac, or Chromebook with no re-purchase needed.</span><span class="lang-content zh">綁定您的 Google 帳號永久有效，跨辦公室電腦、家用電腦、Mac 或 Chromebook 登入即可直接使用。</span><span class="lang-content ko">Google 계정에 영구 연동되어 직장 PC·집 PC·Mac·Chromebook 어디서든 추가 구매 없이 그대로 사용할 수 있습니다.</span></li>
+          </ul>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            🔑 <span class="lang-content ja">Gumroad 公式ページでライセンスキーを購入（即時発行）</span><span class="lang-content en">Get Instant License Key on Gumroad</span><span class="lang-content zh">前往 Gumroad 購買授權碼（即時自動發送）</span><span class="lang-content ko">Gumroad 공식 페이지에서 라이선스 키 구매 (즉시 발급)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="alert-box alert-emerald" style="margin-top: 1.15rem; margin-bottom: 0;">
+        <strong>💡 <span class="lang-content ja">有効化は30秒で完了：</span><span class="lang-content en">30-Second Activation:</span><span class="lang-content zh">30秒完成啟用：</span><span class="lang-content ko">30초 만에 인증 완료:</span></strong>
+        <span class="lang-content ja">購入完了画面（および自動送信メール）に表示される固有ライセンスキーをコピーし、エディタ画面右上の<strong>「🔑 製品版キー登録」</strong>ボタンから Google ログインして貼り付けるだけでその場で永久解除されます。まずは上の見本リンクから実際の使い心地をじっくりお試しください。</span>
+        <span class="lang-content en">After purchase on Gumroad, copy your instant license key, click <strong>"🔑 製品版キー登録"</strong> in the top bar of the editor, sign in with Google, and paste your key once to unlock permanently.</span>
+        <span class="lang-content zh">於 Gumroad 完成購買後複製畫面上的專屬授權碼，點擊編輯器右上角<strong>「🔑 製品版キー登録」</strong>並以 Google 帳號登入貼上，即可立即永久解鎖。</span>
+        <span class="lang-content ko">Gumroad 결제 직후 발급되는 라이선스 키를 복사해 에디터 우측 상단 <strong>「🔑 製品版キー登録」</strong>에서 Google 로그인 후 붙여넣으면 즉시 영구 해제됩니다.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom: 1.2rem;">
+      <a href="https://x.com/karashiwasabi41" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; color: #1e293b; background: #f8fafc; border: 1px solid var(--border); padding: 8px 18px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span class="lang-content ja">開発・最新情報は X（@karashiwasabi41）</span>
+        <span class="lang-content en">Updates on X (@karashiwasabi41)</span>
+        <span class="lang-content zh">最新動態請關注 X (@karashiwasabi41)</span>
+        <span class="lang-content ko">최신 소식은 X (@karashiwasabi41)</span>
+      </a>
+    </div>
+
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned Studio（Web版）</a>
+      <a href="guide.html">Line-aligned 総合機能ガイド</a>
+      <a href="terms.html">利用規約 / Terms</a>
+      <a href="privacy.html">プライバシーポリシー / Privacy</a>
+    </div>
+
+    <p style="margin-bottom: 0.4rem;">
+      <span class="lang-content ja">※ Google ドキュメント™（Google Docs™）および Google Workspace™ は Google LLC の商標です。</span>
+      <span class="lang-content en">* Google Docs™ and Google Workspace™ are trademarks of Google LLC.</span>
+      <span class="lang-content zh">※ Google 文件™（Google Docs™）及 Google Workspace™ 為 Google LLC 之商標。</span>
+      <span class="lang-content ko">※ Google 문서™(Google Docs™) 및 Google Workspace™는 Google LLC의 상표입니다.</span>
+    </p>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      const langs = ['ja', 'en', 'zh', 'ko'];
+      document.querySelectorAll('.lang-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', langs[idx] === lang);
+      });
+    }
+
+    function openImageModal(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+
+    (function initLang() {
+      const browserLang = (navigator.language || navigator.userLanguage || 'ja').toLowerCase();
+      if (browserLang.startsWith('en')) setLang('en');
+      else if (browserLang.startsWith('zh')) setLang('zh');
+      else if (browserLang.startsWith('ko')) setLang('ko');
+      else setLang('ja');
+    })();
+  </script>
+</body>
+</html>
