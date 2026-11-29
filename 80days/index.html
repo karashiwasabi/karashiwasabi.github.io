@@ -79,7 +79,7 @@
     .reopen-index-floating-btn {
       position: absolute;
       top: 46px;
-      left: 52px;
+      left: 10px;
       z-index: 1450;
       display: none;
       align-items: center;
@@ -192,7 +192,8 @@
       cursor: not-allowed;
     }
     .vol-nav-select {
-      flex: 0 1 230px;
+      flex: 1 1 0px;
+      width: 0;
       min-width: 0;
       max-width: 230px;
       box-sizing: border-box;
@@ -956,7 +957,7 @@
       return 'ja';
     };
     window.formatJaFullWidthNavLabel = function(s) {
-      return String(s || '').replace(/(第[一二三四五六七八九十百0-9]+章|序章|終章|プロローグ|エピローグ)\s+/g, '$1　');
+      return String(s || '').replace(/(第[一二三四五六七八九十百千0-9]+(?:章|巻|部|篇|段|首)|プロローグ|エピローグ|序章|終章)\s+/g, '$1　');
     };
     window.applyNavLang = function(lang) {
       document.documentElement.lang = lang === 'zh_tw' ? 'zh-Hant' : (lang === 'zh_cn' ? 'zh-Hans' : lang);
@@ -1504,8 +1505,8 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./shared_map_controller.js?v=20261129g"></script>
-  <script src="./shared_glossary_corpus.js?v=20261129g"></script>
+  <script src="./shared_map_controller.js?v=20261129m"></script>
+  <script src="./shared_glossary_corpus.js?v=20261129m"></script>
   <script>
   (function() {
     "use strict";

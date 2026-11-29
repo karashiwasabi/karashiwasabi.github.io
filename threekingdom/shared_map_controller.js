@@ -1,113 +1,112 @@
 // -*- coding: utf-8 -*-
 /**
- * 『正史三國志』全巻リーダー・全巻横断索引 共通地図コントローラ（shared_map_controller.js）
+ * 『地図と一緒によむ罪と罰』6段階地理階層＋選択ピン最前面対応 共通地図コントローラ（shared_map_controller.js）
  *
- * 【固定仕様（PROJECT_RULES.md 第2節・第8節準拠）】
- * 1. 段落移動（← →）時：その段落の地名ピン・エリア枠に入れ替えるのみで、
- *    地図の中心移動・縮尺変更（fitBounds）・先頭カードへの自動フォーカスは一切行わない。
- * 2. 記事スクロール時：地図は一切勝手に動かさない（スクロール自動連動は行わない）。
- * 3. 読者が「地名（本文の緑文字・地図ピン・索引項目）」を明示的にクリックした時のみ：
- *    その地名へ移動し、州全体が見渡せる基準縮尺（ズーム7）で表示する。
- * 4. 左下の地名トーストは「📍 地名（よみ） （現在の〇〇） [✕]」の1行に統一する。
+ * 【階層＆視認性仕様（Lv.1 大陸 > Lv.2 国 > Lv.3 地方・県 > Lv.4 都市 > Lv.5 地区 > Lv.6 街区・橋・建物）】
+ * 1. オートスケール・ベースマップ：広域（Zoom <= 8）は自然地形図、都市・街区（Zoom >= 9）は詳細都市地形図へ自動切替。
+ * 2. ズーム連動LOD（詳細度集約）：引いた縮尺では都市・地区ピンへ自動集約し、街区ズーム（Zoom >= 15）で個別建物ピンを展開。
+ * 3. 選択ピン・選択エリア最前面優先：クリックした地点ピン(750)および赤名札・エリアバナー(760)を他ピン(620)・他名札(650)より必ず一番上に表示。
+ * 4. 階層パンくずバー(780)：地図上部に「🌍 世界 › 大陸 › 国 › 県 › 都市 › 地区 › 📍 地点」を表示し、任意の親階層へワンクリックで引ける。
  */
 (function (global) {
   'use strict';
 
   // ============================================================================
-  // レイアウト・縮尺・描画スタイル定数（マジックナンバー厳禁）
+  // レイアウト・縮尺・階層LOD・最前面ペイン定数（マジックナンバー厳禁：単位・役割を明示）
   // ============================================================================
-  const PIN_MARKER_PANE_Z_INDEX = 620;          // 地点ピン専用ペインのz-index（強調エリア枠400より常に前面）
-  const MAX_TILE_ZOOM = 13;                     // ベースタイルレイヤーの最大ズーム倍率
-  const MAX_PHYSICAL_NATIVE_ZOOM = 8;           // 自然地形図タイルのネイティブ最大ズーム倍率
-  const STATE_STANDARD_ZOOM = 7;                // 地名クリック時の基準縮尺（州全体が見渡せるズーム7）
-  const FIT_BOUNDS_PADDING_PX = 36;             // エリアポリゴン表示時の上下左右余白(px)
-  const SINGLE_PIN_CIRCLE_RADIUS_M = 14000;     // 地点フォーカス時の強調赤丸サークル半径(m)
-  const PIN_FOCUS_ANIM_DURATION_SEC = 0.45;     // 地名クリック移動時のアニメーション時間(秒)
+  const PIN_MARKER_PANE_Z_INDEX = 620;            // 通常地点丸ピン専用ペインのz-index
+  const SELECTED_PIN_PANE_Z_INDEX = 750;          // 選択中の地点丸ピン専用ペインのz-index（通常名札650より前面）
+  const SELECTED_LABEL_PANE_Z_INDEX = 760;        // 選択中の赤名札・選択エリアバナー専用ペインのz-index
+  const BREADCRUMB_BAR_Z_INDEX = 780;             // 地図左上 階層パンくずバーのz-index（選択名札760より上・索引1500より下）
+  const MAX_TILE_ZOOM = 18;                       // 詳細都市・街路タイルの最大ズーム倍率
+  const MAX_PHYSICAL_NATIVE_ZOOM = 8;             // 自然地形図タイルのネイティブ最大ズーム倍率
+  const AUTO_STREET_MAP_SWITCH_ZOOM = 9;          // 自然地形図から詳細都市図へ自動切替する境界ズーム倍率
+  const STATE_STANDARD_ZOOM = 6;                  // 地方・広域エリアの標準フォールバック縮尺
 
-  const PIN_MARKER_RADIUS_PX = 6.5;             // 地点丸ピンの半径(px)
-  const PIN_MARKER_BORDER_WEIGHT_PX = 1.8;      // 地点丸ピンの白縁線幅(px)
-  const PIN_TOOLTIP_OFFSET_Y_PX = -7;           // 地点ピンラベルの上方向オフセット(px)
+  const CITY_CLUSTER_ZOOM_THRESHOLD = 11;         // これ未満のズームでは tier>=5（地区・施設）を親都市(tier=4)ピンに集約
+  const DISTRICT_CLUSTER_ZOOM_THRESHOLD = 15;     // これ未満のズームでは親が地区(tier=5)の施設(tier=6)を親地区ピンに集約（都市高密度用）
 
-  // 選択した地名（地点ピン・赤名札・エリア強調バナー）を最前面へ出す専用ペイン定数（全巻・総合索引標準仕様）
-  // ※ z-index 階段：ポリゴン(400) < 親枠補助バナー(600) < 通常丸ピン(620) < 通常名札(650)
-  //                < 選択丸ピン(750) < 選択名札・選択エリアバナー(760) < ズームボタン(1000) < 索引(1500) < ナビ(2000)
-  const SELECTED_PIN_PANE_Z_INDEX = 750;        // 選択中の地点丸ピン専用ペインのz-index
-  const SELECTED_LABEL_PANE_Z_INDEX = 760;      // 選択中の地点赤名札・選択エリアバナー専用ペインのz-index
-  const ENABLE_ALL_VOLUMES_TOP_FOCUS = true;    // 全公開巻・総合索引・今後の全追加巻で常時有効
+  const WORLD_OVERVIEW_LAT = 28.0;                // 「🌍 世界」ボタン押下時の世界俯瞰中心緯度
+  const WORLD_OVERVIEW_LNG = 12.0;                // 「🌍 世界」ボタン押下時の世界俯瞰中心経度
+  const WORLD_OVERVIEW_ZOOM = 2;                  // 「🌍 世界」ボタン押下時の世界俯瞰ズーム倍率
 
-  const RIVER_BASE_WEIGHT_PX = 2.5;             // 常時表示する河川ラインの線幅(px)
-  const RIVER_BASE_OPACITY = 0.72;              // 常時表示する河川ラインの不透明度
-  const RIVER_HIGHLIGHT_OUTER_WEIGHT_PX = 7.0;  // 河川選択時の外側ハイライト線幅(px)
-  const RIVER_HIGHLIGHT_INNER_WEIGHT_PX = 3.5;  // 河川選択時の内側ハイライト線幅(px)
+  const FIT_BOUNDS_PADDING_PX = 36;               // エリアポリゴン表示時の上下左右余白(px)
+  const DEFAULT_PIN_CIRCLE_RADIUS_M = 1200;       // 半径未指定時の強調サークル半径(m)
+  const PIN_FOCUS_ANIM_DURATION_SEC = 0.45;       // クリック移動時のアニメーション時間(秒)
 
-  const COMMANDERY_BORDER_WEIGHT_PX = 1.5;      // 郡エリア枠の線幅(px)
-  const PROVINCE_BORDER_WEIGHT_PX = 1.2;        // 州・広域エリア枠の線幅(px)
-  const AREA_HIGHLIGHT_BORDER_WEIGHT_PX = 3.5;  // エリア選択時の強調枠線幅(px)
-  const PARENT_AREA_BORDER_WEIGHT_PX = 2.4;     // 地点選択時の親エリア枠線幅(px)
-  const PIN_CIRCLE_BORDER_WEIGHT_PX = 2.4;      // 地点選択時の強調サークル線幅(px)
+  const PIN_MARKER_RADIUS_PX = 6.5;               // 通常ピンの半径(px)
+  const CLUSTER_PIN_RADIUS_PX = 8.5;              // 子スポットを集約した親都市ピンの半径(px)
+  const PIN_MARKER_BORDER_WEIGHT_PX = 1.8;        // 丸ピンの白縁線幅(px)
+  const PIN_TOOLTIP_OFFSET_Y_PX = -7;             // ピンラベルの上方向オフセット(px)
 
-  const NATURE_LABEL_WIDTH_PX = 140;            // 山脈・河川ラベルのアイコン幅(px)
-  const NATURE_LABEL_HEIGHT_PX = 20;            // 山脈・河川ラベルのアイコン高さ(px)
-  const AREA_BANNER_WIDTH_PX = 140;             // エリア強調バナーの幅(px)
-  const AREA_BANNER_HEIGHT_PX = 28;             // エリア強調バナーの高さ(px)
-  const PARENT_BANNER_WIDTH_PX = 100;           // 親エリアバナーの幅(px)
-  const PARENT_BANNER_HEIGHT_PX = 22;           // 親エリアバナーの高さ(px)
+  const RIVER_BASE_WEIGHT_PX = 2.5;               // 河川ラインの基本線幅(px)
+  const RIVER_BASE_OPACITY = 0.72;                // 河川ラインの基本不透明度
+  const RIVER_HIGHLIGHT_OUTER_WEIGHT_PX = 7.0;    // 河川選択時の外側ハイライト線幅(px)
+  const RIVER_HIGHLIGHT_INNER_WEIGHT_PX = 3.5;    // 河川選択時の内側ハイライト線幅(px)
+
+  const AREA_HIGHLIGHT_BORDER_WEIGHT_PX = 3.0;    // エリア選択時の強調枠線幅(px)
+  const PIN_CIRCLE_BORDER_WEIGHT_PX = 2.4;        // 地点選択時の強調サークル線幅(px)
+
+  const NATURE_LABEL_WIDTH_PX = 140;              // 自然地形ラベル幅(px)
+  const NATURE_LABEL_HEIGHT_PX = 20;              // 自然地形ラベル高さ(px)
+  const AREA_BANNER_WIDTH_PX = 150;               // エリア強調バナー幅(px)
+  const AREA_BANNER_HEIGHT_PX = 28;               // エリア強調バナー高さ(px)
+  const DEFAULT_INITIAL_LAT = 59.9268;            // デフォルト初期中心緯度（サンクトペテルブルク・センナヤ〜運河周辺）
+  const DEFAULT_INITIAL_LNG = 30.3135;            // デフォルト初期中心経度
+  const TOP_NAV_BAR_HEIGHT_PX = 38;               // 上部ナビバー高さ(px)
+  const BREADCRUMB_TOP_OFFSET_PX = 10;            // パンくずバーの上端マージン(px)
+  const BREADCRUMB_SIDE_OFFSET_PX = 52;           // 左右のLeafletボタンを避けるマージン(px)
+  const INDEX_OVERLAY_MARGIN_PX = 8;              // 総合索引パネルの上下左右マージン(px)
+  const MOBILE_BREAKPOINT_PX = 900;               // スマホ上下分割ブレークポイント(px)
+  const MOBILE_MAP_PANE_DVH = 42;                 // スマホ時の上段地図高さ比率(dvh)
+  const MOBILE_READER_PANE_DVH = 58;              // スマホ時の下段本文高さ比率(dvh)
 
   // 左半分（0%〜48%）に地名解説トースト・解説小窓を収め、右半分（50%〜100%）の中央に選択した地点ピン・領域を表示する標準骨格定数
-  const MOBILE_MAP_LAYOUT_MAX_WIDTH_PX = 900;   // スマホ上下分割レイアウトの最大画面幅(px)
-  const SMALL_PHONE_NAV_MAX_WIDTH_PX = 600;     // スマホ上部ナビバーのホームボタン折り返し防止ブレークポイント(px)
-  const VOL_SELECT_MAX_WIDTH_PX = 230;          // 左上巻・索引選択プルダウンの最大幅(px・歌枕と同一)
-  const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;      // 左半分の解説領域が占める横幅比率(48%)
-  const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25; // PC表示時に地点ピンを右半分中央へ置くための中心左シフト比率(25%)
-  const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26; // スマホ表示時に地点ピンを右半分中央へ置くための中心左シフト比率(26%)
-  const AREA_FIT_RIGHT_MARGIN_PX = 24;          // エリアポリゴンを右半分に収める際の右端余白(px)
-  const AREA_FIT_VERTICAL_MARGIN_PX = 36;       // エリアポリゴンを右半分に収める際の上下余白(px)
+  const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;        // 左半分の解説領域が占める横幅比率(48%)
+  const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25;// PC表示時に地点ピンを右半分中央へ置くための中心左シフト比率(25%)
+  const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26;// スマホ表示時に地点ピンを右半分中央へ置くための中心左シフト比率(26%)
+  const AREA_FIT_RIGHT_MARGIN_PX = 24;            // エリアポリゴンを右半分に収める際の右端余白(px)
+  const AREA_FIT_VERTICAL_MARGIN_PX = 36;         // エリアポリゴンを右半分に収める際の上下余白(px)
 
-  let leftHalfToastStyleInjected = false;
-  function ensureLeftHalfExplanationStyles() {
-    if (leftHalfToastStyleInjected || typeof document === 'undefined') return;
-    leftHalfToastStyleInjected = true;
-    const styleEl = document.createElement('style');
-    styleEl.id = 'threekingdom-left-half-explanation-styles';
-    styleEl.textContent = [
-      'html, body { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; height: 100dvh !important; overflow: hidden !important; overscroll-behavior: none !important; }',
-      '.vol-nav-bar { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; overflow: hidden !important; }',
-      '.slim-nav-btn { flex: 0 0 auto !important; }',
-      `.vol-nav-bar .para-select { flex: 0 1 ${VOL_SELECT_MAX_WIDTH_PX}px !important; min-width: 0 !important; max-width: ${VOL_SELECT_MAX_WIDTH_PX}px !important; box-sizing: border-box !important; text-align: left !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }`,
-      '.vol-nav-bar .para-select option { text-align: left !important; }',
-      `@media (max-width: ${SMALL_PHONE_NAV_MAX_WIDTH_PX}px) { .vol-nav-bar { gap: 6px !important; padding: 0 8px !important; } .home-top-link { position: static !important; margin-right: auto !important; padding: 2px 6px !important; font-size: 0.72rem !important; flex: 0 0 auto !important; } .vol-nav-bar .para-select { flex: 1 1 0px !important; width: 0 !important; min-width: 0 !important; max-width: ${VOL_SELECT_MAX_WIDTH_PX}px !important; font-size: 0.85rem !important; padding: 2px 6px !important; } }`,
-      '.map-toast { left: 8px !important; right: auto !important; width: calc(48% - 12px) !important; max-width: 340px !important; box-sizing: border-box !important; white-space: normal !important; line-height: 1.45 !important; }',
-      `@media (max-width: ${MOBILE_MAP_LAYOUT_MAX_WIDTH_PX}px) { .map-toast { left: 6px !important; right: auto !important; bottom: 8px !important; width: calc(48% - 8px) !important; max-width: calc(48% - 8px) !important; padding: 6px 8px !important; font-size: 0.75rem !important; } }`
-    ].join('\n');
-    document.head.appendChild(styleEl);
-  }
+  const WORLD_LABEL_I18N = {
+    ja: '🌍 世界',
+    en: '🌍 World',
+    zh_tw: '🌍 世界',
+    zh_cn: '🌍 世界',
+    ko: '🌍 세계'
+  };
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  const TIER_BADGE_I18N = {
+    ja: { 1: '大陸', 2: '国', 3: '地方', 4: '都市', 5: '地区', 6: '地点' },
+    en: { 1: 'Continent', 2: 'Country', 3: 'Region', 4: 'City', 5: 'District', 6: 'Spot' },
+    zh_tw: { 1: '大洲', 2: '國家', 3: '地區', 4: '城市', 5: '城區', 6: '地點' },
+    zh_cn: { 1: '大洲', 2: '国家', 3: '地区', 4: '城市', 5: '城区', 6: '地点' },
+    ko: { 1: '대륙', 2: '국가', 3: '지방', 4: '도시', 5: '지구', 6: '지점' }
+  };
 
-  function getShortNameWithReading(labelStr) {
-    if (!labelStr) return '';
-    return String(labelStr).replace(/：[^）]*）$/, '）');
-  }
+  const DEFAULT_TERRAIN_STANDARD_ZOOM = 7;        // 系統A（州郡・広域地形型）の基準フォーカス縮尺
+  const PARENT_AREA_BORDER_WEIGHT_PX = 2.4;       // 系統A：地点選択時の親エリア枠線幅(px)
+  const PARENT_BANNER_WIDTH_PX = 100;             // 系統A：親エリアバナー幅(px)
+  const PARENT_BANNER_HEIGHT_PX = 22;             // 系統A：親エリアバナー高さ(px)
+  const TERRAIN_DEFAULT_PIN_RADIUS_M = 14000;     // 系統A：半径未指定時の強調サークル半径(m)
 
+  const LAYER_LABELS_HIERARCHY_I18N = {
+    ja: ['① 詳細都市・地形図（街路まで拡大可）', '② 自然地形図（広域・大陸俯瞰）', '③ 陰影白地図（地形のみ）'],
+    en: ['1. Detailed Street & Topo Map', '2. Physical Terrain Map', '3. Shaded Relief Map'],
+    zh_tw: ['① 詳細都市・地形圖（可放大至街區）', '② 自然地形圖（廣域俯瞰）', '③ 陰影白地圖（僅地形）'],
+    zh_cn: ['① 详细都市・地形图（可放大至街区）', '② 自然地形图（广域俯瞰）', '③ 阴影白地图（仅地形）'],
+    ko: ['① 상세 도시·지형도 (거리까지 확대)', '② 자연지형도 (광역 조망)', '③ 음영 백지도 (지형만 표시)']
+  };
 
-  // 4言語切替：shared_i18n.js 未読込・未翻訳・日本語表示では従来どおりの文字列をそのまま返す
-  function localizeName(key, fallback) {
-    const i18n = global.ThreeKingdomI18n;
-    return i18n ? i18n.localName('place', key, fallback) : (fallback !== undefined ? fallback : key);
-  }
+  const LAYER_LABELS_TERRAIN_I18N = {
+    ja: ['① 自然地形図（山脈と川のみ・道路なし）', '② 陰影白地図（山の凹凸のみ・詳細ズーム可）'],
+    en: ['1. Physical Terrain Map (No Modern Roads)', '2. Shaded Relief Map'],
+    zh_tw: ['① 自然地形圖（僅山脈與河川・無現代道路）', '② 陰影白地圖（山脈起伏・可細部縮放）'],
+    zh_cn: ['① 自然地形图（仅山脉与河流・无现代道路）', '② 阴影白地图（山脉起伏・可细部缩放）'],
+    ko: ['① 자연지형도 (산맥과 강만 표시·현대 도로 없음)', '② 음영 백지도 (산세 기복·상세 확대 가능)']
+  };
 
-  function localizeModern(key, fallback) {
-    const i18n = global.ThreeKingdomI18n;
-    return i18n ? i18n.localPlaceModern(key, fallback) : fallback;
-  }
-
-  // 常設の自然地形（山脈・湖沼・大河）および地図UIラベルの4言語辞書
+  // 『正史三國志』等の常設自然地形（山脈・湖沼・大河）多言語ラベル辞書
   const NATURE_I18N_MAP = {
     '⛰️ 大別山脈': { zh_tw: '⛰️ 大別山脈', zh_cn: '⛰️ 大别山脉', ko: '⛰️ 대별산맥' },
     '⛰️ 大巴山脈': { zh_tw: '⛰️ 大巴山脈', zh_cn: '⛰️ 大巴山脉', ko: '⛰️ 대파산맥' },
@@ -181,101 +180,187 @@
     '黄河': { zh_tw: '黃河', zh_cn: '黄河', ko: '황하' }
   };
 
-  const LAYER_LABELS_I18N = {
-    ja: ['① 自然地形図（山脈と川のみ・道路なし）', '② 陰影白地図（山の凹凸のみ・詳細ズーム可）'],
-    zh_tw: ['① 自然地形圖（僅山脈與河川・無現代道路）', '② 陰影白地圖（山脈起伏・可細部縮放）'],
-    zh_cn: ['① 自然地形图（仅山脉与河流・无现代道路）', '② 阴影白地图（山脉起伏・可细部缩放）'],
-    ko: ['① 자연지형도 (산맥과 강만 표시·현대 도로 없음)', '② 음영 백지도 (산세 기복·상세 확대 가능)']
-  };
+  let sharedStyleInjected = false;
+  function ensureSharedMapStyles() {
+    if (sharedStyleInjected || typeof document === 'undefined') return;
+    sharedStyleInjected = true;
+    const styleEl = document.createElement('style');
+    styleEl.id = 'standard-map-reader-styles';
+    const indexTopPx = TOP_NAV_BAR_HEIGHT_PX + INDEX_OVERLAY_MARGIN_PX;
+    styleEl.textContent = [
+      'html, body { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; height: 100dvh !important; overflow: hidden !important; overscroll-behavior: none !important; }',
+      '.app-shell, .main-container { width: 100% !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      '.left-pane, .map-column { display: flex !important; flex-direction: column !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      '.right-pane, .reader-panel { display: flex !important; flex-direction: column !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; overflow: hidden !important; }',
+      `.vol-nav-bar { position: relative !important; top: auto !important; left: auto !important; box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; min-height: ${TOP_NAV_BAR_HEIGHT_PX}px !important; flex-shrink: 0 !important; background: #2c241b !important; border: none !important; border-bottom: 1.5px solid #8c6d46 !important; border-radius: 0 !important; box-shadow: none !important; justify-content: center !important; padding: 0 10px !important; gap: 8px !important; overflow: hidden !important; }`,
+      '.para-nav-bar { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; flex-shrink: 0 !important; flex-wrap: nowrap !important; overflow: hidden !important; }',
+      '.slim-nav-btn { flex: 0 0 auto !important; }',
+      '.vol-nav-select, .vol-nav-bar .para-select { flex: 1 1 0px !important; width: 0 !important; min-width: 0 !important; max-width: 230px !important; box-sizing: border-box !important; text-align: left !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }',
+      '.vol-nav-select option, .vol-nav-bar .para-select option { text-align: left !important; }',
+      '#map { flex: 1 1 0% !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: hidden !important; }',
+      '.map-toast { left: 8px !important; right: auto !important; width: calc(48% - 12px) !important; max-width: 340px !important; box-sizing: border-box !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.42 !important; }',
+      `.modal-overlay { top: ${TOP_NAV_BAR_HEIGHT_PX}px !important; }`,
+      `.app-shell .index-overlay { top: ${indexTopPx}px !important; left: ${INDEX_OVERLAY_MARGIN_PX}px !important; right: ${INDEX_OVERLAY_MARGIN_PX}px !important; bottom: ${INDEX_OVERLAY_MARGIN_PX}px !important; }`,
+      `.main-container .index-overlay { top: ${TOP_NAV_BAR_HEIGHT_PX}px !important; }`,
+      '.reopen-index-floating-btn { position: absolute; top: 46px !important; left: 10px !important; z-index: 1200; background: rgba(62, 39, 35, 0.95); color: #ffe082; border: 1.5px solid #d4af37; border-radius: 5px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.38); display: none; white-space: nowrap; }',
+      '#map > .reopen-index-floating-btn { top: 10px !important; left: 10px !important; }',
+      '.reopen-index-floating-btn:hover { background: #5d4037; color: #fff; }',
+      '.map-lock-btn { right: 54px !important; top: 10px !important; }',
+      '.transparent-box { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }',
+      '.transparent-box::before { display: none !important; }',
+      '.custom-label { display: inline-block; background: rgba(44, 36, 27, 0.92); color: #fffdf8; border: 1px solid #d4b483; border-radius: 4px; padding: 1px 6px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.74rem; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer; white-space: nowrap; }',
+      '.custom-label.selected-pin { background: #b71c1c !important; color: #ffffff !important; border-color: #ffeb3b !important; }',
+      '.area-banner-label { display: inline-block; background: rgba(216, 67, 21, 0.92); color: #ffffff; border: 1px solid #fff3e0; border-radius: 5px; padding: 2px 8px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.76rem; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.28); }',
+      '.parent-area-banner-label { display: inline-block; background: rgba(46, 125, 50, 0.88); color: #ffffff; border-radius: 4px; padding: 1px 6px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }',
+      '.nature-label-mountain, .nat-Geo-label.mountain { color: #5c4328; font-size: 0.72rem; font-weight: 700; text-shadow: 1px 1px 2px rgba(255,255,255,0.94), -1px -1px 2px rgba(255,255,255,0.94); white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; text-align: center; }',
+      '.nature-label-river, .nat-Geo-label { color: #155799; font-size: 0.72rem; font-weight: 700; text-shadow: 1px 1px 2px rgba(255,255,255,0.94), -1px -1px 2px rgba(255,255,255,0.94); white-space: nowrap; font-family: system-ui, -apple-system, sans-serif; text-align: center; }',
+      '@media (max-width: 1150px) { .vol-nav-bar { gap: 6px !important; padding: 0 8px !important; } .home-top-link { position: static !important; margin-right: auto !important; padding: 2px 6px !important; font-size: 0.72rem !important; flex: 0 0 auto !important; } .vol-nav-select, .vol-nav-bar .para-select { font-size: 0.85rem !important; padding: 2px 6px !important; } }',
+      '@media (max-width: 600px) { .para-nav-bar { gap: 4px !important; padding: 0 6px !important; } .para-nav-bar .para-select { flex: 1 1 0px !important; width: 0 !important; min-width: 0 !important; max-width: 155px !important; font-size: 0.8rem !important; padding: 2px 4px !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; } .para-nav-bar .slim-nav-btn { padding: 2px 7px !important; font-size: 0.8rem !important; } #rightTopBar { gap: 4px !important; padding: 4px 8px !important; overflow: hidden !important; } }',
+      `@media (min-width: ${MOBILE_BREAKPOINT_PX + 1}px) { .right-pane, .reader-panel { height: 100% !important; max-height: 100% !important; } }`,
+      `@media (max-width: ${MOBILE_BREAKPOINT_PX}px) { .left-pane, .map-column { flex: 0 0 ${MOBILE_MAP_PANE_DVH}% !important; height: ${MOBILE_MAP_PANE_DVH}% !important; min-height: 0 !important; max-height: ${MOBILE_MAP_PANE_DVH}% !important; } .right-pane, .reader-panel { flex: 1 1 ${MOBILE_READER_PANE_DVH}% !important; height: ${MOBILE_READER_PANE_DVH}% !important; max-height: ${MOBILE_READER_PANE_DVH}% !important; min-height: 0 !important; } .map-toast { left: 6px !important; right: auto !important; bottom: 8px !important; width: calc(48% - 8px) !important; max-width: calc(48% - 8px) !important; padding: 5px 8px !important; font-size: 0.74rem !important; } }`
+    ].join('\n');
+    document.head.appendChild(styleEl);
 
-  function currentLang() {
-    const i18n = global.ThreeKingdomI18n;
-    return (i18n && typeof i18n.getLang === 'function') ? i18n.getLang() : 'ja';
+    // scrollIntoView 発火時にモバイルSafari等でルート画面が上へズレて一番上のバーが見切れる現象を物理防止
+    if (global && typeof global.addEventListener === 'function') {
+      global.addEventListener('scroll', () => {
+        if (global.scrollY !== 0 || global.scrollX !== 0) {
+          global.scrollTo(0, 0);
+        }
+      }, { passive: true });
+    }
   }
 
-  /** 全角・半角カッコ以降の長文説明を切り落とし、地図ピン・バナー用の短い地名だけを返す */
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function detectActiveUiLang() {
+    if (global.ThreeKingdomI18n && typeof global.ThreeKingdomI18n.getLang === 'function') {
+      return global.ThreeKingdomI18n.getLang();
+    }
+    const htmlLang = String((typeof document !== 'undefined' && document.documentElement.lang) || 'ja').toLowerCase();
+    if (htmlLang.indexOf('en') === 0) return 'en';
+    if (htmlLang.indexOf('ko') === 0) return 'ko';
+    if (htmlLang.indexOf('zh-hant') === 0 || htmlLang === 'zh_tw') return 'zh_tw';
+    if (htmlLang.indexOf('zh') === 0) return 'zh_cn';
+    return 'ja';
+  }
+
   function stripParenDesc(nameStr) {
     if (!nameStr) return '';
     return String(nameStr).split(/[（(]/)[0].trim();
   }
 
-  function localizePinShortName(key) {
-    return stripParenDesc(localizeName(key, key));
+  function getShortNameWithReading(labelStr) {
+    if (!labelStr) return '';
+    return String(labelStr).replace(/：[^）]*）$/, '）');
   }
 
-  function localizeNatureLabel(rawLabel) {
-    const lang = currentLang();
-    if (lang === 'ja' || !rawLabel) return rawLabel;
-    const hit = NATURE_I18N_MAP[rawLabel];
-    return (hit && hit[lang]) ? hit[lang] : rawLabel;
-  }
-
-  function formatModernLocationBadge(modernText) {
+  function formatModernLocationBadge(modernText, lang) {
     if (!modernText) return '';
-    const lang = currentLang();
     const clean = String(modernText).trim();
     if (lang === 'ko') {
       const body = /^현재/.test(clean) ? clean : `현재의 ${clean}`;
-      return ` <span style="font-size:0.8rem; color:#ddd;">(${escapeHtml(body)})</span>`;
+      return ` <span style="font-size:0.78rem; color:#d7ccc8;">(${escapeHtml(body)})</span>`;
     }
     if (lang === 'zh_tw') {
       const body = /^(?:今|現)/.test(clean) ? clean : `現今${clean}`;
-      return ` <span style="font-size:0.8rem; color:#ddd;">（${escapeHtml(body)}）</span>`;
+      return ` <span style="font-size:0.78rem; color:#d7ccc8;">（${escapeHtml(body)}）</span>`;
     }
     if (lang === 'zh_cn') {
       const body = /^(?:今|现)/.test(clean) ? clean : `今${clean}`;
-      return ` <span style="font-size:0.8rem; color:#ddd;">（${escapeHtml(body)}）</span>`;
+      return ` <span style="font-size:0.78rem; color:#d7ccc8;">（${escapeHtml(body)}）</span>`;
     }
     const bodyJa = /^現在/.test(clean) ? clean : `現在の${clean}`;
-    return ` <span style="font-size:0.8rem; color:#ddd;">（${escapeHtml(bodyJa)}）</span>`;
+    return ` <span style="font-size:0.78rem; color:#d7ccc8;">（${escapeHtml(bodyJa)}）</span>`;
   }
 
-
-  function resolvePinFillColor(provinceName) {
-    if (provinceName === '益州' || provinceName === '涼州') return '#2e7d32';
-    if (provinceName === '荊州') return '#1565c0';
-    if (provinceName === '揚州' || provinceName === '徐州') return '#6a1b9a';
-    return '#e65100';
-  }
-
-  function isTopFocusEnabled(cfg) {
-    if (cfg && typeof cfg.enableTopFocus === 'boolean') return cfg.enableTopFocus;
-    if (typeof global !== 'undefined' && global.location && /[?&]top=0\b/.test(String(global.location.search || ''))) {
-      return false;
+  function resolvePinFillColor(place, hasHierarchyTiers) {
+    if (hasHierarchyTiers && place && place.tier) {
+      const tier = Number(place.tier || 4);
+      if (tier <= 3) return '#6a1b9a';
+      if (tier === 4) return '#1565c0';
+      if (tier === 5) return '#2e7d32';
+      return '#bf360c';
     }
-    return ENABLE_ALL_VOLUMES_TOP_FOCUS;
+    const prov = String((place && place.province) || '');
+    if (prov === '益州' || prov === '涼州') return '#2e7d32';
+    if (prov === '荊州') return '#1565c0';
+    if (prov === '揚州' || prov === '徐州') return '#6a1b9a';
+    return '#bf360c';
   }
 
   /**
-   * 共通地図コントローラを生成・初期化する。
-   * @param {Object} options 設定オブジェクト
+   * 全作品共通・単一地図コントローラ生成関数（系統A・系統B完全統合）
    */
-  function createController(options) {
+  function createStandardMapController(options) {
+    ensureSharedMapStyles();
     const cfg = options || {};
     const containerId = cfg.containerId || 'map';
     const toastId = cfg.toastId || 'mapToast';
-    const initialCenter = cfg.initialCenter || [34.5, 113.8];
-    const initialZoom = typeof cfg.initialZoom === 'number' ? cfg.initialZoom : 6;
-    const places = Array.isArray(cfg.places) ? cfg.places : [];
-    const naturalFeatures = Array.isArray(cfg.naturalFeatures) ? cfg.naturalFeatures : [];
+    const initialCenter = cfg.initialCenter || [DEFAULT_INITIAL_LAT, DEFAULT_INITIAL_LNG];
+    const places = Array.isArray(cfg.places) ? cfg.places : Object.values(cfg.places || {});
+    const hasHierarchyTiers = cfg.mapSystem === 'hierarchy' || (
+      cfg.mapSystem !== 'terrain' && places.some(p => Boolean(p && p.tier))
+    );
+    const defaultStandardZoom = hasHierarchyTiers ? STATE_STANDARD_ZOOM : DEFAULT_TERRAIN_STANDARD_ZOOM;
+    const initialZoom = typeof cfg.initialZoom === 'number' ? cfg.initialZoom : (hasHierarchyTiers ? 12 : 6);
+    const naturalFeatures = (Array.isArray(cfg.naturalFeatures) ? cfg.naturalFeatures : []).map(feat => (
+      feat && !feat.type ? Object.assign({ type: feat.kind === 'river' ? 'river' : 'mountain' }, feat) : feat
+    ));
     const riverLines = Array.isArray(cfg.riverLines) ? cfg.riverLines : [];
     const singlePinOnlyOnFocus = Boolean(cfg.singlePinOnlyOnFocus);
     const natureLabelMode = cfg.natureLabelMode || 'volume';
-    const topFocusEnabled = isTopFocusEnabled(cfg);
+    const baseNameOf = typeof cfg.displayNameOf === 'function' ? cfg.displayNameOf : null;
 
     const placeByKey = new Map();
     places.forEach(p => {
       if (p && p.key) placeByKey.set(p.key, p);
     });
 
-    // 1. Leafletマップの初期化とベースタイル設定
-    ensureLeftHalfExplanationStyles();
-    const map = L.map(containerId).setView(initialCenter, initialZoom);
+    function nameOf(key) {
+      const p = placeByKey.get(key);
+      const lg = detectActiveUiLang();
+      if (p && p.name_i18n && p.name_i18n[lg]) {
+        return p.name_i18n[lg];
+      }
+      if (baseNameOf) return baseNameOf(key);
+      if (global.ThreeKingdomI18n && typeof global.ThreeKingdomI18n.localName === 'function') {
+        return stripParenDesc(global.ThreeKingdomI18n.localName('place', key, key));
+      }
+      return key;
+    }
 
+    function localizeNatureName(featOrRiver) {
+      const lg = detectActiveUiLang();
+      if (featOrRiver && featOrRiver.name_i18n && featOrRiver.name_i18n[lg]) {
+        return featOrRiver.name_i18n[lg];
+      }
+      const raw = String((featOrRiver && featOrRiver.name) || '');
+      if (lg !== 'ja' && NATURE_I18N_MAP[raw] && NATURE_I18N_MAP[raw][lg]) {
+        return NATURE_I18N_MAP[raw][lg];
+      }
+      return raw;
+    }
+
+    // 1. Leafletマップ初期化（縮尺＋－ボタンは全作品共通で右上 topright 固定）
+    const maxMapZoom = hasHierarchyTiers ? MAX_TILE_ZOOM : 13;
+    const map = L.map(containerId, { maxZoom: maxMapZoom, zoomControl: false }).setView(initialCenter, initialZoom);
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    if (cfg.enableScaleBar === true) {
+      L.control.scale({ imperial: false, metric: true, position: 'bottomright' }).addTo(map);
+    }
+
+    // 2. 全作品共通：左半分(48%)の解説枠と重ならないよう、選択地点を右半分(50%〜100%)の中央へ配置する単一関数
     function setMapViewInRightHalf(lat, lng, zoomLevel) {
       map.invalidateSize({ pan: false });
       const mapSize = map.getSize();
-      const offsetRatio = (typeof global.innerWidth === 'number' && global.innerWidth <= MOBILE_MAP_LAYOUT_MAX_WIDTH_PX)
+      const offsetRatio = (typeof global.innerWidth === 'number' && global.innerWidth <= MOBILE_BREAKPOINT_PX)
         ? MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO
         : MAP_RIGHT_HALF_CENTER_OFFSET_RATIO;
       const offsetX = Math.round(mapSize.x * offsetRatio);
@@ -287,39 +372,73 @@
       });
     }
 
-    const shadedReliefLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
-      {
-        attribution: 'Tiles &copy; Esri',
-        maxNativeZoom: MAX_TILE_ZOOM,
-        maxZoom: MAX_TILE_ZOOM
-      }
-    );
     const physicalLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
       {
         attribution: 'Tiles &copy; Esri',
         maxNativeZoom: MAX_PHYSICAL_NATIVE_ZOOM,
-        maxZoom: MAX_TILE_ZOOM
+        maxZoom: maxMapZoom
       }
     );
-    physicalLayer.addTo(map);
+    const topoStreetLayer = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri',
+        maxNativeZoom: MAX_TILE_ZOOM,
+        maxZoom: maxMapZoom
+      }
+    );
+    const shadedReliefLayer = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri',
+        maxNativeZoom: 13,
+        maxZoom: maxMapZoom
+      }
+    );
+
+    let autoScaleTileEnabled = hasHierarchyTiers;
+    function syncAutoScaleBaseLayer() {
+      if (!hasHierarchyTiers || !autoScaleTileEnabled) return;
+      const z = map.getZoom();
+      if (z >= AUTO_STREET_MAP_SWITCH_ZOOM) {
+        if (!map.hasLayer(topoStreetLayer)) map.addLayer(topoStreetLayer);
+        if (map.hasLayer(physicalLayer)) map.removeLayer(physicalLayer);
+      } else {
+        if (!map.hasLayer(physicalLayer)) map.addLayer(physicalLayer);
+        if (map.hasLayer(topoStreetLayer)) map.removeLayer(topoStreetLayer);
+      }
+    }
+    if (hasHierarchyTiers) {
+      syncAutoScaleBaseLayer();
+    } else {
+      physicalLayer.addTo(map);
+    }
 
     let layerControl = null;
     function rebuildLayerControl() {
       if (layerControl) map.removeControl(layerControl);
-      const pair = LAYER_LABELS_I18N[currentLang()] || LAYER_LABELS_I18N.ja;
+      const lg = detectActiveUiLang();
       const baseObj = {};
-      baseObj[pair[0]] = physicalLayer;
-      baseObj[pair[1]] = shadedReliefLayer;
+      if (hasHierarchyTiers) {
+        const labels = LAYER_LABELS_HIERARCHY_I18N[lg] || LAYER_LABELS_HIERARCHY_I18N.ja;
+        baseObj[labels[0]] = topoStreetLayer;
+        baseObj[labels[1]] = physicalLayer;
+        baseObj[labels[2]] = shadedReliefLayer;
+      } else {
+        const labels = LAYER_LABELS_TERRAIN_I18N[lg] || LAYER_LABELS_TERRAIN_I18N.ja;
+        baseObj[labels[0]] = physicalLayer;
+        baseObj[labels[1]] = shadedReliefLayer;
+      }
       layerControl = L.control.layers(baseObj, null, { position: 'topright' }).addTo(map);
     }
     rebuildLayerControl();
 
-    // 地図上のトーストやフローティングボタンのクリックが地図へ伝播しないよう保護
-    const protectedIds = Array.isArray(cfg.protectedControlIds)
-      ? cfg.protectedControlIds
-      : [toastId];
+    map.on('baselayerchange', () => {
+      autoScaleTileEnabled = false;
+    });
+
+    const protectedIds = Array.isArray(cfg.protectedControlIds) ? cfg.protectedControlIds : [toastId];
     protectedIds.forEach(ctrlId => {
       const el = document.getElementById(ctrlId);
       if (el && L.DomEvent) {
@@ -328,19 +447,13 @@
       }
     });
 
-    // 地点丸ピンを強調ポリゴン枠より常に前面に出す専用ペイン
     map.createPane('pinsTopPane');
     map.getPane('pinsTopPane').style.zIndex = String(PIN_MARKER_PANE_Z_INDEX);
+    map.createPane('selectedPinTopPane');
+    map.getPane('selectedPinTopPane').style.zIndex = String(SELECTED_PIN_PANE_Z_INDEX);
+    map.createPane('selectedLabelTopPane');
+    map.getPane('selectedLabelTopPane').style.zIndex = String(SELECTED_LABEL_PANE_Z_INDEX);
 
-    // 選択した地点ピン(750)および選択赤名札・選択エリアバナー(760)を他ピン・他名札(650)より一番上に出す専用ペイン
-    if (topFocusEnabled) {
-      map.createPane('selectedPinTopPane');
-      map.getPane('selectedPinTopPane').style.zIndex = String(SELECTED_PIN_PANE_Z_INDEX);
-      map.createPane('selectedLabelTopPane');
-      map.getPane('selectedLabelTopPane').style.zIndex = String(SELECTED_LABEL_PANE_Z_INDEX);
-    }
-
-    // 2. 常時表示する自然地形（河川ライン・山脈名・大河名：4言語動的切替対応）
     const natureGroup = L.layerGroup().addTo(map);
     function renderNatureLayers() {
       natureGroup.clearLayers();
@@ -350,24 +463,24 @@
           weight: RIVER_BASE_WEIGHT_PX,
           opacity: RIVER_BASE_OPACITY
         }).addTo(natureGroup);
-        rLine.bindTooltip(localizeNatureLabel(river.name), { sticky: true });
+        rLine.bindTooltip(localizeNatureName(river), { sticky: true });
         if (typeof cfg.onRiverClick === 'function') {
           rLine.on('click', () => cfg.onRiverClick(river.key));
         }
       });
 
       naturalFeatures.forEach(feat => {
-        const dispName = localizeNatureLabel(feat.name);
+        const disp = localizeNatureName(feat);
         const icon = natureLabelMode === 'glossary'
           ? L.divIcon({
               className: '',
-              html: `<span class="nat-Geo-label ${feat.type === 'mountain' ? 'mountain' : ''}">${escapeHtml(dispName)}</span>`,
+              html: `<span class="nat-Geo-label ${feat.type === 'mountain' ? 'mountain' : ''}">${escapeHtml(disp)}</span>`,
               iconSize: [NATURE_LABEL_WIDTH_PX, NATURE_LABEL_HEIGHT_PX],
               iconAnchor: [NATURE_LABEL_WIDTH_PX / 2, NATURE_LABEL_HEIGHT_PX / 2]
             })
           : L.divIcon({
               className: feat.type === 'mountain' ? 'nature-label-mountain' : 'nature-label-river',
-              html: escapeHtml(dispName),
+              html: escapeHtml(disp),
               iconSize: [NATURE_LABEL_WIDTH_PX, NATURE_LABEL_HEIGHT_PX],
               iconAnchor: [NATURE_LABEL_WIDTH_PX / 2, NATURE_LABEL_HEIGHT_PX / 2]
             });
@@ -376,13 +489,12 @@
     }
     renderNatureLayers();
 
-    // 3. 動的レイヤー（段落ごとのエリア枠・地点ピン・クリック時の強調レイヤー）
     const baseAreaGroup = L.layerGroup().addTo(map);
     const pinMarkerGroup = L.layerGroup().addTo(map);
     let activeHighlightLayers = [];
     let currentDirectKeys = [];
-    let activeSelectedPinKey = '';
-    let lastFocusedState = null;
+    let focusedPlaceKey = '';
+    let lastFocusedSurface = '';
 
     global.addEventListener('resize', () => {
       map.invalidateSize();
@@ -399,8 +511,8 @@
         el.classList.remove('selected-pin');
       });
       if (hideToast) {
-        activeSelectedPinKey = '';
-        lastFocusedState = null;
+        focusedPlaceKey = '';
+        lastFocusedSurface = '';
         const toastEl = document.getElementById(toastId);
         if (toastEl) toastEl.style.display = 'none';
       }
@@ -414,34 +526,28 @@
       }
     }
 
-    /**
-     * 指定された地名キー群のうち、地点の丸ピンのみを描画する。
-     * 他のピン・名札はそのまま維持し、選択中の地点ピン＆赤名札のみ最前面ペインへ配置する。
-     */
-    function renderPlaceKeys(rawKeysIterable, keepHighlights = false) {
-      if (!keepHighlights) {
-        clearHighlights(true);
-      }
-      baseAreaGroup.clearLayers();
+    function drawDirectPins() {
       pinMarkerGroup.clearLayers();
+      const directSet = new Set(currentDirectKeys);
+      const rawPinPlaces = places.filter(p => isPinPlace(p) && directSet.has(p.key));
 
-      const directSet = new Set(rawKeysIterable || []);
-      currentDirectKeys = Array.from(directSet);
+      rawPinPlaces.forEach(repPlace => {
+        const repKey = repPlace.key;
+        const isSelected = focusedPlaceKey === repKey;
 
-      places.filter(p => isPinPlace(p) && directSet.has(p.key)).forEach(place => {
-        const isSelected = topFocusEnabled && place.key === activeSelectedPinKey;
-        const fillColor = resolvePinFillColor(place.province);
-        const selCls = place.key === activeSelectedPinKey ? ' selected-pin' : '';
-        const marker = L.circleMarker([place.lat, place.lng], {
+        const marker = L.circleMarker([repPlace.lat, repPlace.lng], {
           pane: isSelected ? 'selectedPinTopPane' : 'pinsTopPane',
           radius: PIN_MARKER_RADIUS_PX,
-          fillColor: fillColor,
-          color: '#fff',
+          fillColor: resolvePinFillColor(repPlace, hasHierarchyTiers),
+          color: '#ffffff',
           weight: PIN_MARKER_BORDER_WEIGHT_PX,
           fillOpacity: 0.95
         }).addTo(pinMarkerGroup);
 
-        const tooltipOptions = {
+        const clsList = ['custom-label'];
+        if (isSelected) clsList.push('selected-pin');
+
+        const tooltipOpts = {
           permanent: true,
           interactive: true,
           direction: 'top',
@@ -449,20 +555,34 @@
           className: 'transparent-box'
         };
         if (isSelected) {
-          tooltipOptions.pane = 'selectedLabelTopPane';
+          tooltipOpts.pane = 'selectedLabelTopPane';
         }
 
         marker.bindTooltip(
-          `<span class="custom-label${selCls}" id="pin-label-${escapeHtml(place.key)}">${escapeHtml(localizePinShortName(place.key))}</span>`,
-          tooltipOptions
+          `<span class="${clsList.join(' ')}" id="pin-label-${escapeHtml(repKey)}">${escapeHtml(nameOf(repKey))}</span>`,
+          tooltipOpts
         );
-        marker.on('click', () => handleMapItemClick(place.key));
+        marker.on('click', () => {
+          autoScaleTileEnabled = hasHierarchyTiers;
+          handleMapItemClick(repKey);
+        });
       });
     }
 
-    /**
-     * 索引ページの未選択初期状態用：事前のエリア枠は一切出さずクリア状態にする（中心移動なし）。
-     */
+    map.on('zoomend', () => {
+      syncAutoScaleBaseLayer();
+      drawDirectPins();
+    });
+
+    function renderPlaceKeys(rawKeysIterable, keepHighlights = false) {
+      if (!keepHighlights) {
+        clearHighlights(true);
+      }
+      baseAreaGroup.clearLayers();
+      currentDirectKeys = Array.from(new Set(rawKeysIterable || []));
+      drawDirectPins();
+    }
+
     function renderOverviewProvinces() {
       clearHighlights(true);
       baseAreaGroup.clearLayers();
@@ -470,10 +590,57 @@
       currentDirectKeys = [];
     }
 
-    /**
-     * 読者が地名（本文の緑文字・地図ピン・索引項目）を明示的にクリックした時のみ、
-     * その地名へ移動し、州全体が見渡せる基準縮尺（ズーム7）でハイライト・トースト表示する。
-     */
+    function renderToastForPlace(found, clickedRawSurface) {
+      const toastEl = document.getElementById(toastId);
+      if (!toastEl || !found) return;
+      const lg = detectActiveUiLang();
+
+      if (hasHierarchyTiers && found.tier) {
+        const tierNames = TIER_BADGE_I18N[lg] || TIER_BADGE_I18N.ja;
+        const tierBadge = tierNames[Number(found.tier || 4)] || '';
+        const pathArr = Array.isArray(found.hierarchy_path) ? found.hierarchy_path : [found.key];
+        const ancestorsStr = pathArr.slice(0, -1).map(k => nameOf(k)).join(' › ');
+        const pathHtml = ancestorsStr
+          ? ` <span style="font-size:0.76rem; color:#d7ccc8;">（${escapeHtml(ancestorsStr)}）</span>`
+          : '';
+        const badgeHtml = tierBadge
+          ? `<span style="background:#5d4037; color:#ffe082; border-radius:3px; padding:1px 5px; font-size:0.7rem; margin-right:5px;">${escapeHtml(tierBadge)}</span>`
+          : '';
+        toastEl.innerHTML =
+          `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%;">` +
+            `<div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📍 ${badgeHtml}<strong>${escapeHtml(nameOf(found.key))}</strong>${pathHtml}</div>` +
+            `<button onclick="document.getElementById('${escapeHtml(toastId)}').style.display='none'" style="background:transparent; border:none; color:#ccc; cursor:pointer; font-size:0.9rem; line-height:1; padding:0 2px; flex-shrink:0;" title="Close">✕</button>` +
+          `</div>`;
+        toastEl.style.display = 'inline-flex';
+        return;
+      }
+
+      const shortTitle = (lg === 'ja' && found.label)
+        ? getShortNameWithReading(found.label)
+        : nameOf(found.key);
+      const modernRaw = (global.ThreeKingdomI18n && typeof global.ThreeKingdomI18n.localPlaceModern === 'function')
+        ? global.ThreeKingdomI18n.localPlaceModern(found.key, found.modern)
+        : found.modern;
+      const modernHtml = formatModernLocationBadge(modernRaw, lg);
+      const inlineActionHtml = typeof cfg.buildToastInlineActionHtml === 'function'
+        ? cfg.buildToastInlineActionHtml(found, clickedRawSurface)
+        : '';
+      const bottomExtraHtml = typeof cfg.buildToastBottomHtml === 'function'
+        ? cfg.buildToastBottomHtml(found, clickedRawSurface)
+        : '';
+
+      toastEl.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; width:100%;">` +
+          `<div>📍 <strong>${escapeHtml(shortTitle)}</strong>${modernHtml}</div>` +
+          `<span style="display:inline-flex; align-items:center; gap:6px; margin-left:auto;">` +
+            `${inlineActionHtml}` +
+            `<button onclick="document.getElementById('${escapeHtml(toastId)}').style.display='none'" style="background:transparent; border:none; color:#ccc; cursor:pointer; font-size:0.9rem; line-height:1; padding:0 2px;" title="Close">✕</button>` +
+          `</span>` +
+        `</div>` +
+        `${bottomExtraHtml}`;
+      toastEl.style.display = 'block';
+    }
+
     function focusPlace(placeKey, clickedRawSurface = '', showToast = true) {
       if (typeof cfg.beforeFocusPlace === 'function') {
         cfg.beforeFocusPlace();
@@ -481,55 +648,50 @@
       const found = placeByKey.get(placeKey);
       clearHighlights(false);
       if (!found) return false;
-      activeSelectedPinKey = isPinPlace(found) ? found.key : '';
 
-      if (singlePinOnlyOnFocus) {
-        renderPlaceKeys([found.key], true);
-      } else {
-        const keysToShow = new Set(currentDirectKeys);
-        keysToShow.add(found.key);
-        renderPlaceKeys(keysToShow, true);
-      }
+      focusedPlaceKey = found.key;
+      lastFocusedSurface = clickedRawSurface;
+      autoScaleTileEnabled = hasHierarchyTiers;
+
+      const targetZoom = typeof found.zoom === 'number' ? found.zoom : defaultStandardZoom;
 
       map.invalidateSize();
       map.stop();
 
-      // (A) エリア（州・郡・広域）の場合：領域ポリゴンと中央バナーを右半分の中央に表示（最大ズーム7、バナーは最前面ペイン）
       if (found.is_area && found.area_polygon) {
         const mapSize = map.getSize();
         const polyBounds = L.latLngBounds(found.area_polygon);
         const horizontalPadPx = Math.round(mapSize.x * MAP_LEFT_PANEL_WIDTH_RATIO) + AREA_FIT_RIGHT_MARGIN_PX;
         const boundsZoom = map.getBoundsZoom(polyBounds, false, L.point(horizontalPadPx, AREA_FIT_VERTICAL_MARGIN_PX));
-        const targetAreaZoom = Math.min(STATE_STANDARD_ZOOM, boundsZoom);
+        const targetAreaZoom = Math.min(targetZoom, boundsZoom);
         const polyCenter = polyBounds.getCenter();
         setMapViewInRightHalf(polyCenter.lat, polyCenter.lng, targetAreaZoom);
 
-        const areaPoly = L.polygon(found.area_polygon, {
-          color: '#d84315',
-          weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
-          fillColor: '#ffab40',
-          fillOpacity: 0.25,
-          interactive: false
-        }).addTo(map);
+        if (!hasHierarchyTiers || Number(found.tier || 4) > 3) {
+          const areaPoly = L.polygon(found.area_polygon, {
+            color: '#d84315',
+            weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
+            dashArray: hasHierarchyTiers ? '6, 4' : undefined,
+            fillColor: '#ffab40',
+            fillOpacity: hasHierarchyTiers ? 0.16 : 0.22,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(areaPoly);
+        }
 
-        const bannerOpts = {
+        const bannerMarker = L.marker([found.lat, found.lng], {
+          pane: 'selectedLabelTopPane',
           icon: L.divIcon({
             className: '',
-            html: `<span class="area-banner-label">🗺️ ${escapeHtml(localizePinShortName(found.key))}</span>`,
+            html: `<span class="area-banner-label">🗺️ ${escapeHtml(nameOf(found.key))}</span>`,
             iconSize: [AREA_BANNER_WIDTH_PX, AREA_BANNER_HEIGHT_PX],
             iconAnchor: [AREA_BANNER_WIDTH_PX / 2, AREA_BANNER_HEIGHT_PX / 2]
           }),
           interactive: false
-        };
-        if (topFocusEnabled) {
-          bannerOpts.pane = 'selectedLabelTopPane';
-        }
-        const bannerMarker = L.marker([found.lat, found.lng], bannerOpts).addTo(map);
-        activeHighlightLayers.push(areaPoly, bannerMarker);
-      }
-      // (B) 河川の場合：基準縮尺ズーム7で右半分の中央に移動し、水系ポリラインをハイライト
-      else if (found.is_river) {
-        setMapViewInRightHalf(found.lat, found.lng, STATE_STANDARD_ZOOM);
+        }).addTo(map);
+        activeHighlightLayers.push(bannerMarker);
+      } else if (found.is_river) {
+        setMapViewInRightHalf(found.lat, found.lng, targetZoom);
         riverLines.filter(r => r.key === found.key).forEach(river => {
           const hl = L.polyline(river.coords, {
             color: '#ffeb3b',
@@ -545,48 +707,60 @@
           }).addTo(map);
           activeHighlightLayers.push(hl, fg);
         });
-      }
-      // (C) 地点（県・城・関・山）の場合：基準縮尺ズーム7で地点ピンを右半分の中央に移動し、親エリア枠＋赤丸を表示
-      else {
-        const labelEl = document.getElementById(`pin-label-${found.key}`);
-        if (labelEl) labelEl.classList.add('selected-pin');
-
-        const parentArea = found.parent_area ? placeByKey.get(found.parent_area) : null;
-        if (parentArea && parentArea.is_area && parentArea.area_polygon) {
-          const parentPoly = L.polygon(parentArea.area_polygon, {
-            color: '#2e7d32',
-            weight: PARENT_AREA_BORDER_WEIGHT_PX,
-            dashArray: '6, 4',
-            fillColor: '#66bb6a',
-            fillOpacity: 0.12,
-            interactive: false
-          }).addTo(map);
-          const pLat = parentArea.area_polygon[0][0];
-          const pLng = (parentArea.area_polygon[0][1] + parentArea.area_polygon[1][1]) / 2;
-          const parentBanner = L.marker([pLat, pLng], {
-            icon: L.divIcon({
-              className: '',
-              html: `<span class="parent-area-banner-label">${escapeHtml(localizePinShortName(parentArea.key))}</span>`,
-              iconSize: [PARENT_BANNER_WIDTH_PX, PARENT_BANNER_HEIGHT_PX],
-              iconAnchor: [PARENT_BANNER_WIDTH_PX / 2, PARENT_BANNER_HEIGHT_PX / 2]
-            }),
-            interactive: false
-          }).addTo(map);
-          activeHighlightLayers.push(parentPoly, parentBanner);
+      } else {
+        if (singlePinOnlyOnFocus) {
+          currentDirectKeys = [found.key];
+        } else {
+          const keysToShow = new Set(currentDirectKeys);
+          keysToShow.add(found.key);
+          currentDirectKeys = Array.from(keysToShow);
         }
 
-        setMapViewInRightHalf(found.lat, found.lng, STATE_STANDARD_ZOOM);
+        if (!hasHierarchyTiers && found.parent_area) {
+          const parentArea = placeByKey.get(found.parent_area);
+          if (parentArea && parentArea.is_area && parentArea.area_polygon) {
+            const parentPoly = L.polygon(parentArea.area_polygon, {
+              color: '#2e7d32',
+              weight: PARENT_AREA_BORDER_WEIGHT_PX,
+              dashArray: '6, 4',
+              fillColor: '#66bb6a',
+              fillOpacity: 0.12,
+              interactive: false
+            }).addTo(map);
+            const pLat = parentArea.area_polygon[0][0];
+            const pLng = (parentArea.area_polygon[0][1] + parentArea.area_polygon[1][1]) / 2;
+            const parentBanner = L.marker([pLat, pLng], {
+              icon: L.divIcon({
+                className: '',
+                html: `<span class="parent-area-banner-label">${escapeHtml(nameOf(parentArea.key))}</span>`,
+                iconSize: [PARENT_BANNER_WIDTH_PX, PARENT_BANNER_HEIGHT_PX],
+                iconAnchor: [PARENT_BANNER_WIDTH_PX / 2, PARENT_BANNER_HEIGHT_PX / 2]
+              }),
+              interactive: false
+            }).addTo(map);
+            activeHighlightLayers.push(parentPoly, parentBanner);
+          }
+        }
 
-        const ptCircle = L.circle([found.lat, found.lng], {
-          radius: SINGLE_PIN_CIRCLE_RADIUS_M,
-          color: '#c62828',
-          weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
-          fillColor: '#ff5252',
-          fillOpacity: 0.24,
-          interactive: false
-        }).addTo(map);
-        activeHighlightLayers.push(ptCircle);
+        setMapViewInRightHalf(found.lat, found.lng, targetZoom);
+
+        const defaultRadius = hasHierarchyTiers ? DEFAULT_PIN_CIRCLE_RADIUS_M : TERRAIN_DEFAULT_PIN_RADIUS_M;
+        const rawRadiusM = typeof found.radius_m === 'number' ? found.radius_m : defaultRadius;
+        if (rawRadiusM > 0) {
+          const ptCircle = L.circle([found.lat, found.lng], {
+            radius: rawRadiusM,
+            color: '#c62828',
+            weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
+            fillColor: '#ff5252',
+            fillOpacity: 0.22,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(ptCircle);
+        }
       }
+
+      syncAutoScaleBaseLayer();
+      drawDirectPins();
 
       const toastEl = document.getElementById(toastId);
       if (!toastEl) return true;
@@ -594,65 +768,23 @@
         toastEl.style.display = 'none';
         return true;
       }
-
-      lastFocusedState = { placeKey: found.key, surface: clickedRawSurface };
-      const shortTitle = currentLang() === 'ja'
-        ? getShortNameWithReading(found.label || found.key)
-        : localizePinShortName(found.key);
-      const modernText = localizeModern(found.key, found.modern);
-      const modernHtml = formatModernLocationBadge(modernText);
-      const inlineActionHtml = typeof cfg.buildToastInlineActionHtml === 'function'
-        ? cfg.buildToastInlineActionHtml(found, clickedRawSurface)
-        : '';
-      const bottomExtraHtml = typeof cfg.buildToastBottomHtml === 'function'
-        ? cfg.buildToastBottomHtml(found, clickedRawSurface)
-        : '';
-
-      toastEl.innerHTML =
-        `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">` +
-          `<div>📍 <strong>${escapeHtml(shortTitle)}</strong>${modernHtml}</div>` +
-          `<span style="display:inline-flex; align-items:center; gap:6px; margin-left:auto;">` +
-            `${inlineActionHtml}` +
-            `<button onclick="document.getElementById('${escapeHtml(toastId)}').style.display='none'" style="background:transparent; border:none; color:#ccc; cursor:pointer; font-size:0.9rem; line-height:1; padding:0 2px;" title="Close">✕</button>` +
-          `</span>` +
-        `</div>` +
-        `${bottomExtraHtml}`;
-      toastEl.style.display = 'block';
+      renderToastForPlace(found, clickedRawSurface);
       return true;
     }
 
-    // 言語切替時：自然地形・レイヤー名・現在表示中のピン名・表示中トーストを選択言語で再描画
-    if (global.ThreeKingdomI18n) {
-      global.ThreeKingdomI18n.onChange(() => {
-        rebuildLayerControl();
-        renderNatureLayers();
-        renderPlaceKeys(currentDirectKeys, true);
-        const toastEl = document.getElementById(toastId);
-        if (lastFocusedState && toastEl && toastEl.style.display !== 'none') {
-          const f = placeByKey.get(lastFocusedState.placeKey);
-          if (f) {
-            const st = currentLang() === 'ja'
-              ? getShortNameWithReading(f.label || f.key)
-              : localizePinShortName(f.key);
-            const mh = formatModernLocationBadge(localizeModern(f.key, f.modern));
-            const ia = typeof cfg.buildToastInlineActionHtml === 'function'
-              ? cfg.buildToastInlineActionHtml(f, lastFocusedState.surface)
-              : '';
-            const bx = typeof cfg.buildToastBottomHtml === 'function'
-              ? cfg.buildToastBottomHtml(f, lastFocusedState.surface)
-              : '';
-            toastEl.innerHTML =
-              `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">` +
-                `<div>📍 <strong>${escapeHtml(st)}</strong>${mh}</div>` +
-                `<span style="display:inline-flex; align-items:center; gap:6px; margin-left:auto;">` +
-                  `${ia}` +
-                  `<button onclick="document.getElementById('${escapeHtml(toastId)}').style.display='none'" style="background:transparent; border:none; color:#ccc; cursor:pointer; font-size:0.9rem; line-height:1; padding:0 2px;" title="Close">✕</button>` +
-                `</span>` +
-              `</div>` +
-              `${bx}`;
-          }
-        }
-      });
+    function refreshLanguageLabels() {
+      rebuildLayerControl();
+      renderNatureLayers();
+      drawDirectPins();
+      const toastEl = document.getElementById(toastId);
+      if (focusedPlaceKey && toastEl && toastEl.style.display !== 'none') {
+        const fp = placeByKey.get(focusedPlaceKey);
+        if (fp) renderToastForPlace(fp, lastFocusedSurface);
+      }
+    }
+
+    if (global.ThreeKingdomI18n && typeof global.ThreeKingdomI18n.onChange === 'function') {
+      global.ThreeKingdomI18n.onChange(refreshLanguageLabels);
     }
 
     return {
@@ -660,12 +792,17 @@
       clearHighlights: clearHighlights,
       renderPlaceKeys: renderPlaceKeys,
       renderOverviewProvinces: renderOverviewProvinces,
-      focusPlace: focusPlace
+      focusPlace: focusPlace,
+      refreshLanguageLabels: refreshLanguageLabels
     };
   }
 
-  global.ThreeKingdomMapController = {
+  // 全作品共通の正規エントリ ＆ 既存全作品との100%後方互換エイリアス（すべて同一の単一関数を参照）
+  const controllerApi = {
     STATE_STANDARD_ZOOM: STATE_STANDARD_ZOOM,
-    create: createController
+    create: createStandardMapController
   };
+  global.StandardMapController = controllerApi;
+  global.AntaraMapController = controllerApi;
+  global.ThreeKingdomMapController = controllerApi;
 })(window);
