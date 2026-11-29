@@ -394,58 +394,28 @@
     }
 
     /**
-     * 現在の地図ズーム倍率に合わせて、階層LOD（親都市・親地区への集約）を適用したピンを描画する。
+     * 指定された地名キー群のピンをそのまま描画する（「· 2」等のクラスタ集約は行わず、登場する地点ピンをそのまま表示）。
      */
     function drawLodPins() {
       pinMarkerGroup.clearLayers();
-      const curZoom = map.getZoom();
       const directSet = new Set(currentDirectKeys);
-
-      // 表示候補の地点リスト（エリアが直接指定されていた場合はその代表点ではなく配下またはスキップ）
       const rawPinPlaces = places.filter(p => isPinPlace(p) && directSet.has(p.key));
 
-      // ズームに応じた集約先決定
-      const groupedByTarget = new Map();
-      rawPinPlaces.forEach(p => {
-        let repKey = p.key;
-        const tier = Number(p.tier || 4);
-        if (curZoom < CITY_CLUSTER_ZOOM_THRESHOLD && tier >= 5 && p.city_key && placeByKey.has(p.city_key)) {
-          repKey = p.city_key;
-        } else if (
-          curZoom < DISTRICT_CLUSTER_ZOOM_THRESHOLD &&
-          tier >= 6 &&
-          p.parent_key &&
-          placeByKey.has(p.parent_key) &&
-          Number(placeByKey.get(p.parent_key).tier) === 5
-        ) {
-          repKey = p.parent_key;
-        }
-        if (!groupedByTarget.has(repKey)) {
-          groupedByTarget.set(repKey, []);
-        }
-        groupedByTarget.get(repKey).push(p.key);
-      });
-
-      groupedByTarget.forEach((memberKeys, repKey) => {
-        const repPlace = placeByKey.get(repKey);
-        if (!repPlace) return;
+      rawPinPlaces.forEach(repPlace => {
+        const repKey = repPlace.key;
         const tier = Number(repPlace.tier || 4);
-        const subCount = memberKeys.filter(mk => mk !== repKey).length;
-        const isCluster = subCount > 0 && (memberKeys.length > 1 || memberKeys[0] !== repKey);
-        const isSelected = focusedPlaceKey === repKey || (isCluster && memberKeys.includes(focusedPlaceKey));
+        const isSelected = focusedPlaceKey === repKey;
 
         const marker = L.circleMarker([repPlace.lat, repPlace.lng], {
           pane: isSelected ? 'selectedPinTopPane' : 'pinsTopPane',
-          radius: isCluster ? CLUSTER_PIN_RADIUS_PX : PIN_MARKER_RADIUS_PX,
-          fillColor: resolvePinFillColorByTier(tier, isCluster),
-          color: isCluster ? '#ffd54f' : '#ffffff',
+          radius: PIN_MARKER_RADIUS_PX,
+          fillColor: resolvePinFillColorByTier(tier, false),
+          color: '#ffffff',
           weight: PIN_MARKER_BORDER_WEIGHT_PX,
           fillOpacity: 0.95
         }).addTo(pinMarkerGroup);
 
-        const countSuffix = isCluster ? ` · ${memberKeys.length}` : '';
         const clsList = ['custom-label'];
-        if (isCluster) clsList.push('cluster-pin-label');
         if (isSelected) clsList.push('selected-pin');
 
         const tooltipOpts = {
@@ -460,7 +430,7 @@
         }
 
         marker.bindTooltip(
-          `<span class="${clsList.join(' ')}" id="pin-label-${escapeHtml(repKey)}">${escapeHtml(nameOf(repKey))}${escapeHtml(countSuffix)}</span>`,
+          `<span class="${clsList.join(' ')}" id="pin-label-${escapeHtml(repKey)}">${escapeHtml(nameOf(repKey))}</span>`,
           tooltipOpts
         );
         marker.on('click', () => {
