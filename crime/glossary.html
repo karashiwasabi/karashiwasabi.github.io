@@ -164,7 +164,15 @@
       white-space: nowrap;
     }
     .home-top-link:hover { background: #5d4037; color: #fff; }
+    .vol-nav-bar {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
     .slim-nav-btn {
+      flex: 0 0 auto;
       background: #4e342e;
       color: #ffd54f;
       border: 1px solid #8c6d46;
@@ -184,6 +192,13 @@
       cursor: not-allowed;
     }
     .vol-nav-select {
+      flex: 0 1 230px;
+      min-width: 0;
+      max-width: 230px;
+      box-sizing: border-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       background: #3e2723;
       color: #f7f1e5;
       border: 1px solid #8c6d46;
@@ -195,13 +210,11 @@
       text-align: left;
       font-family: "Yu Mincho", "MS PMincho", serif;
       letter-spacing: 0.05em;
-      min-width: 0;
-      max-width: 240px;
     }
-    @media (max-width: 520px) {
-      .vol-nav-bar { gap: 6px; padding: 0 6px; }
-      .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; }
-      .vol-nav-select { max-width: 150px; font-size: 0.8rem; }
+    @media (max-width: 600px) {
+      .vol-nav-bar { gap: 6px; padding: 0 8px; }
+      .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; flex: 0 0 auto; }
+      .vol-nav-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
 
     /* 地図右上：[📌 地図固定] ボタン */

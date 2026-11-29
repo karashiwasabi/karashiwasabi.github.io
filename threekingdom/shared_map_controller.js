@@ -55,6 +55,8 @@
 
   // 左半分（0%〜48%）に地名解説トースト・解説小窓を収め、右半分（50%〜100%）の中央に選択した地点ピン・領域を表示する標準骨格定数
   const MOBILE_MAP_LAYOUT_MAX_WIDTH_PX = 900;   // スマホ上下分割レイアウトの最大画面幅(px)
+  const SMALL_PHONE_NAV_MAX_WIDTH_PX = 600;     // スマホ上部ナビバーのホームボタン折り返し防止ブレークポイント(px)
+  const VOL_SELECT_MAX_WIDTH_PX = 230;          // 左上巻・索引選択プルダウンの最大幅(px・歌枕と同一)
   const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;      // 左半分の解説領域が占める横幅比率(48%)
   const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25; // PC表示時に地点ピンを右半分中央へ置くための中心左シフト比率(25%)
   const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26; // スマホ表示時に地点ピンを右半分中央へ置くための中心左シフト比率(26%)
@@ -68,6 +70,12 @@
     const styleEl = document.createElement('style');
     styleEl.id = 'threekingdom-left-half-explanation-styles';
     styleEl.textContent = [
+      'html, body { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; height: 100dvh !important; overflow: hidden !important; overscroll-behavior: none !important; }',
+      '.vol-nav-bar { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; overflow: hidden !important; }',
+      '.slim-nav-btn { flex: 0 0 auto !important; }',
+      `.vol-nav-bar .para-select { flex: 0 1 ${VOL_SELECT_MAX_WIDTH_PX}px !important; min-width: 0 !important; max-width: ${VOL_SELECT_MAX_WIDTH_PX}px !important; box-sizing: border-box !important; text-align: left !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }`,
+      '.vol-nav-bar .para-select option { text-align: left !important; }',
+      `@media (max-width: ${SMALL_PHONE_NAV_MAX_WIDTH_PX}px) { .vol-nav-bar { gap: 6px !important; padding: 0 8px !important; } .home-top-link { position: static !important; margin-right: auto !important; padding: 2px 6px !important; font-size: 0.72rem !important; flex: 0 0 auto !important; } .vol-nav-bar .para-select { flex: 1 1 0px !important; width: 0 !important; min-width: 0 !important; max-width: ${VOL_SELECT_MAX_WIDTH_PX}px !important; font-size: 0.85rem !important; padding: 2px 6px !important; } }`,
       '.map-toast { left: 8px !important; right: auto !important; width: calc(48% - 12px) !important; max-width: 340px !important; box-sizing: border-box !important; white-space: normal !important; line-height: 1.45 !important; }',
       `@media (max-width: ${MOBILE_MAP_LAYOUT_MAX_WIDTH_PX}px) { .map-toast { left: 6px !important; right: auto !important; bottom: 8px !important; width: calc(48% - 8px) !important; max-width: calc(48% - 8px) !important; padding: 6px 8px !important; font-size: 0.75rem !important; } }`
     ].join('\n');
