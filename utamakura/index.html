@@ -20,9 +20,7 @@
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
   </script>
-  <!-- Google AdSense (ca-pub-4382223240782332) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4382223240782332" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="shared_glossary_corpus.js"></script>
   <style>
@@ -770,19 +768,7 @@
       cursor: pointer;
     }
     .modal-body { padding: 10px; overflow-y: auto; }
-    .ad-footer-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: #f3efe6;
-      border: 1px solid #dcd3c1;
-      border-radius: 6px;
-      text-align: center;
-      min-height: 90px;
-      flex-shrink: 0;
-    }
-    .ad-footer-label { font-size: 0.68rem; color: #8c7b65; margin-bottom: 4px; }
-
-    @media (max-width: 900px) {
+@media (max-width: 900px) {
       .main-container {
         flex-direction: column;
         min-height: 0;
@@ -4297,19 +4283,8 @@
           ${volLinksHtml}
         </div>
       </div>
-      <div class="ad-footer-box">
-        <div class="ad-footer-label">スポンサーリンク</div>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-4382223240782332"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </div>
-    `;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {}
-  }
+`;
+}
 
   function renderRightResultPane() {
     const resultList = document.getElementById('resultList');
@@ -4470,25 +4445,14 @@
         ${primaryDescHtml}
       </div>
       ${cardsHtml}
-      <div class="ad-footer-box">
-        <div class="ad-footer-label">スポンサーリンク</div>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-4382223240782332"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </div>
-    `;
+`;
     resultList.scrollTop = 0;
 
 
     if (wikiTitle) {
       loadLeadWikipediaBox(wikiTitle);
     }
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {}
-  }
+}
 
   // 初期表示（URLパラメータ ?type=...&key=... があれば該当項目を即座に表示）
   renderIndexControls();

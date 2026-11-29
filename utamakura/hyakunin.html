@@ -19,9 +19,7 @@
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
   </script>
-  <!-- Google AdSense (ca-pub-4382223240782332) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4382223240782332" crossorigin="anonymous"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -264,23 +262,7 @@
       border: 1px solid #d4cbb8;
       border-radius: 6px;
     }
-    /* 本文下部の広告スペース */
-    .ad-footer-box {
-      margin-top: 6px;
-      padding: 12px 14px;
-      background: #f3efe6;
-      border: 1px solid #ded6c6;
-      border-radius: 6px;
-      text-align: center;
-      min-height: 90px;
-    }
-    .ad-footer-label {
-      font-size: 0.72rem;
-      color: #887d6b;
-      margin-bottom: 6px;
-      letter-spacing: 0.05em;
-    }
-    .record-list {
+.record-list {
       flex: 1;
       overflow-y: auto;
       padding: 14px 16px 24px 16px;
@@ -4252,22 +4234,7 @@
       <button class="nav-btn" onclick="openTocModal()">📑 この作品の目次・一覧</button>
     `;
     recordListEl.appendChild(bottomNav);
-
-    const adBox = document.createElement('div');
-    adBox.className = 'ad-footer-box';
-    adBox.innerHTML = `
-      <div class="ad-footer-label">スポンサーリンク</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-4382223240782332"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-    `;
-    recordListEl.appendChild(adBox);
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {}
-  }
+}
 
   function setActiveRecord(recId) {
     currentActiveId = recId;
