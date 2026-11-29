@@ -30,7 +30,7 @@
   <script src="shared_i18n.js?v=2d58de2f"></script>
   <script src="shared_i18n_ui.js?v=c5164a2b"></script>
   <script src="shared_glossary_corpus.js?v=3c98b2cf"></script>
-  <script src="shared_map_controller.js?v=1a292457"></script>
+  <script src="shared_map_controller.js?v=8a7037d1"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -166,6 +166,7 @@
     }
     .home-top-link:hover { background: #5d4037; color: #fff; }
     .slim-nav-btn {
+      flex: 0 0 auto;
       background: #5c472c;
       color: #fff;
       border: 1px solid #a88a58;
@@ -187,7 +188,24 @@
       font-size: 0.86rem;
       font-weight: bold;
       cursor: pointer;
+      text-align: left;
       max-width: 72%;
+    }
+    .vol-nav-bar {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .vol-nav-bar .para-select {
+      flex: 0 1 230px;
+      min-width: 0;
+      max-width: 230px;
+      box-sizing: border-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* 左側：地図の上にかぶさる索引オーバーレイ */
@@ -788,9 +806,10 @@
         font-size: 0.78rem;
       }
     }
-    @media (max-width: 520px) {
-      .vol-nav-bar { gap: 6px; padding: 0 6px; }
-      .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; }
+    @media (max-width: 600px) {
+      .vol-nav-bar { gap: 6px; padding: 0 8px; }
+      .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; flex: 0 0 auto; }
+      .vol-nav-bar .para-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
