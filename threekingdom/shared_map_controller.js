@@ -53,6 +53,27 @@
   const PARENT_BANNER_WIDTH_PX = 100;           // 親エリアバナーの幅(px)
   const PARENT_BANNER_HEIGHT_PX = 22;           // 親エリアバナーの高さ(px)
 
+  // 左半分（0%〜48%）に地名解説トースト・解説小窓を収め、右半分（50%〜100%）の中央に選択した地点ピン・領域を表示する標準骨格定数
+  const MOBILE_MAP_LAYOUT_MAX_WIDTH_PX = 900;   // スマホ上下分割レイアウトの最大画面幅(px)
+  const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;      // 左半分の解説領域が占める横幅比率(48%)
+  const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25; // PC表示時に地点ピンを右半分中央へ置くための中心左シフト比率(25%)
+  const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26; // スマホ表示時に地点ピンを右半分中央へ置くための中心左シフト比率(26%)
+  const AREA_FIT_RIGHT_MARGIN_PX = 24;          // エリアポリゴンを右半分に収める際の右端余白(px)
+  const AREA_FIT_VERTICAL_MARGIN_PX = 36;       // エリアポリゴンを右半分に収める際の上下余白(px)
+
+  let leftHalfToastStyleInjected = false;
+  function ensureLeftHalfExplanationStyles() {
+    if (leftHalfToastStyleInjected || typeof document === 'undefined') return;
+    leftHalfToastStyleInjected = true;
+    const styleEl = document.createElement('style');
+    styleEl.id = 'threekingdom-left-half-explanation-styles';
+    styleEl.textContent = [
+      '.map-toast { left: 8px !important; right: auto !important; width: calc(48% - 12px) !important; max-width: 340px !important; box-sizing: border-box !important; white-space: normal !important; line-height: 1.45 !important; }',
+      `@media (max-width: ${MOBILE_MAP_LAYOUT_MAX_WIDTH_PX}px) { .map-toast { left: 6px !important; right: auto !important; bottom: 8px !important; width: calc(48% - 8px) !important; max-width: calc(48% - 8px) !important; padding: 6px 8px !important; font-size: 0.75rem !important; } }`
+    ].join('\n');
+    document.head.appendChild(styleEl);
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -240,7 +261,23 @@
     });
 
     // 1. Leafletマップの初期化とベースタイル設定
+    ensureLeftHalfExplanationStyles();
     const map = L.map(containerId).setView(initialCenter, initialZoom);
+
+    function setMapViewInRightHalf(lat, lng, zoomLevel) {
+      map.invalidateSize({ pan: false });
+      const mapSize = map.getSize();
+      const offsetRatio = (typeof global.innerWidth === 'number' && global.innerWidth <= MOBILE_MAP_LAYOUT_MAX_WIDTH_PX)
+        ? MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO
+        : MAP_RIGHT_HALF_CENTER_OFFSET_RATIO;
+      const offsetX = Math.round(mapSize.x * offsetRatio);
+      const targetPoint = map.project([lat, lng], zoomLevel);
+      const shiftedCenter = map.unproject(targetPoint.subtract([offsetX, 0]), zoomLevel);
+      map.setView(shiftedCenter, zoomLevel, {
+        animate: true,
+        duration: PIN_FOCUS_ANIM_DURATION_SEC
+      });
+    }
 
     const shadedReliefLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
@@ -449,12 +486,15 @@
       map.invalidateSize();
       map.stop();
 
-      // (A) エリア（州・郡・広域）の場合：領域ポリゴンと中央バナーを表示（最大ズーム7、バナーは最前面ペイン）
+      // (A) エリア（州・郡・広域）の場合：領域ポリゴンと中央バナーを右半分の中央に表示（最大ズーム7、バナーは最前面ペイン）
       if (found.is_area && found.area_polygon) {
-        map.fitBounds(found.area_polygon, {
-          padding: [FIT_BOUNDS_PADDING_PX, FIT_BOUNDS_PADDING_PX],
-          maxZoom: STATE_STANDARD_ZOOM
-        });
+        const mapSize = map.getSize();
+        const polyBounds = L.latLngBounds(found.area_polygon);
+        const horizontalPadPx = Math.round(mapSize.x * MAP_LEFT_PANEL_WIDTH_RATIO) + AREA_FIT_RIGHT_MARGIN_PX;
+        const boundsZoom = map.getBoundsZoom(polyBounds, false, L.point(horizontalPadPx, AREA_FIT_VERTICAL_MARGIN_PX));
+        const targetAreaZoom = Math.min(STATE_STANDARD_ZOOM, boundsZoom);
+        const polyCenter = polyBounds.getCenter();
+        setMapViewInRightHalf(polyCenter.lat, polyCenter.lng, targetAreaZoom);
 
         const areaPoly = L.polygon(found.area_polygon, {
           color: '#d84315',
@@ -479,12 +519,9 @@
         const bannerMarker = L.marker([found.lat, found.lng], bannerOpts).addTo(map);
         activeHighlightLayers.push(areaPoly, bannerMarker);
       }
-      // (B) 河川の場合：基準縮尺ズーム7で移動し、水系ポリラインをハイライト
+      // (B) 河川の場合：基準縮尺ズーム7で右半分の中央に移動し、水系ポリラインをハイライト
       else if (found.is_river) {
-        map.setView([found.lat, found.lng], STATE_STANDARD_ZOOM, {
-          animate: true,
-          duration: PIN_FOCUS_ANIM_DURATION_SEC
-        });
+        setMapViewInRightHalf(found.lat, found.lng, STATE_STANDARD_ZOOM);
         riverLines.filter(r => r.key === found.key).forEach(river => {
           const hl = L.polyline(river.coords, {
             color: '#ffeb3b',
@@ -501,7 +538,7 @@
           activeHighlightLayers.push(hl, fg);
         });
       }
-      // (C) 地点（県・城・関・山）の場合：基準縮尺ズーム7で地点ピンを中心に移動し、親エリア枠＋赤丸を表示
+      // (C) 地点（県・城・関・山）の場合：基準縮尺ズーム7で地点ピンを右半分の中央に移動し、親エリア枠＋赤丸を表示
       else {
         const labelEl = document.getElementById(`pin-label-${found.key}`);
         if (labelEl) labelEl.classList.add('selected-pin');
@@ -530,10 +567,7 @@
           activeHighlightLayers.push(parentPoly, parentBanner);
         }
 
-        map.setView([found.lat, found.lng], STATE_STANDARD_ZOOM, {
-          animate: true,
-          duration: PIN_FOCUS_ANIM_DURATION_SEC
-        });
+        setMapViewInRightHalf(found.lat, found.lng, STATE_STANDARD_ZOOM);
 
         const ptCircle = L.circle([found.lat, found.lng], {
           radius: SINGLE_PIN_CIRCLE_RADIUS_M,
