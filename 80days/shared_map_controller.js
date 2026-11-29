@@ -653,7 +653,11 @@
       lastFocusedSurface = clickedRawSurface;
       autoScaleTileEnabled = hasHierarchyTiers;
 
-      const targetZoom = typeof found.zoom === 'number' ? found.zoom : defaultStandardZoom;
+      // 系統B（6階層）は個別 zoom を使用し、系統A（『三國志』等）は狭い地点 zoom(8〜9) を使わず必ず州単位の広域縮尺(STATE_STANDARD_ZOOM=6)を基準にする
+      const MIN_PROVINCE_FIT_ZOOM = 5; // 大州（益州・荊州等）を右半分へ収める際の下限縮尺
+      const targetZoom = hasHierarchyTiers
+        ? (typeof found.zoom === 'number' ? found.zoom : defaultStandardZoom)
+        : STATE_STANDARD_ZOOM;
 
       map.invalidateSize();
       map.stop();
@@ -663,7 +667,9 @@
         const polyBounds = L.latLngBounds(found.area_polygon);
         const horizontalPadPx = Math.round(mapSize.x * MAP_LEFT_PANEL_WIDTH_RATIO) + AREA_FIT_RIGHT_MARGIN_PX;
         const boundsZoom = map.getBoundsZoom(polyBounds, false, L.point(horizontalPadPx, AREA_FIT_VERTICAL_MARGIN_PX));
-        const targetAreaZoom = Math.min(targetZoom, boundsZoom);
+        const targetAreaZoom = hasHierarchyTiers
+          ? Math.min(targetZoom, boundsZoom)
+          : Math.max(MIN_PROVINCE_FIT_ZOOM, Math.min(STATE_STANDARD_ZOOM, boundsZoom));
         const polyCenter = polyBounds.getCenter();
         setMapViewInRightHalf(polyCenter.lat, polyCenter.lng, targetAreaZoom);
 
@@ -716,10 +722,18 @@
           currentDirectKeys = Array.from(keysToShow);
         }
 
-        if (!hasHierarchyTiers && found.parent_area) {
-          const parentArea = placeByKey.get(found.parent_area);
-          if (parentArea && parentArea.is_area && parentArea.area_polygon) {
-            const parentPoly = L.polygon(parentArea.area_polygon, {
+        let pointFocusZoom = targetZoom;
+        if (!hasHierarchyTiers) {
+          // 系統A（『三國志』等）：狭い郡枠ではなく所属する「州（province）」の枠ポリゴンを優先取得し、州単位の縮尺で表示する
+          const primaryProvKey = found.province ? String(found.province).split(/[・\/／]/)[0].trim() : '';
+          const provCandidate = primaryProvKey ? placeByKey.get(primaryProvKey) : null;
+          const parentCandidate = found.parent_area ? placeByKey.get(found.parent_area) : null;
+          const regionArea = (provCandidate && provCandidate.is_area && provCandidate.area_polygon)
+            ? provCandidate
+            : ((parentCandidate && parentCandidate.is_area && parentCandidate.area_polygon) ? parentCandidate : null);
+
+          if (regionArea) {
+            const parentPoly = L.polygon(regionArea.area_polygon, {
               color: '#2e7d32',
               weight: PARENT_AREA_BORDER_WEIGHT_PX,
               dashArray: '6, 4',
@@ -727,22 +741,28 @@
               fillOpacity: 0.12,
               interactive: false
             }).addTo(map);
-            const pLat = parentArea.area_polygon[0][0];
-            const pLng = (parentArea.area_polygon[0][1] + parentArea.area_polygon[1][1]) / 2;
+            const pLat = regionArea.area_polygon[0][0];
+            const pLng = (regionArea.area_polygon[0][1] + regionArea.area_polygon[1][1]) / 2;
             const parentBanner = L.marker([pLat, pLng], {
               icon: L.divIcon({
                 className: '',
-                html: `<span class="parent-area-banner-label">${escapeHtml(nameOf(parentArea.key))}</span>`,
+                html: `<span class="parent-area-banner-label">${escapeHtml(nameOf(regionArea.key))}</span>`,
                 iconSize: [PARENT_BANNER_WIDTH_PX, PARENT_BANNER_HEIGHT_PX],
                 iconAnchor: [PARENT_BANNER_WIDTH_PX / 2, PARENT_BANNER_HEIGHT_PX / 2]
               }),
               interactive: false
             }).addTo(map);
             activeHighlightLayers.push(parentPoly, parentBanner);
+
+            const mapSize = map.getSize();
+            const rBounds = L.latLngBounds(regionArea.area_polygon);
+            const hPadPx = Math.round(mapSize.x * MAP_LEFT_PANEL_WIDTH_RATIO) + AREA_FIT_RIGHT_MARGIN_PX;
+            const rZoom = map.getBoundsZoom(rBounds, false, L.point(hPadPx, AREA_FIT_VERTICAL_MARGIN_PX));
+            pointFocusZoom = Math.max(MIN_PROVINCE_FIT_ZOOM, Math.min(STATE_STANDARD_ZOOM, rZoom));
           }
         }
 
-        setMapViewInRightHalf(found.lat, found.lng, targetZoom);
+        setMapViewInRightHalf(found.lat, found.lng, pointFocusZoom);
 
         const defaultRadius = hasHierarchyTiers ? DEFAULT_PIN_CIRCLE_RADIUS_M : TERRAIN_DEFAULT_PIN_RADIUS_M;
         const rawRadiusM = typeof found.radius_m === 'number' ? found.radius_m : defaultRadius;
