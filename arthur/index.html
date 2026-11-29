@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>アーサー王物語</title>
+  <title>地図と一緒によむアーサー王物語 | Howard Pyle&#x27;s King Arthur Complete Tetralogy (109 Chapters) Interactive Map Reader | 亞瑟王物語 全四部曲地圖對照 | 亚瑟王物语 | 아서왕 이야기 전 109장 지도 리더</title>
+  <meta name="description" content="ハワード・パイル『アーサー王四部作』全4冊・全109章（5,779段落）を英語原典＋5言語対訳（日・英・繁・簡・韓）とブリテン島地図で読む無料Webリーダー / Read Howard Pyle&#x27;s complete King Arthur tetralogy (all 109 chapters) with interactive maps.">
   <link rel="canonical" href="https://wasabikarashi.com/arthur/">
+  <link rel="alternate" hreflang="en" href="https://wasabikarashi.com/arthur/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://wasabikarashi.com/arthur/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hant" href="https://wasabikarashi.com/arthur/?lang=zh_tw">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wasabikarashi.com/arthur/?lang=zh_cn">
+  <link rel="alternate" hreflang="ko" href="https://wasabikarashi.com/arthur/?lang=ko">
+  <link rel="alternate" hreflang="x-default" href="https://wasabikarashi.com/arthur/">
   <meta name="application-name" content="アーサー王物語">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +27,7 @@
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
   </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     /* =========================================================================
        『正史三國志』総合索引（glossary.html / index.html）ブラウン／羊皮紙テーマ
@@ -650,7 +657,8 @@
       font-size: 0.88rem;
       line-height: 1.7;
     }
-@media (max-width: 900px) {
+
+    @media (max-width: 900px) {
       .app-shell {
         flex-direction: column;
       }
@@ -739,6 +747,76 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
+    /* 左ペイン上の解説モーダル（右ペインの本文スクロール位置を1ミリも動かさない） */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(28, 22, 16, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent-gold);
+      border-radius: 8px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.38);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .modal-header {
+      background: var(--bg-header-dark);
+      color: #f8f1e4;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-title { font-size: 0.92rem; font-weight: 700; line-height: 1.35; }
+    .modal-close-btn {
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+    .modal-filter-action-bar {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-warm);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .modal-filter-btn {
+      background: #efe6d5;
+      color: #3d2f1d;
+      border: 1px solid #a88d63;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-filter-btn:hover { background: #e2d3b8; }
   </style>
 </head>
 <body>
@@ -908,7 +986,7 @@
     };
     window.applyNavLang = function(lang) {
       document.documentElement.lang = lang === 'zh_tw' ? 'zh-Hant' : (lang === 'zh_cn' ? 'zh-Hans' : lang);
-      if (window.ARTHUR_TITLE_I18N && window.ARTHUR_TITLE_I18N[lang]) {
+      if (!window.isArthurSearchBot() && window.ARTHUR_TITLE_I18N && window.ARTHUR_TITLE_I18N[lang]) {
         document.title = window.ARTHUR_TITLE_I18N[lang];
       }
       var bar = document.querySelector('.vol-nav-bar');
@@ -945,6 +1023,17 @@
           <button type="button" class="cat-tab-btn" data-cat="special">🔖 用語</button>
         </div>
         <div id="indexChipsScroll" class="index-chips-scroll"></div>
+      </div>
+
+      <!-- 本文内タグクリック時の左ペイン解説モーダル（右ペインの読書位置を一切動かさない） -->
+      <div id="glossaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+          <div class="modal-header">
+            <div id="modalTitle" class="modal-title">解説</div>
+            <button type="button" id="modalCloseBtn" class="modal-close-btn">✕ 閉じる</button>
+          </div>
+          <div id="modalBody" class="modal-body"></div>
+        </div>
       </div>
     </section>
 
@@ -2028,7 +2117,79 @@
       }
     });
 
-    // 本文内タグクリック（緑地名は記事一覧を切り替えず読書位置を維持したまま地図だけ移動）
+    // 本文内タグクリック（右ペインの読書位置・スクロールを1ミリも動かさず、地名は左地図移動、人物・称号・用語は左ペインモーダル表示）
+    const modalEl = document.getElementById("glossaryModal");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalBodyEl = document.getElementById("modalBody");
+    const modalCloseBtnEl = document.getElementById("modalCloseBtn");
+
+    function closeInlineGlossaryModal() {
+      if (modalEl) modalEl.classList.remove("is-open");
+    }
+    if (modalCloseBtnEl) modalCloseBtnEl.addEventListener("click", closeInlineGlossaryModal);
+    if (modalEl) {
+      modalEl.addEventListener("click", function(ev) {
+        if (ev.target === modalEl) closeInlineGlossaryModal();
+      });
+    }
+
+    function openInlineGlossaryModal(kind, key) {
+      const entry = kind === "person" ? PERSON_GLOSSARY[key] : (kind === "office" ? OFFICE_GLOSSARY[key] : SPECIAL_GLOSSARY[key]);
+      if (!entry || !modalEl) return;
+      const lg = (typeof currentLang === "string" && currentLang) ? currentLang : "ja";
+      const mDict = {
+        ja: { close: "✕ 閉じる", homonym: "👥 同名異人の切り替え：", filterBtn: "📑 この項目の登場段落一覧で絞り込む" },
+        en: { close: "✕ Close", homonym: "👥 Switch homonym:", filterBtn: "📑 Filter right pane by this entry" },
+        zh_tw: { close: "✕ 關閉", homonym: "👥 切換同名人物：", filterBtn: "📑 在右側篩選此項目的登場段落" },
+        zh_cn: { close: "✕ 关闭", homonym: "👥 切换同名人物：", filterBtn: "📑 在右侧筛选此项的登场段落" },
+        ko: { close: "✕ 닫기", homonym: "👥 동명이인 전환:", filterBtn: "📑 오른쪽에 이 항목의 등장 단락만 보기" }
+      }[lg] || { close: "✕ 閉じる", homonym: "👥 同名異人の切り替え：", filterBtn: "📑 この項目の登場段落一覧で絞り込む" };
+      if (modalCloseBtnEl) modalCloseBtnEl.textContent = mDict.close;
+      const titleStr = (lg === "ja" || typeof localName !== "function") ? (entry.name || entry.title || key) : localName(kind, key);
+      modalTitleEl.textContent = titleStr;
+      const badgeStr = (typeof roleOf === "function" && roleOf(kind, key)) || entry.role || entry.rank || entry.mapping_note || "";
+      const descStr = (typeof descOf === "function" && descOf(kind, key)) || entry.ai_desc || "";
+      const htmlParts = [];
+      const homonyms = (kind === "person" && Array.isArray(entry.homonyms)) ? entry.homonyms : [];
+      if (homonyms.length > 0) {
+        const allH = [key].concat(homonyms);
+        htmlParts.push('<div class="homonym-switch-bar">');
+        htmlParts.push('<span style="font-size:0.74rem;font-weight:700;width:100%;">' + escapeHtml(mDict.homonym) + '</span>');
+        allH.forEach(function(hk) {
+          const hd = PERSON_GLOSSARY[hk];
+          if (!hd) return;
+          const cur = hk === key ? " is-current" : "";
+          const hLabel = (typeof localName === "function") ? localName("person", hk) : (hd.display_name || hk);
+          htmlParts.push('<button type="button" class="homonym-btn' + cur + '" data-modal-homonym="' + escapeHtml(hk) + '">' + escapeHtml(hLabel) + '</button>');
+        });
+        htmlParts.push('</div>');
+      }
+      if (badgeStr) htmlParts.push('<div class="summary-role-badge">' + escapeHtml(badgeStr) + '</div>');
+      htmlParts.push('<div class="summary-desc">' + escapeHtml(descStr) + '</div>');
+      htmlParts.push('<div class="modal-filter-action-bar"><button type="button" class="modal-filter-btn" data-modal-filter-kind="' + escapeHtml(kind) + '" data-modal-filter-key="' + escapeHtml(key) + '">' + escapeHtml(mDict.filterBtn) + '</button></div>');
+      modalBodyEl.innerHTML = htmlParts.join("");
+      modalEl.classList.add("is-open");
+    }
+
+    if (modalBodyEl) {
+      modalBodyEl.addEventListener("click", function(ev) {
+        const hBtn = ev.target.closest("[data-modal-homonym]");
+        if (hBtn) {
+          openInlineGlossaryModal("person", hBtn.getAttribute("data-modal-homonym"));
+          return;
+        }
+        const fBtn = ev.target.closest("[data-modal-filter-key]");
+        if (fBtn) {
+          const fk = fBtn.getAttribute("data-modal-filter-kind");
+          const fkey = fBtn.getAttribute("data-modal-filter-key");
+          closeInlineGlossaryModal();
+          currentCategory = fk;
+          syncCatTabButtons();
+          selectGlossaryEntry(fk, fkey, true);
+        }
+      });
+    }
+
     matchingRecordsContainerEl.addEventListener("click", function(ev) {
       const baseTarget = (ev.target && ev.target.nodeType === 1) ? ev.target : (ev.target ? ev.target.parentElement : null);
       if (!baseTarget) return;
@@ -2037,11 +2198,10 @@
       const kind = tagEl.getAttribute("data-tag-kind");
       const key = tagEl.getAttribute("data-tag-key");
       if (kind === "place") {
+        closeInlineGlossaryModal();
         mapCtrl.focusPlace(key, tagEl.textContent || key, true);
       } else {
-        currentCategory = kind;
-        syncCatTabButtons();
-        selectGlossaryEntry(kind, key, true);
+        openInlineGlossaryModal(kind, key);
       }
     });
 
