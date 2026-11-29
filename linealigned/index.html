@@ -2263,6 +2263,15 @@
     ブックマークしてタブレットやスマホでもご利用いただけます
   </div>
 
+  <!-- 姉妹アプリ『縦書き新聞・紙面エディタ』誘導バナー -->
+  <a href="https://wasabikarashi.com/linealigned/paper-editor.html" target="_blank" rel="noopener" id="uiPaperEditorPromoBar" onclick="trackStudioEvent('linealigned_click_paper_editor', {source: 'studio_top'})" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1.5px solid #10b981; border-radius: 10px; padding: 9px 12px; margin-bottom: 1rem; text-decoration: none; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);">
+    <span style="display: flex; align-items: center; gap: 7px; flex: 1 1 220px; min-width: 0;">
+      <span id="uiPaperPromoBadge" style="background: #059669; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;">NEW 箱組み</span>
+      <span id="uiPaperPromoDesc" style="font-size: 0.82rem; font-weight: 700; color: #064e3b; line-height: 1.38;">学級新聞・広報紙・漢文返り点（写真回り込み・段組・表）の紙面エディタ</span>
+    </span>
+    <span id="uiPaperPromoCta" style="background: #059669; color: #ffffff; font-size: 0.78rem; font-weight: 800; padding: 5px 11px; border-radius: 7px; white-space: nowrap; margin-left: auto;">📰 見本を試す ↗</span>
+  </a>
+
   <!-- 原稿の種類切り替え（Google ドキュメント / Word 等 (.docx) / PDF） -->
   <div class="mode-switch-group" style="margin-bottom: 1.15rem;">
     <button class="mode-btn active" id="btnModeDocs" onclick="switchMainMode('docs')">
@@ -15051,6 +15060,56 @@ var loadSampleDocx;
       }
     };
     window.setDocsButtonsBusy = setDocsButtonsBusy;
+  })();
+
+
+  // 姉妹アプリ『縦書き新聞・紙面エディタ』上部誘導バナーの4言語同期
+  (function syncPaperEditorPromoI18n() {
+    const PROMO_I18N = {
+      ja: {
+        badge: 'NEW 箱組み',
+        desc: '学級新聞・広報紙・漢文返り点（写真回り込み・段組・表）の紙面エディタ',
+        cta: '📰 見本を試す ↗'
+      },
+      en: {
+        badge: 'NEW Layout',
+        desc: 'Vertical & Horizontal Box-Layout Editor for Newsletters, Bulletins & Kanbun',
+        cta: '📰 Try Live Samples ↗'
+      },
+      'zh-TW': {
+        badge: 'NEW 區塊排版',
+        desc: '支援直書與橫書混排、圖片繞排、分欄與表格的報刊版面編輯器',
+        cta: '📰 試用實機範例 ↗'
+      },
+      ko: {
+        badge: 'NEW 박스 조판',
+        desc: '학급신문·소식지·한문 훈독(사진 둘러싸기·단 나누기·표) 지면 에디터',
+        cta: '📰 샘플 체험하기 ↗'
+      }
+    };
+
+    function applyPromoLang(lang) {
+      const d = PROMO_I18N[lang] || PROMO_I18N.ja;
+      const bEl = document.getElementById('uiPaperPromoBadge');
+      const dEl = document.getElementById('uiPaperPromoDesc');
+      const cEl = document.getElementById('uiPaperPromoCta');
+      if (bEl) bEl.textContent = d.badge;
+      if (dEl) dEl.textContent = d.desc;
+      if (cEl) cEl.textContent = d.cta;
+    }
+
+    const _prevSwitchLangPromo = window.switchLanguage;
+    window.switchLanguage = function(lang) {
+      if (typeof _prevSwitchLangPromo === 'function') {
+        _prevSwitchLangPromo(lang);
+      }
+      applyPromoLang(lang);
+    };
+    switchLanguage = window.switchLanguage;
+
+    window.addEventListener('DOMContentLoaded', function() {
+      applyPromoLang(currentLanguage);
+    });
   })();
 
 
