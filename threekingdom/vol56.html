@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1324,6 +1325,7 @@
       <article class="ssr-article"><h2>第28段</h2><p>『呉書』にいう。孫綝は朱異に面会を求めて呼び出した。朱異が出向こうとした際、陸抗は危険を案じて引き止めようとしたが、朱異は「子通は身内の一門に過ぎない、いったい何を疑うことがあろうか」と言い、そのまま出向いていった。すると孫綝は力士に命じて宴席の上で朱異を取り押さえさせた。朱異が「私は呉国の忠臣だ、何の罪があるというのか」と叫んだが、そのまま押し潰して殺害した。</p><p>『呉書』に曰く、綝、異に要めて相見えんとす、将に往かんとするに、陸抗の之を止めんことを恐るるや、異曰く、「子通は家人のみ、当に何の疑ふ所かあるべき」と。遂に往く。綝、力人をして坐上に於て之を取らしむ。異曰く、「我は呉国の忠臣なり、何の罪か有らん」と。乃ち之を拉殺す。</p></article>
       <article class="ssr-article"><h2>第29段</h2><p>評にいう。朱治と呂範は創業以来の旧臣として重用され、朱然と朱桓は武勇と剛烈さをもって広く名を知られ、呂拠・朱異・施績はみな将帥としての才能を備えて、よく父祖の築いた家業を受け継いだ。呂範の贅沢や朱桓の偏狭な激しさのような欠点がありながら平穏に天寿を全うできたのに対し、呂拠や朱異にはそのような咎がないにもかかわらずかえって非業の災禍に遭ったのは、巡り合わせた時代が異なっていたからである。</p><p>評に曰く、朱治・呂範は旧臣を以て任用せられ、朱然・朱桓は勇烈を以て著聞し、呂拠・朱異・施績は咸く将領の才有りて、克く堂構を紹ぐ。範・桓の越隘の若きも、以て吉終するを得たるに、拠・異の此の尤無くして反りて殃ひに罹るに至りては、遇ふ所の時殊なればなり、と。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1589,7 +1591,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1612,7 +1615,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1623,7 +1626,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1650,7 +1653,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

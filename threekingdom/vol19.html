@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1331,6 +1332,7 @@
       <article class="ssr-article"><h2>第19段</h2><p>評にいう。任城王・曹彰は武芸が勇壮猛烈であり、大将の気概を備えていた。陳思王・曹植は文才が豊麗華美であり、それだけで後世に名を伝えるに十分であったが、身を慎んでへりくだり遠く災いを防ぐことができず、ついには兄との間に仲違いと亀裂を招くこととなった。『左伝』に「楚のやり方は誤っていたが、斉もまた道を得ていたとは言えない」とあるのは、まさにこのことを言うのであろうか！</p><p>評に曰く、任城は武芸壮猛にして、将領の気有り。陳思は文才富艶にして、以て自ら後葉に通ずるに足るも、然れども克譲遠防する能はず、終に携隙を致す。『伝』に曰く「楚は則ち之を失へり、而れども斉も亦た未だ得たりと為さざるなり」と、其れ此れの謂ひか。</p></article>
       <article class="ssr-article"><h2>第19段</h2><p>魚豢は言う。諺に「貧しければ倹約を学ばずとも自然と倹約になり、身分が低ければ恭敬を学ばずとも自然と恭敬になる」と言うが、それは人の生まれつきの本性ではなく、置かれた勢いがそうさせるにすぎない。これはまことに必然の成り行きであって、決して空言ではない。もし仮に太祖・曹操が早くから曹植らに節度ある歯止めをかけていたならば、この賢者たちの心に、どうして後継の座を窺い望む思いなど生じたであろうか。曹彰が恨みを抱いたとて、なお大事に至ることはなかった。まして曹植に至っては、どうして反乱を起こすことなどできようか。それなのについには楊脩が曹植に心を寄せたことで殺害され、丁儀が意を迎えようとしたことで一族皆殺しとなる結果を招いてしまったのは、なんと哀しいことであろう！ 私は曹植の華麗な文藻を読むたび、その着想はまるで神が宿っているかのように感じられる。これから推し量ってみれば、かつて太祖が後継選びで心を動かしたのも、まことに無理からぬ理由があったのである。</p><p>魚豢曰く、諺に言ふ「貧は倹を学ばず、卑は恭を学ばず」と、人の性分に非ざるなり、勢ひ然らしむるのみ。此れ実然の勢ひ、信に虚しからず。仮令太祖の植等を防遏すること、疇昔に在らしめば、此の賢の心、何に縁りてか窺望有らんや。彰の恨みを挟むも、尚ほ至る所無し。植に至る者は、豈に能く難を興さんや。乃ち楊脩をして倚注を以て害に遇ひ、丁儀をして希意を以て族滅せしむ、哀しいかな。余毎に植の華采を覧るに、思ひ神有るが若し。此れを以て之を推すに、太祖の心を動かせしも、亦た良に以有るなり。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1596,7 +1598,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1619,7 +1622,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1630,7 +1633,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1657,7 +1660,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

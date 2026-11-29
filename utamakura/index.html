@@ -855,6 +855,7 @@
       .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; flex: 0 0 auto; }
       .vol-nav-bar .para-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -907,6 +908,7 @@
       <span style="font-size:0.88rem; font-weight:bold;">📑 全作品横断　歌枕・歌人・用語 索引</span>
     </div>
     <div class="record-list" id="resultList">
+      <div id="resultMount" style="display:contents;">
       <section class="ssr-intro">
         <h2>『地図と一緒によむ歌枕』作品一覧</h2>
         <article class="ssr-volume">
@@ -3086,8 +3088,9 @@
         <article class="ssr-person-item">
           <h3>天武天皇</h3>
         </article>
-      </section>
-    </div>
+      </section></div>
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
+    </div><!-- end-result-list -->
   </div>
 </div>
 
@@ -4261,7 +4264,7 @@
     ).join('');
 
     const resultList = document.getElementById('resultList');
-    resultList.innerHTML = `
+    (document.getElementById('resultMount') || resultList).innerHTML = `
       ${resumeBannerHtml}
       <div class="empty-guide-box">
         <h3 style="margin-bottom:8px; color:#2c241b;">🗺️ 地図と一緒によむ歌枕（全3作品横断データベース）</h3>
@@ -4432,7 +4435,7 @@
       `;
     }).join('');
 
-    resultList.innerHTML = `
+    (document.getElementById('resultMount') || resultList).innerHTML = `
       ${backBtnHtml}
       <div class="head-summary-card">
         <div class="head-summary-title">

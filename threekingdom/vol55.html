@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1361,6 +1362,7 @@
       <article class="ssr-article"><h2>第58段</h2><p>孫休が崩御すると、丁奉は丞相の濮陽興らとともに万彧の進言に従い、そろって孫皓を迎立し、右大司馬・左軍師に遷った。宝鼎三年、孫皓は丁奉に命じて諸葛靚とともに合肥を攻めさせた。丁奉は晋の大将である石苞へ書簡を送り、策略を仕掛けて離間を図ったため、石苞はそれによって都へ召還された。建衡元年、丁奉は再び軍勢を率いて徐塘を整備し、そのまま晋の穀陽へ攻め込んだ。しかし穀陽の住民は事前にこれを察知して退避していたため、丁奉は何の戦果も得られなかった。孫皓は怒り、丁奉の先導役の将校を処刑した。建衡三年に亡くなった。丁奉は高貴な地位に昇り大功があったことから、次第に驕り高ぶるようになり、彼を讒言する者も現れたため、孫皓は先の出兵での失態を蒸し返して咎め、丁奉の一家を臨川へ流した。丁奉の弟の丁封は、官位が後将軍に至り、丁奉より先に亡くなった。</p><p>休薨じ、奉、丞相濮陽興等と万彧の言に従ひ、共に孫皓を迎立し、右大司馬・左軍師に遷る。宝鼎三年、皓、奉に命じて諸葛靚と与に合肥を攻めしむ。奉、晋の大将石苞に書を与へ、構へて之を間すれば、苞以て徴還せらる。建衡元年、奉復た衆を帥ゐて徐塘を治め、因りて晋の穀陽を攻む。穀陽の民之を知り、引き去れば、奉、獲る所無し。皓怒り、奉の導軍を斬る。三年、卒す。奉、貴にして功有り、漸く以て驕矜すれば、或いは之を毀る者有り、皓、前に軍を出だせし事を追ひて、奉の家を臨川に徙す。奉の弟の封、官は後将軍に至り、奉に先だちて死す。</p></article>
       <article class="ssr-article"><h2>第59段</h2><p>評にいう。およそこれらの諸将は、みな江表の虎臣であり、孫氏が手厚く礼遇した人々である。潘璋の素行の修まらなさをもってしても、孫権はよくその過ちを忘れて功績を心に留めたのであり、東南の地を保ち拠りどころとなし得たのも、まことに宜なるかな。陳表は武将の家の庶子でありながら、名門の嫡子や名士たちと肩を並べて競い合い、群を抜いて傑出していた。なんと見事ではなかろうか。</p><p>評に曰く、凡そ此の諸将は、皆江表の虎臣にして、孫氏の厚待する所なり。潘璋の不脩を以てするも、権能く過ちを忘れ功を記す、其の東南に保拠せしは、宜なるかな。陳表は将家の支庶にして、冑子・名人と翼を比べ衡を斉しくし、萃を抜き類を出づ、亦美ならずや、と。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1626,7 +1628,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1649,7 +1652,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1660,7 +1663,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1687,7 +1690,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

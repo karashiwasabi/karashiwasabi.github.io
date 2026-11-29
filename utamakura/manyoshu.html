@@ -1114,6 +1114,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -4273,6 +4274,7 @@
         <p class="ssr-raw">『万葉集』巻十四・東歌の下総国相聞歌に収むる読人知らずの一首。誰からも憧れらるる葛飾の真間の美少女・手児奈が私に心を寄せてゐると世間で噂してゐるといふが、まことの話だらうかと第二句・結句で「真間の手児名を」を繰り返して歓喜と戸惑ひを素朴に歌へり。</p>
         <p class="ssr-trans">出典は『万葉集』巻十四の東歌の下総国相聞に収める第三千三百八十四番歌である。誰もが憧れる葛飾の真間の美少女である手児奈が自分と恋仲だと噂されているのを聞き、本当にそんな嬉しいことがあり得るのだろうかと真間の手児名を二度繰り返して弾む恋心を素朴に歌っている。</p>
       </article>
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -6229,7 +6231,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     try {
       const rawCross = sessionStorage.getItem('utamakura_cross_vol_return_v1');
@@ -6245,7 +6248,7 @@
             sessionStorage.removeItem('utamakura_cross_vol_return_v1');
             window.location.href = cInfo.returnUrl;
           };
-          recordListEl.appendChild(crossBtn);
+          appendRecordNode(crossBtn);
         }
       }
     } catch (e) {}
@@ -6258,7 +6261,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = `↩ さっき読んでいた歌（${lastLabel}）に戻る`;
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -6314,7 +6317,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
     const bottomNav = document.createElement('div');
@@ -6323,7 +6326,7 @@
       <a class="nav-btn" href="glossary.html" style="text-decoration:none; background:#3d2f1d;">🔍 全作品横断 歌枕・歌人索引</a>
       <button class="nav-btn" onclick="openTocModal()">📑 この作品の目次・一覧</button>
     `;
-    recordListEl.appendChild(bottomNav);
+    appendRecordNode(bottomNav);
 }
 
   function setActiveRecord(recId) {

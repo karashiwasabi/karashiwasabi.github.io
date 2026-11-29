@@ -706,6 +706,7 @@
       .vol-nav-bar { gap: 6px; padding: 0 6px; }
       .home-top-link { position: static; margin-right: auto; padding: 2px 6px; font-size: 0.72rem; }
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -779,6 +780,7 @@
       <span id="rightTopBarTitle" style="font-size:0.88rem; font-weight:bold;" data-i18n="glossaryHeader">📑 登場人物・地名・官職 索引</span>
     </div>
     <div class="record-list" id="resultList">
+      <div id="resultMount" style="display:contents;">
       <!-- SSR_GLOSSARY_START -->
       <article class="ssr-article">
       <h1>『正史三國志』歴史地図連動リーダー・全巻横断総合索引</h1>
@@ -1008,8 +1010,9 @@
       <article class="ssr-article"><h3>諸侯（しょこう：天子から封土と爵位を授けられ藩屏として国を治める封建君主の総称）</h3><p>周代の封建制度における公・侯・伯・子・男の五等諸侯、および漢代における諸侯王・列侯・地方牧守など王室の藩屏たる地位の総称（『礼記』王制）。魏公冊命文（潘勗撰）が引く「羣后釋位以謀王室」の典拠である『春秋左氏伝』昭公二十六年条「諸侯釋位以間王政」について、後漢の服虔は「諸侯が自国の私政を投げうって王室を補佐すること」と注釈している（『三國志』巻1・武帝紀裴松之注）。</p></article>
       <article class="ssr-article"><h3>驃騎将軍（ひょうきしょうぐん：大将軍に次ぎ車騎・衛将軍の上に列する最高級の重号将軍）</h3><p>前漢の武帝が元狩2年（前121年）に匈奴遠征の功臣・霍去病のために創設した最高級の重号将軍号であり、大将軍に次ぎ、車騎将軍・衛将軍の上に位して三公と同等の禄秩・威儀を享けた（『漢書』巻19上・百官公卿表上、『続漢書』百官志一）。章武元年（221年）4月に劉備が蜀漢皇帝に即位すると、左将軍であった馬超を驃騎将軍に昇進させて涼州牧を兼領させ、同時に右将軍から車騎将軍となった張飛の上位に列した（『三國志』巻36・馬超伝）。</p></article>
       </section>
-      <!-- SSR_GLOSSARY_END -->
-    </div>
+      <!-- SSR_GLOSSARY_END --></div>
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
+    </div><!-- end-result-list -->
   </div>
 </div>
 
@@ -1673,7 +1676,7 @@
     }).join('');
 
     const resultList = document.getElementById('resultList');
-    resultList.innerHTML = `
+    (document.getElementById('resultMount') || resultList).innerHTML = `
       ${resumeBannerHtml}
       <div class="empty-guide-box">
         <h3 style="margin-bottom:8px; color:#2c241b;">${escapeHtml(guideTitle)}</h3>
@@ -1863,7 +1866,7 @@
     }).join('');
 
     const sponsorLabel = I ? I.t('sponsor') : 'スポンサーリンク';
-    resultList.innerHTML = `
+    (document.getElementById('resultMount') || resultList).innerHTML = `
       ${topButtonsHtml}
       <div class="head-summary-card">
         <div class="head-summary-title">

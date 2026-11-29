@@ -1114,6 +1114,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1742,6 +1743,7 @@
         <p class="ssr-kaki">路通もこの港まで出迎ひて、美濃の国へと伴ふ。駒に助けられて大垣の庄に入れば、曾良も伊勢より来たり合ひ、越人も馬を飛ばせて、如行が家に入り集まる。前川子・荊口父子、そのほか親しき人々、日夜訪らひて、蘇生のものに会ふがごとく、かつ悦び、かついたはる。旅のもの憂さもいまだやまざるに、長月六日になれば、伊勢の遷宮拝まんと、また舟に乗りて、蛤のふたみにわかれ行く秋ぞ。</p>
         <p class="ssr-trans">門人の路通もこの敦賀の港まで私を出迎えに来て、一緒に美濃の国へと連れ立って向かった。馬の背に助けられながら美濃の大垣の庄に入ると、山中温泉で別れた曾良も伊勢の長島から駆けつけて合流し、越人も名古屋から馬を飛ばしてやって来て、如行の家に皆が集まった。前川子や荊口父子をはじめ、そのほか親しい門人たちが昼も夜も訪ねて来てくれて、まるで死んだ者が蘇って帰ってきたのに会うかのように、ともに無事を喜び、また長旅の労苦を心からいたわってくれた。長旅の疲れもまだ癒えきらないというのに、九月六日になると、伊勢神宮の式年遷宮を拝もうと、再び川舟に乗り込んで、蛤の蓋と身が分かれるように親しい人々と別れ、ゆく秋とともに伊勢の二見浦へと旅立ってゆくことであるよ。</p>
       </article>
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -3698,7 +3700,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     try {
       const rawCross = sessionStorage.getItem('utamakura_cross_vol_return_v1');
@@ -3714,7 +3717,7 @@
             sessionStorage.removeItem('utamakura_cross_vol_return_v1');
             window.location.href = cInfo.returnUrl;
           };
-          recordListEl.appendChild(crossBtn);
+          appendRecordNode(crossBtn);
         }
       }
     } catch (e) {}
@@ -3727,7 +3730,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = `↩ さっき読んでいた章段（${lastLabel}）に戻る`;
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -3783,7 +3786,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
     const bottomNav = document.createElement('div');
@@ -3792,7 +3795,7 @@
       <a class="nav-btn" href="glossary.html" style="text-decoration:none; background:#3d2f1d;">🔍 全作品横断 歌枕・歌人索引</a>
       <button class="nav-btn" onclick="openTocModal()">📑 この作品の目次・一覧</button>
     `;
-    recordListEl.appendChild(bottomNav);
+    appendRecordNode(bottomNav);
 }
 
   function setActiveRecord(recId) {

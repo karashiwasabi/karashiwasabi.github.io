@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1321,6 +1322,7 @@
       <article class="ssr-article"><h2>第21段</h2><p>『楚国先賢伝』にいう。楊儀の兄の楊慮は、字を威方といった。若くして優れた徳行を備え、江南における最高の手本と仰がれた。州や郡が礼を尽くして招き、三公たちも辟召して請い求めたが、いずれもその志を曲げて出仕させることはできなかった。十七歳で夭折し、郷里の人々は彼を称えて徳行楊君と号した。</p><p>『楚国先賢伝』に云はく、儀の兄慮、字は威方。少くして徳行有り、江南の冠冕と為る。州郡礼召して、諸公辟請するも、皆屈する能はず。年十七にして夭し、郷人号して徳行楊君と曰ふ。</p></article>
       <article class="ssr-article"><h2>第22段</h2><p>評にいう。劉封は猜疑を招きやすい立場に身を置きながら、我が身を守るだけの思慮と備えが足りなかった。彭羕と廖立は才気によって抜擢登用され、李厳は実務の器量によって栄達し、魏延は武勇と軍略によって重任を委ねられ、楊儀は官務を処理する手腕によって頭角を現し、劉琰は古参の旧臣であり、いずれもみな貴ばれ重んじられた。しかし彼らの振る舞いを見渡し、その行動の軌跡をたどってみれば、災禍を招き罪科を負うに至ったのは、すべて自分自身が招いた結果でないものはないのである。</p><p>評に曰く、劉封は嫌疑の地に処りて、思防以て自ら衛るに足らず。彭羕・廖立は才を以て抜進せられ、李厳は幹局を以て達し、魏延は勇略を以て任ぜられ、楊儀は官に当たるを以て顕はれ、劉琰は旧仕にして、並びに咸く貴重せらる。其の挙措を覧、其の規矩を跡ぬるに、禍を招き咎を取るは、己よりせざるは無きなり。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1586,7 +1588,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1609,7 +1612,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1620,7 +1623,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1647,7 +1650,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

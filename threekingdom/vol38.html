@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1320,6 +1321,7 @@
       <article class="ssr-article"><h2>第14段</h2><p>『万機論』に許子将を論じてこうある。「許文休という人物は、大筋において朝廷の廟堂に立つべき大器であるのに、子将は彼を貶めた。もし本当に彼の価値を認めなかったのなら、それは人を見る目がない不明であり、もし本当は器量を知りながら貶めたのなら、どうして善人といえようか。」</p><p>『万機論』に許子将を論じて曰く、許文休なる者は、大較は廊廟の器なるに、子将は之を貶せり。若し実に之を貴ばざれば、是れ不明なり。誠に之を知らしむれば、蓋し善人ならんや、と。</p></article>
       <article class="ssr-article"><h2>第14段</h2><p>麋竺・孫乾・簡雍・伊籍は、みな物腰が穏やかで風雅な議論を善くし、世間から篤く礼遇された。秦宓は当初、世俗を離れて隠遁する高潔さを慕いながら、大智は愚なるがごとしという実質を欠いていた。しかしながら使者に応対する弁舌は余りあるほど見事であり、文章の彩りも壮麗であったから、一時代の才士と謂うべきであろう。</p><p>麋竺・孫乾・簡雍・伊籍は、皆な雍容風議にして、世に礼せらる。秦宓は始め肥遁の高きを慕えども、愚なるが若きの実無し。然れども専対は余り有り、文藻は壮美なれば、一時の才士と謂うべし。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1585,7 +1587,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1608,7 +1611,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1619,7 +1622,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1646,7 +1649,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

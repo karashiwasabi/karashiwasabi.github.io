@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1324,6 +1325,7 @@
       <article class="ssr-article"><h2>第24段</h2><p>『尚書』にいう、温順にして剛毅、と。鄭玄は注釈していう、擾とは柔和で従順なことであり、果断にやり遂げることを毅という、と。</p><p>『尚書』に曰く、擾にして毅、と。鄭玄注して曰く、擾とは馴なり。果を致すを毅と曰う、と。</p></article>
       <article class="ssr-article"><h2>第24段</h2><p>王平は忠勇にして厳格端正であり、張嶷は識見と決断力に優れて明敏果敢であり、いずれもそれぞれの長所をもって名声を顕わし事績を打ち立てたのは、その時代に巡り会ったからである。</p><p>王平は忠勇にして厳整、張嶷は識断にして明果、咸な長ずる所を以て、名を顕わし跡を発するは、其の時に遇えばなり。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1589,7 +1591,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1612,7 +1615,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1623,7 +1626,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1650,7 +1653,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

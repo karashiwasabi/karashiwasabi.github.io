@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1324,6 +1325,7 @@
       <article class="ssr-article"><h2>第17段</h2><p>趙雲の子の趙統が後を継ぎ、官位は虎賁中郎に至り、行領軍として軍務を統括した。次男の趙広は、牙門将となり、姜維に従って沓中へ出陣し、戦場に臨んで戦死した。</p><p>雲の子の統が嗣ぎ、官は虎賁中郎に至り、行領軍を督す。次子の広は、牙門将となり、姜維に沓中に随い、陣に臨みて戦死す。</p></article>
       <article class="ssr-article"><h2>第18段</h2><p>評にいう、関羽と張飛はいずれも万人の敵と称えられ、一世の猛将であった。関羽は曹公への恩義に報い、張飛は義に感じて厳顔を解き放ち、ともに国士の風格を備えていた。しかしながら関羽は剛毅すぎて自ら誇り高ぶり、張飛は粗暴で部下への情愛を欠き、おのれの短所によって破滅を招いたのは、道理の必然である。馬超は異民族の勢力を頼んで武勇を鼻にかけ、そのために一族を滅亡させてしまった、惜しまれることである！それでも困窮の境遇から安泰の地位を開くことができたのは、まだしも幸いではなかったか！黄忠と趙雲は強靭・誠実にして壮烈・勇猛であり、ともに主君の爪牙となった、まさに灌嬰・夏侯嬰（滕公）の輩であろうか？</p><p>評に曰く、関羽・張飛は皆な万人の敵と称せられ、世の虎臣たり。羽は曹公に報効し、飛は義もて厳顔を釈し、並びに国士の風有り。然れども羽は剛にして自ら矜り、飛は暴にして恩無く、短を以て敗を取るは、理数の常なり。馬超は戎を阻みて勇を負み、以て其の族を覆す、惜しいかな！能く窮に因りて泰を致す、猶お愈らずや！黄忠・趙雲は強摯壮猛にして、並びに爪牙と作り、其れ灌・滕の徒か？</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1589,7 +1591,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1612,7 +1615,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1623,7 +1626,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1650,7 +1653,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }

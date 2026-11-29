@@ -1169,6 +1169,7 @@
     .flash-card-target {
       animation: flashCardBorderPulse 0.9s ease-in-out 3;
     }
+    .admax-slim-slot { margin-top: 8px; text-align: center; min-height: 0; line-height: 0; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1378,6 +1379,7 @@
       <article class="ssr-article"><h2>第45段</h2><p>荀攸と賈詡は、計略に一つも手抜かりがなく、臨機応変の権謀に深く通達していたのに近いと言えようか。まさに張良・陳平に次ぐ人物であろうか。</p><p>荀攸・賈詡は、算に遺策無く、権変に経達するに庶きか、其れ良・平の亜か。</p></article>
       <article class="ssr-article"><h2>第45段</h2><p>臣裴松之が思うに、列伝の体裁というものは、事績や人物の類型によってまとめ並べるものである。張子房は青雲のように高潔超俗の士であって、まことに陳平と同列の人物ではない。しかしながら前漢を代表する謀臣といえば、張良と陳平の二人だけであった。もし同じ巻に並べなければ、ほかに附載する場所がないため、前代の史書がこの二人を合伝としたのは、いかにも妥当な処置であった。これに対し魏氏において賈詡と同類の人物は、幸いにも比較すべき例が数多くいるにもかかわらず、賈詡を程昱・郭嘉の篇に編入せず、荀彧・荀攸の二荀と並べて立伝したのは、類型の分け方を誤っている。そのうえ荀攸と賈詡の人柄の違いは、ちょうど夜光の珠と麻がらの松明との違いのようなものであろうか。周囲を照らし出す働きこそ等しいとはいえ、その本質はまったく異なっているのである。いま荀攸と賈詡に対する評言で、両者をひとくくりに同じ賛辞で称えているのは、とりわけ区別の妥当さを欠いたものである。</p><p>臣松之以為えらく、列伝の体は、事類を以て相い従う。張子房は青雲の士にして、誠に陳平の倫に非ず。然れども漢の謀臣は、良・平のみ。若し共に列せずんば、則ち余に附する所無し、故に前史の之を合せしは、蓋し其の宜しきなり。魏氏に詡の儔の如きは、其の比幸いに多きに、詡は程・郭の篇に編せずして、二荀と並び列す、其の類を失えり。且つ攸・詡の人と為りは、其れ猶お夜光の蒸燭とにおけるがごときか。其の照らすは均しと雖も、質は則ち異なれり。今、荀・賈の評、共に同一の称を同じうするは、尤も区別の宜しきを失えるなり。</p></article>
       <!-- SSR_VOLUME_END -->
+      <div id="admaxFooterSlot" class="admax-slim-slot"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
     </div>
   </div>
 </div>
@@ -1643,7 +1645,8 @@
       }
     }
 
-    recordListEl.innerHTML = '';
+    Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
+    const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
     // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
@@ -1666,7 +1669,7 @@
       };
       crossBarEl.appendChild(mainBackBtn);
       crossBarEl.appendChild(dismissBtn);
-      recordListEl.appendChild(crossBarEl);
+      appendRecordNode(crossBarEl);
     }
 
     // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
@@ -1677,7 +1680,7 @@
       backBtnEl.style.display = 'inline-block';
       backBtnEl.textContent = ThreeKingdomI18n.t('backSpot', { id: lastId });
       backBtnEl.onclick = goBackToSavedReadingSpot;
-      recordListEl.appendChild(backBtnEl);
+      appendRecordNode(backBtnEl);
     }
 
     const visibleRecs = getVisibleRecords();
@@ -1704,7 +1707,7 @@
         setActiveRecord(rec.id);
       });
 
-      recordListEl.appendChild(card);
+      appendRecordNode(card);
     });
 
   }
