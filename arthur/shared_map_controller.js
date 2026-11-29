@@ -452,7 +452,10 @@
       clearHighlights: clearHighlights,
       renderPlaceKeys: renderPlaceKeys,
       renderOverviewProvinces: renderOverviewProvinces,
-      focusPlace: focusPlace
+      focusPlace: focusPlace,
+      refreshLanguageLabels: () => {
+        renderPlaceKeys(currentDirectKeys, true);
+      }
     };
   }
 

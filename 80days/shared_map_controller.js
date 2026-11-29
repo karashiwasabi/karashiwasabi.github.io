@@ -1,21 +1,23 @@
 // -*- coding: utf-8 -*-
 /**
- * 『地図と一緒によむ八十日間世界一周』階層対応 共通地図コントローラ（shared_map_controller.js）
+ * 『地図と一緒によむ罪と罰』6段階地理階層＋選択ピン最前面対応 共通地図コントローラ（shared_map_controller.js）
  *
- * 【階層仕様（Lv.1 大陸 > Lv.2 国 > Lv.3 地方 > Lv.4 都市 > Lv.5 地区 > Lv.6 街区・施設）】
+ * 【階層＆視認性仕様（Lv.1 大陸 > Lv.2 国 > Lv.3 地方・県 > Lv.4 都市 > Lv.5 地区 > Lv.6 街区・橋・建物）】
  * 1. オートスケール・ベースマップ：広域（Zoom <= 8）は自然地形図、都市・街区（Zoom >= 9）は詳細都市地形図へ自動切替。
- * 2. ズーム連動LOD（詳細度集約）：引いた縮尺では都市内の細かいスポットを親都市ピン（例：ロンドン · 7）へ自動集約し、
- *    ズームイン時のみ地区・街区ピンへ段階展開してラベルの団子重なりを防ぐ。
- * 3. 階層パンくずバー：地図上部に「🌍 世界 › 大陸 › 国 › 地方 › 都市 › 地点」を表示し、任意の親階層へワンクリックで引ける。
+ * 2. ズーム連動LOD（詳細度集約）：引いた縮尺では都市・地区ピンへ自動集約し、街区ズーム（Zoom >= 15）で個別建物ピンを展開。
+ * 3. 選択ピン・選択エリア最前面優先：クリックした地点ピン(750)および赤名札・エリアバナー(760)を他ピン(620)・他名札(650)より必ず一番上に表示。
+ * 4. 階層パンくずバー(780)：地図上部に「🌍 世界 › 大陸 › 国 › 県 › 都市 › 地区 › 📍 地点」を表示し、任意の親階層へワンクリックで引ける。
  */
 (function (global) {
   'use strict';
 
   // ============================================================================
-  // レイアウト・縮尺・階層LOD定数（マジックナンバー厳禁：単位・役割を明示）
+  // レイアウト・縮尺・階層LOD・最前面ペイン定数（マジックナンバー厳禁：単位・役割を明示）
   // ============================================================================
-  const PIN_MARKER_PANE_Z_INDEX = 620;            // 地点ピン専用ペインのz-index
-  const BREADCRUMB_BAR_Z_INDEX = 680;             // 地図左上 階層パンくずバーのz-index（索引オーバーレイ1500より下）
+  const PIN_MARKER_PANE_Z_INDEX = 620;            // 通常地点丸ピン専用ペインのz-index
+  const SELECTED_PIN_PANE_Z_INDEX = 750;          // 選択中の地点丸ピン専用ペインのz-index（通常名札650より前面）
+  const SELECTED_LABEL_PANE_Z_INDEX = 760;        // 選択中の赤名札・選択エリアバナー専用ペインのz-index
+  const BREADCRUMB_BAR_Z_INDEX = 780;             // 地図左上 階層パンくずバーのz-index（選択名札760より上・索引1500より下）
   const MAX_TILE_ZOOM = 18;                       // 詳細都市・街路タイルの最大ズーム倍率
   const MAX_PHYSICAL_NATIVE_ZOOM = 8;             // 自然地形図タイルのネイティブ最大ズーム倍率
   const AUTO_STREET_MAP_SWITCH_ZOOM = 9;          // 自然地形図から詳細都市図へ自動切替する境界ズーム倍率
@@ -48,7 +50,7 @@
   const NATURE_LABEL_WIDTH_PX = 140;              // 自然地形ラベル幅(px)
   const NATURE_LABEL_HEIGHT_PX = 20;              // 自然地形ラベル高さ(px)
   const AREA_BANNER_WIDTH_PX = 150;               // エリア強調バナー幅(px)
-  const AREA_BANNER_HEIGHT_PX = 28;              // エリア強調バナー高さ(px)
+  const AREA_BANNER_HEIGHT_PX = 28;               // エリア強調バナー高さ(px)
   const DEFAULT_INITIAL_LAT = 51.511;             // デフォルト初期中心緯度（ロンドン）
   const DEFAULT_INITIAL_LNG = -0.112;             // デフォルト初期中心経度
   const TOP_NAV_BAR_HEIGHT_PX = 38;               // 上部ナビバー高さ(px)
@@ -258,6 +260,10 @@
 
     map.createPane('pinsTopPane');
     map.getPane('pinsTopPane').style.zIndex = String(PIN_MARKER_PANE_Z_INDEX);
+    map.createPane('selectedPinTopPane');
+    map.getPane('selectedPinTopPane').style.zIndex = String(SELECTED_PIN_PANE_Z_INDEX);
+    map.createPane('selectedLabelTopPane');
+    map.getPane('selectedLabelTopPane').style.zIndex = String(SELECTED_LABEL_PANE_Z_INDEX);
 
     const natureGroup = L.layerGroup().addTo(map);
     riverLines.forEach(river => {
@@ -441,7 +447,7 @@
         const isSelected = focusedPlaceKey === repKey || (isCluster && memberKeys.includes(focusedPlaceKey));
 
         const marker = L.circleMarker([repPlace.lat, repPlace.lng], {
-          pane: 'pinsTopPane',
+          pane: isSelected ? 'selectedPinTopPane' : 'pinsTopPane',
           radius: isCluster ? CLUSTER_PIN_RADIUS_PX : PIN_MARKER_RADIUS_PX,
           fillColor: resolvePinFillColorByTier(tier, isCluster),
           color: isCluster ? '#ffd54f' : '#ffffff',
@@ -454,15 +460,20 @@
         if (isCluster) clsList.push('cluster-pin-label');
         if (isSelected) clsList.push('selected-pin');
 
+        const tooltipOpts = {
+          permanent: true,
+          interactive: true,
+          direction: 'top',
+          offset: [0, PIN_TOOLTIP_OFFSET_Y_PX],
+          className: 'transparent-box'
+        };
+        if (isSelected) {
+          tooltipOpts.pane = 'selectedLabelTopPane';
+        }
+
         marker.bindTooltip(
           `<span class="${clsList.join(' ')}" id="pin-label-${escapeHtml(repKey)}">${escapeHtml(nameOf(repKey))}${escapeHtml(countSuffix)}</span>`,
-          {
-            permanent: true,
-            interactive: true,
-            direction: 'top',
-            offset: [0, PIN_TOOLTIP_OFFSET_Y_PX],
-            className: 'transparent-box'
-          }
+          tooltipOpts
         );
         marker.on('click', () => {
           autoScaleTileEnabled = true;
@@ -517,16 +528,21 @@
           maxZoom: targetZoom
         });
 
-        const areaPoly = L.polygon(found.area_polygon, {
-          color: '#d84315',
-          weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
-          dashArray: '6, 4',
-          fillColor: '#ffab40',
-          fillOpacity: 0.16,
-          interactive: false
-        }).addTo(map);
+        // 画面全体を真っ赤に覆ってしまう上位広域（大陸・国・県：tier <= 3）は赤ベタ塗りをせず、地図上の名札バナーのみ表示
+        if (Number(found.tier || 4) > 3) {
+          const areaPoly = L.polygon(found.area_polygon, {
+            color: '#d84315',
+            weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
+            dashArray: '6, 4',
+            fillColor: '#ffab40',
+            fillOpacity: 0.16,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(areaPoly);
+        }
 
         const bannerMarker = L.marker([found.lat, found.lng], {
+          pane: 'selectedLabelTopPane',
           icon: L.divIcon({
             className: '',
             html: `<span class="area-banner-label">🗺️ ${escapeHtml(nameOf(found.key))}</span>`,
@@ -535,7 +551,7 @@
           }),
           interactive: false
         }).addTo(map);
-        activeHighlightLayers.push(areaPoly, bannerMarker);
+        activeHighlightLayers.push(bannerMarker);
       } else if (found.is_river) {
         map.setView([found.lat, found.lng], targetZoom, {
           animate: true,
@@ -570,18 +586,19 @@
           duration: PIN_FOCUS_ANIM_DURATION_SEC
         });
 
-        const circleRadiusM = typeof found.radius_m === 'number' && found.radius_m > 0
-          ? found.radius_m
-          : DEFAULT_PIN_CIRCLE_RADIUS_M;
-        const ptCircle = L.circle([found.lat, found.lng], {
-          radius: circleRadiusM,
-          color: '#c62828',
-          weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
-          fillColor: '#ff5252',
-          fillOpacity: 0.22,
-          interactive: false
-        }).addTo(map);
-        activeHighlightLayers.push(ptCircle);
+        // 都市全体を覆う上位都市（radius_m === 0 のサンクトペテルブルク市全体等）は赤ベタ円を描画せず、街路や運河をクリアに保つ
+        const rawRadiusM = typeof found.radius_m === 'number' ? found.radius_m : DEFAULT_PIN_CIRCLE_RADIUS_M;
+        if (rawRadiusM > 0) {
+          const ptCircle = L.circle([found.lat, found.lng], {
+            radius: rawRadiusM,
+            color: '#c62828',
+            weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
+            fillColor: '#ff5252',
+            fillOpacity: 0.22,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(ptCircle);
+        }
       }
 
       syncAutoScaleBaseLayer();

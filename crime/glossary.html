@@ -1640,10 +1640,14 @@
       return "";
     }
 
+    const HAS_PLACE_HIERARCHY_TIERS = Object.keys(PLACES_MASTER).some(function(k) {
+      return Boolean(PLACES_MASTER[k] && PLACES_MASTER[k].tier);
+    });
+
     function renderIndexChips() {
       const dict = GLOSS_I18N[currentLang] || GLOSS_I18N.ja;
       const q = searchInputEl.value.trim().toLowerCase();
-      if (currentCategory === "place" && !q) {
+      if (currentCategory === "place" && !q && HAS_PLACE_HIERARCHY_TIERS) {
         chipsScrollEl.innerHTML = renderPlaceHierarchyTreeHtml();
         return;
       }
