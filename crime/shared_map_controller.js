@@ -528,14 +528,18 @@
           maxZoom: targetZoom
         });
 
-        const areaPoly = L.polygon(found.area_polygon, {
-          color: '#d84315',
-          weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
-          dashArray: '6, 4',
-          fillColor: '#ffab40',
-          fillOpacity: 0.16,
-          interactive: false
-        }).addTo(map);
+        // 画面全体を真っ赤に覆ってしまう上位広域（大陸・国・県：tier <= 3）は赤ベタ塗りをせず、地図上の名札バナーのみ表示
+        if (Number(found.tier || 4) > 3) {
+          const areaPoly = L.polygon(found.area_polygon, {
+            color: '#d84315',
+            weight: AREA_HIGHLIGHT_BORDER_WEIGHT_PX,
+            dashArray: '6, 4',
+            fillColor: '#ffab40',
+            fillOpacity: 0.16,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(areaPoly);
+        }
 
         const bannerMarker = L.marker([found.lat, found.lng], {
           pane: 'selectedLabelTopPane',
@@ -547,7 +551,7 @@
           }),
           interactive: false
         }).addTo(map);
-        activeHighlightLayers.push(areaPoly, bannerMarker);
+        activeHighlightLayers.push(bannerMarker);
       } else if (found.is_river) {
         map.setView([found.lat, found.lng], targetZoom, {
           animate: true,
@@ -582,18 +586,19 @@
           duration: PIN_FOCUS_ANIM_DURATION_SEC
         });
 
-        const circleRadiusM = typeof found.radius_m === 'number' && found.radius_m > 0
-          ? found.radius_m
-          : DEFAULT_PIN_CIRCLE_RADIUS_M;
-        const ptCircle = L.circle([found.lat, found.lng], {
-          radius: circleRadiusM,
-          color: '#c62828',
-          weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
-          fillColor: '#ff5252',
-          fillOpacity: 0.22,
-          interactive: false
-        }).addTo(map);
-        activeHighlightLayers.push(ptCircle);
+        // 都市全体を覆う上位都市（radius_m === 0 のサンクトペテルブルク市全体等）は赤ベタ円を描画せず、街路や運河をクリアに保つ
+        const rawRadiusM = typeof found.radius_m === 'number' ? found.radius_m : DEFAULT_PIN_CIRCLE_RADIUS_M;
+        if (rawRadiusM > 0) {
+          const ptCircle = L.circle([found.lat, found.lng], {
+            radius: rawRadiusM,
+            color: '#c62828',
+            weight: PIN_CIRCLE_BORDER_WEIGHT_PX,
+            fillColor: '#ff5252',
+            fillOpacity: 0.22,
+            interactive: false
+          }).addTo(map);
+          activeHighlightLayers.push(ptCircle);
+        }
       }
 
       syncAutoScaleBaseLayer();

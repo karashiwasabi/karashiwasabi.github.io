@@ -1,0 +1,21 @@
+{
+  "name": "罪と罰",
+  "short_name": "罪と罰",
+  "description": "ドストエフスキー『罪と罰』をサンクトペテルブルク6段階都市地図・英語底本・5言語対訳と連動して読むリーダー",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2c241b",
+  "theme_color": "#2c241b",
+  "icons": [
+    {
+      "src": "./favicon.png?v=1",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./apple-touch-icon.png?v=1",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
