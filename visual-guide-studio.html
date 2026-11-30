@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
   <title>動画の取説かえってわかりにくい | 図面・画面と一緒によむ手順書作成スタジオ (Visual Guide Studio)</title>
-  <meta name="description" content="操作動画を何度も一時停止して巻き戻す手間を解消。画面録画や動画から必要な場面を切り出し、説明文の言葉を右クリックするだけで該当箇所へ拡大フォーカスする単体HTML手順書を作成できるWebスタジオ。登録不要で無料体験できます。">
+  <meta name="description" content="操作動画を何度も一時停止して巻き戻す手間を解消。画面録画や動画から必要な場面を切り出し、説明文の言葉を右クリックするだけで該当箇所へ拡大フォーカスする単体HTML手順書を作成。ワンクリックで「解説文＋拡大切り抜き画像の対」をA4縦に並べた紙印刷・PDF出力にも対応。">
   <link rel="canonical" href="https://wasabikarashi.com/visual-guide-studio.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wasabikarashi.com/visual-guide-studio.html">
@@ -39,7 +39,7 @@
       { "@type": "Offer", "name": "無料お試し版（画面録画・動画切り出し・位置登録・連動プレビュー体験）", "price": "0", "priceCurrency": "USD" },
       { "@type": "Offer", "name": "製品版永久ライセンス（買い切り・単体HTML無制限書き出し・ドライブ保存）", "price": "29", "priceCurrency": "USD", "url": "https://karashiwasabi.gumroad.com/l/pjzuqc" }
     ],
-    "description": "画面録画や操作動画から必要な場面を切り出し、文章内の言葉を右クリックして該当箇所へ拡大フォーカスする軽量単体HTMLマニュアルを作成するWebスタジオ。"
+    "description": "画面録画や操作動画から必要な場面を切り出し、文章内の言葉を右クリックして該当箇所へ拡大フォーカスする軽量単体HTMLマニュアルを作成。解説文とフォーカス切り抜き画像の対をA4縦に並べて印刷・PDF保存する機能も内蔵。"
   }
   </script>
   <style>
@@ -741,7 +741,7 @@
         <div class="sample-grid">
           <a href="https://diagram-studio-435629186234.asia-northeast1.run.app/demo/manual.html" target="_blank" rel="noopener" class="sample-launch-btn js-demo-manual" onclick="if(window.gtag)gtag('event','sample_load',{app:'diagram_studio',sample:'manual'});">
             <span class="sample-launch-title">📖 <span class="lang-content ja">完成見本①：スタジオ自身の操作説明書（12枚連動）</span><span class="lang-content en">Live Demo 1: Studio User Manual (12 Linked Screens)</span><span class="lang-content zh">成品演示①：本工坊自身的操作说明书（12张画面联动）</span><span class="lang-content ko">완성 데모①: 스튜디오 자체 조작 매뉴얼 (12장 연동)</span></span>
-            <span class="sample-launch-sub"><span class="lang-content ja">右側の緑色の言葉を押すと、左の台紙から該当ボタンへ拡大移動します</span><span class="lang-content en">Click highlighted words on the right to zoom straight to each UI control</span><span class="lang-content zh">点击右侧高亮词语，左侧画布自动平滑缩放至对应按钮位置</span><span class="lang-content ko">오른쪽 강조 단어를 클릭하면 왼쪽 화면의 해당 버튼으로 즉시 확대 이동합니다</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">言葉を押すと該当箇所へ拡大移動し、右上の「印刷 / PDF」から解説文＋拡大画像の対レイアウトも試せます</span><span class="lang-content en">Click highlighted words to zoom in, or click "Print / PDF" to preview paired text &amp; cropped visuals</span><span class="lang-content zh">点击高亮词语平滑缩放定位，点击右上角「打印 / PDF」还可体验左文右图的配对排版</span><span class="lang-content ko">단어를 누르면 해당 위치로 확대되며, 우측 상단 「인쇄 / PDF」로 설명문+확대 이미지 쌍 출력도 체험 가능합니다</span></span>
           </a>
           <a href="https://diagram-studio-435629186234.asia-northeast1.run.app/demo/birdhouse.html" target="_blank" rel="noopener" class="sample-launch-btn js-demo-bird" onclick="if(window.gtag)gtag('event','sample_load',{app:'diagram_studio',sample:'birdhouse'});">
             <span class="sample-launch-title">🏠 <span class="lang-content ja">完成見本②：木製鳥小屋の組立図解（実操作出力）</span><span class="lang-content en">Live Demo 2: Wooden Birdhouse Assembly Guide</span><span class="lang-content zh">成品演示②：木制鸟屋组装图解（实际导出单文件HTML）</span><span class="lang-content ko">완성 데모②: 목재 새집 조립 도해 (실제 내보내기 HTML)</span></span>
@@ -805,10 +805,10 @@
         <div class="phone-card">
           <div class="phone-step-head">
             <span class="phone-step-num">STEP 3</span>
-            <h3 class="phone-step-title"><span class="lang-content ja">軽量な1ファイルHTMLとして書き出し</span><span class="lang-content en">Export as One Lightweight HTML File</span><span class="lang-content zh">导出为轻量级单文件HTML</span><span class="lang-content ko">가벼운 단일 HTML 파일로 내보내기</span></h3>
+            <h3 class="phone-step-title"><span class="lang-content ja">単体HTML書き出し ＆ 印刷・PDFペア出力</span><span class="lang-content en">Standalone HTML Export &amp; Paired Print / PDF</span><span class="lang-content zh">导出单文件HTML ＆ 图文成对打印 / PDF</span><span class="lang-content ko">단일 HTML 내보내기 &amp; 설명·확대 이미지 쌍 PDF 인쇄</span></h3>
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">「完成HTMLを書き出す」を押すと、高精細WebP画像を内蔵した単体HTML（1ファイル）が出力されます。社内共有フォルダ・メール・Webサイトでそのまま配ることができ、閲覧する相手はブラウザだけで快適に読めます。</span><span class="lang-content en">Click Export Standalone HTML to bundle crisp WebP visuals and interactive zoom links into a single .html file. Share via email, intranet, or web hosting — readers open it in any browser with zero setup.</span><span class="lang-content zh">点击导出完成HTML，即可生成内嵌高清WebP图像的单个 .html 文件。可通过邮件、企业内网或网站直接分发，阅读者无需安装任何软件，用浏览器即可查看。</span><span class="lang-content ko">완성 HTML 내보내기를 누르면 고화질 WebP 이미지가 내장된 단일 .html 파일이 생성됩니다. 이메일·사내 폴더·웹사이트로 바로 배포할 수 있으며 열람자는 브라우저만으로 볼 수 있습니다.</span>
+            <span class="lang-content ja">「完成HTMLを書き出す」を押すと、高精細WebP画像を内蔵した単体HTML（1ファイル）が出力されます。ブラウザでクリック連動して読めるだけでなく、右上の「印刷 / PDF」を押せば「解説文＋フォーカス切り抜き画像の対」がA4縦に順番に並んだ紙手順書・PDFとしてもそのまま配布できます。</span><span class="lang-content en">Export a single self-contained .html file with embedded crisp WebP visuals. Readers can click words to zoom interactively in any browser, or click "Print / PDF" to generate a clean A4 document pairing each step's text with automatically cropped &amp; highlighted focus images.</span><span class="lang-content zh">点击导出即可生成内嵌高清WebP图像的单个 .html 文件。除了在浏览器中点击联动阅读外，点击右上角「打印 / PDF」还能自动将「步骤说明＋对应局部放大截图」成对排列为A4纵向版面，直接打印或存为PDF分发。</span><span class="lang-content ko">고화질 WebP 이미지가 내장된 단일 .html 파일로 출력됩니다. 브라우저에서 클릭 연동으로 볼 수 있을 뿐 아니라, 우측 상단 「인쇄 / PDF」를 누르면 「설명문＋포커스 확대 크롭 이미지」가 나란히 배열된 A4 세로 문서(종이 인쇄·PDF)로도 바로 출력됩니다.</span>
           </div>
         </div>
       </div>
@@ -836,8 +836,18 @@
         </div>
 
         <div class="recipe-card">
-          <h3>🌐 <span class="lang-content ja">4. 日・英・中・韓 4言語UI ＆ 書き出しHTMLの操作ラベル自動連動</span><span class="lang-content en">4. 4 Languages (JA / EN / ZH / KO) for Both Studio & Exported HTML</span><span class="lang-content zh">4. 日·英·中·韩四语界面 ＆ 导出HTML界面标签自动联动</span><span class="lang-content ko">4. 한·일·영·중 4개 국어 UI & 내보내기 HTML 라벨 자동 연동</span></h3>
-          <p><span class="lang-content ja">スタジオ右上の言語切替に合わせて、書き出される単体HTMLのボタン表記（「台紙全体」「準備」など）も選択言語で出力されるため、海外拠点や多言語ユーザー向けマニュアル作成にもそのまま使えます。</span><span class="lang-content en">Switch the studio between Japanese, English, Chinese, and Korean — exported HTML navigation buttons automatically match the selected language.</span><span class="lang-content zh">切换工坊右上角语言时，导出的单文件HTML内的导航按钮文字也会自动匹配所选语言，方便制作面向多语种团队与海外用户的操作指南。</span><span class="lang-content ko">스튜디오 우측 상단 언어를 전환하면 내보내는 단일 HTML의 버튼 표기도 선택 언어로 자동 출력되어 글로벌 팀이나 다국어 매뉴얼 제작에 바로 활용할 수 있습니다.</span></p>
+          <h3>🖨️ <span class="lang-content ja">4. 「解説文 ＋ フォーカス切り抜き画像の対」が自動で並ぶA4印刷・PDF出力</span><span class="lang-content en">4. Automatic A4 Print &amp; PDF Layout Pairing Text with Cropped Focus Images</span><span class="lang-content zh">4. 自动生成「左文右图（局部放大裁切图）」成对排版的A4打印与PDF输出</span><span class="lang-content ko">4. 「설명문 ＋ 포커스 확대 이미지」 쌍이 자동 배열되는 A4 인쇄·PDF 출력</span></h3>
+          <p><span class="lang-content ja">書き出した単体HTMLの「印刷 / PDF」ボタン（または Ctrl+P）を押すと、各手順の文章とリンク先の拡大切り抜き画像（赤丸スポット枠・通し番号付き）を左右の対にしてA4縦へ自動整列します。Web閲覧用と紙・PDF配布用を二重に作る手間がかかりません。</span><span class="lang-content en">Click "Print / PDF" (or press Ctrl+P) in any exported HTML manual to automatically crop each linked region with numbered red spotlight rings and pair them side-by-side with step instructions in a page-break-safe A4 layout — one source covers both interactive Web and printable PDF manuals.</span><span class="lang-content zh">在导出的单文件HTML中点击「打印 / PDF」（或按 Ctrl+P），程序会自动按缩放倍率裁切每个关联位置并绘上编号红圈，生成「左侧步骤说明 ⇔ 右侧局部放大图」成对排列的A4纵向版面，一次制作即可同时满足网页互动与纸质/PDF分发。</span><span class="lang-content ko">내보낸 단일 HTML에서 「인쇄 / PDF」(또는 Ctrl+P)를 누르면 연결된 위치를 배율에 맞춰 자동 크롭하고 번호와 빨간 스포트라이트 링을 그려 「왼쪽 설명문 ⇔ 오른쪽 확대 이미지」 쌍으로 A4 세로 페이지에 깔끔하게 배열합니다. 웹용과 인쇄용 PDF를 따로 만들 필요가 없습니다.</span></p>
+        </div>
+
+        <div class="recipe-card">
+          <h3>🎯 <span class="lang-content ja">5. 元の画面を隠さない初期すっきり表示（呼び出した箇所だけスポット表示）</span><span class="lang-content en">5. Distraction-Free Clean Canvas (Labels Appear Only When Called)</span><span class="lang-content zh">5. 不遮挡原画面的清爽初始视图（仅在点击调用时显示定位标签）</span><span class="lang-content ko">5. 원본 화면을 가리지 않는 깔끔한 초기 표시 (호출한 위치만 스포트라이트 표시)</span></h3>
+          <p><span class="lang-content ja">完成した説明書を開いた初期状態では画面上に余計なラベルを重ねず、説明文の色付きの言葉をクリックした瞬間にだけ該当1か所のラベルとフォーカス枠を表示し、左半分に解説・右半分の中央に対象箇所を重ならず配置します。</span><span class="lang-content en">Exported manuals keep your original screenshots completely clean on load — labels and highlight frames appear only for the specific term clicked, positioning the target spot cleanly in the right half while showing notes on the left.</span><span class="lang-content zh">打开成品说明书时不会在画面上堆满杂乱标签，仅在点击右侧高亮词语时才精准显示该处的标签与高亮框，并将目标位置置于右半屏中央、左半屏展示说明，互不遮挡。</span><span class="lang-content ko">완성된 매뉴얼을 처음 열었을 때는 화면 위에 복잡한 라벨을 띄우지 않으며, 설명문의 강조 단어를 클릭한 순간에만 해당 위치의 라벨과 포커스 프레임을 표시해 원본 화면의 가독성을 지킵니다.</span></p>
+        </div>
+
+        <div class="recipe-card">
+          <h3>🌐 <span class="lang-content ja">6. 日・英・中・韓 4言語UI ＆ 書き出しHTMLの操作ラベル自動連動</span><span class="lang-content en">6. 4 Languages (JA / EN / ZH / KO) for Both Studio &amp; Exported HTML</span><span class="lang-content zh">6. 日·英·中·韩四语界面 ＆ 导出HTML界面标签自动联动</span><span class="lang-content ko">6. 한·일·영·중 4개 국어 UI &amp; 내보내기 HTML 라벨 자동 연동</span></h3>
+          <p><span class="lang-content ja">スタジオ右上の言語切替に合わせて、書き出される単体HTMLのボタン表記（「台紙全体に戻す」「印刷 / PDF」「準備」など）も選択言語で出力されるため、海外拠点や多言語ユーザー向けマニュアル作成にもそのまま使えます。</span><span class="lang-content en">Switch the studio between Japanese, English, Chinese, and Korean — exported HTML navigation and Print / PDF buttons automatically match the selected language.</span><span class="lang-content zh">切换工坊右上角语言时，导出的单文件HTML内的返回全局、打印 / PDF 等按钮文字也会自动匹配所选语言，方便制作面向多语种团队与海外用户的操作指南。</span><span class="lang-content ko">스튜디오 우측 상단 언어를 전환하면 내보내는 단일 HTML의 전체 시트·인쇄 / PDF 등 버튼 표기도 선택 언어로 자동 출력되어 글로벌 팀이나 다국어 매뉴얼 제작에 바로 활용할 수 있습니다.</span></p>
         </div>
       </div>
     </section>
@@ -864,7 +874,7 @@
         <div class="compare-box is-editor">
           <h3>🔑 <span class="lang-content ja">製品版 永久ライセンス（買い切り $29 / 約3,980円）</span><span class="lang-content en">Pro Lifetime License ($29 One-Time Purchase)</span><span class="lang-content zh">正式版永久授权（买断制 $29 / 约3,980日元）</span><span class="lang-content ko">정식판 영구 라이선스 ($29 / 약 3,980엔 일시불)</span></h3>
           <ul>
-            <li><span class="lang-content ja">単体HTMLファイルの書き出しが永久に無制限（月額課金なし）</span><span class="lang-content en">Unlimited standalone HTML file export forever (no subscription)</span><span class="lang-content zh">永久解锁无限制导出单文件HTML（无月费订阅）</span><span class="lang-content ko">단일 HTML 파일 무제한 내보내기 영구 해제 (월 구독료 없음)</span></li>
+            <li><span class="lang-content ja">単体HTML書き出し（解説文＋拡大画像の対で並ぶ印刷・PDF出力機能つき）が永久に無制限</span><span class="lang-content en">Unlimited standalone HTML export (with built-in paired text &amp; focus-crop A4 Print / PDF output) forever</span><span class="lang-content zh">永久解锁无限制导出单文件HTML（内置「说明文＋局部放大图」成对排版的A4打印 / PDF功能）</span><span class="lang-content ko">단일 HTML 무제한 내보내기 영구 해제 (설명문+확대 이미지 쌍 A4 인쇄·PDF 출력 기능 내장)</span></li>
             <li><span class="lang-content ja">書き出したHTMLは社内・顧客・Webサイトへ自由に配布可能（商用利用可）</span><span class="lang-content en">Distribute exported HTML manuals freely to clients, teams, or websites (commercial use OK)</span><span class="lang-content zh">导出的HTML可自由分发给客户、企业内部或发布至网站（支持商用）</span><span class="lang-content ko">내보낸 HTML은 사내·고객·웹사이트에 자유롭게 배포 가능 (상업적 이용 가능)</span></li>
             <li><span class="lang-content ja">枚数制限なしの原稿保存 ＆ Google アカウント紐づけで複数PCから利用可</span><span class="lang-content en">Unlimited project saves & use across your PCs simply by signing in with Google</span><span class="lang-content zh">不限画面张数保存工程 ＆ 绑定 Google 账号后可在多台电脑直接登录使用</span><span class="lang-content ko">매수 제한 없는 원고 저장 & Google 계정 연동으로 여러 PC에서 키 재입력 없이 사용</span></li>
           </ul>
