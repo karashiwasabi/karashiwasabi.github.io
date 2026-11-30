@@ -117,6 +117,7 @@
     .nav-hk { background: #7e22ce; }
     .nav-80 { background: #0f766e; }
     .nav-cr { background: #881337; }
+    .nav-vg { background: #0369a1; }
 
     .lang-bar {
       display: flex;
@@ -196,6 +197,7 @@
     .project-card.theme-hyakunin { border-top-color: var(--accent-purple); }
     .project-card.theme-80days { border-top-color: var(--accent-teal); }
     .project-card.theme-crime { border-top-color: #881337; }
+    .project-card.theme-vg { border-top-color: #0369a1; }
 
     .project-top-row {
       display: flex;
@@ -473,6 +475,7 @@
       <nav class="header-nav" aria-label="Apps">
         <a href="/linealigned/" class="header-nav-btn nav-la" id="nav-la">📄 Line-aligned</a>
         <a href="/tanka/" class="header-nav-btn nav-sv" id="nav-sv">🎬 Short Verse Studio</a>
+        <a href="/visual-guide-studio.html" class="header-nav-btn nav-vg" id="nav-vg">📌 動画の取説かえってわかりにくい</a>
         <a href="/threekingdom/" class="header-nav-btn nav-tk" id="nav-3k">🗺️ 地図と一緒によむ三国志</a>
         <a href="/utamakura/" class="header-nav-btn nav-ut" id="nav-uta">🗾 地図と一緒によむ歌枕</a>
         <a href="/arthur/" class="header-nav-btn nav-hk" id="nav-ar">⚔️ 地図と一緒によむアーサー王物語</a>
@@ -557,6 +560,43 @@
             <span class="policy-mini-links">
               <a href="/tanka/privacy.html" id="sv-link-privacy">プライバシーポリシー</a>
               <a href="/tanka/terms.html" id="sv-link-terms">利用規約</a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- 2b. Visual Guide Studio -->
+      <article id="section-visualguide" class="project-card theme-vg">
+        <div class="project-top-row">
+          <div class="project-header">
+            <h2 class="project-title"><a href="/visual-guide-studio.html" id="vg-title">動画の取説かえってわかりにくい（図面・画面と一緒によむ手順書スタジオ）</a></h2>
+            <p class="project-subtitle" id="vg-sub">操作動画の「一時停止・巻き戻し」をゼロに。画面録画・動画切り出しから右クリック位置登録、軽量WebP単体HTML書き出しまで完結</p>
+          </div>
+          <a href="https://diagram-studio-435629186234.asia-northeast1.run.app/" target="_blank" rel="noopener" class="btn-primary" id="vg-btn-top">スタジオを無料で試す</a>
+        </div>
+        <div class="project-body">
+          <p id="vg-p1">「知りたかったのはその1か所だけなのに、長い動画を何度も一時停止して探すのが大変」という不便を解消する手順書作成スタジオです。ブラウザ内蔵の画面録画や手元の動画から再生を止めずに必要な場面を切り出し（ブックマークバー除外・ドラッグ伏せ枠対応）、説明文の言葉を右クリックして場所を結ぶだけで、押した箇所へスッと拡大移動する軽量な1ファイルHTML説明書を作れます。</p>
+          <ul class="feature-list">
+            <li id="vg-f1"><strong>内蔵画面録画 ＆ 再生しながら連続切り出し（伏せ枠・上下カット付）：</strong> タブ・ウィンドウ・画面全体をそのまま録画し、URL欄やタスクバーを除きつつアカウント名を白い伏せ枠で隠して連続切り出しできます。</li>
+            <li id="vg-f2"><strong>右クリック位置登録 ＆ 最大3.5倍密度の高精細WebP単体HTML：</strong> 文章内の言葉をドラッグして右クリックするだけで画像全体やピンポイント赤枠へ連動。小さなUI文字もくっきり読める軽量1ファイルHTMLを出力します。</li>
+            <li id="vg-f3"><strong>原稿保存（.json / Google ドライブ）＆ 日・英・中・韓 4言語対応：</strong> 編集途中の原稿を丸ごと保存して後から差し替え更新が可能。画面録画・位置登録・連動プレビューは登録不要で無料体験でき、単体HTML無制限書き出しは買い切りライセンス（$29 / 約3,980円）で永久解除されます。</li>
+          </ul>
+          <div class="subpage-box" style="border-color: #bae6fd; background: #f8fafc;">
+            <div class="subpage-box-title" style="color: #0c4a6e;" id="vg-box-title">📖 完成見本デモ ＆ 製品紹介ページ（登録不要・1クリックで実機体験）</div>
+            <ul class="subpage-links">
+              <li><a href="/visual-guide-studio.html" style="color: #0369a1;"><span id="vg-link-lp">📖 機能紹介・無料版と製品版の違いを見る</span><span class="subpage-desc" id="vg-desc-lp">3ステップの作り方・6つの実務機能・Googleアカウント紐づけ永久ライセンスの案内</span></a></li>
+              <li><a href="https://diagram-studio-435629186234.asia-northeast1.run.app/demo/manual.html" target="_blank" rel="noopener" style="color: #0f766e;"><span id="vg-link-d1">🖥️ 完成見本①：スタジオ自身の操作説明書（全12枚連動）</span><span class="subpage-desc" id="vg-desc-d1">右側の緑色の言葉を押すと、左の台紙から該当ボタンへ拡大移動する単体HTML実機デモ</span></a></li>
+              <li><a href="https://diagram-studio-435629186234.asia-northeast1.run.app/demo/birdhouse.html" target="_blank" rel="noopener" style="color: #0f766e;"><span id="vg-link-d2">🏠 完成見本②：木製鳥小屋の組立図解（実操作出力）</span><span class="subpage-desc" id="vg-desc-d2">図面・部品図と作業手順テキストを連動させた単体HTML見本</span></a></li>
+            </ul>
+          </div>
+          <div class="action-links">
+            <a href="https://diagram-studio-435629186234.asia-northeast1.run.app/" target="_blank" rel="noopener" class="btn-primary" id="vg-btn-open">スタジオを無料で試す</a>
+            <a href="/visual-guide-studio.html" class="btn-guide-highlight" id="vg-btn-guide">📖 詳しい機能紹介ページ</a>
+            <a href="https://karashiwasabi.gumroad.com/l/pjzuqc" target="_blank" rel="noopener" class="btn-secondary" style="border-color: #93c5fd; background: #eff6ff; color: #1e3a8a;" id="vg-btn-buy">🔑 製品版ライセンス購入（Gumroad $29）</a>
+            <span class="policy-mini-links">
+              <a href="/linealigned/privacy.html" id="vg-link-privacy">プライバシーポリシー</a>
+              <a href="/linealigned/terms.html" id="vg-link-terms">利用規約</a>
             </span>
           </div>
         </div>
@@ -1141,6 +1181,25 @@
         svF2: '<strong>全16種類の背景テーマ:</strong> 伝統和紙、春の桜、夏の新緑、秋の紅葉、冬の雪椿、山水画、高麗青磁、星月夜など16種の背景をワンタップで選択できます。',
         svF3: '<strong>MP4保存・SNS共有・YouTube Shorts™ 投稿:</strong> 生成した動画はその場で端末に保存でき、X（旧Twitter）等への共有にも対応しています。',
         svBtnOpen: 'Short Verse Studio を開く',
+        navVg: "📌 動画の取説かえってわかりにくい",
+        vgTitle: "動画の取説かえってわかりにくい（図面・画面と一緒によむ手順書スタジオ）",
+        vgSub: "操作動画の「一時停止・巻き戻し」をゼロに。画面録画・動画切り出しから右クリック位置登録、軽量WebP単体HTML書き出しまで完結",
+        vgP1: "「知りたかったのはその1か所だけなのに、長い動画を何度も一時停止して探すのが大変」という不便を解消する手順書作成スタジオです。ブラウザ内蔵の画面録画や手元の動画から再生を止めずに必要な場面を切り出し（ブックマークバー除外・ドラッグ伏せ枠対応）、説明文の言葉を右クリックして場所を結ぶだけで、押した箇所へスッと拡大移動する軽量な1ファイルHTML説明書を作れます。",
+        vgF1: "<strong>内蔵画面録画 ＆ 再生しながら連続切り出し（伏せ枠・上下カット付）：</strong> タブ・ウィンドウ・画面全体をそのまま録画し、URL欄やタスクバーを除きつつアカウント名を白い伏せ枠で隠して連続切り出しできます。",
+        vgF2: "<strong>右クリック位置登録 ＆ 最大3.5倍密度の高精細WebP単体HTML：</strong> 文章内の言葉をドラッグして右クリックするだけで画像全体やピンポイント赤枠へ連動。小さなUI文字もくっきり読める軽量1ファイルHTMLを出力します。",
+        vgF3: "<strong>原稿保存（.json / Google ドライブ）＆ 日・英・中・韓 4言語対応：</strong> 編集途中の原稿を丸ごと保存して後から差し替え更新が可能。画面録画・位置登録・連動プレビューは登録不要で無料体験でき、単体HTML無制限書き出しは買い切りライセンス（$29 / 約3,980円）で永久解除されます。",
+        vgBoxTitle: "📖 完成見本デモ ＆ 製品紹介ページ（登録不要・1クリックで実機体験）",
+        vgLinkLp: "📖 機能紹介・無料版と製品版の違いを見る",
+        vgDescLp: "3ステップの作り方・6つの実務機能・Googleアカウント紐づけ永久ライセンスの案内",
+        vgLinkD1: "🖥️ 完成見本①：スタジオ自身の操作説明書（全12枚連動）",
+        vgDescD1: "右側の緑色の言葉を押すと、左の台紙から該当ボタンへ拡大移動する単体HTML実機デモ",
+        vgLinkD2: "🏠 完成見本②：木製鳥小屋の組立図解（実操作出力）",
+        vgDescD2: "図面・部品図と作業手順テキストを連動させた単体HTML見本",
+        vgBtnOpen: "スタジオを無料で試す",
+        vgBtnGuide: "📖 詳しい機能紹介ページ",
+        vgBtnBuy: "🔑 製品版ライセンス購入（Gumroad $29）",
+        vgPrivacy: "プライバシーポリシー",
+        vgTerms: "利用規約",
         tkTitle: '地図と一緒によむ三国志',
         tkSub: '陳寿『三國志』（正史・裴松之注）の原文・書き下し文・現代語訳と、当時の州郡・進軍ルート地図を連動',
         tkP1: '歴史書『正史三國志』（陳寿撰・裴松之注）の本文と裴注を1段落ずつ丁寧に追いながら、そこに登場する都市・戦場・山河・進軍経路を左側の歴史地図上で同時に確認できる2ペイン構成のリーダーです。文中の地名をクリックすると地図がその地点へ移動し、人物名や官職・故事をクリックすると詳しい解説が表示されます。',
@@ -1450,6 +1509,25 @@
         svF2: '<strong>16 Seasonal & Artistic Backgrounds:</strong> Choose from Washi paper, Sakura, Autumn leaves, Ink landscape, Celadon, Starry night, and more.',
         svF3: '<strong>Instant MP4 Download & Share:</strong> Save full-HD 1080×1920 MP4 videos to your device or share directly to X, Instagram, and YouTube Shorts™.',
         svBtnOpen: 'Open Short Verse Studio',
+        navVg: "📌 Visual Guide Studio",
+        vgTitle: "Stop Pausing Video Tutorials — Visual Guide Studio (Interactive HTML Manual Builder)",
+        vgSub: "Turn screen recordings and operation videos into pinpoint-linked, lightweight single-file HTML manuals",
+        vgP1: "Eliminate the frustration of scrubbing and pausing long tutorial videos just to find one button. Record your screen directly in the browser or load an existing video, capture key frames while playing (with top/bottom bar cropping and privacy masking), and right-click words in your text to link exact screen spots into one lightweight standalone HTML file.",
+        vgF1: "<strong>Built-In Screen Recorder & Continuous Frame Cutting (with Privacy Masks):</strong> Record a tab, window, or full screen, automatically trim bookmark/taskbars, and drag white mask boxes over sensitive account details.",
+        vgF2: "<strong>Right-Click Pinpoint Linking & High-Density WebP Standalone HTML:</strong> Select any word in your step cards and right-click to zoom readers straight to a full screen or specific UI region — exported as a crisp, self-contained .html file.",
+        vgF3: "<strong>Editable Project Save (.json & Google Drive) & 4 Languages:</strong> Save projects anytime for future UI updates. Screen recording, linking, and preview are free with no sign-up; unlimited standalone HTML export unlocks permanently for a one-time $29 license.",
+        vgBoxTitle: "📖 Live Exported Demos & Product Overview (Try Instantly — No Sign-Up)",
+        vgLinkLp: "📖 Product Overview & Free vs. Pro Comparison",
+        vgDescLp: "3-step workflow, 6 documentation features, and Google-linked lifetime license details",
+        vgLinkD1: "🖥️ Live Demo 1: Studio User Manual (12 Linked Screens)",
+        vgDescD1: "Click highlighted terms on the right to zoom smoothly to each control on the left canvas",
+        vgLinkD2: "🏠 Live Demo 2: Wooden Birdhouse Assembly Guide",
+        vgDescD2: "Interactive single-file HTML manual linking parts diagrams with step-by-step instructions",
+        vgBtnOpen: "Try Studio Free",
+        vgBtnGuide: "📖 Product Overview",
+        vgBtnBuy: "🔑 Buy Pro License (Gumroad $29)",
+        vgPrivacy: "Privacy Policy",
+        vgTerms: "Terms of Service",
         tkTitle: 'Reading the Three Kingdoms with Maps (正史三國志)',
         tkSub: 'Chen Shou’s Records of the Three Kingdoms & Pei Songzhi’s Annotations linked with historical maps',
         tkP1: 'A dual-pane classical reader pairing the original Chinese text, Japanese reading, and modern translation with an interactive Leaflet map of provinces, battlefields, and troop movements.',
@@ -1759,6 +1837,25 @@
         svF2: '<strong>16种传统与四季背景：</strong> 水墨山水、红梅、和纸、樱花、红叶、高丽青磁、星月夜等一键切换。',
         svF3: '<strong>直接保存 MP4 与分享：</strong> 在浏览器内高速合成高清 MP4 视频，支持直接下载或分享至社交平台。',
         svBtnOpen: '打开 Short Verse Studio',
+        navVg: "📌 图文联动操作手册工坊",
+        vgTitle: "告别反复暂停视频教程 — 图文联动操作手册工坊 (Visual Guide Studio)",
+        vgSub: "从浏览器录屏、连续截帧到右键文字定位，一键生成轻量级单文件HTML互动说明书",
+        vgP1: "解决“只想找某一个按钮却要把长视频反复暂停回放”的痛点。支持在浏览器内直接录制屏幕或导入现有视频，边播放边连续截取关键画面（支持自动裁除书签栏与拖拽遮罩打码），右键选中说明文字即可关联画面具体位置，导出任何人用浏览器都能直接打开的单文件HTML说明书。",
+        vgF1: "<strong>内置屏幕录制 ＆ 边播边截（含上下裁切与隐私打码遮罩）：</strong> 支持录制标签页、窗口或全屏，一键去除地址栏与任务栏，并可拖拽白色遮罩隐藏账号等敏感信息。",
+        vgF2: "<strong>右键文字精准定位 ＆ 最高3.5倍高清WebP单文件HTML：</strong> 涂选步骤文字点击右键即可关联整图或局部红框细节，细小菜单文字依然清晰可读且文件体积轻量。",
+        vgF3: "<strong>工程保存（.json / Google 云端硬盘）＆ 四语界面联动：</strong> 支持随时保存工程文件以便日后更新修改。录屏、定位与预览无需注册即可免费试用，买断制授权（$29）永久解锁无限制导出单文件HTML。",
+        vgBoxTitle: "📖 成品互动演示 ＆ 功能详情页（无需注册・点击即看）",
+        vgLinkLp: "📖 查看详细功能介绍与免费版／正式版对比",
+        vgDescLp: "三步制作流程、六大实用功能及 Google 账号绑定永久授权说明",
+        vgLinkD1: "🖥️ 成品演示①：本工坊自身的操作说明书（12张画面联动）",
+        vgDescD1: "点击右侧绿色高亮词语，左侧画布平滑缩放定位至对应按钮",
+        vgLinkD2: "🏠 成品演示②：木制鸟屋组装图解（实际导出单文件HTML）",
+        vgDescD2: "零件图纸与组装步骤文字精准联动的单文件HTML示例",
+        vgBtnOpen: "免费试用制作工坊",
+        vgBtnGuide: "📖 详细功能介绍",
+        vgBtnBuy: "🔑 购买正式版授权 (Gumroad $29)",
+        vgPrivacy: "隐私政策",
+        vgTerms: "服务条款",
         tkTitle: '配图共读三国志（陈寿《三国志》正史地图阅读器）',
         tkSub: '《三国志》原文、训读、现代译文与汉末三国州郡、行军路线地图实时联动',
         tkP1: '左图右史双栏设计，逐段研读陈寿《三国志》正文与裴松之注。点击文中地名即可在地图上定位城池与战场，点击人物或官职即可查看详细考证。',
@@ -2068,6 +2165,25 @@
         svF2: '<strong>16種傳統與四季背景：</strong> 水墨山水、紅梅、和紙、櫻花、紅葉、高麗青磁、星月夜等一鍵切換。',
         svF3: '<strong>直接儲存 MP4 與分享：</strong> 在瀏覽器內高速合成高清 MP4 影片，支援直接下載或分享至社群平台。',
         svBtnOpen: '開啟 Short Verse Studio',
+        navVg: "📌 圖文聯動操作手冊工坊",
+        vgTitle: "告別反覆暫停影片教學 — 圖文聯動操作手冊工坊 (Visual Guide Studio)",
+        vgSub: "從瀏覽器錄影、連續截圖到右鍵文字定位，一鍵產生輕量級單一檔案HTML互動說明書",
+        vgP1: "解決「只想確認某一個按鈕位置，卻得把長影片反覆暫停重播」的不便。支援在瀏覽器內直接錄製畫面或匯入現有影片，邊播放邊連續擷取關鍵畫面（支援自動裁除書籤列與拖曳遮罩打碼），右鍵選取說明文字即可關聯畫面具體位置，匯出任何人用瀏覽器都能直接開啟的單一檔案HTML說明書。",
+        vgF1: "<strong>內建畫面錄製 ＆ 邊播邊截（含上下裁切與隱私打碼遮罩）：</strong> 支援錄製分頁、視窗或全螢幕，一鍵去除網址列與工作列，並可拖曳白色遮罩隱藏帳號等敏感資訊。",
+        vgF2: "<strong>右鍵文字精準定位 ＆ 最高3.5倍高解析WebP單一檔案HTML：</strong> 選取步驟文字點擊右鍵即可關聯整張圖片或局部紅框細節，細小選單文字依然清晰易讀且檔案輕量。",
+        vgF3: "<strong>專案儲存（.json / Google 雲端硬碟）＆ 四語介面聯動：</strong> 支援隨時儲存專案檔以便日後局部替換更新。錄影、定位與預覽免註冊即可免費試用，買斷制授權（$29）永久解鎖無限制匯出單一檔案HTML。",
+        vgBoxTitle: "📖 成品互動展示 ＆ 功能詳情頁（免註冊・點擊即看）",
+        vgLinkLp: "📖 查看詳細功能介紹與免費版／正式版對比",
+        vgDescLp: "三步製作流程、六大實用功能及 Google 帳號綁定永久授權說明",
+        vgLinkD1: "🖥️ 成品展示①：本工坊自身的操作說明書（12張畫面聯動）",
+        vgDescD1: "點擊右側綠色高亮詞語，左側畫布平滑縮放定位至對應按鈕",
+        vgLinkD2: "🏠 成品展示②：木製鳥屋組裝圖解（實際匯出單一檔案HTML）",
+        vgDescD2: "零件圖紙與組裝步驟文字精準聯動的單一檔案HTML範例",
+        vgBtnOpen: "免費試用製作工坊",
+        vgBtnGuide: "📖 詳細功能介紹",
+        vgBtnBuy: "🔑 購買正式版授權 (Gumroad $29)",
+        vgPrivacy: "隱私權政策",
+        vgTerms: "服務條款",
         tkTitle: '配圖共讀三國志（陳壽《三國志》正史地圖閱讀器）',
         tkSub: '《三國志》原文、訓讀、現代譯文與漢末三國州郡、行軍路線地圖即時連動',
         tkP1: '左圖右史雙欄設計，逐段研讀陳壽《三國志》正文與裴松之注。點擊文中地名即可在地圖上定位城池與戰場，點擊人物或官職即可查看詳細考證。',
@@ -2377,6 +2493,25 @@
         svF2: '<strong>16가지 전통 및 사계절 배경:</strong> 한지·고려청자, 수묵 산수, 봄 벚꽃, 가을 단풍, 별이 빛나는 밤 등 16종 배경을 선택할 수 있습니다.',
         svF3: '<strong>MP4 저장 및 SNS 공유:</strong> 생성된 영상을 즉시 기기에 저장하거나 X, Instagram, YouTube Shorts™에 공유할 수 있습니다.',
         svBtnOpen: 'Short Verse Studio 열기',
+        navVg: "📌 화면·도면 연동 매뉴얼 스튜디오",
+        vgTitle: "동영상 설명서가 오히려 불편할 때 — 화면·도면 연동 매뉴얼 스튜디오 (Visual Guide Studio)",
+        vgSub: "화면 녹화·연속 캡처부터 우클릭 위치 연결, 가벼운 단일 HTML 매뉴얼 내보내기까지 한 번에 완성",
+        vgP1: "확인하고 싶은 버튼은 하나뿐인데 긴 동영상을 계속 일시정지하며 찾아야 하는 번거로움을 없애 줍니다. 브라우저 내장 화면 녹화나 기존 동영상에서 재생을 멈추지 않고 필요한 장면을 캡처(북마크바 제거·개인정보 가림 마스크 지원)한 뒤, 설명문 단어를 우클릭해 화면 위치를 연결하면 클릭 즉시 해당 부분을 확대해 보여주는 단일 HTML 매뉴얼이 완성됩니다.",
+        vgF1: "<strong>내장 화면 녹화 & 재생 중 연속 캡처 (상하단 제거·가림 마스크 포함):</strong> 탭·창·전체 화면을 바로 녹화하고 주소창과 작업표시줄을 제외하며 계정명 등 민감한 정보를 흰색 마스크로 가린 채 캡처할 수 있습니다.",
+        vgF2: "<strong>우클릭 위치 연결 & 최대 3.5배 고해상도 WebP 단일 HTML:</strong> 문단 속 단어를 드래그해 우클릭하는 것만으로 전체 화면 또는 부분 영역과 연결되며 작은 메뉴 글씨도 선명한 단일 파일을 출력합니다.",
+        vgF3: "<strong>원고 저장 (.json / Google 드라이브) & 4개 국어 UI 지원:</strong> 작업 원고를 통째로 저장해 추후 언제든 수정할 수 있습니다. 녹화·위치 연결·미리보기는 가입 없이 무료 체험 가능하며 단일 HTML 무제한 내보내기는 영구 라이선스($29)로 해제됩니다.",
+        vgBoxTitle: "📖 완성 매뉴얼 데모 & 제품 소개 페이지 (가입 불필요·원클릭 체험)",
+        vgLinkLp: "📖 상세 기능 소개 및 무료 체험판·정식판 비교",
+        vgDescLp: "3단계 제작 과정, 6가지 실무 기능, Google 계정 연동 영구 라이선스 안내",
+        vgLinkD1: "🖥️ 완성 데모①: 스튜디오 자체 조작 매뉴얼 (12장 연동)",
+        vgDescD1: "오른쪽 초록색 강조 단어를 누르면 왼쪽 대지의 해당 버튼으로 확대 이동하는 실제 데모",
+        vgLinkD2: "🏠 완성 데모②: 목재 새집 조립 도해 (실제 내보내기 HTML)",
+        vgDescD2: "부품 도면과 조립 순서 텍스트를 연동한 단일 HTML 샘플",
+        vgBtnOpen: "스튜디오 무료 체험",
+        vgBtnGuide: "📖 상세 기능 소개",
+        vgBtnBuy: "🔑 정식판 라이선스 구매 (Gumroad $29)",
+        vgPrivacy: "개인정보처리방침",
+        vgTerms: "이용약관",
         tkTitle: '지도와 함께 읽는 삼국지（정사 삼국지 역사지도 리더）',
         tkSub: '진수 『삼국지』(정사·배송지주) 원문·해석과 당시 주군·진군 루트 지도를 실시간 연동',
         tkP1: '정사 『삼국지』 본문과 배송지 주석을 한 단락씩 읽으면서 등장하는 도시, 전장, 이동 경로를 왼쪽 역사 지도에서 동시에 확인할 수 있는 2페인 리더입니다.',
@@ -2700,6 +2835,29 @@
       document.getElementById('sv-f3').innerHTML = d.svF3;
       document.getElementById('sv-btn-top').textContent = d.svBtnOpen;
       document.getElementById('sv-btn-open').textContent = d.svBtnOpen;
+      document.getElementById('nav-vg').textContent = d.navVg;
+      document.getElementById('vg-title').textContent = d.vgTitle;
+      document.getElementById('vg-sub').textContent = d.vgSub;
+      document.getElementById('vg-p1').textContent = d.vgP1;
+      document.getElementById('vg-f1').innerHTML = d.vgF1;
+      document.getElementById('vg-f2').innerHTML = d.vgF2;
+      document.getElementById('vg-f3').innerHTML = d.vgF3;
+      document.getElementById('vg-box-title').textContent = d.vgBoxTitle;
+      document.getElementById('vg-link-lp').textContent = d.vgLinkLp;
+      document.getElementById('vg-desc-lp').textContent = d.vgDescLp;
+      document.getElementById('vg-link-d1').textContent = d.vgLinkD1;
+      document.getElementById('vg-desc-d1').textContent = d.vgDescD1;
+      document.getElementById('vg-link-d2').textContent = d.vgLinkD2;
+      document.getElementById('vg-desc-d2').textContent = d.vgDescD2;
+      document.getElementById('vg-btn-top').textContent = d.vgBtnOpen;
+      document.getElementById('vg-btn-open').textContent = d.vgBtnOpen;
+      document.getElementById('vg-btn-guide').textContent = d.vgBtnGuide;
+      document.getElementById('vg-btn-buy').textContent = d.vgBtnBuy;
+      document.getElementById('vg-link-privacy').textContent = d.vgPrivacy;
+      document.getElementById('vg-link-terms').textContent = d.vgTerms;
+      var vgUrl = 'https://diagram-studio-435629186234.asia-northeast1.run.app/' + (lang === 'ja' ? '' : ('?lang=' + (lang.indexOf('zh') === 0 ? 'zh' : lang)));
+      document.getElementById('vg-btn-top').href = vgUrl;
+      document.getElementById('vg-btn-open').href = vgUrl;
       document.getElementById('sv-link-privacy').textContent = d.privacy;
       document.getElementById('sv-link-terms').textContent = d.terms;
 
