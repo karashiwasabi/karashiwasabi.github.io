@@ -1076,6 +1076,9 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
+    .modal-filter-action-bar { margin-top: 2px; padding-top: 9px; border-top: 1px solid #e0d6c3; display: flex; justify-content: flex-end; }
+    .modal-filter-btn { background: #efe6d5; color: #3d2f1d; border: 1px solid #a88d63; border-radius: 4px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .modal-filter-btn:hover { background: #e2d3b8; }
   </style>
 </head>
 <body>
@@ -1167,7 +1170,7 @@
       <div class="modal-box">
         <div class="modal-header">
           <h3 id="modalTitle">詳細</h3>
-          <button class="modal-close" onclick="closeModal()">× 閉じる</button>
+          <button class="modal-close" data-i18n="closeBtn" onclick="closeModal()">✕ 閉じる</button>
         </div>
         <div class="modal-body" id="modalBody"></div>
       </div>
@@ -1800,8 +1803,7 @@
       specialGlossaryDesc = ThreeKingdomI18n.localDesc(categoryType, itemKey, info.ai_desc || '');
     }
 
-    currentModalOccurrences = collectUnifiedOccurrences(categoryType, itemKey);
-    currentModalVolumeFilter = 'all';
+    window.__activeVolModalTarget = { type: categoryType, key: itemKey, surface: clickedSurface };
 
     document.getElementById('modalTitle').textContent = headerTitle;
     const bodyEl = document.getElementById('modalBody');
@@ -1827,32 +1829,26 @@
          </div>`
       : '';
 
-    const volFilterBarHtml = categoryType !== 'special'
-      ? `<div class="vol-filter-bar" id="modalVolFilterBar"></div>`
-      : '';
-
-    bodyEl.innerHTML = `
+bodyEl.innerHTML = `
       ${homonymsHtml}
       ${mappingNoteHtml}
       ${wikiBoxHtml}
       ${specialDescHtml}
-      <details class="occurrence-details" open>
-        <summary class="occurrence-summary" id="modalOccurrenceSummary">${ThreeKingdomI18n.t('occList')}</summary>
-        ${volFilterBarHtml}
-        <div class="occurrence-list" id="modalOccurrenceList"></div>
-      </details>
+      <div class="modal-filter-action-bar">
+        <button type="button" class="modal-filter-btn" onclick="jumpToGlossaryFilterFromModal()">${ThreeKingdomI18n.t('filterRightPaneBtn')}</button>
+      </div>
     `;
 
     if (wikiTargetTitle && ThreeKingdomI18n.getLang() === 'ja') {
       fetchWikipediaSummary(wikiTargetTitle, 'unifiedWikiBox', fallbackAiDesc, Boolean(specialGlossaryDesc));
     }
-    renderModalVolumeFilterAndList(categoryType);
+    bodyEl.scrollTop = 0;
     document.getElementById('modalOverlay').style.display = 'flex';
   }
 
   function setModalVolumeFilter(volFilterValue, categoryType = 'person') {
     currentModalVolumeFilter = volFilterValue;
-    renderModalVolumeFilterAndList(categoryType);
+    bodyEl.scrollTop = 0;
   }
 
   function renderModalVolumeFilterAndList(categoryType) {
@@ -1960,6 +1956,22 @@
       `;
       container.appendChild(item);
     });
+  }
+
+  function jumpToGlossaryFilterFromModal() {
+    const tgt = window.__activeVolModalTarget;
+    if (!tgt) return;
+    const curMeta = getVolumeMetaById(CURRENT_VOL_ID);
+    try {
+      sessionStorage.setItem(CROSS_JUMP_STORAGE_KEY, JSON.stringify({
+        fromVolId: CURRENT_VOL_ID,
+        fromVolLabel: curMeta.short_label,
+        fromFile: curMeta.file,
+        fromRecId: currentActiveId,
+        fromParaIndex: currentParaIndex
+      }));
+    } catch (e) {}
+    window.location.href = `glossary.html?type=${encodeURIComponent(tgt.type)}&key=${encodeURIComponent(tgt.key)}`;
   }
 
   function closeModal() {

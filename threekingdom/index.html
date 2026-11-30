@@ -1612,11 +1612,28 @@
   }
 
   // =========================================================================
-  // 3. 右側：Wikipedia概略＋一次史料解説＋第1巻〜最終巻の一致本文表示
+  // 3. 右側：第1巻〜最終巻の一致本文ずらずら表示（解説は左ペイン小窓に常時表示）
   // =========================================================================
+  function getSavedVolumeReturnState() {
+    try {
+      const raw = sessionStorage.getItem(CROSS_JUMP_STORAGE_KEY);
+      if (!raw) return null;
+      const st = JSON.parse(raw);
+      return (st && st.fromFile && st.fromFile !== 'glossary.html' && st.fromRecId) ? st : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function returnToSavedVolumeSpot() {
+    const st = getSavedVolumeReturnState();
+    if (!st) return;
+    try { sessionStorage.removeItem(CROSS_JUMP_STORAGE_KEY); } catch (e) {}
+    window.location.href = `${st.fromFile}?return_to=${encodeURIComponent(st.fromRecId)}`;
+  }
+
   function selectGlossaryItem(catType, itemKey, pushHistory = true) {
     if (!catalogMapByType[catType] || !catalogMapByType[catType].has(itemKey)) return;
-    closeInlineGlossaryModal();
     if (pushHistory && selectedItem && (selectedItem.type !== catType || selectedItem.key !== itemKey)) {
       selectionHistory.push({ ...selectedItem });
     }
@@ -1634,7 +1651,10 @@
     renderRightResultPane();
 
     if (catType === 'place') {
+      closeInlineGlossaryModal();
       focusSinglePlaceOnMap(itemKey, false, false);
+    } else {
+      openInlineGlossaryModal(catType, itemKey);
     }
   }
 
@@ -1679,10 +1699,20 @@
   }
 
   function applyModalFilterToRightPane(catType, itemKey) {
-    closeInlineGlossaryModal();
     activeCategory = catType;
     renderIndexControls();
     selectGlossaryItem(catType, itemKey, true);
+  }
+
+  function applyActiveModalFilterToRightPane() {
+    if (!activeInlineModalState) return;
+    applyModalFilterToRightPane(activeInlineModalState.type, activeInlineModalState.key);
+  }
+
+  function reopenSelectedGlossaryModal() {
+    if (selectedItem && selectedItem.type !== 'place') {
+      openInlineGlossaryModal(selectedItem.type, selectedItem.key);
+    }
   }
 
   function openInlineGlossaryModal(catType, itemKey) {
@@ -1743,11 +1773,11 @@
          </div>`
       : '';
 
-    const safeKey = String(itemKey).replace(/'/g, "\'");
+    const isAlreadyFilteredOnRight = Boolean(selectedItem && selectedItem.type === catType && selectedItem.key === itemKey);
     const filterBtnText = I ? I.t('filterRightPaneBtn') : '📑 この項目の登場段落一覧で絞り込む';
-    const filterBarHtml = `
+    const filterBarHtml = isAlreadyFilteredOnRight ? '' : `
       <div class="modal-filter-action-bar">
-        <button type="button" class="modal-filter-btn" onclick="applyModalFilterToRightPane('${catType}', '${safeKey}')">${escapeHtml(filterBtnText)}</button>
+        <button type="button" class="modal-filter-btn" onclick="applyActiveModalFilterToRightPane()">${escapeHtml(filterBtnText)}</button>
       </div>
     `;
 
@@ -1882,7 +1912,6 @@
       : I.t('guideDesc2');
     const tryQuickLabel = I ? I.t('tryQuick') : '💡 すぐ試す：';
     const readVolsTitle = I ? I.t('readVolumesTitle') : '📚 各巻の本編を通読する';
-    const sponsorLabel = I ? I.t('sponsor') : 'スポンサーリンク';
 
     const sampleChips = [
       { type: 'person', key: '曹操' },
@@ -1916,6 +1945,8 @@
     `;
   }
 
+  const INLINE_VOL_PILL_MAX_COUNT = 4; // 右上バーで1行ピル展開する最大巻数（超過時は1行プルダウンに切り替え）
+
   function renderRightResultPane() {
     const resultList = document.getElementById('resultList');
     const rightBar = document.getElementById('rightTopBar');
@@ -1938,90 +1969,65 @@
       if (rec) presentVolIds.add(rec.vol_id);
     });
 
-    // 複数巻に登場する場合のみ、件数なしのコンパクトな巻絞り込みボタンを表示
-    let pillsHtml = '';
+    // 巻絞り込みUI（4巻以下はピル、5巻以上は1行プルダウンにして本文領域の押し下げを防止）
+    let volFilterControlHtml = '';
     if (presentVolIds.size > 1) {
-      const allBtnLabel = I ? I.t('allVolsBtn') : '全巻';
-      pillsHtml = `<button class="vol-pill ${activeVolumeFilter === 'all' ? 'active' : ''}" onclick="setRightVolumeFilter('all')">${escapeHtml(allBtnLabel)}</button>`;
-      CORPUS.volumes.forEach(v => {
-        if (!presentVolIds.has(v.id)) return;
-        const activeCls = activeVolumeFilter === v.id ? 'active' : '';
-        const vShort = I ? I.volLabel(v.short_label.split(' ')[0]) : v.short_label.split(' ')[0];
-        pillsHtml += `<button class="vol-pill ${activeCls}" onclick="setRightVolumeFilter(${v.id})">${escapeHtml(vShort)}</button>`;
-      });
+      const allBtnLabel = I ? I.t('allVolsBtn') : '📚 全巻';
+      if (presentVolIds.size <= INLINE_VOL_PILL_MAX_COUNT) {
+        let pillsHtml = `<button class="vol-pill ${activeVolumeFilter === 'all' ? 'active' : ''}" onclick="setRightVolumeFilter('all')">${escapeHtml(allBtnLabel)}</button>`;
+        CORPUS.volumes.forEach(v => {
+          if (!presentVolIds.has(v.id)) return;
+          const activeCls = activeVolumeFilter === v.id ? 'active' : '';
+          const vShort = I ? I.volLabel(v.short_label.split(' ')[0]) : v.short_label.split(' ')[0];
+          pillsHtml += `<button class="vol-pill ${activeCls}" onclick="setRightVolumeFilter(${v.id})">${escapeHtml(vShort)}</button>`;
+        });
+        volFilterControlHtml = `<div class="vol-filter-strip">${pillsHtml}</div>`;
+      } else {
+        let optsHtml = `<option value="all"${activeVolumeFilter === 'all' ? ' selected' : ''}>${escapeHtml(allBtnLabel)}</option>`;
+        CORPUS.volumes.forEach(v => {
+          if (!presentVolIds.has(v.id)) return;
+          const selAttr = activeVolumeFilter === v.id ? ' selected' : '';
+          const vLabel = I ? I.volLabel(v.short_label) : v.short_label;
+          optsHtml += `<option value="${v.id}"${selAttr}>${escapeHtml(vLabel)}</option>`;
+        });
+        volFilterControlHtml = `<select class="para-select" style="max-width:210px; font-size:0.8rem; padding:2px 7px;" onchange="setRightVolumeFilter(this.value === 'all' ? 'all' : Number(this.value))">${optsHtml}</select>`;
+      }
     }
 
     const typeIcon = type === 'person' ? '👤' : (type === 'place' ? '📍' : (type === 'office' ? '👑' : '🔖'));
     const itemDispTitle = getItemDispName(type, item);
+    const titleClickAttr = type !== 'place' ? ' onclick="reopenSelectedGlossaryModal()" style="font-size:0.88rem; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;"' : ' style="font-size:0.88rem; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"';
     rightBar.innerHTML = `
-      <span style="font-size:0.88rem; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${typeIcon} ${escapeHtml(itemDispTitle)}</span>
-      ${pillsHtml ? `<div class="vol-filter-strip">${pillsHtml}</div>` : ''}
+      <span${titleClickAttr}>${typeIcon} ${escapeHtml(itemDispTitle)}</span>
+      ${volFilterControlHtml}
     `;
-
-    // 先頭カード組み立て（同姓同名切替 ＋ Wikipedia先頭 ＋ 当サイト史料解説）
-    const jaFullHeading = type === 'person'
-      ? (item.name_heading || itemDispTitle)
-      : (type === 'place' ? (item.full_label || item.label) : (item.title || item.label));
-    let headingText = (I && lang !== 'ja') ? I.localName(type, key, jaFullHeading) : (type === 'person' ? itemDispTitle : jaFullHeading);
-    let descText = '';
-    let wikiTitle = item.wiki_title || '';
-    let homonymHtml = '';
-
-    if (type === 'person') {
-      descText = item.ai_desc || '';
-      if (Array.isArray(item.homonyms) && item.homonyms.length > 0) {
-        const btns = item.homonyms.map(h => {
-          const hk = String(h.key || '');
-          const safeHk = hk.replace(/'/g, "\\'");
-          const hDisp = I ? I.dispName('person', hk, h.label || hk) : (h.label || hk);
-          const viewText = I ? I.t('viewPerson', { n: hDisp }) : `👤 ${hDisp} を見る ➔`;
-          return `<button class="homonym-switch-btn" onclick="selectGlossaryItem('person', '${safeHk}', true)">${escapeHtml(viewText)}</button>`;
-        }).join('');
-        const alertTitle = I ? I.t('homonymAlert') : '⚠️ 同姓同名・同名異人の別人物が存在します（史料考証に基づき分離済み）';
-        homonymHtml = `
-          <div class="homonym-alert-box">
-            <div style="font-size:0.82rem; font-weight:bold; color:#bf360c;">${escapeHtml(alertTitle)}</div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">${btns}</div>
-          </div>
-        `;
-      }
-    } else if (type === 'office') {
-      descText = item.ai_desc || '';
-    } else if (type === 'place') {
-      descText = item.note || `親エリア：${item.parent_area || item.province || '広域'}`;
-    } else if (type === 'special') {
-      descText = item.ai_desc || '';
-    }
 
     const backToListBtnHtml = `<button class="history-back-btn" onclick="backToGlossaryIndex()" style="background:#5c472c;">${escapeHtml(I ? I.t('backToList') : '← 索引一覧に戻る')}</button>`;
     const prevItemBtnHtml = selectionHistory.length > 0
       ? `<button class="history-back-btn" onclick="goBackSelectionHistory()">${escapeHtml(I ? I.t('backPrevItem') : '↩ ひとつ前の項目に戻る')}</button>`
       : '';
-    const topButtonsHtml = `
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        ${backToListBtnHtml}
-        ${prevItemBtnHtml}
-      </div>
-    `;
-
+    const savedVolSt = getSavedVolumeReturnState();
+    let returnVolBtnHtml = '';
+    if (savedVolSt) {
+      const retVolLabel = I ? I.volLabel(savedVolSt.fromVolLabel || '') : (savedVolSt.fromVolLabel || '');
+      const retBtnText = I
+        ? I.t('backVolSpot', { v: retVolLabel, p: savedVolSt.fromParaIndex || '', id: savedVolSt.fromRecId })
+        : `↩ さっき読んでいた場所（${retVolLabel} 第${savedVolSt.fromParaIndex || ''}段落 [${savedVolSt.fromRecId}]）に戻る`;
+      returnVolBtnHtml = `<button class="history-back-btn" onclick="returnToSavedVolumeSpot()">${escapeHtml(retBtnText)}</button>`;
+    }
     const refocusBtnText = I ? I.t('refocusPlaceBtn') : '🗺️ 地図でこの場所を再フォーカス';
     const mapFocusBtnHtml = type === 'place'
       ? `<button class="read-in-vol-btn" style="background:#5c472c; border-color:#8c6d46;" onclick="focusSinglePlaceOnMap('${String(key).replace(/'/g, "\\'")}', false, false)">${escapeHtml(refocusBtnText)}</button>`
       : '';
 
-    // Wikipedia概略は ja のときのみ表示
-    const wikiPlaceholderHtml = (wikiTitle && lang === 'ja')
-      ? `<div class="wiki-lead-box" id="leadWikiBox">🌐 Wikipediaから「${escapeHtml(wikiTitle)}」を取得中...</div>`
-      : '';
-
-    const descHeadText = I ? I.t('descHead') : '📖 史料・事典解説';
-    const localizedDescText = I ? I.localDesc(type, key, descText) : descText;
-    const primaryDescHtml = localizedDescText
-      ? `<div class="primary-desc-box">
-           <div style="font-weight:bold; color:#5d4037; margin-bottom:4px;">${escapeHtml(descHeadText)}</div>
-           <div>${escapeHtml(localizedDescText)}</div>
-         </div>`
-      : '';
+    const topButtonsHtml = `
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        ${backToListBtnHtml}
+        ${prevItemBtnHtml}
+        ${returnVolBtnHtml}
+        ${mapFocusBtnHtml}
+      </div>
+    `;
 
     const filteredOccs = allOccs.filter(o => {
       if (activeVolumeFilter === 'all') return true;
@@ -2086,25 +2092,11 @@
       `;
     }).join('');
 
-    const sponsorLabel = I ? I.t('sponsor') : 'スポンサーリンク';
     (document.getElementById('resultMount') || resultList).innerHTML = `
       ${topButtonsHtml}
-      <div class="head-summary-card">
-        <div class="head-summary-title">
-          <span>${typeIcon} ${escapeHtml(headingText)}</span>
-          ${mapFocusBtnHtml}
-        </div>
-        ${homonymHtml}
-        ${wikiPlaceholderHtml}
-        ${primaryDescHtml}
-      </div>
       ${cardsHtml}
     `;
     resultList.scrollTop = 0;
-
-    if (wikiTitle && lang === 'ja') {
-      loadWikipediaBoxById('leadWikiBox', wikiTitle);
-    }
   }
 
   // 初期表示（URLパラメータ ?type=...&key=... があれば該当項目を即座に表示）
@@ -2120,7 +2112,7 @@
       }
     });
   }
-    if (initType && initKey && catalogMapByType[initType] && catalogMapByType[initType].has(initKey)) {
+  if (initType && initKey && catalogMapByType[initType] && catalogMapByType[initType].has(initKey)) {
     activeCategory = initType;
     renderIndexControls();
     selectGlossaryItem(initType, initKey, false);
