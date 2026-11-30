@@ -2841,6 +2841,7 @@
 
   <script id="studioMainScript">
     
+window.__LINEALIGNED_IS_GAS_BUILD__ = false;
 // ==========================================
   // 多言語対応（i18n）辞書定義（日・英・繁・韓）
   // 既存機能・コアロジックを1行も壊さずUI層のみ差し替え
@@ -7369,15 +7370,19 @@ var loadSampleDocx;
 
   // ==============================================================================
   // 公開Web版 / GAS (/exec) 共通ルール（自作の案内モーダル表示は絶対禁止）:
-  // 1. GAS (/exec, *.googleusercontent.com) 環境は開いた0秒目からインストール済みと確定し、
-  //    google.script.run 初期化前なら準備完了を待ってそのままドライブを開く。
-  // 2. 公開Web版 (wasabikarashi.com) で裏ブリッジが通らない場合も自作の案内モーダルは一切出さず、
-  //    直接 GAS_EXEC_URL を開く（未インストール時は Google 標準の権限承認画面が出る）。
+  // 1. GAS (/exec) ビルドは window.__LINEALIGNED_IS_GAS_BUILD__ により 0秒目から確定し、
+  //    about:blank サンドボックス内でも絶対に再遷移せずそのままドライブを開く。
+  // 2. 公開Web版 (wasabikarashi.com) で裏ブリッジが通らない場合も案内文は一切出さず、
+  //    ?open=picker_docs 等を付与して直接 GAS_EXEC_URL を開き、遷移後に自動でドライブ選択を起動する。
   // ==============================================================================
   const GasScriptRunPollIntervalMs = 50;
   const GasScriptRunMaxWaitMs = 8000;
+  const WebFastBridgeWaitMs = 1200;
 
   function isGasHostedFrame() {
+    if (window.__LINEALIGNED_IS_GAS_BUILD__ === true) {
+      return true;
+    }
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       return true;
     }
@@ -7414,7 +7419,6 @@ var loadSampleDocx;
   isGasEnvironment = isGasHostedFrame;
   window.isGasEnvironment = isGasHostedFrame;
 
-  const _baseEnsureGasAuthConfigBeforeHostFix = ensureGasAuthConfig;
   ensureGasAuthConfig = async function() {
     if (isGasHostedFrame()) {
       const scriptRun = await waitForGoogleScriptRunReady();
@@ -7425,7 +7429,17 @@ var loadSampleDocx;
           .getPickerConfig();
       });
     }
-    return _baseEnsureGasAuthConfigBeforeHostFix();
+    if (gasBridgeReadyConfig && !hasFreshGasBridgeToken()) {
+      expireGasBridgeTokenCache(false);
+    }
+    if (hasFreshGasBridgeToken()) {
+      return gasBridgeReadyConfig;
+    }
+    if (!gasBridgeInFlight && gasBridgeCheckCompleted && !gasBridgeReadyConfig) {
+      return null;
+    }
+    const cfg = await tryLoadBridgeViaIframe(WebFastBridgeWaitMs, { interactive: true });
+    return (cfg && cfg.token) ? cfg : null;
   };
   window.ensureGasAuthConfig = ensureGasAuthConfig;
 
@@ -7457,17 +7471,74 @@ var loadSampleDocx;
 
   let webGisAccessToken = null;
 
-  // 自作案内モーダルは一切表示せず、非GAS環境では直接 EXEC URL へ遷移させる
+  function resolveCurrentPickerRedirectQuery(launchTarget) {
+    if (launchTarget === 'tategaki') {
+      return '?open=tategaki';
+    }
+    let mode = 'docs';
+    const btnDocx = document.getElementById('btnModeDocx');
+    const btnPdf = document.getElementById('btnModePdf');
+    if (btnDocx && btnDocx.classList.contains('active')) {
+      mode = 'docx';
+    } else if (btnPdf && btnPdf.classList.contains('active')) {
+      mode = 'pdf';
+    }
+    const dir = (typeof currentWritingDirection === 'string' && currentWritingDirection === 'vertical')
+      ? 'vertical'
+      : 'horizontal';
+    return '?open=picker_' + mode + '&dir=' + dir;
+  }
+
+  // 自作案内モーダルは一切表示せず、非GAS環境では自動起動パラメータ付きで EXEC URL へ直接遷移させる
   showMarketplaceInstallModal = function(launchTarget) {
     if (isGasHostedFrame()) {
       return;
     }
-    const targetExecHref = (launchTarget === 'tategaki')
-      ? (GAS_EXEC_URL + '?open=tategaki')
-      : GAS_EXEC_URL;
-    window.top.location.href = targetExecHref;
+    window.top.location.href = GAS_EXEC_URL + resolveCurrentPickerRedirectQuery(launchTarget);
   };
   window.showMarketplaceInstallModal = showMarketplaceInstallModal;
+
+  // Web版から ?open=picker_docs 等で /exec に遷移してきた際、二度押し不要で即座にドライブ選択画面を自動起動する
+  let hasHandledInitialAutoOpenParam = false;
+  function handleInitialExecAutoOpenParam(openParam, dirParam) {
+    if (hasHandledInitialAutoOpenParam || !openParam) return;
+    if (openParam === 'picker_docs' || openParam === 'picker_docx' || openParam === 'picker_pdf') {
+      hasHandledInitialAutoOpenParam = true;
+      if (dirParam === 'vertical' && typeof window.switchWritingDirection === 'function') {
+        window.switchWritingDirection('vertical');
+      }
+      if (openParam === 'picker_docx') {
+        switchMainMode('docx');
+        openDocxDrivePicker();
+      } else if (openParam === 'picker_pdf') {
+        switchMainMode('pdf');
+        openDrivePicker();
+      } else {
+        switchMainMode('docs');
+        openDocsPicker();
+      }
+    } else if (openParam === 'tategaki') {
+      hasHandledInitialAutoOpenParam = true;
+      if (typeof window.openTategakiEditorModal === 'function') {
+        const overlay = document.getElementById('tategakiEditorOverlay');
+        if (!overlay || overlay.style.display === 'none' || !overlay.style.display) {
+          window.openTategakiEditorModal();
+        }
+      }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!isGasHostedFrame()) return;
+    waitForGoogleScriptRunReady().then(() => {
+      if (typeof google !== 'undefined' && google.script && google.script.url && typeof google.script.url.getLocation === 'function') {
+        google.script.url.getLocation((loc) => {
+          const p = (loc && loc.parameter) ? loc.parameter : {};
+          handleInitialExecAutoOpenParam(p.open || '', p.dir || '');
+        });
+      }
+    }).catch(() => {});
+  });
 
   // Google Picker 開閉中セッションロック定数 ＆ コンパクト中央表示サイズ定数
   const GooglePickerOpeningTimeoutMs = 20000;
