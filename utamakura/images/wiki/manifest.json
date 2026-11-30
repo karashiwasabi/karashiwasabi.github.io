@@ -962,5 +962,11 @@
     "place": "室の浦",
     "file_key": "Murotsu4079.JPG",
     "local_path": "images/wiki/Murotsu4079.jpg"
+  },
+  {
+    "place": "渋谿の崎",
+    "file_key": "find47_31_shibutani.jpg",
+    "local_path": "images/wiki/find47_31_shibutani.jpg",
+    "credit": "出典：FIND/47（撮影：高岡市観光交流課 / CC BY 4.0）"
   }
 ]

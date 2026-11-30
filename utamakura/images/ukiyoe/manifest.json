@@ -538,5 +538,45 @@
     "caption": "歌川広重『近江八景之内 比良暮雪』（メトロポリタン美術館所蔵 / CC0）",
     "file_key": "Hira no Bosetsu-近江八景の内 比良暮雪-Evening Snow on Mount Hira MET DP122152.jpg",
     "local_path": "images/ukiyoe/hiroshige_omi8_hira.jpg"
+  },
+  {
+    "place": "対馬の渡り",
+    "id": "r60_tsushima_kaigan",
+    "artist": "歌川広重",
+    "series": "六十余州名所図会",
+    "title": "対馬 海岸夕晴",
+    "caption": "歌川広重『六十余州名所図会 対馬 海岸夕晴』（Wikimedia Commons PDM）",
+    "file_key": "The Famous Scenes of the Sixty States 69 Tsushima.jpg",
+    "local_path": "images/ukiyoe/r60_tsushima_kaigan.jpg"
+  },
+  {
+    "place": "三保の浦",
+    "id": "r60_suruga_miho",
+    "artist": "歌川広重",
+    "series": "六十余州名所図会",
+    "title": "駿河 三保のまつ原",
+    "caption": "歌川広重『六十余州名所図会 駿河 三保のまつ原』（シカゴ美術館所蔵 / CC0）",
+    "file_key": "The Famous Scenes of the Sixty States 12 Suruga.jpg",
+    "local_path": "images/ukiyoe/r60_suruga_miho.jpg"
+  },
+  {
+    "place": "多摩川",
+    "id": "hokusai_fuji36_bushu_tamagawa",
+    "artist": "葛飾北斎",
+    "series": "富嶽三十六景",
+    "title": "武州玉川",
+    "caption": "葛飾北斎『富嶽三十六景 武州玉川』（シカゴ美術館所蔵 / CC0）",
+    "file_key": "aic_24790_bushu_tamagawa.jpg",
+    "local_path": "images/ukiyoe/hokusai_fuji36_bushu_tamagawa.jpg"
+  },
+  {
+    "place": "伊香保",
+    "id": "r60_kozuke_harunasan",
+    "artist": "歌川広重",
+    "series": "六十余州名所図会",
+    "title": "上野 榛名山雪中",
+    "caption": "歌川広重『六十余州名所図会 上野 榛名山雪中』（国立国会図書館所蔵・Wikimedia Commons PDM）",
+    "file_key": "NDL-DC 1308328-Utagawa Hiroshige-六十余州名所図会 上野 榛名山雪中-嘉永6-crd.jpg",
+    "local_path": "images/ukiyoe/r60_kozuke_harunasan.jpg"
   }
 ]
