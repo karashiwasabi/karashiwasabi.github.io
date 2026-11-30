@@ -3485,19 +3485,76 @@
   // ==========================================
   const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwmzKUscmWw5_Ku5PdxZpuy8wFdvv4D1QSQJaPpvdhKOX-sh3DkUQaFXnGfIyxfPZA6/exec';
   const MARKETPLACE_INSTALL_URL = 'https://workspace.google.com/marketplace/app/linealigned/435629186234';
-  const BridgeIframeWaitMs = 1800;
-  const BridgeAfterLoadGraceMs = 450;
+  const BridgeWarmupWaitMs = 6000;               // 初回・タブ復帰時の裏ウォームアップ最大待機時間（GASコールドスタート対応）
+  const BridgeIframeWaitMs = 4200;               // ボタン押下時の全体最大待機時間（他モジュール参照互換定数）
+  const BridgeAfterLoadGraceMs = 1600;           // ボタン押下時の外枠onload後サンドボックス起動猶予時間
+  const BridgeTokenFreshTtlMs = 45 * 60 * 1000;  // 取得済みOAuthトークンの安全有効期間（45分）
+  const BridgeMinPassiveRetryMs = 10000;         // 同一タブ内での不要な連続再生成抑止間隔（10秒）
+  const BridgeFocusRecheckCooldownMs = 3000;     // 別タブ復帰時の再チェック最小間隔（3秒）
   const BridgeRpcTimeoutMs = 180000;
+
+  const BRIDGE_CONNECTING_I18N = {
+    ja: '⏳ Google ドライブへの接続を確認しています...',
+    en: '⏳ Checking Google Drive connection...',
+    'zh-TW': '⏳ 正在確認 Google 雲端硬碟連線...',
+    ko: '⏳ Google 드라이브 연결을 확인하는 중...'
+  };
 
   let gasBridgeIframe = null;
   let gasBridgeTargetWindow = null;
   let gasBridgeReadyConfig = null;
+  let gasBridgeReadyAtMs = 0;
+  let gasBridgeExpiryTimer = null;
   let gasBridgeCheckCompleted = false;
+  let gasBridgeLastStartAtMs = 0;
+  let gasBridgeLastFailedAtMs = 0;
+  let gasBridgeWindowBlurred = false;
+  let gasBridgeInFlight = null;
   let gasBridgePendingPromise = null;
   const gasBridgeRpcMap = {};
 
   function isGasEnvironment() {
     return (typeof google !== 'undefined' && google.script && google.script.run);
+  }
+
+  function hasFreshGasBridgeToken() {
+    if (!gasBridgeReadyConfig || !gasBridgeReadyConfig.token) return false;
+    if (!gasBridgeReadyAtMs) return true;
+    return (Date.now() - gasBridgeReadyAtMs) < BridgeTokenFreshTtlMs;
+  }
+
+  function expireGasBridgeTokenCache(triggerWarmup) {
+    if (gasBridgeExpiryTimer) {
+      clearTimeout(gasBridgeExpiryTimer);
+      gasBridgeExpiryTimer = null;
+    }
+    gasBridgeReadyConfig = null;
+    gasBridgeReadyAtMs = 0;
+    gasBridgeCheckCompleted = false;
+    gasBridgeLastFailedAtMs = 0;
+    if (triggerWarmup && !isGasEnvironment() && typeof document !== 'undefined' && document.visibilityState !== 'hidden') {
+      startBackgroundBridgeWarmup(false);
+    }
+  }
+
+  function storeGasBridgeReadyConfig(cfg, sourceWin) {
+    if (!cfg || !cfg.token) return;
+    gasBridgeReadyConfig = cfg;
+    gasBridgeReadyAtMs = Date.now();
+    gasBridgeCheckCompleted = true;
+    gasBridgeLastFailedAtMs = 0;
+    if (sourceWin) {
+      gasBridgeTargetWindow = sourceWin;
+    }
+    if (gasBridgeExpiryTimer) {
+      clearTimeout(gasBridgeExpiryTimer);
+    }
+    gasBridgeExpiryTimer = setTimeout(() => {
+      expireGasBridgeTokenCache(true);
+    }, BridgeTokenFreshTtlMs);
+    if (gasBridgeInFlight) {
+      gasBridgeInFlight.finish(cfg);
+    }
   }
 
   function getPickerHostOrigin() {
@@ -3514,11 +3571,14 @@
     const d = ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === 'LINEALIGNED_BRIDGE_READY') {
-      gasBridgeCheckCompleted = true;
       if (d.ok && d.config && d.config.token) {
-        gasBridgeReadyConfig = d.config;
-        if (ev.source) {
-          gasBridgeTargetWindow = ev.source;
+        // 先にタイムアウトした後で遅れて届いた場合も確実にキャッシュする
+        storeGasBridgeReadyConfig(d.config, ev.source);
+      } else {
+        gasBridgeCheckCompleted = true;
+        gasBridgeLastFailedAtMs = Date.now();
+        if (gasBridgeInFlight) {
+          gasBridgeInFlight.finish(null);
         }
       }
       return;
@@ -3535,102 +3595,134 @@
     }
   });
 
-  function showMarketplaceInstallModal() {
-    let modal = document.getElementById('marketplaceInstallModal');
-    const i18nModal = {
-      ja: {
-        title: '📄 Google ドキュメント連携にはインストールが必要です',
-        desc: 'Google ドライブ内のドキュメントを選択・組版するには、Google Workspace Marketplace からアドオン（無料）をインストールしてください。<br><span style="color:#5f6368;font-size:0.82rem;">※PDF・ローカルWord (.docx) の組版はインストール不要でそのままお使いいただけます。<\/span>',
-        btnInstall: '🚀 Google Workspace Marketplace を開く',
-        btnClose: '閉じる'
-      },
-      en: {
-        title: '📄 Add-on Installation Required for Google Docs',
-        desc: 'To select and typeset documents from your Google Drive, please install the add-on from Google Workspace Marketplace.<br><span style="color:#5f6368;font-size:0.82rem;">* PDFs and local Word (.docx) files work immediately without installation.<\/span>',
-        btnInstall: '🚀 Open Google Workspace Marketplace',
-        btnClose: 'Close'
-      },
-      'zh-TW': {
-        title: '📄 連結 Google 文件需先安裝附加元件',
-        desc: '若要從 Google 雲端硬碟選取文件進行排版，請先至 Google Workspace Marketplace 安裝外掛程式。<br><span style="color:#5f6368;font-size:0.82rem;">※PDF 與本機 Word (.docx) 排版無需安裝即可直接使用。<\/span>',
-        btnInstall: '🚀 開啟 Google Workspace Marketplace',
-        btnClose: '關閉'
-      },
-      ko: {
-        title: '📄 Google 문서 연동에는 부가기능 설치가 필요합니다',
-        desc: 'Google 드라이브의 문서를 선택하여 조판하려면 Google Workspace Marketplace에서 부가기능을 설치해 주세요.<br><span style="color:#5f6368;font-size:0.82rem;">※ PDF 및 로컬 Word (.docx) 조판은 설치 없이 바로 이용하실 수 있습니다.<\/span>',
-        btnInstall: '🚀 Google Workspace Marketplace 열기',
-        btnClose: '닫기'
+  // 後段の4言語＋スマホガイド対応版で上書きされる宣言スロット
+  var showMarketplaceInstallModal;
+
+  // 進行中の隠しiframeを絶対に途中破棄せず共有待機する単一フライト生成
+  function ensureSingleBridgeInFlight() {
+    if (gasBridgeInFlight && !gasBridgeInFlight.settled) {
+      return gasBridgeInFlight;
+    }
+    const inFlight = {
+      settled: false,
+      loadedAtMs: 0,
+      warmupTimer: null,
+      loadCallbacks: [],
+      doneCallbacks: [],
+      finish(resultCfg) {
+        if (inFlight.settled) return;
+        inFlight.settled = true;
+        if (inFlight.warmupTimer) {
+          clearTimeout(inFlight.warmupTimer);
+          inFlight.warmupTimer = null;
+        }
+        if (gasBridgeInFlight === inFlight) {
+          gasBridgeInFlight = null;
+        }
+        gasBridgeCheckCompleted = true;
+        if (!resultCfg) {
+          gasBridgeLastFailedAtMs = Date.now();
+        }
+        const cbs = inFlight.doneCallbacks.splice(0);
+        for (let i = 0; i < cbs.length; i++) {
+          try { cbs[i](resultCfg || null); } catch (_eCb) {}
+        }
       }
     };
-    const mt = i18nModal[currentLanguage] || i18nModal['ja'];
 
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'marketplaceInstallModal';
-      modal.style.cssText = 'position:fixed;inset:0;background:rgba(32,33,36,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;';
-      document.body.appendChild(modal);
+    gasBridgeInFlight = inFlight;
+    gasBridgeLastStartAtMs = Date.now();
+    inFlight.warmupTimer = setTimeout(() => {
+      inFlight.finish(hasFreshGasBridgeToken() ? gasBridgeReadyConfig : null);
+    }, BridgeWarmupWaitMs);
+
+    if (gasBridgeIframe && gasBridgeIframe.parentNode) {
+      gasBridgeIframe.parentNode.removeChild(gasBridgeIframe);
     }
-
-    modal.innerHTML =
-      '<div style="position:relative;overflow:hidden;background:#ffffff;border:1px solid #dadce0;border-radius:16px;max-width:480px;width:100%;padding:28px 24px 24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);color:#1f1f1f;font-family:sans-serif;">' +
-        '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#4285f4 0%,#4285f4 25%,#ea4335 25%,#ea4335 50%,#fbbc04 50%,#fbbc04 75%,#34a853 75%,#34a853 100%);"><\/div>' +
-        '<div style="font-size:1.08rem;font-weight:800;color:#1a73e8;margin-bottom:12px;">' + mt.title + '<\/div>' +
-        '<div style="font-size:0.92rem;line-height:1.65;color:#3c4043;margin-bottom:20px;">' + mt.desc + '<\/div>' +
-        '<div style="display:flex;flex-direction:column;gap:10px;">' +
-          '<a href="' + MARKETPLACE_INSTALL_URL + '" target="_blank" rel="noopener noreferrer" onclick="document.getElementById(\'marketplaceInstallModal\').style.display=\'none\';" style="display:block;text-align:center;background:linear-gradient(135deg,#1a73e8,#2563eb);color:#ffffff;text-decoration:none;padding:13px 18px;border-radius:10px;font-weight:700;font-size:0.95rem;box-shadow:0 4px 12px rgba(26,115,232,0.3);">' + mt.btnInstall + '<\/a>' +
-          '<button type="button" onclick="document.getElementById(\'marketplaceInstallModal\').style.display=\'none\';" style="background:#f8f9fa;border:1px solid #dadce0;color:#3c4043;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;">' + mt.btnClose + '<\/button>' +
-        '<\/div>' +
-      '<\/div>';
-    modal.style.display = 'flex';
+    gasBridgeIframe = document.createElement('iframe');
+    gasBridgeIframe.style.cssText = 'display:none;width:0;height:0;border:0;';
+    gasBridgeIframe.onload = () => {
+      if (inFlight.settled) return;
+      inFlight.loadedAtMs = Date.now();
+      const lcbs = inFlight.loadCallbacks.splice(0);
+      for (let i = 0; i < lcbs.length; i++) {
+        try { lcbs[i](); } catch (_eLoad) {}
+      }
+    };
+    gasBridgeIframe.src = GAS_EXEC_URL + '?action=auth_bridge&t=' + Date.now();
+    document.body.appendChild(gasBridgeIframe);
+    return inFlight;
   }
 
-  function tryLoadBridgeViaIframe(timeoutMs) {
+  function startBackgroundBridgeWarmup(resetCompletedFlag) {
+    if (isGasEnvironment()) return Promise.resolve(null);
+    if (hasFreshGasBridgeToken()) return Promise.resolve(gasBridgeReadyConfig);
+    if (resetCompletedFlag && !gasBridgeInFlight) {
+      gasBridgeCheckCompleted = false;
+      gasBridgeLastFailedAtMs = 0;
+    }
+    const inFlight = ensureSingleBridgeInFlight();
     return new Promise((resolve) => {
-      if (gasBridgeReadyConfig && gasBridgeReadyConfig.token) {
-        resolve(gasBridgeReadyConfig);
-        return;
+      inFlight.doneCallbacks.push(resolve);
+    });
+  }
+
+  function tryLoadBridgeViaIframe(timeoutMs, options) {
+    if (isGasEnvironment()) return Promise.resolve(null);
+    if (hasFreshGasBridgeToken()) return Promise.resolve(gasBridgeReadyConfig);
+
+    const isInteractive = !!(options && options.interactive);
+    if (!isInteractive) {
+      // モーダル表示直後などの受動呼び出し：進行中なら合流し、直近失敗直後なら無駄な再生成を抑止する
+      if (gasBridgeInFlight && !gasBridgeInFlight.settled) {
+        return new Promise((resolve) => {
+          gasBridgeInFlight.doneCallbacks.push(resolve);
+        });
       }
-      let settled = false;
-      let loadGraceTimer = null;
-      const done = (cfg) => {
-        if (settled) return;
-        settled = true;
-        gasBridgeCheckCompleted = true;
-        window.removeEventListener('message', onIframeMsg);
-        clearTimeout(timer);
-        if (loadGraceTimer) clearTimeout(loadGraceTimer);
+      if (gasBridgeLastFailedAtMs && (Date.now() - gasBridgeLastFailedAtMs) < BridgeMinPassiveRetryMs) {
+        return Promise.resolve(null);
+      }
+      return startBackgroundBridgeWarmup(false);
+    }
+
+    // ボタン押下時の対話待機：進行中のウォームアップiframeがあれば壊さず合流し、onload後猶予＋全体上限で待つ
+    const inFlight = ensureSingleBridgeInFlight();
+    return new Promise((resolve) => {
+      let localSettled = false;
+      let maxTimer = null;
+      let graceTimer = null;
+
+      const finishLocal = (cfg) => {
+        if (localSettled) return;
+        localSettled = true;
+        if (maxTimer) clearTimeout(maxTimer);
+        if (graceTimer) clearTimeout(graceTimer);
+        if (!cfg) {
+          gasBridgeCheckCompleted = true;
+          gasBridgeLastFailedAtMs = Date.now();
+        }
         resolve(cfg || null);
       };
-      const onIframeMsg = (ev) => {
-        const d = ev.data;
-        if (!d || d.type !== 'LINEALIGNED_BRIDGE_READY') return;
-        if (d.ok && d.config && d.config.token) {
-          gasBridgeReadyConfig = d.config;
-          if (ev.source) gasBridgeTargetWindow = ev.source;
-          done(d.config);
-        } else {
-          done(null);
-        }
-      };
-      window.addEventListener('message', onIframeMsg);
-      const timer = setTimeout(() => done(null), timeoutMs || BridgeIframeWaitMs);
 
-      if (gasBridgeIframe && gasBridgeIframe.parentNode) {
-        gasBridgeIframe.parentNode.removeChild(gasBridgeIframe);
-      }
-      gasBridgeIframe = document.createElement('iframe');
-      gasBridgeIframe.style.cssText = 'display:none;width:0;height:0;border:0;';
-      // 未インストール時はX-Frame-Options等で即座にonloadが発火してメッセージが来ないため、onload後短時間で即座に未インストール確定させる
-      gasBridgeIframe.onload = () => {
-        if (!settled) {
-          loadGraceTimer = setTimeout(() => {
-            if (!settled) done(gasBridgeReadyConfig || null);
-          }, BridgeAfterLoadGraceMs);
-        }
+      const scheduleLoadGrace = () => {
+        if (localSettled || graceTimer) return;
+        const elapsed = inFlight.loadedAtMs ? (Date.now() - inFlight.loadedAtMs) : 0;
+        const remainMs = Math.max(0, BridgeAfterLoadGraceMs - elapsed);
+        graceTimer = setTimeout(() => {
+          finishLocal(hasFreshGasBridgeToken() ? gasBridgeReadyConfig : null);
+        }, remainMs);
       };
-      gasBridgeIframe.src = GAS_EXEC_URL + '?action=auth_bridge&t=' + Date.now();
-      document.body.appendChild(gasBridgeIframe);
+
+      maxTimer = setTimeout(() => {
+        finishLocal(hasFreshGasBridgeToken() ? gasBridgeReadyConfig : null);
+      }, timeoutMs || BridgeIframeWaitMs);
+
+      if (inFlight.loadedAtMs > 0) {
+        scheduleLoadGrace();
+      } else {
+        inFlight.loadCallbacks.push(scheduleLoadGrace);
+      }
+      inFlight.doneCallbacks.push(finishLocal);
     });
   }
 
@@ -3644,12 +3736,14 @@
       });
     }
 
-    if (gasBridgeReadyConfig && gasBridgeReadyConfig.token) {
+    if (gasBridgeReadyConfig && !hasFreshGasBridgeToken()) {
+      expireGasBridgeTokenCache(false);
+    }
+    if (hasFreshGasBridgeToken()) {
       return Promise.resolve(gasBridgeReadyConfig);
     }
-    // 初回ロード時のバックグラウンドチェックで既に未インストールと判明している場合は待ち時間0msで即座にnullを返す（一段階でMarketplaceモーダルを表示）
-    if (gasBridgeCheckCompleted && !gasBridgeReadyConfig) {
-      // 次回のために裏で再チェックだけ走らせておく
+    // 裏の事前チェックが完全に終了しており進行中iframeも無く未インストールの場合は0msでnullを返す
+    if (!gasBridgeInFlight && gasBridgeCheckCompleted && !gasBridgeReadyConfig) {
       tryLoadBridgeViaIframe(BridgeIframeWaitMs).catch(() => {});
       return Promise.resolve(null);
     }
@@ -3658,28 +3752,53 @@
       return gasBridgePendingPromise;
     }
 
+    const connectingText = BRIDGE_CONNECTING_I18N[currentLanguage] || BRIDGE_CONNECTING_I18N.ja;
+    let didShowConnectingStatus = false;
+    const isStatusHidden = statusMsg && (!statusMsg.style.display || statusMsg.style.display === 'none');
+    if (isStatusHidden) {
+      showStatus(connectingText, 'info');
+      didShowConnectingStatus = true;
+    }
+
     gasBridgePendingPromise = (async () => {
       try {
-        const cfg = await tryLoadBridgeViaIframe(BridgeIframeWaitMs);
+        const cfg = await tryLoadBridgeViaIframe(BridgeIframeWaitMs, { interactive: true });
         return (cfg && cfg.token) ? cfg : null;
       } finally {
         gasBridgePendingPromise = null;
+        if (didShowConnectingStatus && statusMsg && statusMsg.textContent === connectingText) {
+          statusMsg.style.display = 'none';
+        }
       }
     })();
 
     return gasBridgePendingPromise;
   }
 
-  // 非GAS環境（wasabikarashi.com/linealigned）では初回ロード時にバックグラウンドで隠しiframeを事前チェック
+  // 非GAS環境（wasabikarashi.com/linealigned）では初回ロード時に裏でじっくり事前ウォームアップ（onload早期打ち切りなし）
   window.addEventListener('DOMContentLoaded', () => {
     if (!isGasEnvironment()) {
-      tryLoadBridgeViaIframe(BridgeIframeWaitMs).catch(() => {});
+      startBackgroundBridgeWarmup(false).catch(() => {});
     }
   });
-  // Marketplace別タブから戻ってきた際にも裏で再チェックしてインストール完了を自動反映
+  // Marketplace等の別タブ・別ウィンドウから戻ってきた際は未インストールフラグを解除して裏で再チェック
+  window.addEventListener('blur', () => {
+    gasBridgeWindowBlurred = true;
+  });
+  function triggerBridgeRecheckOnReturn() {
+    if (isGasEnvironment() || hasFreshGasBridgeToken() || gasBridgeInFlight) return;
+    if ((Date.now() - gasBridgeLastStartAtMs) < BridgeFocusRecheckCooldownMs) return;
+    startBackgroundBridgeWarmup(true).catch(() => {});
+  }
   window.addEventListener('focus', () => {
-    if (!isGasEnvironment() && !gasBridgeReadyConfig) {
-      tryLoadBridgeViaIframe(BridgeIframeWaitMs).catch(() => {});
+    if (!gasBridgeWindowBlurred) return;
+    gasBridgeWindowBlurred = false;
+    triggerBridgeRecheckOnReturn();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      gasBridgeWindowBlurred = false;
+      triggerBridgeRecheckOnReturn();
     }
   });
 
