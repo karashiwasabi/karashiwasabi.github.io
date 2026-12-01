@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Line-aligned Studio - A3/A4/A5見開きノート</title>
+  <title>Line-aligned - PDF A3/A4見開き・方眼ノート変換 ＆ 縦書き紙面エディタ案内</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&family=Kosugi+Maru&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://apis.google.com/js/api.js"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <script>
     
 !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
@@ -2200,6 +2198,34 @@
 }
 
 
+    /* PDF見開き変換専用化：旧Googleドキュメント・Word組版タブおよびGoogle Pickerボタンを完全非表示化 */
+    #docsMenuContainer,
+    #docxMenuContainer,
+    #btnDriveSelect,
+    #btnModeDocs,
+    #btnModeDocx,
+    .mode-switch-group {
+      display: none !important;
+    }
+    #pdfMenuContainer {
+      display: block !important;
+    }
+    #selectionSection .button-group {
+      grid-template-columns: 1fr !important;
+      display: flex !important;
+      gap: 8px !important;
+    }
+    #selectionSection .button-group > button {
+      flex: 1 1 auto !important;
+    }
+    #uiPaperEditorPromoBar {
+      background: linear-gradient(135deg, #fffbeb 0%, #ecfdf5 100%) !important;
+      border: 2px solid #059669 !important;
+      border-radius: 12px !important;
+      padding: 13px 15px !important;
+      margin-bottom: 1.15rem !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.14) !important;
+    }
   </style>
   <!-- Google tag (gtag.js) for Line-aligned Studio -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
@@ -15272,52 +15298,157 @@ var loadSampleDocx;
   })();
 
 
-  // 姉妹アプリ『縦書き新聞・紙面エディタ』上部誘導バナーの4言語同期
-  (function syncPaperEditorPromoI18n() {
-    const PROMO_I18N = {
+  // PDF見開きノート専用化 ＆『縦書き新聞・紙面エディタ（Word .docx 読込対応）』移行案内の4言語同期・完全ローカルサンプル生成
+  (function setupPdfOnlyAndMigrationNotice() {
+    const SAMPLE_PAGE_WIDTH_PT = 595.28;   // A4縦 横幅 [pt]
+    const SAMPLE_PAGE_HEIGHT_PT = 841.89;  // A4縦 高さ [pt]
+    const SAMPLE_MARGIN_PT = 52;           // サンプルPDF 四辺余白 [pt]
+    const SAMPLE_TITLE_SIZE_PT = 20;       // サンプル見出しサイズ [pt]
+    const SAMPLE_BODY_SIZE_PT = 11.5;      // サンプル本文サイズ [pt]
+    const SAMPLE_LINE_STEP_PT = 22;        // サンプル本文行送り [pt]
+    const SAMPLE_BOX_TOP_PT = 430;         // 図解サンプル枠の上端Y座標 [pt]
+    const SAMPLE_BOX_HEIGHT_PT = 170;      // 図解サンプル枠の高さ [pt]
+
+    const MIGRATION_I18N = {
       ja: {
-        badge: 'NEW 箱組み',
-        desc: '学級新聞・広報紙・漢文返り点（写真回り込み・段組・表）の紙面エディタ',
-        cta: '📰 見本を試す ↗'
+        verLabel: 'PDF見開きノート変換（無料・API不要）',
+        subtitle: '手持ちの教材・資料PDFに右ページの方眼・横罫線ノート面を合成します（ブラウザ内完結・サーバー送信なし）',
+        badge: '移行のご案内',
+        desc: '縦書き組版・Word（.docx）直接読み込み・学級新聞・漢文返り点プリントの作成は、製品版『縦書き新聞・紙面エディタ』へ統合しました（登録不要で今すぐお試し可）',
+        cta: '📰 縦書き新聞・紙面エディタを開く ↗',
+        sampleReady: 'サンプルPDF（2ページ）をセットしました。そのまま「PDF出力 / 印刷」をお試しいただけます。'
       },
       en: {
-        badge: 'NEW Layout',
-        desc: 'Vertical & Horizontal Box-Layout Editor for Newsletters, Bulletins & Kanbun',
-        cta: '📰 Try Live Samples ↗'
+        verLabel: 'PDF Spread Note Converter (Free · Local)',
+        subtitle: 'Combine your study or handout PDFs with ruled or grid note pages right in your browser (no server upload)',
+        badge: 'Moved to Pro Editor',
+        desc: 'Vertical typesetting, Word (.docx) import, newsletters, and Kanbun printouts have moved to our standalone Paper Editor (free browser trial available).',
+        cta: '📰 Open Paper Editor ↗',
+        sampleReady: 'Sample PDF (2 pages) loaded. Click Export PDF to test spread note generation.'
       },
       'zh-TW': {
-        badge: 'NEW 區塊排版',
-        desc: '支援直書與橫書混排、圖片繞排、分欄與表格的報刊版面編輯器',
-        cta: '📰 試用實機範例 ↗'
+        verLabel: 'PDF 跨頁筆記轉換工具（免費・純瀏覽器處理）',
+        subtitle: '將手邊的講義或教材 PDF 與方格・橫線筆記頁合成為跨頁 PDF（不經伺服器上傳）',
+        badge: '功能整合通知',
+        desc: '直書排版、Word（.docx）直接匯入、報刊雙向混排與漢文訓讀講義功能已整合至『直書報刊・版面編輯器』（免註冊即可試用）',
+        cta: '📰 開啟直書版面編輯器 ↗',
+        sampleReady: '已載入範例 PDF（共 2 頁），可直接點擊匯出體驗跨頁筆記合成。'
       },
       ko: {
-        badge: 'NEW 박스 조판',
-        desc: '학급신문·소식지·한문 훈독(사진 둘러싸기·단 나누기·표) 지면 에디터',
-        cta: '📰 샘플 체험하기 ↗'
+        verLabel: 'PDF 펼침 노트 변환기 (무료 · 브라우저 완결)',
+        subtitle: '보유하신 교재·자료 PDF 옆에 모눈·가로줄 노트 페이지를 합성합니다 (서버 전송 없음)',
+        badge: '기능 통합 안내',
+        desc: '세로쓰기 조판·Word(.docx) 직접 불러오기·학급신문·한문 프린트 제작은 『세로쓰기 신문·지면 에디터』로 통합되었습니다 (가입 없이 바로 체험 가능)',
+        cta: '📰 세로쓰기 지면 에디터 열기 ↗',
+        sampleReady: '샘플 PDF(2페이지)가 준비되었습니다. 바로 PDF 출력을 눌러 테스트해 보세요.'
       }
     };
 
-    function applyPromoLang(lang) {
-      const d = PROMO_I18N[lang] || PROMO_I18N.ja;
+    function applyMigrationLang(lang) {
+      const d = MIGRATION_I18N[lang] || MIGRATION_I18N.ja;
       const bEl = document.getElementById('uiPaperPromoBadge');
       const dEl = document.getElementById('uiPaperPromoDesc');
       const cEl = document.getElementById('uiPaperPromoCta');
+      const subEl = document.getElementById('uiSubtitle');
       if (bEl) bEl.textContent = d.badge;
       if (dEl) dEl.textContent = d.desc;
       if (cEl) cEl.textContent = d.cta;
+      if (subEl) subEl.textContent = d.subtitle;
+      const verSpan = document.querySelector('.card > div > div > span:nth-child(2)');
+      if (verSpan) verSpan.textContent = d.verLabel;
     }
 
-    const _prevSwitchLangPromo = window.switchLanguage;
-    window.switchLanguage = function(lang) {
-      if (typeof _prevSwitchLangPromo === 'function') {
-        _prevSwitchLangPromo(lang);
+    // 外部 Cloud Run を一切呼ばず、ブラウザ内蔵 pdf-lib で 2ページの清潔な学習見本PDFを生成する
+    window.loadSamplePdf = async function() {
+      const ct = getCleanStudioText(currentLanguage);
+      const d = MIGRATION_I18N[currentLanguage] || MIGRATION_I18N.ja;
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        const fontReg = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+        const rgb = PDFLib.rgb;
+
+        for (let pIdx = 1; pIdx <= 2; pIdx++) {
+          const page = pdfDoc.addPage([SAMPLE_PAGE_WIDTH_PT, SAMPLE_PAGE_HEIGHT_PT]);
+          page.drawText('Line-aligned Study Handout — Sample Page ' + pIdx + ' / 2', {
+            x: SAMPLE_MARGIN_PT,
+            y: SAMPLE_PAGE_HEIGHT_PT - SAMPLE_MARGIN_PT - SAMPLE_TITLE_SIZE_PT,
+            size: SAMPLE_TITLE_SIZE_PT,
+            font: fontBold,
+            color: rgb(0.1, 0.28, 0.62)
+          });
+          const lines = pIdx === 1
+            ? [
+                '1. Overview of Spread Note Synthesis (Browser-Only Mode)',
+                '   - Left page: Your original lecture slides, textbook PDF, or exam sheet.',
+                '   - Right page: Clean 6.0mm / 7.0mm / 8.0mm grid or ruled note sheet.',
+                '   - Ideal for Goodnotes / iPad handwriting or duplex binder printing.',
+                '',
+                '2. Key Formula & Diagram Area'
+              ]
+            : [
+                '3. Practice Exercises & Summary Notes (Page 2)',
+                '   - Select page ranges (e.g. Pages 1 to 30) or split large PDFs automatically.',
+                '   - Processed 100% locally inside your browser with zero API calls.',
+                '',
+                '4. Review Questions'
+              ];
+          let curY = SAMPLE_PAGE_HEIGHT_PT - SAMPLE_MARGIN_PT - SAMPLE_TITLE_SIZE_PT - 38;
+          for (let i = 0; i < lines.length; i++) {
+            if (lines[i]) {
+              page.drawText(lines[i], {
+                x: SAMPLE_MARGIN_PT,
+                y: curY,
+                size: SAMPLE_BODY_SIZE_PT,
+                font: lines[i].charAt(0) !== ' ' ? fontBold : fontReg,
+                color: rgb(0.15, 0.18, 0.22)
+              });
+            }
+            curY -= SAMPLE_LINE_STEP_PT;
+          }
+          page.drawRectangle({
+            x: SAMPLE_MARGIN_PT,
+            y: SAMPLE_BOX_TOP_PT - SAMPLE_BOX_HEIGHT_PT,
+            width: SAMPLE_PAGE_WIDTH_PT - SAMPLE_MARGIN_PT * 2,
+            height: SAMPLE_BOX_HEIGHT_PT,
+            borderColor: rgb(0.55, 0.65, 0.78),
+            borderWidth: 1.2,
+            color: rgb(0.96, 0.98, 1.0)
+          });
+          page.drawText('Sample Diagram / Slide Box (Page ' + pIdx + ')', {
+            x: SAMPLE_MARGIN_PT + 18,
+            y: SAMPLE_BOX_TOP_PT - 32,
+            size: 12,
+            font: fontBold,
+            color: rgb(0.2, 0.35, 0.55)
+          });
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        await initPdfDoc(ct.samplePdfName, new Uint8Array(pdfBytes));
+        showStatus(d.sampleReady, 'success');
+      } catch (err) {
+        showStatus('Sample PDF Error: ' + err.message, 'error');
       }
-      applyPromoLang(lang);
+    };
+    loadSamplePdf = window.loadSamplePdf;
+
+    const _prevSwitchLangMig = window.switchLanguage;
+    window.switchLanguage = function(lang) {
+      if (typeof _prevSwitchLangMig === 'function') {
+        _prevSwitchLangMig(lang);
+      }
+      applyMigrationLang(lang);
     };
     switchLanguage = window.switchLanguage;
 
     window.addEventListener('DOMContentLoaded', function() {
-      applyPromoLang(currentLanguage);
+      if (typeof switchMainMode === 'function') {
+        switchMainMode('pdf');
+      }
+      const driveBtn = document.getElementById('btnDriveSelect');
+      if (driveBtn) driveBtn.remove();
+      applyMigrationLang(currentLanguage);
     });
   })();
 
