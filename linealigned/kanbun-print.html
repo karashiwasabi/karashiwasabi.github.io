@@ -18,9 +18,7 @@
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/kanbun-print.html">
   <meta property="og:title" content="漢文プリント・テスト問題の作り方 | 合体返り点（一レ・二レ）・送り仮名・設問箱組み対応">
   <meta property="og:description" content="Wordの一レ点ズレ・行間崩れを解消。ふりがな・送り仮名・合体返り点付きの縦書き漢文と横書き設問・解答欄を1枚にレイアウトできるWeb紙面エディタ。">
-  <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/05_ruby_kundoku.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -787,6 +785,11 @@
             🔑 製品版キー購入（買い切り 2,980円）
           </a>
         </div>
+        <div style="margin-top: 10px; text-align: center; font-size: 0.84rem;">
+          <a href="#gumroad-checkout-guide" style="color: #1d4ed8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">
+            💳 <span class="lang-content ja">飛び先の決済画面（Gumroad・英語表記）でのカード入力方法・各項目の意味はこちら ↓</span><span class="lang-content en">How to fill out the Gumroad checkout form ↓</span><span class="lang-content zh">Gumroad 結帳頁面填寫說明 ↓</span><span class="lang-content ko">Gumroad 결제 화면 입력 안내 ↓</span>
+          </a>
+        </div>
       </div>
 
       <div style="max-width: 900px; margin: 1.1rem auto 0; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/05_ruby_kundoku.png')">
@@ -942,6 +945,32 @@
           <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
             🔑 <span class="lang-content ja">Gumroad 公式ページでライセンスキーを購入（即時発行）</span><span class="lang-content en">Get Instant License Key on Gumroad</span><span class="lang-content zh">前往 Gumroad 購買授權碼（即時自動發送）</span><span class="lang-content ko">Gumroad 공식 페이지에서 라이선스 키 구매 (즉시 발급)</span>
           </a>
+        </div>
+      </div>
+
+      <div id="gumroad-checkout-guide" style="margin-top: 1.15rem; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 1.05rem 1.2rem; color: #1e293b; font-size: 0.89rem; line-height: 1.65;">
+        <div style="font-weight: 800; font-size: 0.96rem; color: #1e3a8a; margin-bottom: 0.45rem;">
+          💳 <span class="lang-content ja">Gumroad 決済画面（英語表記）の入力方法ガイド</span><span class="lang-content en">Gumroad Checkout Guide</span><span class="lang-content zh">Gumroad 結帳頁面填寫指南</span><span class="lang-content ko">Gumroad 결제 화면 입력 가이드</span>
+        </div>
+        <div class="lang-content ja">
+          <p style="margin-bottom: 0.5rem;">上の購入ボタンを押すと販売窓口 Gumroad の商品ページが開きます。画面内のボタン（<strong>I want this</strong> または <strong>Buy this</strong>）を押して進んだ先の決済画面（<strong>Checkout</strong>）では、右側の欄を上から順に入力してください。</p>
+          <ol style="padding-left: 1.35rem; margin: 0; display: grid; gap: 0.3rem;">
+            <li><strong><code>Email address</code></strong>：ライセンスキーを受け取るメールアドレスを入力します。</li>
+            <li><strong><code>Full name</code></strong>：お名前を入力します（日本語・ローマ字・ニックネームいずれも可）。</li>
+            <li><strong><code>Country</code></strong>：<code>Japan</code> が自動選択されています（※左側の <strong><code>CT</code></strong> は日本の消費税10%の表示です。<strong><code>Add a tip?</code></strong>［チップ欄］が出ている場合は <strong><code>No Tip</code></strong> のままで結構です）。</li>
+            <li><strong><code>Business CN ID (optional)</code></strong>：インボイス用の法人番号欄です。<strong>個人の方は空欄のままで問題ありません。</strong></li>
+            <li><strong>お支払い方法の入力（<code>Card</code> / <code>PayPal</code> 等）</strong>：<code>Business CN ID</code> のすぐ下にある支払い欄で <strong><code>Card</code></strong>（クレジットカード：カード番号 <code>Card number</code>・有効期限 <code>MM / YY</code>・裏面3〜4桁 <code>CVC</code>）または <strong><code>PayPal</code></strong>（対応ブラウザでは <code>Google Pay</code> / <code>Apple Pay</code>）を選んで入力します。</li>
+            <li><strong><code>Pay</code> ボタン</strong>：黒い <strong><code>Pay</code></strong> ボタンを押すと決済が完了し、その場の画面とメールの両方に <strong><code>License key</code>（ライセンスキー）</strong> が即時発行されます。</li>
+          </ol>
+        </div>
+        <div class="lang-content en">
+          <p style="margin: 0;">On Gumroad, click <strong>I want this</strong> to open Checkout. Enter your <strong>Email address</strong> (your License key will be sent here) and <strong>Full name</strong>, leave <strong>Business CN ID (optional)</strong> blank unless you need a corporate tax invoice, select <strong>Card</strong> (Card number, MM/YY, CVC) or <strong>PayPal / Google Pay / Apple Pay</strong> right below it, and click <strong>Pay</strong>. Your license key appears immediately on screen and via email.</p>
+        </div>
+        <div class="lang-content zh">
+          <p style="margin: 0;">點擊購買按鈕進入 Gumroad 商品頁後，請按 <strong>I want this</strong> 前往結帳（Checkout）：依序填寫接收授權碼的 <strong>Email address</strong> 與 <strong>Full name</strong>；個人用戶請將 <strong>Business CN ID (optional)</strong> 留空即可；接著在正下方選擇 <strong>Card</strong>（輸入卡號、有效期限 MM/YY、背面安全碼 CVC）或 <strong>PayPal / Google Pay / Apple Pay</strong>，按下黑色 <strong>Pay</strong> 按鈕即可立即取得 <strong>License key</strong>。</p>
+        </div>
+        <div class="lang-content ko">
+          <p style="margin: 0;">구매 버튼을 눌러 Gumroad 페이지가 열리면 <strong>I want this</strong>를 눌러 결제 화면(Checkout)으로 이동합니다. 라이선스 키를 받을 <strong>Email address</strong>와 <strong>Full name</strong>을 입력하고, 개인 구매자는 <strong>Business CN ID (optional)</strong> 칸을 비워 두시면 됩니다. 바로 아래에서 <strong>Card</strong>(카드번호, 유효기간 MM/YY, 보안코드 CVC) 또는 <strong>PayPal / Google Pay / Apple Pay</strong>를 선택한 뒤 검은색 <strong>Pay</strong> 버튼을 누르면 즉시 <strong>License key</strong>가 발급됩니다.</p>
         </div>
       </div>
 
