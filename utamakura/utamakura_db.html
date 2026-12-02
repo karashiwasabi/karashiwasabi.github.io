@@ -22,7 +22,7 @@
   </script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="shared_glossary_corpus.js"></script>
+  <script src="shared_glossary_corpus.js?v=9600a6fb45"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -1188,7 +1188,7 @@
         <option value="hyakunin.html">小倉百人一首　藤原定家撰</option>
         <option value="manyoshu.html">万葉集　歌枕名歌選</option>
       </select>
-      <button class="slim-nav-btn" onclick="window.location.href='okunohosomichi.html'" title="次の作品（おくのほそ道　松尾芭蕉）へ移動">→</button>
+      <button class="slim-nav-btn" onclick="window.location.href='okunohosomichi.html'" title="おくのほそ道　松尾芭蕉へ移動">→</button>
     </div>
 
     <div id="map">
@@ -2663,6 +2663,7 @@
         <h3 style="margin-bottom:8px; color:#2c241b;">🗺️ 地図と一緒によむ歌枕（全3作品横断データベース）</h3>
         <p>左の索引（<strong>📍 歌枕</strong> ／ <strong>👤 歌人・人物</strong> ／ <strong>👑 官職</strong> ／ <strong>🔖 歌語・典拠</strong>）または「🗺️ 地図」ボタンから全国の歌枕・歌人を辿れます。</p>
         <p style="margin-top:6px;">『おくのほそ道』『小倉百人一首』『万葉集』を横断して<strong>名勝写真・浮世絵・現地マップ・木版歌がるた・縦書き毛筆動画</strong>とともに読み比べられます。</p>
+        <div style="margin-top:10px;"><a href="utamakura_db.html" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#1b5e20,#2e7d32); color:#fff; text-decoration:none; padding:7px 14px; border-radius:6px; font-size:0.85rem; font-weight:bold; box-shadow:0 2px 6px rgba(27,94,32,0.25);">📊 全国歌枕データベース（全240歌枕・登場回数ランキング＆図版一覧）を開く ➔</a></div>
         <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
           <span style="font-size:0.84rem; font-weight:bold;">💡 すぐ試す：</span>
           <button class="index-chip place" onclick="selectGlossaryItem('place', '白河関', false)"><span class="chip-label">📍 白河関</span><span class="chip-yomi">しらかわのせき</span></button>
@@ -2873,6 +2874,58 @@
   let utaRightWorkFilter = 'all'; // 'all' | 'shared' | 'v3' | 'v2' | 'v1' | 'visual'
   let utaRightSort = 'freq_desc'; // 'freq_desc' | 'region' | 'kana'
   let utaRightQuery = '';
+
+  // 万一CDN・ブラウザキャッシュから旧コーパスが読まれた場合でも #undefined を100%防ぐランタイム補完ガード
+  (function hydrateUtaDbCatalogIfNeeded() {
+    let rawList = (CORPUS && CORPUS.catalog && CORPUS.catalog.place) ? CORPUS.catalog.place : [];
+    const hasExplicitUtaFlag = Array.isArray(CORPUS.places) && CORPUS.places.some(p => p && p.is_utamakura === true);
+    if (hasExplicitUtaFlag) {
+      rawList = rawList.filter(it => {
+        const pObj = placeByKey.get(it.key);
+        return pObj ? Boolean(pObj.is_utamakura) : true;
+      });
+    }
+    const needHydrate = rawList.some(it => typeof it.freq_rank !== 'number' || typeof it.count_total !== 'number');
+    if (needHydrate) {
+      const occMap = (CORPUS.occurrences && CORPUS.occurrences.place) || {};
+      rawList.forEach(it => {
+        const pObj = placeByKey.get(it.key) || {};
+        const occs = occMap[it.key] || [];
+        const seenV1 = new Set(), seenV2 = new Set(), seenV3 = new Set();
+        occs.forEach(o => {
+          const r = recordById.get(o.rec_id);
+          if (!r) return;
+          if (r.vol_id === 1) seenV1.add(r.para_index);
+          else if (r.vol_id === 2) seenV2.add(r.para_index);
+          else if (r.vol_id === 3) seenV3.add(r.para_index);
+        });
+        it.count_v1 = seenV1.size;
+        it.count_v2 = seenV2.size;
+        it.count_v3 = seenV3.size;
+        it.count_total = it.count_v1 + it.count_v2 + it.count_v3;
+        it.works_count = (it.count_v1 > 0 ? 1 : 0) + (it.count_v2 > 0 ? 1 : 0) + (it.count_v3 > 0 ? 1 : 0);
+        const wImg = pObj.wiki_image_path || '';
+        const uImg = pObj.ukiyoe_image_path || '';
+        it.thumb_path = (wImg && !wImg.toLowerCase().endsWith('.svg')) ? wImg : (uImg || wImg || '');
+        it.has_visual = Boolean(wImg || uImg);
+        const prov = it.province || pObj.province || '';
+        it.region_group = UTADB_REGIONS.slice(0, -1).find(rg => prov.includes(rg)) || 'その他';
+      });
+      const sorted = rawList.slice().sort((a, b) => (b.count_total - a.count_total) || (b.works_count - a.works_count) || String(a.key).localeCompare(String(b.key), 'ja'));
+      let prevSig = '';
+      let curRank = 0;
+      sorted.forEach((it, idx) => {
+        const sig = `${it.count_total}:${it.works_count}`;
+        if (sig !== prevSig) { curRank = idx + 1; prevSig = sig; }
+        it.freq_rank = curRank;
+      });
+    }
+    CORPUS.catalog.place = rawList;
+    if (catalogMapByType && catalogMapByType.place) {
+      catalogMapByType.place.clear();
+      rawList.forEach(it => catalogMapByType.place.set(it.key, it));
+    }
+  })();
 
   function setUtaLeftTab(tabKey) {
     utaLeftTab = tabKey;
