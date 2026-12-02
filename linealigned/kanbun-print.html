@@ -828,45 +828,52 @@
     <section class="phase-section">
       <div class="phase-header">
         <span class="phase-badge step3">入力方法</span>
-        <div><h2 class="phase-title">縦書き位置そのままの「3枠パネル」＆ 一括記法の両対応</h2></div>
+        <div><h2 class="phase-title">紙面の位置そのままの「縦書き3枠パネル」で迷わず直感入力</h2></div>
       </div>
       <p class="phase-desc">
-        文字を選んで<strong>「ルビ・訓読」ボタン</strong>を押すと、親文字（縦書き）の周りに紙面と同じ配置で<strong>「右上＝読み仮名」「右下＝送り仮名」「左下＝返り点（レ・一・二・一レ・二レ等の1クリック選択ボタン付）」</strong>の3枠が開き、直感的に入力できます（「次の字 ▶」での連続移動・最大500%拡大対応）。長文を一気に書ける <code>{親文字|ふりがな|送り仮名|返り点}</code> 記法とも完全連動しています。
+        複雑な記号や縦棒区切りを覚える必要はありません。文字のそばをクリックして<strong>「ルビ・訓読」ボタン</strong>を押すだけで、中央の親文字（縦書き）の周りに紙面と同じ配置で<strong>「右上＝読み仮名」「右下＝送り仮名」「左下＝返り点（1クリック選択ボタン付）」</strong>の3枠が開きます（「次の字 ▶」での連続移動・最大500%拡大対応）。
       </p>
+
+      <div style="max-width: 860px; margin: 0 auto 1.2rem; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/04_modal_editor.png')">
+        <img src="../images/paper-editor/04_modal_editor.png" alt="親文字の右上・右下・左下に紙面どおり配置されたルビ・訓読3枠パネル" style="width: 100%; height: auto; border-radius: 8px; display: block;" loading="lazy" />
+        <div style="font-size: 0.8rem; color: #475569; margin-top: 6px; font-weight: 700; text-align: center;">
+          ▲ 中央の親文字を囲む縦書き配置パネル（右上＝読み仮名、右下＝送り仮名、左下＝返り点ワンクリック選択：クリックで拡大）
+        </div>
+      </div>
 
       <table class="notation-table">
         <thead>
           <tr>
             <th>付けたい訓点の種類</th>
-            <th>入力記法の例（ボタン入力も可）</th>
+            <th>3枠パネルでの操作</th>
             <th>縦書き紙面での配置結果</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>返り点のみ</strong>（レ点・一二点・上下点）</td>
-            <td><code>{不| | |レ}</code> ／ <code>{有| | |二}</code></td>
+            <td>左上のボタンから <code>レ</code> ／ <code>一</code> ／ <code>二</code> ／ <code>上</code> 等を<strong>1クリック</strong></td>
             <td>親文字の左下（左罫線の内側）に二分サイズで返り点を配置</td>
           </tr>
           <tr>
-            <td><strong>送り仮名 ＋ 返り点</strong></td>
-            <td><code>{学| |ビテ|レ}</code> ／ <code>{過| |グルニハ|一}</code></td>
-            <td>親文字の右下にカタカナ送り仮名、左下に返り点を同時配置</td>
-          </tr>
-          <tr>
-            <td><strong>合体返り点</strong>（一レ・二レ・上レ・甲レ）</td>
-            <td><code>{不| |ザル|一レ}</code> ／ <code>{未|いま|ダ|二レ}</code></td>
+            <td><strong>合体返り点</strong>（一レ・二レ・上レ）</td>
+            <td>左上のボタンから <code>一レ</code> ／ <code>二レ</code> ／ <code>上レ</code> を<strong>1クリック</strong>（自由入力も可）</td>
             <td><strong>「一レ」「二レ」を1つの二分マス内に縦圧縮して収容</strong>（左はみ出しゼロ）</td>
           </tr>
           <tr>
-            <td><strong>ふりがな ＋ 送り仮名 ＋ 返り点（全部入り）</strong></td>
-            <td><code>{温|たず|ネテ|レ}</code> ／ <code>{知|し|ル|一}</code></td>
+            <td><strong>送り仮名 ＋ 返り点</strong></td>
+            <td>右下の枠に <code>ビテ</code> 等を入力 ＋ 左下の返り点ボタンを<strong>1クリック</strong></td>
+            <td>親文字の右下にカタカナ送り仮名、左下に返り点を同時配置</td>
+          </tr>
+          <tr>
+            <td><strong>読み仮名 ＋ 送り仮名 ＋ 返り点</strong></td>
+            <td>右上（読み）・右下（送り）・左下（返り点）の3枠に入力（中央マスで即時プレビュー）</td>
             <td>右にひらがなルビ、右下に送り仮名、左下に返り点を重なりゼロで自動整列</td>
           </tr>
           <tr>
-            <td><strong>傍線部問題・空欄補充問題</strong></td>
-            <td>ツールバーの<strong>「右傍線」</strong>＋脚注または番号</td>
-            <td>問一「傍線部①の読みを答えよ」等の試験問題用右傍線をワンクリック付与</td>
+            <td><strong>傍線部問題・脚注番号</strong></td>
+            <td>ツールバーの<strong>「U 傍線」</strong>（右傍線）＋<strong>「※ 脚注」</strong>ボタン</td>
+            <td>問一「傍線部[1]の読みを答えよ」等の試験問題用右傍線と末尾脚注を自動付与</td>
           </tr>
         </tbody>
       </table>
