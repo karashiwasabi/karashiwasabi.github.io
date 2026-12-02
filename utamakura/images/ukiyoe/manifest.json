@@ -578,5 +578,65 @@
     "caption": "歌川広重『六十余州名所図会 上野 榛名山雪中』（国立国会図書館所蔵・Wikimedia Commons PDM）",
     "file_key": "NDL-DC 1308328-Utagawa Hiroshige-六十余州名所図会 上野 榛名山雪中-嘉永6-crd.jpg",
     "local_path": "images/ukiyoe/r60_kozuke_harunasan.jpg"
+  },
+  {
+    "place": "真間",
+    "id": "edo_mama_tsugihashi",
+    "artist": "歌川広重",
+    "series": "名所江戸百景",
+    "title": "真間の紅葉手古那の社継はし",
+    "caption": "歌川広重『名所江戸百景 真間の紅葉手古那の社継はし』（Wikimedia Commons PDM）",
+    "file_key": "100_views_edo_094.jpg",
+    "local_path": "images/ukiyoe/edo_mama_tsugihashi.jpg"
+  },
+  {
+    "place": "真間の継橋",
+    "id": "edo_mama_tsugihashi",
+    "artist": "歌川広重",
+    "series": "名所江戸百景",
+    "title": "真間の紅葉手古那の社継はし",
+    "caption": "歌川広重『名所江戸百景 真間の紅葉手古那の社継はし』（Wikimedia Commons PDM）",
+    "file_key": "100_views_edo_094.jpg",
+    "local_path": "images/ukiyoe/edo_mama_tsugihashi.jpg"
+  },
+  {
+    "place": "佐野",
+    "id": "colbase_hokusai_sano_funabashi",
+    "artist": "葛飾北斎",
+    "series": "諸国名橋奇覧",
+    "title": "かうつけ佐野ふなはしの古づ",
+    "caption": "葛飾北斎『諸国名橋奇覧 かうつけ佐野ふなはしの古づ』（東京国立博物館 ColBase / CC BY 4.0）",
+    "file_key": "cobas-51424.jpg",
+    "local_path": "images/ukiyoe/colbase_hokusai_sano_funabashi.jpg"
+  },
+  {
+    "place": "難波堀江",
+    "id": "met_hokusai_sesshu_tenmanbashi",
+    "artist": "葛飾北斎",
+    "series": "諸国名橋奇覧",
+    "title": "摂洲天満橋",
+    "caption": "葛飾北斎『諸国名橋奇覧 摂洲天満橋』（メトロポリタン美術館所蔵 / CC0）",
+    "file_key": "諸國名橋奇覧 摂洲天満橋-Tenman Bridge at Settsu Province (Sesshū Tenmanbashi), from the series Remarkable Views of Bridges in Various Provinces (Shokoku meikyō kiran) MET DP141277.jpg",
+    "local_path": "images/ukiyoe/met_hokusai_sesshu_tenmanbashi.jpg"
+  },
+  {
+    "place": "足柄山",
+    "id": "colbase_hiroshige_ashigarayama",
+    "artist": "歌川広重",
+    "series": "五十三次名所図会",
+    "title": "十三 沼津 足柄山不二雪晴",
+    "caption": "歌川広重『五十三次名所図会 十三 沼津 足柄山不二雪晴』（東京国立博物館 ColBase / CC BY 4.0）",
+    "file_key": "cobas-56208.jpg",
+    "local_path": "images/ukiyoe/colbase_hiroshige_ashigarayama.jpg"
+  },
+  {
+    "place": "鳥籠の山",
+    "id": "hiroshige_kisokaido_toriimoto",
+    "artist": "歌川広重",
+    "series": "木曽海道六十九次之内",
+    "title": "鳥居本",
+    "caption": "歌川広重『木曽海道六十九次之内 鳥居本』（Wikimedia Commons PDM）",
+    "file_key": "Kisokaido63_Toriimoto.jpg",
+    "local_path": "images/ukiyoe/hiroshige_kisokaido_toriimoto.jpg"
   }
 ]

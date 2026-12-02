@@ -72,6 +72,111 @@
       transition: background 0.15s;
     }
     .inline-special:hover { background: #e1bee7; }
+    .inline-place {
+      border-bottom: 1.5px solid #6b9b80;
+      color: #2f5741;
+    }
+    .inline-place.inline-utamakura {
+      display: inline-block;
+      background: #eaf6ec;
+      color: #14532d;
+      border: 1.5px solid #2e7d32;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin: 0 1px;
+      font-weight: 700;
+      line-height: 1.42;
+      box-shadow: 0 1px 2px rgba(46, 125, 50, 0.14);
+    }
+    .inline-place.inline-utamakura:hover {
+      background: #c8e6c9;
+      border-color: #1b5e20;
+    }
+    .inline-special {
+      background: rgba(106, 27, 154, 0.07);
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+    .tag-legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 3px 10px;
+      background: #f3efe6;
+      border-bottom: 1px solid #dfd6c5;
+      font-size: 0.72rem;
+      color: #5c4f3d;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .tag-legend-bar .lg-uta {
+      background: #eaf6ec;
+      color: #14532d;
+      border: 1.5px solid #2e7d32;
+      border-radius: 4px;
+      padding: 0 5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .tag-legend-bar .lg-plc {
+      color: #2f5741;
+      border-bottom: 1.5px solid #6b9b80;
+      padding-bottom: 0;
+    }
+    .tag-legend-bar .lg-spc {
+      background: rgba(106, 27, 154, 0.08);
+      color: #4a148c;
+      border-bottom: 1.5px dotted #6a1b9a;
+      border-radius: 2px;
+      padding: 0 3px;
+    }
+    .tag-legend-bar .lg-prs {
+      color: #bf360c;
+      border-bottom: 1.5px dotted #d84315;
+    }
+    .tag-legend-bar .lg-ofc {
+      color: #0d47a1;
+      border-bottom: 1.5px dashed #1565c0;
+    }
+    .tag-legend-bar .lg-sep {
+      color: #c5b8a3;
+      font-size: 0.68rem;
+    }
+    .custom-label.utamakura-pin-label:not(.selected-pin) {
+      border: 1.5px solid #2e7d32 !important;
+      background: rgba(255, 253, 245, 0.96) !important;
+      color: #14532d !important;
+      font-weight: 700 !important;
+    }
+    .custom-label.plain-pin-label:not(.selected-pin) {
+      border: 1px dashed #78909c !important;
+      background: rgba(248, 249, 250, 0.90) !important;
+      color: #455a64 !important;
+      font-weight: 600 !important;
+    }
+    .toast-kind-badge {
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: 1px;
+      letter-spacing: 0.04em;
+    }
+    .toast-kind-badge.uta {
+      background: #2e7d32;
+      color: #fffde7;
+      border: 1px solid #a5d6a7;
+    }
+    .toast-kind-badge.plc {
+      background: #546e7a;
+      color: #eceff1;
+      border: 1px solid #90a4ae;
+    }
     .matched-target-term {
       background: #fff176;
       font-weight: bold;
@@ -870,11 +975,12 @@
       <button class="slim-nav-btn" disabled title="前の項目（なし）">←</button>
       <select class="para-select" style="font-family:'Yu Mincho','MS PMincho',serif; font-size:0.95rem; letter-spacing:0.05em;" onchange="if(this.value) window.location.href=this.value" title="作品・索引を切り替え">
         <option value="glossary.html" selected>📑 歌枕・歌人・用語 索引</option>
+        <option value="utamakura_db.html">📊 歌枕名鑑（頻出順DB）</option>
         <option value="okunohosomichi.html">おくのほそ道　松尾芭蕉</option>
         <option value="hyakunin.html">小倉百人一首　藤原定家撰</option>
         <option value="manyoshu.html">万葉集　歌枕名歌選</option>
       </select>
-      <button class="slim-nav-btn" onclick="window.location.href='okunohosomichi.html'" title="次の作品（おくのほそ道　松尾芭蕉）へ移動">→</button>
+      <button class="slim-nav-btn" onclick="window.location.href='utamakura_db.html'" title="全国歌枕データベース（頻出順）へ移動">→</button>
     </div>
 
     <div id="map">
@@ -909,6 +1015,13 @@
   <div class="reader-panel">
     <div class="para-nav-bar" id="rightTopBar">
       <span style="font-size:0.88rem; font-weight:bold;">📑 全作品横断　歌枕・歌人・用語 索引</span>
+    </div>
+    <div class="tag-legend-bar" aria-label="本文タグ凡例">
+      <span class="lg-uta">歌枕</span><span class="lg-sep">｜</span>
+      <span class="lg-plc">地名</span><span class="lg-sep">｜</span>
+      <span class="lg-spc">歌語・キーワード</span><span class="lg-sep">｜</span>
+      <span class="lg-prs">人物</span><span class="lg-sep">｜</span>
+      <span class="lg-ofc">官職</span>
     </div>
     <div class="record-list" id="resultList">
       <div id="resultMount" style="display:contents;">      <section class="ssr-intro">
@@ -945,10 +1058,6 @@
           <p>旧国：東海道（伊勢国） ／ 現在地：三重県四日市市松原町・富田（聖武天皇社・吾の松原故地）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>秋田（あきた）</h3>
-          <p>旧国：東山道 ／ 現在地：秋田県秋田市</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>阿騎野（あきの）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県宇陀市大宇陀迫間（阿騎野・人麻呂公園・かぎろひの丘万葉公園・阿紀神社）</p>
         </article>
@@ -981,10 +1090,6 @@
           <p>旧国：東山道（陸奥国） ／ 現在地：福島県二本松市・耶麻郡猪苗代町（安達太良山）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>温海山（あつみやま）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市温海（温海岳）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>痛足川（あなしがわ）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県桜井市穴師（巻向川・穴師坐兵主神社周辺）</p>
         </article>
@@ -995,10 +1100,6 @@
         <article class="ssr-place-item">
           <h3>阿武隈川（あぶくまがわ）</h3>
           <p>旧国：東山道（陸奥国） ／ 現在地：福島県・宮城県（阿武隈川）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>鐙摺（あぶみずり）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県白石市越河（鐙摺坂）</p>
         </article>
         <article class="ssr-place-item">
           <h3>阿倍の市（あべのいち）</h3>
@@ -1037,10 +1138,6 @@
           <p>旧国：北陸道 ／ 現在地：富山県高岡市雨晴海岸〜氷見市沖（国指定名勝 おくのほそ道の風景地 有磯海）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>有明（ありま）</h3>
-          <p>旧国：畿内（摂津国） ／ 現在地：兵庫県神戸市北区有馬町（有馬温泉）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>有馬山（ありまやま）</h3>
           <p>旧国：畿内（摂津国） ／ 現在地：兵庫県神戸市北区有馬町（落葉山・愛宕山・有馬温泉周辺）</p>
         </article>
@@ -1051,10 +1148,6 @@
         <article class="ssr-place-item">
           <h3>淡路島（あわじしま）</h3>
           <p>旧国：南海道（淡路国） ／ 現在地：兵庫県淡路市岩屋（絵島・岩屋港・明石海峡南岸周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>飯塚（いいづか）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県福島市飯坂町（飯坂温泉・鯖野）</p>
         </article>
         <article class="ssr-place-item">
           <h3>伊香保（いかほ）</h3>
@@ -1073,32 +1166,12 @@
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県彦根市芹川町（芹川・大堀川）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>石巻（いしのまき）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県石巻市（日和山・旧北上川河口）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>石山（いしやま）</h3>
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県大津市石山寺（東光山石山寺・天然記念物 石山寺硅灰石）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>和泉が城（いずみがじょう）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県奥州市衣川西風山（接待館遺跡・泉ヶ城跡）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>伊勢の斎宮（いせのいつきのみや）</h3>
-          <p>旧国：東海道（伊勢国） ／ 現在地：三重県多気郡明和町竹川（史跡 斎宮跡）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>石上（いそのかみ）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県天理市布留町（石上神宮・良因院〔石上寺〕跡）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>板敷山（いたじきやま）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県最上郡戸沢村古口（板敷山）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>市振の関（いちぶりのせき）</h3>
-          <p>旧国：北陸道 ／ 現在地：新潟県糸魚川市市振（市振関所跡・国指定名勝 おくのほそ道の風景地 親不知・市振の関）</p>
         </article>
         <article class="ssr-place-item">
           <h3>泉川（いづみがは）</h3>
@@ -1107,10 +1180,6 @@
         <article class="ssr-place-item">
           <h3>猪名の笹原（いなのささはら）</h3>
           <p>旧国：畿内（摂津国） ／ 現在地：兵庫県伊丹市宮ノ前・昆陽（猪名野神社・昆陽池周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>因幡国庁（いなばのこくちょう）</h3>
-          <p>旧国：山陰道（因幡国） ／ 現在地：鳥取県鳥取市国府町中郷（国の史跡 因幡国庁跡）</p>
         </article>
         <article class="ssr-place-item">
           <h3>いなばの山（いなばのやま）</h3>
@@ -1157,28 +1226,12 @@
           <p>旧国：北陸道 ／ 現在地：福井県敦賀市色浜（国指定名勝 おくのほそ道の風景地 色ヶ浜・法華宗本隆寺）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>岩城（いわき）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県いわき市一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>磐代（いわしろ）</h3>
           <p>旧国：南海道（紀伊国） ／ 現在地：和歌山県日高郡みなべ町西岩代（岩代の結松・岩代王子）</p>
         </article>
         <article class="ssr-place-item">
           <h3>磐代の丘（いわしろのおか）</h3>
           <p>旧国：南海道（紀伊国） ／ 現在地：和歌山県日高郡みなべ町西岩代（岩代の丘・結松丘陵地）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>岩手の里（いわでのさと）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県大崎市岩出山</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>岩沼（いわぬま）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県岩沼市</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>上野（うえの）</h3>
-          <p>旧国：東海道 ／ 現在地：東京都台東区上野公園付近</p>
         </article>
         <article class="ssr-place-item">
           <h3>鶯の関（うぐいすのせき）</h3>
@@ -1209,30 +1262,6 @@
           <p>旧国：北陸道 ／ 現在地：富山県小矢部市（倶利伽羅山系の卯の花山）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>裏見の滝（うらみのたき）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県日光市清滝（日光三名瀑の一つ・裏見ノ滝）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>雲巌寺（うんがんじ）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県大田原市雲岩寺（国指定名勝 おくのほそ道の風景地 雲巌寺境地）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>永平寺（えいへいじ）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県吉田郡永平寺町志比（曹洞宗大本山 吉祥山永平寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>越後国圏（えちごのくにけん）</h3>
-          <p>旧国：北陸道（越後国・佐渡国） ／ 現在地：新潟県一帯（村上市・新潟市・出雲崎町・上越市・糸魚川市・佐渡市）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>越前・美濃・伊勢圏（えちぜんみのいせけん）</h3>
-          <p>旧国：北陸道（越前国）・東山道（美濃国）・東海道（伊勢国） ／ 現在地：福井県あわら市・坂井市・福井市・敦賀市〜岐阜県揖斐川町・大垣市〜三重県桑名市・伊勢市一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>江戸・隅田川圏（えどすみだがわけん）</h3>
-          <p>旧国：東海道（武蔵国） ／ 現在地：東京都江東区・台東区・荒川区・足立区〜埼玉県草加市一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>得名津（えなつ）</h3>
           <p>旧国：畿内（摂津国） ／ 現在地：大阪府大阪市住吉区遠里小野〜住之江区浜口付近（住吉の得名津比定地）</p>
         </article>
@@ -1245,10 +1274,6 @@
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県大津市逢坂・大谷町（逢坂山）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>奥州（白河・松島）圏（おうしゅう）</h3>
-          <p>旧国：東山道（陸奥国） ／ 現在地：福島県中通り〜宮城県仙台・松島湾〜岩手県平泉町一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>近江大津宮（おうみおおつのみや）</h3>
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県大津市錦織二丁目（国指定史跡 近江大津宮錦織遺跡）</p>
         </article>
@@ -1257,20 +1282,8 @@
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県大津市（琵琶湖南湖沿岸）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>大石田（おおいしだ）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県北村山郡大石田町</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>大江山（おおえやま）</h3>
           <p>旧国：山陰道（丹波国・丹後国） ／ 現在地：京都府福知山市大江町〜与謝郡与謝野町（大江山連峰）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>大垣（おおがき）</h3>
-          <p>旧国：東山道（美濃国） ／ 現在地：岐阜県大垣市船町（国指定名勝 おくのほそ道の風景地 大垣船町川湊・奥の細道むすびの地）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>大坂（おおさか）</h3>
-          <p>旧国：畿内 ／ 現在地：大阪府大阪市中央区</p>
         </article>
         <article class="ssr-place-item">
           <h3>大伴の御津（おおとものみつ）</h3>
@@ -1293,10 +1306,6 @@
           <p>旧国：東山道 ／ 現在地：宮城県多賀城市八幡字沖（沖の石）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>おくの細道（おくのほそみち）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県仙台市宮城野区岩切〜宮城郡利府町加瀬付近</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>小倉山（おぐらやま）</h3>
           <p>旧国：畿内（山城国） ／ 現在地：京都市右京区嵯峨小倉山（二尊院・常寂光寺・厭離庵周辺）</p>
         </article>
@@ -1317,10 +1326,6 @@
           <p>旧国：畿内（山城国） ／ 現在地：京都市山科区小野御霊町（真言宗善通寺派大本山 隨心院・小野小町化粧井戸）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>尾花沢（おばなざわ）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県尾花沢市（芭蕉・清風歴史資料館）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>尾駁の牧（おぶちのまき）</h3>
           <p>旧国：東山道 ／ 現在地：宮城県石巻市湊・牧山付近</p>
         </article>
@@ -1329,20 +1334,8 @@
           <p>旧国：畿内（大和国） ／ 現在地：奈良県吉野郡吉野町宮滝（宮滝遺跡・吉野川宮滝の大川淀）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>親不知（おやしらずこしらずいぬもどりこまがえし）</h3>
-          <p>旧国：北陸道 ／ 現在地：新潟県糸魚川市親不知・市振（国指定名勝 おくのほそ道の風景地 親不知）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>かへるやま（かえるやま）</h3>
           <p>旧国：北陸道 ／ 現在地：福井県敦賀市新保・南条郡南越前町境（木ノ芽峠・鉢伏山周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>柿本（かきのもと）</h3>
-          <p>旧国：畿内（大和国） ／ 現在地：奈良県葛城市柿本（柿本神社・柿本人麻呂歌塚）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>影沼（かげぬま）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県岩瀬郡鏡石町笠石（鏡沼跡・影沼）</p>
         </article>
         <article class="ssr-place-item">
           <h3>笠島（かさしま）</h3>
@@ -1365,16 +1358,8 @@
           <p>旧国：東海道（常陸国） ／ 現在地：茨城県鹿嶋市宮中（鹿島神宮）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>かた見の薄（かたみのすすき）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県名取市愛島笠島（藤原実方朝臣の墓）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>勝野（かちの）</h3>
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県高島市勝野・鵜川（勝野の原・白鬚神社周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>金沢（かなざわ）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県金沢市（金沢城公園・兼六園・成学寺周辺）</p>
         </article>
         <article class="ssr-place-item">
           <h3>鎌倉（かまくら）</h3>
@@ -1393,18 +1378,6 @@
           <p>旧国：畿内（大和国） ／ 現在地：奈良県橿原市大軽町・石川町（石川池・軽池比定地周辺）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>河原院（かわらのいん）</h3>
-          <p>旧国：畿内（山城国） ／ 現在地：京都市下京区下珠数屋町通間之町東入（名勝 渉成園〔枳殻邸〕周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>干満珠寺（かんまんじゅじ）</h3>
-          <p>旧国：東山道 ／ 現在地：秋田県にかほ市象潟町字象潟島（皇宮山蚶満寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>月山（がっさん）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市・西村山郡西川町・東田川郡庄内町境（月山神社本宮）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>蒲生野（がもうの）</h3>
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県東近江市糠塚町・船木町（船岡山・万葉の森船岡山・あかねさす紫野万葉歌碑）</p>
         </article>
@@ -1415,10 +1388,6 @@
         <article class="ssr-place-item">
           <h3>象山（きさやま）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県吉野郡吉野町喜佐谷（象山）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>北上川（きたかみがわ）</h3>
-          <p>旧国：東山道（陸奥国） ／ 現在地：岩手県・宮城県（北上川）</p>
         </article>
         <article class="ssr-place-item">
           <h3>木の下（きのした）</h3>
@@ -1437,16 +1406,8 @@
           <p>旧国：東山道 ／ 現在地：宮城県石巻市鮎川浜金華山（黄金山神社）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>金鶏山（きんけいざん）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県西磐井郡平泉町平泉字花立（特別史跡 金鶏山）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>倉橋の山（くらはしのやま）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県桜井市倉橋（倉橋山・倉橋溜池公園・間人大浦万葉歌碑周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>倶利伽羅が谷（くりからがたに）</h3>
-          <p>旧国：北陸道 ／ 現在地：富山県小矢部市・石川県河北郡津幡町境（国指定名勝 おくのほそ道の風景地 倶利伽羅が谷）</p>
         </article>
         <article class="ssr-place-item">
           <h3>黒牛の海（くろうしのうみ）</h3>
@@ -1461,28 +1422,8 @@
           <p>旧国：東山道 ／ 現在地：福島県二本松市安達ヶ原（観世寺・黒塚の岩屋）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>黒羽（くろばね）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県大田原市前田（黒羽城跡・芭蕉公園「旧浄法寺邸」付近）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>黒部川（くろべがわ）</h3>
-          <p>旧国：北陸道（越中国） ／ 現在地：富山県黒部市・下新川郡入善町（黒部川扇状地・黒部四十八ヶ瀬）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>飼飯の海（けひのうみ）</h3>
           <p>旧国：南海道（淡路国） ／ 現在地：兵庫県南あわじ市松帆慶野（国の名勝 慶野松原）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>気比の明神（けひのみょうじん）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県敦賀市曙町（国指定名勝 おくのほそ道の風景地 氣比神宮境内）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>光明寺（こうみょうじ）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県大田原市黒羽向町（修験光明寺跡・松尾芭蕉句碑 ／ V492+6V）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>桑折（こおり）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県伊達郡桑折町</p>
         </article>
         <article class="ssr-place-item">
           <h3>巨勢の春野（こせのはるの）</h3>
@@ -1493,32 +1434,12 @@
           <p>旧国：畿内（大和国） ／ 現在地：奈良県御所市古瀬（式内社・巨勢山口神社および巨勢山）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>小松（こまつ）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県小松市</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>小松の里（こまつのさと）</h3>
-          <p>旧国：畿内（山城国） ／ 現在地：京都市右京区御室大内・宇多野馬場町（真言宗御室派総本山 仁和寺・光孝天皇後田邑陵）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>衣が関（ころもがせき）</h3>
           <p>旧国：東山道 ／ 現在地：岩手県西磐井郡平泉町平泉字衣関〜奥州市衣川</p>
         </article>
         <article class="ssr-place-item">
           <h3>衣川（ころもがわ）</h3>
           <p>旧国：東山道（陸奥国） ／ 現在地：岩手県奥州市衣川〜平泉町（衣川）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>碁点（ごてん）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県村山市碁点（最上川三難所・碁点）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>西海道・大宰府圏（さいかいどうだざいふけん）</h3>
-          <p>旧国：西海道（筑前国） ／ 現在地：福岡県太宰府市（大宰府政庁跡・坂本八幡宮・観世音寺）一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>酒田（さかた）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県酒田市（日和山公園・山居倉庫付近）</p>
         </article>
         <article class="ssr-place-item">
           <h3>桜田（さくらだ）</h3>
@@ -1557,20 +1478,8 @@
           <p>旧国：東山道 ／ 現在地：宮城県塩竈市一森山（鹽竈神社・塩竈港）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>汐越（しおごし）</h3>
-          <p>旧国：東山道 ／ 現在地：秋田県にかほ市象潟町字汐越</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>汐越の松（しおごしのまつ）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県あわら市吉崎・北潟湖畔（汐越の松跡）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>志賀（しが）</h3>
           <p>旧国：東山道（近江国） ／ 現在地：滋賀県大津市錦織・大津（近江大津宮錦織遺跡・近江神宮周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>尿前の関（しとまえのせき）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県大崎市鳴子温泉尿前（国指定名勝 おくのほそ道の風景地 尿前の関跡）</p>
         </article>
         <article class="ssr-place-item">
           <h3>信濃（しなの）</h3>
@@ -1597,10 +1506,6 @@
           <p>旧国：北陸道（越中国） ／ 現在地：富山県高岡市太田・渋谷（雨晴海岸・女岩・渋谿の崎万葉歌碑）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>白糸の滝（しらいとのたき）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県最上郡戸沢村草薙（最上峡・白糸の滝）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>白河関（しらかわのせき）</h3>
           <p>旧国：東山道 ／ 現在地：福島県白河市旗宿（国指定史跡・名勝 おくのほそ道の風景地 白河関跡）</p>
         </article>
@@ -1609,20 +1514,12 @@
           <p>旧国：北陸道 ／ 現在地：石川県白山市・岐阜県大野郡白川村境（白山）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>白石（しろいし）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県白石市（白石城）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>志雄道（しをぢ）</h3>
           <p>旧国：北陸道（越中国・能登国境） ／ 現在地：石川県羽咋郡宝達志水町走入〜富山県氷見市（臼ヶ峰往来・志雄道万葉歌碑）</p>
         </article>
         <article class="ssr-place-item">
           <h3>末の松山（すえのまつやま）</h3>
           <p>旧国：東山道 ／ 現在地：宮城県多賀城市八幡（国指定名勝 おくのほそ道の風景地 末の松山・宝国寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>須賀川（すかがわ）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県須賀川市本町・中町（奥州街道須賀川宿・相楽等躬屋敷跡）</p>
         </article>
         <article class="ssr-place-item">
           <h3>珠洲の海（すずのうみ）</h3>
@@ -1641,52 +1538,8 @@
           <p>旧国：畿内（摂津国） ／ 現在地：大阪市住吉区住吉二丁目（摂津国一宮 住吉大社・高燈籠周辺）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>駿河・富士山圏（するがふじさんけん）</h3>
-          <p>旧国：東海道（駿河国・甲斐国） ／ 現在地：静岡県富士宮市・裾野市・山梨県富士吉田市一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>瑞巌寺（ずいがんじ）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県宮城郡松島町松島字町内91（国宝 瑞巌寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>殺生石（せっしょうせき）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県那須郡那須町湯本（国指定名勝 おくのほそ道の風景地 湯津上村・那須町〔殺生石〕）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>瀬戸内・伊予（熟田津）圏（せとうちいよけん）</h3>
-          <p>旧国：南海道（伊予国・讃岐国） ／ 現在地：愛媛県松山市（道後温泉・三津浜）〜香川県坂出市一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>瀬の上（せのうえ）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県福島市瀬上町</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>背の山（せのやま）</h3>
           <p>旧国：南海道（紀伊国） ／ 現在地：和歌山県伊都郡かつらぎ町背ノ山（紀の川北岸・背ノ山）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>千住（せんじゅ）</h3>
-          <p>旧国：東海道 ／ 現在地：東京都足立区千住・荒川区南千住付近</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>仙台（せんだい）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県仙台市青葉区（国分町・青葉城址）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>仙人堂（せんにんどう）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県最上郡戸沢村古口（外川神社・仙人堂）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>全昌寺（ぜんしょうじ）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県加賀市大聖寺神明町1（曹洞宗 熊谷山全昌寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>草加（そうか）</h3>
-          <p>旧国：東海道 ／ 現在地：埼玉県草加市（国指定名勝 おくのほそ道の風景地 草加松原）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>相馬（そうま）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県相馬市・南相馬市一帯</p>
         </article>
         <article class="ssr-place-item">
           <h3>袖の渡り（そでのわたり）</h3>
@@ -1699,10 +1552,6 @@
         <article class="ssr-place-item">
           <h3>高師の浜（たかしのはま）</h3>
           <p>旧国：畿内（和泉国） ／ 現在地：大阪府高石市高師浜・高石神社周辺</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>高館（たかだち）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県西磐井郡平泉町平泉字柳御所（国指定名勝 おくのほそ道の風景地 高館〔高館義経堂〕）</p>
         </article>
         <article class="ssr-place-item">
           <h3>高角山（たかつのやま）</h3>
@@ -1729,10 +1578,6 @@
           <p>旧国：東海道（駿河国） ／ 現在地：静岡県静岡市清水区蒲原〜富士市前田（田子の浦海岸・ふじのくに田子の浦みなと公園）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>太田の神社（ただのじんじゃ）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県小松市上本折町（国指定名勝 おくのほそ道の風景地 多太神社）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>立山（たちやま）</h3>
           <p>旧国：北陸道（越中国） ／ 現在地：富山県中新川郡立山町芦峅寺（立山連峰）</p>
         </article>
@@ -1743,10 +1588,6 @@
         <article class="ssr-place-item">
           <h3>竜田山（たつたやま）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県生駒郡三郷町立野〜大阪府柏原市峠（竜田山・龍田古道）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>谷組（たにぐみ）</h3>
-          <p>旧国：東山道（美濃国） ／ 現在地：岐阜県揖斐郡揖斐川町谷汲徳積（谷汲山華厳寺）</p>
         </article>
         <article class="ssr-place-item">
           <h3>玉江（たまえ）</h3>
@@ -1785,32 +1626,8 @@
           <p>旧国：畿内（摂津国） ／ 現在地：大阪府吹田市垂水町（式内社・垂水神社および垂水の滝）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>丹後・若狭（天橋立・由良）圏（たんごわかさけん）</h3>
-          <p>旧国：山陰道（丹後国）・北陸道（若狭国） ／ 現在地：京都府宮津市・舞鶴市・福知山市〜福井県小浜市一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>大覚寺（だいかくじ）</h3>
           <p>旧国：畿内（山城国） ／ 現在地：京都市右京区嵯峨大沢町（旧嵯峨御所 大本山大覚寺・国の名勝大沢池および名古曽の滝跡）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>大学寮（だいがくりょう）</h3>
-          <p>旧国：畿内（山城国） ／ 現在地：京都市中京区西ノ京栂尾町・神泉苑南西（平安宮大学寮跡碑）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>大聖寺（だいしょうじ）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県加賀市大聖寺</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>内裏（だいり）</h3>
-          <p>旧国：畿内（山城国） ／ 現在地：京都市上京区主税町・丸太町通千本東入（平安宮内裏跡・承明門跡碑）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>大宰府（だざいふ）</h3>
-          <p>旧国：西海道（筑前国） ／ 現在地：福岡県太宰府市観世音寺（特別史跡 大宰府跡・大宰府政庁跡・坂本八幡宮）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>伊達の大木戸（だてのおおきど）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県伊達郡国見町藤田・貝田（国指定史跡 阿津賀志山防塁・伊達の大木戸跡）</p>
         </article>
         <article class="ssr-place-item">
           <h3>千曲川（ちくまがわ）</h3>
@@ -1819,14 +1636,6 @@
         <article class="ssr-place-item">
           <h3>千沼廻（ちぬみ）</h3>
           <p>旧国：畿内（和泉国） ／ 現在地：大阪府堺市西区浜寺公園町（旧和泉国茅渟の海・浜寺公園沿岸）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>鳥海山（ちょうかいさん）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県飽海郡遊佐町・秋田県にかほ市境（鳥海山）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>月の輪の渡し（つきのわのわたし）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県福島市鎌田・瀬上町（阿武隈川・月の輪渡船場跡）</p>
         </article>
         <article class="ssr-place-item">
           <h3>筑波山（つくばさん）</h3>
@@ -1845,32 +1654,12 @@
           <p>旧国：東山道 ／ 現在地：宮城県多賀城市市川（特別史跡 多賀城跡・国宝 多賀城碑）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>鶴岡（つるおか）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市（鶴ヶ岡城址公園・致道博物館）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>敦賀（つるが）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県敦賀市（敦賀港・気比の松原周辺）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>寺井（てらゐ）</h3>
           <p>旧国：北陸道（越中国） ／ 現在地：富山県高岡市伏木古国府（越中国分寺・勝興寺周辺・寺井の跡伝承地・万葉歌碑）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>天龍寺（てんりゅうじ）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県吉田郡永平寺町松岡春日（曹洞宗 清涼山天龍寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>出羽（象潟・出羽三山）圏（でわきさかたけん）</h3>
-          <p>旧国：東山道（出羽国） ／ 現在地：秋田県秋田市・にかほ市（象潟）〜山形県酒田市・鶴岡市・尾花沢市・山形市一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>刀比の河内（といのかわち）</h3>
           <p>旧国：東海道（相模国） ／ 現在地：神奈川県足柄下郡湯河原町宮上（湯河原温泉・万葉公園・千歳川渓谷）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>東叡山（とうえいざん）</h3>
-          <p>旧国：東海道 ／ 現在地：東京都台東区上野桜木（東叡山寛永寺）</p>
         </article>
         <article class="ssr-place-item">
           <h3>答志の崎（とうしのさき）</h3>
@@ -1887,18 +1676,6 @@
         <article class="ssr-place-item">
           <h3>鞆の浦（とものうら）</h3>
           <p>旧国：山陽道（備後国） ／ 現在地：広島県福山市鞆町鞆（国指定名勝 鞆公園・鞆の浦）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>登米（とよま）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県登米市登米町寺池</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>道祖神の社（どうそじんのやしろ）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県名取市愛島笠島（笠島道祖神社）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>長島（ながしま）</h3>
-          <p>旧国：東海道（伊勢国） ／ 現在地：三重県桑名市長島町（長島城跡・大智院）</p>
         </article>
         <article class="ssr-place-item">
           <h3>長浜の浦（ながはまのうら）</h3>
@@ -1919,18 +1696,6 @@
         <article class="ssr-place-item">
           <h3>那須の篠原（なすのしのはら）</h3>
           <p>旧国：東山道 ／ 現在地：栃木県大田原市黒羽向町（玉藻稲荷神社・那須の篠原）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>那須八幡宮（なすはちまんぐう）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県大田原市南金丸（那須神社・金丸八幡宮、国指定重要文化財）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>那谷寺（なたでら）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県小松市那谷町（国指定名勝 おくのほそ道の風景地 那谷寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>那智（なち）</h3>
-          <p>旧国：南海道（紀伊国） ／ 現在地：和歌山県東牟婁郡那智勝浦町那智山（青岸渡寺・熊野那智大社）</p>
         </article>
         <article class="ssr-place-item">
           <h3>夏実の川（なつみのかわ）</h3>
@@ -1969,40 +1734,8 @@
           <p>旧国：畿内（山城国） ／ 現在地：京都市北区上賀茂本山（賀茂別雷神社境内・ならの小川）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>鳴子の湯（なるごのゆ）</h3>
-          <p>旧国：東山道 ／ 現在地：宮城県大崎市鳴子温泉</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>南部（なんぶ）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県盛岡市〜県央・県北一帯（旧盛岡藩南部領）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>新潟（にいがた）</h3>
-          <p>旧国：北陸道 ／ 現在地：新潟県新潟市中央区（古町・信濃川河口付近）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>熟田津（にきたつ）</h3>
           <p>旧国：南海道（伊予国） ／ 現在地：愛媛県松山市古三津・道後公園周辺（熟田津伝承地・万葉歌碑）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>日光山（にっこうさん）</h3>
-          <p>旧国：東山道 ／ 現在地：栃木県日光市山内（日光東照宮・二荒山神社・輪王寺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>日光・下野路圏（にっこうしもつけじけん）</h3>
-          <p>旧国：東山道（下野国） ／ 現在地：栃木県栃木市〜鹿沼市〜日光市一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>二本松（にほんまつ）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県二本松市</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>鼠の関（ねずのせき）</h3>
-          <p>旧国：東山道・北陸道境 ／ 現在地：山形県鶴岡市鼠ヶ関（国指定史跡 鼠ヶ関跡・念珠の松原）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>能因島（のういんじま）</h3>
-          <p>旧国：東山道 ／ 現在地：秋田県にかほ市象潟町（国指定天然記念物 象潟・能因島）</p>
         </article>
         <article class="ssr-place-item">
           <h3>能許の浦（のこのうら）</h3>
@@ -2025,10 +1758,6 @@
           <p>旧国：北陸道（能登国） ／ 現在地：石川県羽咋市寺家町・千里浜町（気多大社・羽咋海岸・千里浜）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>羽黒山（はぐろさん）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市羽黒町手向（出羽三山神社・羽黒山五重塔）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>初瀬（はつせ）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県桜井市初瀬（真言宗豊山派総本山 長谷寺）</p>
         </article>
@@ -2037,36 +1766,8 @@
           <p>旧国：西海道（薩摩国） ／ 現在地：鹿児島県出水郡長島町・阿久根市間（黒之瀬戸）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>隼（はやぶさ）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県村山市富並（最上川三難所・隼の瀬）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>播磨・淡路（明石海峡）圏（はりまあかしかいきょうけん）</h3>
-          <p>旧国：山陽道（播磨国）・南海道（淡路国） ／ 現在地：兵庫県明石市・加古川市・高砂市・淡路市一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>燧が城（ひうちがじょう）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県南条郡南越前町今庄（国指定名勝 おくのほそ道の風景地 燧ヶ城跡）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>光堂（ひかりどう）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県西磐井郡平泉町平泉衣関202（特別史跡・世界遺産 中尊寺金色堂・経蔵）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>引馬野（ひくまの）</h3>
           <p>旧国：東海道（参河国） ／ 現在地：愛知県豊川市御津町御馬（引馬神社・引馬野万葉歌碑）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>常陸国圏（ひたちのくにけん）</h3>
-          <p>旧国：東海道（常陸国） ／ 現在地：茨城県一帯</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>比那が嵩（ひながたけ）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県越前市・南条郡南越前町境（日野山）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>平泉（ひらいずみ）</h3>
-          <p>旧国：東山道 ／ 現在地：岩手県西磐井郡平泉町平泉（中尊寺・毛越寺・高館義経堂）</p>
         </article>
         <article class="ssr-place-item">
           <h3>比良の湊（ひらのみなと）</h3>
@@ -2075,26 +1776,6 @@
         <article class="ssr-place-item">
           <h3>領巾振山（ひれふりやま）</h3>
           <p>旧国：西海道（肥前国） ／ 現在地：佐賀県唐津市鏡（鏡山・領巾麾の嶺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>檜皮の宿（ひわだのしゅく）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県郡山市日和田町</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>深川（ふかがわ）</h3>
-          <p>旧国：東海道 ／ 現在地：東京都江東区常盤一丁目〜深川付近</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>福井（ふくい）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県福井市（福井城跡・足羽川周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>福島（ふくしま）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県福島市本町・杉妻町付近</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>吹浦（ふくら）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県飽海郡遊佐町吹浦</p>
         </article>
         <article class="ssr-place-item">
           <h3>藤江の浦（ふじえのうら）</h3>
@@ -2131,10 +1812,6 @@
         <article class="ssr-place-item">
           <h3>平城京（へいじょうきょう）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県奈良市佐紀町（特別史跡 平城宮跡・第一次大極殿・朱雀門）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>北陸（越中・加賀）圏（ほくりくえっちゅうかがけん）</h3>
-          <p>旧国：北陸道（越中国・加賀国） ／ 現在地：富山県〜石川県金沢市・小松市・加賀市・白山市一帯</p>
         </article>
         <article class="ssr-place-item">
           <h3>籬が島（まがきがしま）</h3>
@@ -2189,14 +1866,6 @@
           <p>旧国：山陽道（周防国） ／ 現在地：山口県岩国市麻里布町・室の木町（麻里布の浦万葉歌碑周辺）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>丸岡（まるおか）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県坂井市丸岡町（丸岡城周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>丸山（まるやま）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県福島市飯坂町平野（大鳥城跡・国指定名勝 おくのほそ道の風景地 佐藤庄司が旧跡〔医王寺〕）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>三笠山（みかさやま）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県奈良市春日野町（春日大社・御蓋山・春日山原始林）</p>
         </article>
@@ -2229,16 +1898,8 @@
           <p>旧国：東海道（相模国） ／ 現在地：神奈川県鎌倉市長谷・由比ガ浜（稲瀬川河口・美奈能瀬河伯万葉歌碑）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>南谷（みなみだに）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市羽黒町手向（国指定名勝 おくのほそ道の風景地 羽黒山南谷）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>敏馬（みぬめ）</h3>
           <p>旧国：畿内（摂津国） ／ 現在地：兵庫県神戸市灘区岩屋中町（式内社・敏馬神社）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>三春（みはる）</h3>
-          <p>旧国：東山道 ／ 現在地：福島県田村郡三春町</p>
         </article>
         <article class="ssr-place-item">
           <h3>三保の浦（みほのうら）</h3>
@@ -2297,10 +1958,6 @@
           <p>旧国：東山道（出羽国） ／ 現在地：山形県（最上川）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>最上の庄（もがみのしょう）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県最上郡最上町〜尾花沢市一帯</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>焼津（やきつ）</h3>
           <p>旧国：東海道（駿河国） ／ 現在地：静岡県焼津市焼津（焼津神社・焼津辺万葉歌碑）</p>
         </article>
@@ -2309,20 +1966,8 @@
           <p>旧国：西海道（筑前国） ／ 現在地：福岡県朝倉郡筑前町久光・篠隈（旧夜須町・安の野故地・万葉歌碑）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>谷中（やなか）</h3>
-          <p>旧国：東海道 ／ 現在地：東京都台東区谷中付近</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>山形（やまがた）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県山形市（旧山形藩領）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>山科（やましな）</h3>
           <p>旧国：畿内（山城国） ／ 現在地：京都市山科区大宅中小路町（岩屋神社・文屋康秀邸伝承地周辺）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>山中温泉（やまなかおんせん）</h3>
-          <p>旧国：北陸道 ／ 現在地：石川県加賀市山中温泉（総湯・菊の湯・鶴仙渓）</p>
         </article>
         <article class="ssr-place-item">
           <h3>弓月が岳（ゆつきがたけ）</h3>
@@ -2331,14 +1976,6 @@
         <article class="ssr-place-item">
           <h3>弓絃葉の御井（ゆづるはのみい）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県吉野郡吉野町宮滝（吉野宮跡・弓絃葉の御井比定地）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>湯殿山（ゆどのさん）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県鶴岡市田麦俣（湯殿山神社本宮）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>湯尾峠（ゆのおとうげ）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県南条郡南越前町湯尾〜今庄（国指定名勝 おくのほそ道の風景地 湯尾峠）</p>
         </article>
         <article class="ssr-place-item">
           <h3>湯の原（ゆのはら）</h3>
@@ -2357,16 +1994,8 @@
           <p>旧国：東山道（美濃国） ／ 現在地：岐阜県養老郡養老町高林（養老公園・養老の滝）</p>
         </article>
         <article class="ssr-place-item">
-          <h3>吉崎（よしざき）</h3>
-          <p>旧国：北陸道 ／ 現在地：福井県あわら市吉崎・石川県加賀市吉崎町（北潟湖・吉崎御坊跡）</p>
-        </article>
-        <article class="ssr-place-item">
           <h3>吉野（よしの）</h3>
           <p>旧国：畿内（大和国） ／ 現在地：奈良県吉野郡吉野町吉野山・宮滝（吉野山・宮滝遺跡）</p>
-        </article>
-        <article class="ssr-place-item">
-          <h3>立石寺（りっしゃくじ）</h3>
-          <p>旧国：東山道 ／ 現在地：山形県山形市山寺（国指定名勝・史跡 山寺〔宝珠山立石寺〕）</p>
         </article>
         <article class="ssr-place-item">
           <h3>和歌の浦（わかのうら）</h3>
@@ -3680,7 +3309,8 @@
     if (isSelected) {
       tooltipOpts.pane = 'selectedLabelTopPane';
     }
-    marker.bindTooltip(`<span class="custom-label${selCls}" id="pin-label-${escapeHtml(place.key)}">${escapeHtml(place.key)}</span>`, tooltipOpts);
+    const utaPinCls = place.is_utamakura ? ' utamakura-pin-label' : ' plain-pin-label';
+    marker.bindTooltip(`<span class="custom-label${utaPinCls}${selCls}" id="pin-label-${escapeHtml(place.key)}">${escapeHtml(place.key)}</span>`, tooltipOpts);
     marker.on('click', () => {
       if (selectedItem && selectedItem.type !== 'place') {
         focusSinglePlaceOnMap(place.key, true, false);
@@ -3779,11 +3409,11 @@
     }).join('') : '';
 
     if (active === 'gmap') {
-      const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(sources.gmap.query)}&t=m&z=${TOAST_GMAP_ZOOM}&output=embed&hl=ja`;
+      const extUrl = sources.gmap.openUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sources.gmap.query)}`;
       if (imgEl) imgEl.style.display = 'none';
       if (noteEl) noteEl.style.display = 'none';
       if (gmapWrapEl) {
-        gmapWrapEl.innerHTML = `<iframe src="${embedUrl}" style="width:100%; height:160px; border:1px solid #81c784; border-radius:4px; background:#111;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+        gmapWrapEl.innerHTML = `<a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" style="display:block; margin-top:4px; padding:6px 9px; background:#1b3a2b; border:1px solid #81c784; border-radius:4px; color:#c8e6c9; font-size:0.76rem; font-weight:bold; text-decoration:none; text-align:center;">🗺️ Googleマップ：${escapeHtml(sources.gmap.spot || '現地を開く')} ↗</a>`;
         gmapWrapEl.style.display = 'block';
       }
       return;
@@ -3869,7 +3499,7 @@
       : '';
     toast.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-shrink:0;">
-        <div style="font-family:'Yu Mincho','MS PMincho',serif; font-size:0.86rem; font-weight:bold; color:#fff;">📍 ${escapeHtml(found.key)}</div>
+        <div style="font-family:'Yu Mincho','MS PMincho',serif; font-size:0.86rem; font-weight:bold; color:#fff;"><span class="toast-kind-badge ${found.is_utamakura ? 'uta' : 'plc'}">${found.is_utamakura ? '歌枕' : (found.is_area ? '地域' : '地名')}</span>${escapeHtml(found.key)}</div>
         <div style="display:flex; align-items:center; gap:4px;">
           ${jumpBtnHtml}
           <button onclick="document.getElementById('mapToast').style.display='none'" style="background:transparent; border:none; color:#bbb; cursor:pointer; font-size:0.9rem; line-height:1; padding:0 2px;" title="閉じる">✕</button>
@@ -4463,7 +4093,7 @@
     if (searchQuery) {
       const sections = [
         ['person', '👤 人物', CORPUS.catalog.person.filter(matchesSearch)],
-        ['place', '📍 地名', CORPUS.catalog.place.filter(matchesSearch)],
+        ['place', '📍 歌枕', CORPUS.catalog.place.filter(matchesSearch)],
         ['office', '👑 官職', CORPUS.catalog.office.filter(matchesSearch)],
         ['special', '🔖 用語・引用史料', CORPUS.catalog.special.filter(matchesSearch)]
       ].filter(s => s[2].length > 0);
@@ -4576,7 +4206,12 @@
       const tSurf = m[3];
       const safeKey = tKey.replace(/'/g, "\\'");
       const matchedCls = (tType === targetType && tKey === targetKey) ? ' matched-target-term' : '';
-      out += `<span class="inline-${tType}${matchedCls}" onclick="handleResultInlineClick(event, '${tType}', '${safeKey}')">${escapeHtml(tSurf)}</span>`;
+      let baseCls = `inline-${tType}`;
+      if (tType === 'place') {
+        const pObj = placeByKey.get(tKey);
+        if (pObj && pObj.is_utamakura) baseCls = 'inline-place inline-utamakura';
+      }
+      out += `<span class="${baseCls}${matchedCls}" onclick="handleResultInlineClick(event, '${tType}', '${safeKey}')">${escapeHtml(tSurf)}</span>`;
       lastIdx = tagRe.lastIndex;
     }
     out += escapeHtml(taggedStr.slice(lastIdx));
@@ -4673,6 +4308,7 @@
         <h3 style="margin-bottom:8px; color:#2c241b;">🗺️ 地図と一緒によむ歌枕（全3作品横断データベース）</h3>
         <p>左の索引（<strong>📍 歌枕</strong> ／ <strong>👤 歌人・人物</strong> ／ <strong>👑 官職</strong> ／ <strong>🔖 歌語・典拠</strong>）または「🗺️ 地図」ボタンから全国の歌枕・歌人を辿れます。</p>
         <p style="margin-top:6px;">『おくのほそ道』『小倉百人一首』『万葉集』を横断して<strong>名勝写真・浮世絵・現地マップ・木版歌がるた・縦書き毛筆動画</strong>とともに読み比べられます。</p>
+        <div style="margin-top:10px;"><a href="utamakura_db.html" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#1b5e20,#2e7d32); color:#fff; text-decoration:none; padding:7px 14px; border-radius:6px; font-size:0.85rem; font-weight:bold; box-shadow:0 2px 6px rgba(27,94,32,0.25);">📊 全国歌枕データベース（全240歌枕・登場回数ランキング＆図版一覧）を開く ➔</a></div>
         <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
           <span style="font-size:0.84rem; font-weight:bold;">💡 すぐ試す：</span>
           <button class="index-chip place" onclick="selectGlossaryItem('place', '白河関', false)"><span class="chip-label">📍 白河関</span><span class="chip-yomi">しらかわのせき</span></button>
