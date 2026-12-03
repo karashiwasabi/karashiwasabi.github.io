@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
   <title>動画の取説かえってわかりにくい | 図面・画面と一緒によむ手順書作成スタジオ (Visual Guide Studio)</title>
-  <meta name="description" content="操作動画を何度も一時停止して巻き戻す手間を解消。画面録画や動画から必要な場面を切り出し、説明文の言葉を右クリックするだけで該当箇所へ拡大フォーカスする単体HTML手順書を作成。ワンクリックで「解説文＋拡大切り抜き画像の対」をA4縦に並べた紙印刷・PDF出力にも対応。">
+  <meta name="description" content="操作動画を何度も一時停止して巻き戻す手間を解消。画面録画や動画から必要な場面を切り出し、Googleドキュメント等の説明文の言葉を右クリックするだけで該当箇所へ拡大フォーカスする単体HTML手順書を作成。Googleドライブ保存および「解説文＋拡大切り抜き画像の対」A4印刷・PDF出力にも対応。">
   <link rel="canonical" href="https://wasabikarashi.com/visual-guide-studio.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wasabikarashi.com/visual-guide-studio.html">
@@ -37,7 +37,7 @@
       { "@type": "Offer", "name": "無料お試し版（画面録画・動画切り出し・位置登録・連動プレビュー体験）", "price": "0", "priceCurrency": "USD" },
       { "@type": "Offer", "name": "製品版永久ライセンス（買い切り・単体HTML無制限書き出し・ドライブ保存）", "price": "29", "priceCurrency": "USD", "url": "https://karashiwasabi.gumroad.com/l/pjzuqc" }
     ],
-    "description": "画面録画や操作動画から必要な場面を切り出し、文章内の言葉を右クリックして該当箇所へ拡大フォーカスする軽量単体HTMLマニュアルを作成。解説文とフォーカス切り抜き画像の対をA4縦に並べて印刷・PDF保存する機能も内蔵。"
+    "description": "画面録画や操作動画から必要な場面を切り出し、Googleドキュメント等から読み込んだ文章内の言葉を右クリックして該当箇所へ拡大フォーカスする軽量単体HTMLマニュアルを作成。Googleドライブ保存、および解説文とフォーカス切り抜き画像の対をA4縦に並べて印刷・PDF保存する機能も内蔵。"
   }
   </script>
   <style>
@@ -859,7 +859,7 @@
             <h3 class="phone-step-title"><span class="lang-content ja">言葉を右クリックして場所を登録</span><span class="lang-content en">Right-Click Words to Link Exact Spots</span><span class="lang-content zh">右键选中文字关联画面具体位置</span><span class="lang-content ko">단어를 우클릭해 화면 위치 연결</span></h3>
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">右ペインに説明文を貼り付けて空行で段落カードに分けます。見せたいボタン名や用語をドラッグ選択して右クリックし、対象の画像全体またはドラッグした赤枠（ピンポイント領域）を選ぶだけで連動リンクが完成します。</span><span class="lang-content en">Paste your text and split it into step cards. Select any button name or term, right-click, and choose either a full image or drag a pinpoint highlight box on the left canvas.</span><span class="lang-content zh">在右侧粘贴说明文字并按空行拆分为步骤卡片。涂选需要强调的按钮名称或术语并点击右键，即可关联整张图片或在左侧画布拖拽框选局部细节。</span><span class="lang-content ko">오른쪽에 설명문을 붙여넣고 문단 카드로 나눈 뒤, 강조할 버튼명이나 단어를 드래그해 우클릭하여 전체 이미지 또는 부분 강조 영역을 지정하면 연동이 완료됩니다.</span>
+            <span class="lang-content ja">「☁ ドライブから開く」でマイドライブ上の <strong>Googleドキュメント</strong>（見出し・段落を自動でカード分割）を読み込むか、説明文を貼り付けます。見せたいボタン名や用語を選択して右クリックし、対象の画像全体または赤枠（ピンポイント領域）を選ぶだけで連動リンクが完成します。</span><span class="lang-content en">Import an existing <strong>Google Doc</strong> directly via "Open from Drive" (auto-split into step cards by headings and paragraphs) or paste your text, then right-click any button or part name to link a full screen or pinpoint box.</span><span class="lang-content zh">可从「☁ 从云端硬盘打开」直接读取 <strong>Google 文档</strong>（按标题与段落自动拆分为步骤卡片）或粘贴文字，涂选按钮名称或术语并点击右键即可关联整张图片或框选局部细节。</span><span class="lang-content ko">「☁ 드라이브에서 열기」로 내 드라이브의 <strong>Google 문서</strong>(제목·문단별 자동 카드 분할)를 직접 불러오거나 텍스트를 붙여넣은 뒤, 강조할 단어를 우클릭해 위치를 지정하면 연동이 완료됩니다.</span>
           </div>
         </div>
 
@@ -892,8 +892,8 @@
         </div>
 
         <div class="recipe-card">
-          <h3>☁️ <span class="lang-content ja">3. 原稿ファイル保存（.json / Ctrl+S）＆ Google ドライブ直接保存</span><span class="lang-content en">3. Editable Project Save (.json / Ctrl+S) & Google Drive Sync</span><span class="lang-content zh">3. 工程文件保存（.json / Ctrl+S）＆ Google 云端硬盘直存</span><span class="lang-content ko">3. 원고 파일 저장 (.json / Ctrl+S) & Google 드라이브 직접 연동</span></h3>
-          <p><span class="lang-content ja">作成途中の画像・段落・位置リンクを丸ごと原稿データとしてパソコンや Google ドライブへ保存でき、ソフトの仕様変更があった際も後から開いて一部だけ差し替え更新できます。</span><span class="lang-content en">Save all images, paragraphs, and pinpoint links to local .json files or directly to your Google Drive so manuals can be updated anytime UI changes.</span><span class="lang-content zh">可将全部画面、段落与定位链接保存为本地 .json 工程文件或直接存入 Google 云端硬盘，日后软件界面更新时可随时重新打开修改。</span><span class="lang-content ko">작업 중인 이미지·문단·위치 링크 전체를 로컬 .json 파일이나 Google 드라이브에 바로 저장할 수 있어 추후 화면이 바뀌어도 언제든 다시 열어 수정할 수 있습니다.</span></p>
+          <h3>☁️ <span class="lang-content ja">3. Googleドキュメント直接読込 ＆ 原稿保存（.json / Googleドライブ）</span><span class="lang-content en">3. Direct Google Docs Import &amp; Editable Project Save (.json / Drive)</span><span class="lang-content zh">3. 直接读取 Google 文档 ＆ 工程保存（.json / 云端硬盘）</span><span class="lang-content ko">3. Google 문서 직접 불러오기 &amp; 원고 저장 (.json / 드라이브)</span></h3>
+          <p><span class="lang-content ja">「☁ ドライブから開く」からマイドライブ上の <strong>Googleドキュメント</strong>（または <code>.txt</code>）を選ぶだけで、見出し・段落構造を判別して手順カードへ直接取り込めます（元の Googleドキュメントは上書きしない安全設計）。さらに画像・段落・位置リンクを丸ごとパソコンや Googleドライブへ保存でき、後から一部だけ差し替え更新できます。</span><span class="lang-content en">Select any <strong>Google Doc</strong> (or <code>.txt</code>) from Google Drive to import headings and paragraphs directly into step cards without overwriting your original file, and save full editable <code>.json</code> projects to your PC or Google Drive for future UI updates.</span><span class="lang-content zh">通过「☁ 从云端硬盘打开」直接选取 <strong>Google 文档</strong>（或 <code>.txt</code>）即可按标题与段落自动导入为步骤卡片（安全保护原文档不被覆写），并可将全部画面与定位链接存入本机或 Google 云端硬盘以便日后更新。</span><span class="lang-content ko">「☁ 드라이브에서 열기」에서 <strong>Google 문서</strong>(또는 <code>.txt</code>)를 선택하면 원본 훼손 없이 제목·문단 구조를 판별해 단계 카드로 바로 가져오며, 전체 작업 원고(<code>.json</code>)를 PC나 Google 드라이브에 저장해 추후 언제든 수정할 수 있습니다.</span></p>
         </div>
 
         <div class="recipe-card">
@@ -924,7 +924,7 @@
           <h3>🔓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Sign-Up Required)</span><span class="lang-content zh">免费试用版（无需注册登录）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
           <ul>
             <li><span class="lang-content ja">内蔵の画面録画・動画からの連続切り出し・上下カット・伏せ枠すべて利用可</span><span class="lang-content en">Full access to built-in screen recording, video frame cutting, cropping & privacy masks</span><span class="lang-content zh">可使用内置录屏、视频连续截取、上下裁切与打码遮罩全部功能</span><span class="lang-content ko">내장 화면 녹화, 동영상 연속 캡처, 상하단 자르기 및 가림 마스크 모두 이용 가능</span></li>
-            <li><span class="lang-content ja">文章の段落分け・右クリック位置登録・連動プレビューを制限なく体験可</span><span class="lang-content en">Unlimited step cards, right-click pinpoint linking, and interactive preview</span><span class="lang-content zh">无限制体验段落拆分、右键定位关联与互动缩放预览</span><span class="lang-content ko">문단 나누기, 우클릭 위치 연결, 연동 미리보기를 제한 없이 체험 가능</span></li>
+            <li><span class="lang-content ja">Googleドキュメントからの直接読込・段落分け・右クリック位置登録・連動プレビューを制限なく体験可</span><span class="lang-content en">Direct Google Docs import, step splitting, right-click linking, and interactive preview</span><span class="lang-content zh">无限制体验 Google 文档直接读取、段落拆分、右键定位关联与互动缩放预览</span><span class="lang-content ko">Google 문서 직접 불러오기, 문단 나누기, 우클릭 위치 연결, 연동 미리보기를 제한 없이 체험 가능</span></li>
             <li><span class="lang-content ja">画像3枚までの原稿データ保存（.json / Google ドライブ）に対応</span><span class="lang-content en">Save editable projects up to 3 images (.json or Google Drive)</span><span class="lang-content zh">支持保存最多3张画面的工程文件（.json 或 Google 云端硬盘）</span><span class="lang-content ko">이미지 3장까지 원고 데이터 저장 (.json / Google 드라이브) 지원</span></li>
           </ul>
           <a href="https://diagram-studio-435629186234.asia-northeast1.run.app/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline js-open-studio">
