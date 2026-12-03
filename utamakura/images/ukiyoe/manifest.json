@@ -638,5 +638,25 @@
     "caption": "歌川広重『木曽海道六十九次之内 鳥居本』（Wikimedia Commons PDM）",
     "file_key": "Kisokaido63_Toriimoto.jpg",
     "local_path": "images/ukiyoe/hiroshige_kisokaido_toriimoto.jpg"
+  },
+  {
+    "place": "比良山",
+    "id": "aic_hokusai_hira_bosetsu",
+    "artist": "葛飾北斎",
+    "series": "銅版近江八景",
+    "title": "ひらのぼせつ（比良暮雪）",
+    "caption": "葛飾北斎『銅版近江八景 ひらのぼせつ』（シカゴ美術館所蔵 / CC0）",
+    "file_key": "aic_57285_hira_bosetsu.jpg",
+    "local_path": "images/ukiyoe/aic_57285_hira_bosetsu.jpg"
+  },
+  {
+    "place": "葛飾",
+    "id": "aic_hiroshige_horikiri_hanashobu",
+    "artist": "歌川広重",
+    "series": "名所江戸百景",
+    "title": "堀切の花菖蒲",
+    "caption": "歌川広重『名所江戸百景 堀切の花菖蒲』（シカゴ美術館所蔵 / CC0）",
+    "file_key": "aic_34100_horikiri_hanashobu.jpg",
+    "local_path": "images/ukiyoe/aic_34100_horikiri_hanashobu.jpg"
   }
 ]
