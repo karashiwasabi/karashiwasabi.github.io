@@ -3309,6 +3309,20 @@
       btn.addEventListener('click', () => applyPortalLang(btn.dataset.lang));
     });
 
+    [
+      ['la-btn-buy', 'line_editor'],
+      ['vg-btn-buy', 'diagram_studio']
+    ].forEach(([btnId, appKey]) => {
+      const buyEl = document.getElementById(btnId);
+      if (buyEl) {
+        buyEl.addEventListener('click', () => {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'click_buy_gumroad', { app: appKey, placement: 'portal_top' });
+          }
+        });
+      }
+    });
+
     // アクセスしたユーザーのブラウザ言語を自動判定して初期表示（海外アクセスは最初から英語・中・韓で表示）
     (function autoDetectLanguage() {
       const navLang = String(navigator.language || '').toLowerCase();
