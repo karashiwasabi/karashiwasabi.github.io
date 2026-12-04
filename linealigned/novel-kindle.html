@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>縦書き小説の組版・Kindle用EPUB 3・同人誌PDF作成ツール | なろう・青空文庫 .txt 読込＆B6・文庫判・ノド余白対応</title>
+  <meta name="description" content="小説家になろう・カクヨム・青空文庫形式の小説テキスト（.txt）やWord（.docx）・Googleドキュメントを直接読み込み、ルビ・傍点・会話行頭・縦中横を自動組版。Kindle対応の縦書きEPUB 3（リフロー型／固定型）書き出しと、A5・B6・四六・新書・文庫判＋右綴じノド余白付きPDF出力に対応するブラウザ完結エディタ。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/novel-kindle.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/novel-kindle.html">
+  <meta property="og:title" content="縦書き小説の組版・Kindle用EPUB 3・同人誌PDFの作り方 | .txt直接読込＆書籍5判型・ノド余白対応">
+  <meta property="og:description" content="なろう・カクヨム・青空文庫の .txt 原稿をそのまま縦書き組版。Kindle向け縦書きリフローEPUB 3出力と、文庫・新書・B6・四六・A5判のノド余白付きPDF作成がブラウザだけで完結。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/15_novel_b6_spread.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/15_novel_b6_spread.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "小説家になろう・カクヨム・青空文庫形式のテキストファイル（.txt）をそのまま縦書き小説やKindle用EPUBに変換できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。エディタ上部の「開く」または「☁ ドライブから開く」から .txt 原稿を選ぶだけで、｜親文字《ルビ》や漢字《ルビ》、『《《傍点》》』、青空文庫の［＃大見出し］・［＃字下げ］・［＃地付き］・［＃改ページ］記法を自動解析して縦書き紙面へ流し込みます。地の文の1字下げ、会話行（「…）の字下げ抑止、!? や2桁数字の縦中横も自動で適用されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kindle（Amazon KDP）向けの縦書き EPUB 3 はリフロー型と固定レイアウト型のどちらに対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "両方に対応しています。小説やエッセイには、読者が端末側で文字サイズを変更でき見出し（大・中・小）から章分割と目次が自動生成される「リフロー型（縦書き・右綴じ）」が適しています。箱組みや段組み・図解・ZINE紙面をそのまま電子書籍にしたい場合は、300dpiページ画像で束ねる「固定レイアウト型」を選べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "文庫本・新書・B6判・四六判・A5判の同人誌やペーパーバック向けに、綴じ代（ノド余白）付きのPDFを作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。用紙メニューから A5判・B6判・四六判・新書判・文庫判を選ぶと実寸で組版され、「ノド（+3〜+12mm）」を設定すると右綴じ見開きの奇数ページ（右端綴じ）は左へ、偶数ページ（左端綴じ）は右へ本文・罫線・ノンブルを一体でオフセットしたベクターPDFを出力できます（右綴じ専用・塗り足し非対応のため、入稿時は各印刷所やKDPの余白規定をご確認ください）。"
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Multi-language Dynamic Visibility */
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+  <style>
+    .notation-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .notation-table th, .notation-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .notation-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notation-table code {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 1rem 0 1.2rem;
+    }
+    .pain-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .pain-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .pain-card p {
+      font-size: 0.87rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+    .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; }
+    .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; }
+    .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; }
+    .amz-btn:hover { background: #ffefc7; }
+    .amz-pr { font-size: 0.65rem; color: #8c7b65; }
+    .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
+    .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; }
+    .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; }
+    .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; }
+    @media (max-width: 767px) { .admax-pc-box { display: none; } }
+    @media (min-width: 768px) { .admax-sp-box { display: none; } }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📰 総合機能案内</a>
+      <a href="novel-epub-guide.html" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">🔍 図解ズーム手順書</a>
+      <div class="lang-switcher" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" onclick="setLang('ja')">日本語</button>
+        <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" onclick="setLang('zh')">繁中</button>
+        <button type="button" class="lang-btn" onclick="setLang('ko')">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📖 Web小説の書籍化・文芸同人誌・ZINE・Kindle（KDP）個人出版に（インストール不要）</div>
+      <h1>縦書き小説の組版・Kindle用EPUB 3・同人誌PDFの作り方<br><span style="font-size: 0.7em; color: #1e3a8a;">なろう・カクヨム・青空文庫 .txt 直接読込 ＋ B6・文庫・四六判＆右綴じノド余白に対応</span></h1>
+      <p class="hero-lead">
+        小説投稿サイトで書きためた<strong>テキスト原稿（<code>.txt</code>）や Googleドキュメント・Word（<code>.docx</code>）</strong>をそのまま読み込み、ルビ・傍点・会話行頭・縦中横を自動組版。<strong>見出しから章と目次を自動生成する Kindle 向け縦書き EPUB 3 出力</strong>と、<strong>A5・B6・四六・新書・文庫判＋右綴じ「ノド余白」付きの印刷用ベクターPDF作成</strong>がブラウザだけで完結します。
+      </p>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 登録・ログイン不要 — 1クリックで「B6判・縦書き小説見本」をブラウザで開いて試せます</div>
+        <div class="cta-grid">
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            📖 小説・B6判見本を今すぐ試す（無料）
+          </a>
+          <a href="/linealigned/novel-epub-guide.html" class="cta-btn cta-btn-outline">
+            🔍 図解ズーム手順書：小説読込〜EPUB出力
+          </a>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（先着10名 980円 ／ 通常 2,980円）
+          </a>
+        </div>
+        <div style="margin-top: 10px; text-align: center; font-size: 0.84rem;">
+          <a href="#gumroad-checkout-guide" style="color: #1d4ed8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">
+            💳 <span class="lang-content ja">飛び先の決済画面（Gumroad・英語表記）でのカード入力方法・各項目の意味はこちら ↓</span><span class="lang-content en">How to fill out the Gumroad checkout form ↓</span><span class="lang-content zh">Gumroad 結帳頁面填寫說明 ↓</span><span class="lang-content ko">Gumroad 결제 화면 입력 안내 ↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="max-width: 960px; margin: 1.2rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch;">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="../images/paper-editor/15_novel_b6_spread.png" alt="B6判・余白12.7mm・ノド+5mmで組版した3ページの縦書き小説見開き画面" onclick="openImageModal('../images/paper-editor/15_novel_b6_spread.png')" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; cursor: zoom-in;">
+          <div style="font-size: 0.8rem; color: #475569; margin-top: 8px; font-weight: 700;">
+            ▲ B6判・余白12.7mm・ノド＋5mm の3ページ小説見本（<code>?sample=novel</code>：クリックで原寸拡大）
+          </div>
+        </div>
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="../images/paper-editor/15_epub_export_modal.png" alt="Kindle等の電子書籍向けにリフロー型・固定レイアウト型を選べるEPUB 3書き出しモーダル" onclick="openImageModal('../images/paper-editor/15_epub_export_modal.png')" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; cursor: zoom-in;">
+          <div style="font-size: 0.8rem; color: #475569; margin-top: 8px; font-weight: 700;">
+            ▲ 「📚 EPUB出力」モーダル（書名・著者・表紙画像・リフロー型／固定レイアウト型を選択して保存）
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">解決</span>
+        <div><h2 class="phase-title">Web小説の書籍化・同人誌・Kindle個人出版でつまずく「3つの壁」を解消</h2></div>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <h3>① なろう・カクヨム・青空文庫記法の手直しが大変</h3>
+          <p><code>｜親文字《ルビ》</code> や <code>《《傍点》》</code> を1箇所ずつワープロ機能へ置き換える手間は不要です。<code>.txt</code> ファイルをそのまま開くだけで、<strong>地の文1字下げ・会話行（「…）の字下げ抑止・<code>!?</code> や独立2桁数字の縦中横・JIS禁則処理</strong>が自動で適用されます。</p>
+        </div>
+        <div class="pain-card">
+          <h3>② 電子書籍（EPUB 3）の縦書き・目次づくりが難しい</h3>
+          <p>専門知識のいる XML や CSS を触らなくても、<strong>「📚 EPUB出力」から書名と表紙画像を指定するだけ</strong>で Kindle 縦書き・右綴じ対応の EPUB 3 を書き出せます。本文の大・中・小見出しから<strong>章ファイル分割と目次（ナビゲーション）を自動生成</strong>します。</p>
+        </div>
+        <div class="pain-card">
+          <h3>③ 紙の同人誌で綴じ目（ノド）に文字が吸い込まれる</h3>
+          <p>A5・B6・四六・新書・文庫判の実寸に加え、右綴じ見開きの<strong>「ノド余白（＋3〜＋12mm）」</strong>に対応。1ページの行数は変えずに奇数頁は左、偶数頁は右へ本文・罫線・ノンブルを一体でオフセットでき、<strong>巻末の横書き奥付や登場人物表も同じ盤面に箱組み</strong>できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">記法と判型</span>
+        <div><h2 class="phase-title">そのまま使える小説 <code>.txt</code> 記法早見表 ＆ EPUB・書籍判型の使い分け</h2></div>
+      </div>
+      <p class="phase-desc">
+        上部の<strong>「開く」</strong>または<strong>「☁ ドライブから開く」</strong>から <code>.txt</code> 原稿（UTF-8／Shift_JIS 自動判別）を選ぶだけで、以下の記法を自動で組版データへ変換します（元の <code>.txt</code> ファイルは上書きせず、新しい原稿として安全に開きます）。
+      </p>
+
+      <table class="notation-table">
+        <thead>
+          <tr>
+            <th>表現したい要素</th>
+            <th><code>.txt</code> 原稿での書き方</th>
+            <th>盤面・PDF・EPUBでの変換結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ルビ（ふりがな）</strong></td>
+            <td><code>｜青空《あおぞら》</code> または <code>漢字《かんじ》</code><br><span style="font-size:0.8rem;color:#64748b;">※記号のまま出すときは <code>｜《山括弧》</code></span></td>
+            <td>親文字右側の二分ルビへ自動変換（熟語ルビの行またぎ分断も自動防止）</td>
+          </tr>
+          <tr>
+            <td><strong>傍点・傍線・太字</strong></td>
+            <td><code>《《強調したい語》》</code> ／ <code>［＃「語」に傍点］</code>（<code>丸傍点</code>・<code>傍線</code>・<code>太字</code> 可）</td>
+            <td>縦書き右脇のゴマ傍点・丸傍点・右傍線・太字へ変換</td>
+          </tr>
+          <tr>
+            <td><strong>章・節の見出し</strong></td>
+            <td>行頭の <code># 大見出し</code>・<code>## 中見出し</code>・<code>### 小見出し</code>、または <code>［＃大見出し］…［＃大見出し終わり］</code></td>
+            <td>18pt・14pt・12pt 太字見出しに設定され、<strong>リフロー型 EPUB の章分割・目次へ自動連動</strong></td>
+          </tr>
+          <tr>
+            <td><strong>字下げ・地付き・改頁</strong></td>
+            <td><code>［＃３字下げ］</code> ／ <code>［＃地付き］</code> ／ <code>［＃改ページ］</code> ／ 2行以上の連続空行</td>
+            <td>指定字数の天字下げ、著者名などの下端（地）揃え、次ページ先頭送り、場面転換の1列アキ</td>
+          </tr>
+          <tr>
+            <td><strong>会話行頭・縦中横</strong></td>
+            <td>通常の会話文 <code>「…」</code> や <code>!?</code>・<code>!!</code>・<code>12月24日</code> などの記述</td>
+            <td>開き括弧で始まる行は字下げなし、2連感嘆符・独立2桁数字は1マス中央の<strong>縦中横</strong>に自動整形</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="feature-shot-grid" style="margin-top: 1.2rem;">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">A</span>
+            <div class="phone-step-title">書籍5判型（A5・B6・四六・新書・文庫）＋右綴じノド余白</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/15_novel_b6_spread.png')">
+            <img src="../images/paper-editor/15_novel_b6_spread.png" alt="B6判と右綴じノド余白を設定した縦書き小説の3ページ見開き" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            A5判（148×210mm）・B6判（128×182mm）・四六判（127×188mm）・新書判（103×182mm）・文庫判（105×148mm）を1クリック切替。ノド余白（＋3〜＋12mm）を添えた実寸ベクターPDFを直接書き出せます（※塗り足し非対応のため、印刷所・KDPペーパーバック入稿時は各社の余白規定をご確認ください）。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">B</span>
+            <div class="phone-step-title">リフロー型 EPUB（小説向け）と固定レイアウト型 EPUB（ZINE・図解向け）</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/15_epub_export_modal.png')">
+            <img src="../images/paper-editor/15_epub_export_modal.png" alt="リフロー型と固定レイアウト型を選べるEPUB 3出力モーダル" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            文字サイズ可変・章目次自動生成の<strong>「リフロー型」</strong>と、箱組み・段組み・挿絵・透かし印章を300dpiページ画像で完全再現する<strong>「固定レイアウト型」</strong>の両方を搭載。縦書き小説の本編から横書きの奥付枠まで1つのツールで仕上げられます。
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 1.4rem;">
+        <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald" style="display: inline-flex; max-width: 420px; width: 100%;">
+          📖 小説・B6判見本を開いて実際に触ってみる（無料）
+        </a>
+        <a href="/linealigned/novel-epub-guide.html" class="cta-btn cta-btn-outline" style="display: inline-flex; max-width: 420px; width: 100%;">
+          🔍 ピンポイント拡大図解で手順を見る
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div>
+          <h2 class="phase-title">
+            <span class="lang-content ja">無料お試し範囲と製品版ライセンス（先着10名 980円 ／ 次の20名 1,980円 ／ 通常 2,980円・買い切り）</span>
+            <span class="lang-content en">Free Trial Scope &amp; One-Time Full License (First 10: ¥980 / Next 20: ¥1,980 / Reg. ¥2,980)</span>
+            <span class="lang-content zh">免費試用範圍與正式版買斷授權（前10名 980日圓 ／ 下20名 1,980日圓 ／ 原價 2,980日圓）</span>
+            <span class="lang-content ko">무료 체험 범위 및 정식판 영구 라이선스 (선착순 10명 980엔 / 다음 20명 1,980엔 / 정가 2,980엔)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja">全編集機能（箱組み・ルビ・訓読・段組・表・画像・シール）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, image, and sticker editing tools</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片、印章）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지·스티커 편집 기능 무제한 체험</span></li>
+            <li><span class="lang-content ja">完成見本 7種類（小説・B6判見本を含む）のワンクリック読み込み・編集（日本・台湾直書・韓国縦書モード対応）</span><span class="lang-content en">One-click loading and editing of all 7 built-in samples including the B6 novel sample (JP / TW / KR vertical modes)</span><span class="lang-content zh">內建 7 種完成範例（含 B6 小說範例）一鍵載入與修改（支援日本・台灣直書・韓國縱書模式）</span><span class="lang-content ko">B6 소설 샘플을 포함한 완성 샘플 7종 원클릭 불러오기 및 편집 (일본·대만·한국 세로쓰기 모드 지원)</span></li>
+            <li><span class="lang-content ja"><strong>小説テキスト（.txt）・Googleドキュメント・Word（.docx）の直接読み込み ＆ 1枚以内の原稿データ（.json）保存</strong></span><span class="lang-content en">Direct novel text (.txt), Google Docs &amp; Word (.docx) import + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援小說純文字（.txt）・Google 文件・Word（.docx）直接讀取，以及 1 頁以內原稿（.json）儲存</span><span class="lang-content ko">소설 텍스트(.txt) · Google 문서 · Word(.docx) 직접 불러오기 및 1페이지 이내 원고(.json) 저장</span></li>
+          </ul>
+          <a href="https://line-editor-435629186234.asia-northeast1.run.app/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ <span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
+          <div class="price-tag">980<small> 円〜（先着10名 980円 ／ 次の20名 1,980円 ／ 通常 2,980円・買い切り）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><span class="lang-content ja"><strong>Kindle・電子書籍用 EPUB 3 出力</strong>（見出しから目次を自動生成する縦書きリフロー型 ＆ 300dpi 固定レイアウト型）</span><span class="lang-content en"><strong>Kindle-Ready EPUB 3 Export</strong> (vertical reflowable EPUB with auto TOC &amp; 300 dpi fixed-layout EPUB)</span><span class="lang-content zh">解鎖 <strong>Kindle 電子書 EPUB 3 匯出</strong>（自動產生目錄的直書流式 EPUB 與 300dpi 固定版面 EPUB）</span><span class="lang-content ko"><strong>Kindle 전자책용 EPUB 3 출력</strong> (목차 자동 생성 세로쓰기 리플로우형 &amp; 300dpi 고정 레이아웃형)</span></li>
+            <li><span class="lang-content ja"><strong>書籍5判型（A5・B6・四六・新書・文庫）＆ A4 対応のベクター PDF 出力</strong>（右綴じノド余白オフセット対応）</span><span class="lang-content en"><strong>Crisp Vector PDF Export</strong> across 5 book trim sizes (A5, B6, Shiroku, Shinsho, Bunko) + right-bound spine gutter offset</span><span class="lang-content zh">解鎖<strong>書籍5種開本（A5・B6・四六・新書・文庫）與 A4 印刷級向量 PDF 匯出</strong>（支援右翻書裝訂邊留白）</span><span class="lang-content ko"><strong>서적 5판형(A5·B6·사륙·신서·문고) 및 A4 인쇄용 벡터 PDF 출력</strong> (우철 제본 여백 오프셋 지원)</span></li>
+            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力</strong>（A4実寸 3508×2480px・Web配布やSNS掲載にもそのまま使える高精細画像）</span><span class="lang-content en"><strong>High-Resolution 300 dpi PNG Export</strong> (3508×2480 px per A4 sheet)</span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 圖片匯出</strong>（每頁 3508×2480px）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 이미지 출력</strong> (A4 3508×2480px)</span></li>
+            <li><span class="lang-content ja"><strong>2枚以上の複数ページ原稿（.json）の無制限保存</strong></span><span class="lang-content en"><strong>Unlimited Multi-Page JSON Saving</strong></span><span class="lang-content zh">解鎖<strong>多頁原稿（.json）無頁數限制儲存</strong></span><span class="lang-content ko"><strong>다페이지 원고(.json) 무제한 저장</strong></span></li>
+            <li><span class="lang-content ja">Google アカウントに1対1で永久紐づけ：一度登録すれば、<strong>職場PC・自宅PC・Mac・Chromebook をまたいでも買い直し不要</strong>でそのまま使えます。</span><span class="lang-content en">Bound permanently to your Google account—use across work PC, home PC, Mac, or Chromebook with no re-purchase needed.</span><span class="lang-content zh">綁定您的 Google 帳號永久有效，跨辦公室電腦、家用電腦、Mac 或 Chromebook 登入即可直接使用。</span><span class="lang-content ko">Google 계정에 영구 연동되어 직장 PC·집 PC·Mac·Chromebook 어디서든 추가 구매 없이 그대로 사용할 수 있습니다.</span></li>
+          </ul>
+          <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            🔑 <span class="lang-content ja">Gumroad 公式ページで残り枠を確認・購入（即時発行）</span><span class="lang-content en">Check Remaining Early-Bird Spots &amp; Buy on Gumroad</span><span class="lang-content zh">前往 Gumroad 查看剩餘名額並購買授權碼（即時發送）</span><span class="lang-content ko">Gumroad 공식 페이지에서 잔여 수량 확인 및 구매 (즉시 발급)</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="gumroad-checkout-guide" style="margin-top: 1.15rem; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 1.05rem 1.2rem; color: #1e293b; font-size: 0.89rem; line-height: 1.65;">
+        <div style="font-weight: 800; font-size: 0.96rem; color: #1e3a8a; margin-bottom: 0.45rem;">
+          💳 <span class="lang-content ja">Gumroad 決済画面（英語表記）の入力方法ガイド</span><span class="lang-content en">Gumroad Checkout Guide</span><span class="lang-content zh">Gumroad 結帳頁面填寫指南</span><span class="lang-content ko">Gumroad 결제 화면 입력 가이드</span>
+        </div>
+        <div class="lang-content ja">
+          <p style="margin-bottom: 0.5rem;">上の購入ボタンを押すと販売窓口 Gumroad の商品ページが開きます。価格プラン（先着10名 980円 ／ 次の20名 1,980円 ／ 通常 2,980円）を選択し、画面内のボタン（<strong>I want this</strong> または <strong>Buy this</strong>）を押して進んだ先の決済画面（<strong>Checkout</strong>）では、右側の欄を上から順に入力してください。</p>
+          <ol style="padding-left: 1.35rem; margin: 0; display: grid; gap: 0.3rem;">
+            <li><strong><code>Email address</code></strong>：ライセンスキーを受け取るメールアドレスを入力します。</li>
+            <li><strong><code>Full name</code></strong>：お名前を入力します（日本語・ローマ字・ニックネームいずれも可）。</li>
+            <li><strong><code>Country</code></strong>：<code>Japan</code> が自動選択されています（※左側の <strong><code>CT</code></strong> は日本の消費税10%の表示です。<strong><code>Add a tip?</code></strong>［チップ欄］が出ている場合は <strong><code>No Tip</code></strong> のままで結構です）。</li>
+            <li><strong><code>Business CN ID (optional)</code></strong>：インボイス用の法人番号欄です。<strong>個人の方は空欄のままで問題ありません。</strong></li>
+            <li><strong>お支払い方法の入力（<code>Card</code> / <code>PayPal</code> 等）</strong>：<code>Business CN ID</code> のすぐ下にある支払い欄で <strong><code>Card</code></strong>（クレジットカード：カード番号 <code>Card number</code>・有効期限 <code>MM / YY</code>・裏面3〜4桁 <code>CVC</code>）または <strong><code>PayPal</code></strong>（対応ブラウザでは <code>Google Pay</code> / <code>Apple Pay</code>）を選んで入力します。</li>
+            <li><strong><code>Pay</code> ボタン</strong>：黒い <strong><code>Pay</code></strong> ボタンを押すと決済が完了し、その場の画面とメールの両方に <strong><code>License key</code>（ライセンスキー）</strong> が即時発行されます。</li>
+          </ol>
+        </div>
+        <div class="lang-content en">
+          <p style="margin: 0;">On Gumroad, click <strong>I want this</strong> to open Checkout. Enter your <strong>Email address</strong> (your License key will be sent here) and <strong>Full name</strong>, leave <strong>Business CN ID (optional)</strong> blank unless you need a corporate tax invoice, select <strong>Card</strong> (Card number, MM/YY, CVC) or <strong>PayPal / Google Pay / Apple Pay</strong> right below it, and click <strong>Pay</strong>. Your license key appears immediately on screen and via email.</p>
+        </div>
+        <div class="lang-content zh">
+          <p style="margin: 0;">點擊購買按鈕進入 Gumroad 商品頁後，請按 <strong>I want this</strong> 前往結帳（Checkout）：依序填寫接收授權碼的 <strong>Email address</strong> 與 <strong>Full name</strong>；個人用戶請將 <strong>Business CN ID (optional)</strong> 留空即可；接著在正下方選擇 <strong>Card</strong>（輸入卡號、有效期限 MM/YY、背面安全碼 CVC）或 <strong>PayPal / Google Pay / Apple Pay</strong>，按下黑色 <strong>Pay</strong> 按鈕即可立即取得 <strong>License key</strong>。</p>
+        </div>
+        <div class="lang-content ko">
+          <p style="margin: 0;">구매 버튼을 눌러 Gumroad 페이지가 열리면 <strong>I want this</strong>를 눌러 결제 화면(Checkout)으로 이동합니다. 라이선스 키를 받을 <strong>Email address</strong>와 <strong>Full name</strong>을 입력하고, 개인 구매자는 <strong>Business CN ID (optional)</strong> 칸을 비워 두시면 됩니다. 바로 아래에서 <strong>Card</strong>(카드번호, 유효기간 MM/YY, 보안코드 CVC) 또는 <strong>PayPal / Google Pay / Apple Pay</strong>를 선택한 뒤 검은색 <strong>Pay</strong> 버튼을 누르면 즉시 <strong>License key</strong>가 발급됩니다.</p>
+        </div>
+      </div>
+
+      <div class="alert-box alert-emerald" style="margin-top: 1.15rem; margin-bottom: 0;">
+        <strong>💡 <span class="lang-content ja">ご購入後の有効化手順（初回30秒・以後はどのPCでもGoogleログインだけ）：</span><span class="lang-content en">30-Second Activation (Use on Any PC with Google Sign-In):</span><span class="lang-content zh">購買後啟用步驟（首次30秒・之後任何電腦登入 Google 即可使用）：</span><span class="lang-content ko">구매 후 인증 방법 (최초 30초 · 이후 어느 PC에서나 Google 로그인만으로 사용):</span></strong>
+        <span class="lang-content ja">① Gumroad の購入完了画面（および自動送信メール）に表示される固有ライセンスキーをコピーします。➔ ② エディタ画面右上の<strong>「🔓 お試し版（製品版ログイン）」</strong>（または「PDFにする」「PNGにする」）を押して <strong>Google アカウントでログイン</strong>し、ライセンスキーを1回貼り付けて有効化します。これでその Google アカウントに製品版が永久登録され、<strong>2回目以降や別のパソコン（自宅と職場・学校など）ではライセンスキーの再入力なしで Google ログインだけでどこでも製品版として使えます</strong>（Gumroad 購入時と別のメールアドレスの Google アカウントでも登録可能です）。</span>
+        <span class="lang-content en">1) Copy your license key from the Gumroad receipt page/email. 2) In the editor top bar, click <strong>"🔓 お試し版（製品版ログイン）"</strong>, sign in with your Google account, and paste the key once. Your license is permanently linked to your Google account—on any other PC, simply sign in with Google without re-entering the key.</span>
+        <span class="lang-content zh">① 複製 Gumroad 購買完成畫面（及確認信）中的專屬授權碼。➔ ② 點擊編輯器右上角<strong>「🔓 お試し版（製品版ログイン）」</strong>，登入 Google 帳號並貼上授權碼完成首次綁定。之後在任何其他電腦（如辦公室與家中）只需登入同一個 Google 帳號即可直接使用正式版，無須再次輸入授權碼。</span>
+        <span class="lang-content ko">① Gumroad 결제 완료 화면(및 이메일)에 발급된 라이선스 키를 복사합니다. ➔ ② 에디터 우측 상단 <strong>「🔓 お試し版（製品版ログイン）」</strong>을 눌러 Google 계정으로 로그인한 뒤 키를 1회 등록합니다. 이후 다른 PC(집·학교·직장 등)에서는 키 재입력 없이 Google 로그인만으로 즉시 정식판을 사용할 수 있습니다.</span>
+      </div>
+    </section>
+
+    <div id="admaxFooterSlot" class="admax-slim-slot">
+      <div class="amz-bar">
+        <span class="amz-pr">[PR]</span>
+        <a class="amz-btn" href="https://www.amazon.co.jp/s?k=Kindle%E5%87%BA%E7%89%88+%E5%B0%8F%E8%AA%AC+%E6%9B%B8%E3%81%8D%E6%96%B9&tag=wasabikaras00-22" target="_blank" rel="sponsored noopener noreferrer">📚 AmazonでKindle出版・小説執筆の本を見る</a>
+        <a class="amz-btn" href="https://www.amazon.co.jp/b?node=7471076051&tag=wasabikaras00-22" target="_blank" rel="sponsored noopener noreferrer">🎧 Audible（聴く読書）無料体験</a>
+      </div>
+      <div class="rakuten-slim-box">
+        <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="5903aff8.5da70048.5903aff9.ac983a56";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="320x48";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1795919939707";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
+      </div>
+      <div class="admax-sp-box"><!-- admax --><script src="https://adm.shinobi.jp/s/8594b4946968967962623cb3c2d8eff7"></script><!-- admax --></div>
+      <div class="admax-pc-box"><!-- admax --><script src="https://adm.shinobi.jp/s/68e4ed41980b71d9bcd6297d1f452a19"></script><!-- admax --></div>
+    </div>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="paper-editor.html">Line-aligned 新聞・紙面エディタ総合案内</a>
+      <a href="school-newspaper.html">学級新聞・PTA広報紙作成ガイド</a>
+      <a href="kanbun-print.html">漢文プリント・返り点作成ガイド</a>
+      <a href="novel-epub-guide.html">小説読込・EPUB出力 図解手順書</a>
+      <a href="/linealigned/">Line-aligned Studio（無料版）</a>
+      <a href="guide.html">Line-aligned 総合機能ガイド</a>
+      <a href="novel-kindle.html">小説・同人誌・Kindle出版ガイド</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p style="font-size: 0.78rem; margin-bottom: 0.4rem;">Amazonのアソシエイトとして、わさびとからしは適格販売により収入を得ています。</p>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      const langs = ['ja', 'en', 'zh', 'ko'];
+      document.querySelectorAll('.lang-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', langs[idx] === lang);
+      });
+    }
+    function openImageModal(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
