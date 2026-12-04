@@ -87,6 +87,12 @@
       flex-wrap: wrap;
     }
 
+    .site-brand-h1 {
+      margin: 0;
+      line-height: 1;
+      font-size: inherit;
+    }
+
     .site-brand {
       font-size: 1.12rem;
       font-weight: 800;
@@ -157,14 +163,7 @@
     }
 
     .intro-bar {
-      margin-bottom: 1.6rem;
-    }
-
-    .intro-bar h1 {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 0.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .intro-bar p {
@@ -429,7 +428,7 @@
   <header>
     <div class="header-inner">
       <div class="brand-group">
-        <a href="/" class="site-brand" id="ui-brand">わさびとからし</a>
+        <h1 class="site-brand-h1"><a href="/" class="site-brand" id="ui-brand">わさびとからし</a></h1>
         <nav class="section-jump" aria-label="Sections">
           <a href="#dept-tools" class="jump-link" id="jump-tools">🛠 ツール</a>
           <a href="#dept-reading" class="jump-link" id="jump-reading">📚 よみもの</a>
@@ -447,7 +446,6 @@
 
   <main>
     <section class="intro-bar">
-      <h1 id="intro-title">わさびとからし (wasabikarashi.com)</h1>
       <p id="intro-desc">ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。</p>
     </section>
 
@@ -585,7 +583,6 @@
         brand: 'わさびとからし',
         jumpTools: '🛠 ツール',
         jumpReading: '📚 よみもの',
-        introTitle: 'わさびとからし (wasabikarashi.com)',
         introDesc: 'ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。',
         toolsHeading: '🛠 ツール',
         toolsSub: 'インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ',
@@ -636,7 +633,6 @@
         brand: 'Wasabi & Karashi',
         jumpTools: '🛠 Tools',
         jumpReading: '📚 Classics & Poetry',
-        introTitle: 'Wasabi & Karashi (wasabikarashi.com)',
         introDesc: 'Browser-based document layout and visual manual studios alongside interactive map-linked readers for world and East Asian classics.',
         toolsHeading: '🛠 Tools',
         toolsSub: 'Practical browser-based web apps — try instantly with no installation or sign-up',
@@ -687,7 +683,6 @@
         brand: '山葵与芥末',
         jumpTools: '🛠 实用工具',
         jumpReading: '📚 经典阅读',
-        introTitle: '山葵与芥末 (wasabikarashi.com)',
         introDesc: '提供免安装的浏览器排版与操作手册制作工具，以及结合历史地图与竖排影像的古典及世界文学阅读器。',
         toolsHeading: '🛠 实用工具',
         toolsSub: '免注册免安装，打开浏览器即可试用的排版与图文手册Web应用',
@@ -738,7 +733,6 @@
         brand: '山葵與芥末',
         jumpTools: '🛠 實用工具',
         jumpReading: '📚 經典閱讀',
-        introTitle: '山葵與芥末 (wasabikarashi.com)',
         introDesc: '提供免安裝的瀏覽器排版與操作手冊製作工具，以及結合歷史地圖與直書影像的古典及世界文學閱讀器。',
         toolsHeading: '🛠 實用工具',
         toolsSub: '免註冊免安裝，開啟瀏覽器即可試用的直橫排版與圖文手冊Web應用',
@@ -789,7 +783,6 @@
         brand: '와사비와 카라시',
         jumpTools: '🛠 도구',
         jumpReading: '📚 읽을거리',
-        introTitle: '와사비와 카라시 (wasabikarashi.com)',
         introDesc: '브라우저에서 바로 쓰는 실용 웹 도구와 역사 지도·세로 영상으로 즐기는 고전·세계문학 라이브러리를 공개하고 있습니다.',
         toolsHeading: '🛠 도구',
         toolsSub: '설치·가입 없이 브라우저에서 바로 체험하는 조판 및 매뉴얼 제작 웹앱',
@@ -842,7 +835,6 @@
       'ui-brand': 'brand',
       'jump-tools': 'jumpTools',
       'jump-reading': 'jumpReading',
-      'intro-title': 'introTitle',
       'intro-desc': 'introDesc',
       'tools-heading': 'toolsHeading',
       'tools-sub': 'toolsSub',
