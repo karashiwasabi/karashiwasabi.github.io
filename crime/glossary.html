@@ -26,12 +26,10 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
-    /* =========================================================================
-       『正史三國志』総合索引（glossary.html / index.html）ブラウン／羊皮紙テーマ
-       ========================================================================= */
+
     :root {
       --bg-header-dark: #2c241b;
       --bg-header-sub: #3d2f1d;
@@ -132,7 +130,6 @@
       min-height: 0;
     }
 
-    /* 地図上の巻切り替えバー（本家『正史三國志』と同一のスリム1行構成） */
     .vol-nav-bar {
       height: 38px;
       min-height: 38px;
@@ -218,7 +215,6 @@
       .vol-nav-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
 
-    /* 地図右上：[📌 地図固定] ボタン */
     .map-lock-btn {
       position: absolute;
       top: 10px;
@@ -243,7 +239,6 @@
       border-color: #7c1f15;
     }
 
-    /* 左下1行トースト */
     .map-toast {
       position: absolute;
       left: 10px;
@@ -330,7 +325,6 @@
       pointer-events: none;
     }
 
-    /* 左ペイン上の五十音順 総合索引オーバーレイ（省スペース：件数表記なし・行ボタン列なし） */
     .index-overlay {
       position: absolute;
       top: 50px;
@@ -469,7 +463,6 @@
       opacity: 0.78;
     }
 
-    /* 右ペイン：選択項目の解説サマリー＋該当本文カード一覧 */
     .right-pane {
       width: var(--desktop-pane-width-pct);
       height: 100%;
@@ -527,7 +520,6 @@
       padding: 12px 14px calc(var(--reader-bottom-safe-px) + env(safe-area-inset-bottom, 0px));
     }
 
-    /* 選択項目の先頭解説カード */
     .head-summary-card {
       background: #fcf7ec;
       border: 2px solid var(--accent-gold);
@@ -598,7 +590,6 @@
       line-height: 1.55;
     }
 
-    /* 該当本文カード */
     .record-card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
@@ -727,7 +718,7 @@
         bottom: 6px;
       }
     }
-    /* 右ペイン上部：vol01.html と同一のスリム1行バー（左：本編リンク／右端：言語切替） */
+
     .gloss-bar {
       height: 38px;
       min-height: 38px;
@@ -776,8 +767,7 @@
       margin-bottom: 8px;
     }
     .back-to-index-btn:hover { background: #5d4037; color: #ffffff; }
-    /* 地図内部（Leaflet の [+][-]・レイヤーボタン等 z-index 最大1000）を独立スタッキングに閉じ込め、
-       索引オーバーレイ（z-index 1500）の上に突き抜けて検索欄へ重なるのを防ぐ */
+
     #map {
       position: relative;
       z-index: 0;
@@ -786,7 +776,7 @@
     .index-overlay {
       z-index: 1500;
     }
-    /* 左ペイン上の解説モーダル（右ペインの本文スクロール位置を1ミリも動かさない） */
+
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -859,13 +849,13 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
-    /* SSR生テキストの初期非表示（クローラーはHTMLソースを全文インデックスし、ブラウザ表示では起動0秒目からチラつきゼロ） */
+
     .ssr-overview, .ssr-chapters, .ssr-glossary-section, .ssr-glossary-entry, .ssr-chapter-header, .ssr-article, .ssr-card { display: none; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 左ペイン：地図 ＋ 五十音順総合索引オーバーレイ ＋ 解説モーダル -->
+
     <section class="left-pane" aria-label="歴史地図と総合索引ペイン">
     <div class="vol-nav-bar">
       <a href="https://wasabikarashi.com/" class="home-top-link" title="Portal" data-i18n="{&quot;ja&quot;: &quot;🏠 トップ&quot;, &quot;en&quot;: &quot;🏠 Top&quot;, &quot;zh_tw&quot;: &quot;🏠 首頁&quot;, &quot;zh_cn&quot;: &quot;🏠 首页&quot;, &quot;ko&quot;: &quot;🏠 홈&quot;}">🏠 トップ</a>
@@ -976,13 +966,12 @@
     try {
       window.applyNavLang(window.resolveAppInitialLang());
     } catch (e) {}
-    </script>
+</script>
       <div id="map"></div>
       <button type="button" id="reopenIndexBtn" class="reopen-index-floating-btn">📑 索引</button>
 
       <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
 
-      <!-- 省スペース4分類索引パネル（件数表記・行ボタン列なし） -->
       <div id="indexOverlay" class="index-overlay">
         <div class="index-top-controls">
           <input type="search" id="indexSearchInput" class="index-search-input" placeholder="人物・地名・称号・用語を検索…" aria-label="用語検索">
@@ -997,7 +986,6 @@
         <div id="indexChipsScroll" class="index-chips-scroll"></div>
       </div>
 
-      <!-- 本文内タグクリック時の左ペイン解説モーダル（右ペインの読書位置を一切動かさない） -->
       <div id="glossaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
           <div class="modal-header">
@@ -1009,7 +997,6 @@
       </div>
     </section>
 
-    <!-- 右ペイン：解説サマリー ＋ 登場本文カード一覧 -->
     <main class="right-pane" aria-label="解説と本文一覧ペイン">
       <div class="gloss-bar">
         <span id="rightTopBarTitle" style="font-size:0.88rem; font-weight:bold; color:#f7f1e5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📑 登場人物・ペテルブルク街区・用語 索引</span>
@@ -1391,9 +1378,6 @@
   (function() {
     "use strict";
 
-    // =========================================================================
-    // 定数定義（マジックナンバー厳禁）
-    // =========================================================================
     const INITIAL_MAP_LAT = 59.927;
     const INITIAL_MAP_LNG = 30.315;
     const INITIAL_MAP_ZOOM = 13;
@@ -1407,7 +1391,6 @@
     const PUBLIC_VOLUMES = [{"id": 1, "file": "vol01.html", "short_label": "第一部 第一章 730歩の夕暮れ", "short_label_i18n": {"ja": "第一部 第一章 730歩の夕暮れ", "en": "Part I, Ch. I: 730 Steps in July", "zh_tw": "第一部 第一章 七百三十步的黃昏", "zh_cn": "第一部 第一章 七百三十步的黄昏", "ko": "제1부 제1장 730걸음의 해질녘"}}, {"id": 2, "file": "vol02.html", "short_label": "第一部 第二章 マルメラードフの告白", "short_label_i18n": {"ja": "第一部 第二章 マルメラードフの告白", "en": "Part I, Ch. II: Marmeladov's Confession", "zh_tw": "第一部 第二章 馬爾梅拉多夫的懺悔", "zh_cn": "第一部 第二章 马尔梅拉多夫的忏悔", "ko": "제1부 제2장 마르멜라도프의 고백"}}, {"id": 3, "file": "vol03.html", "short_label": "第一部 第三章 母からの手紙", "short_label_i18n": {"ja": "第一部 第三章 母からの手紙", "en": "Part I, Ch. III: A Mother's Letter", "zh_tw": "第一部 第三章 母親的來信", "zh_cn": "第一部 第三章 母亲的来信", "ko": "제1부 제3장 어머니의 편지"}}, {"id": 4, "file": "vol04.html", "short_label": "第一部 第四章 大通りの少女", "short_label_i18n": {"ja": "第一部 第四章 大通りの少女", "en": "Part I, Ch. IV: The Girl on the Boulevard", "zh_tw": "第一部 第四章 林蔭大道上的少女", "zh_cn": "第一部 第四章 林荫大道上的少女", "ko": "제1부 제4장 가로수길의 소녀"}}, {"id": 5, "file": "vol05.html", "short_label": "第一部 第五章 老馬の悪夢とセンナヤ広場", "short_label_i18n": {"ja": "第一部 第五章 老馬の悪夢とセンナヤ広場", "en": "Part I, Ch. V: The Nightmare & Hay Market", "zh_tw": "第一部 第五章 殺馬惡夢與乾草廣場", "zh_cn": "第一部 第五章 杀马恶梦与干草广场", "ko": "제1부 제5장 늙은 말의 악몽과 센나야 광장"}}, {"id": 6, "file": "vol06.html", "short_label": "第一部 第六章 居酒屋の議論と斧", "short_label_i18n": {"ja": "第一部 第六章 居酒屋の議論と斧", "en": "Part I, Ch. VI: Tavern Talk & The Axe", "zh_tw": "第一部 第六章 酒館議論與竊斧", "zh_cn": "第一部 第六章 酒馆议论与窃斧", "ko": "제1부 제6장 술집의 대화와 도끼"}}, {"id": 7, "file": "vol07.html", "short_label": "第一部 第七章 四階の凶行と脱出", "short_label_i18n": {"ja": "第一部 第七章 四階の凶行と脱出", "en": "Part I, Ch. VII: The Deed on the Fourth Floor", "zh_tw": "第一部 第七章 四樓兇案與逃生", "zh_cn": "第一部 第七章 四楼凶案与逃生", "ko": "제1부 제7장 4층의 범행과 탈출"}}, {"id": 8, "file": "vol08.html", "short_label": "第二部 第一章 警察署からの召喚状", "short_label_i18n": {"ja": "第二部 第一章 警察署からの召喚状", "en": "Part II, Ch. I: Summons to the Police Station", "zh_tw": "第二部 第一章 警察局的傳票", "zh_cn": "第二部 第一章 警察局的传票", "ko": "제2부 제1장 경찰서의 소환장"}}, {"id": 9, "file": "vol09.html", "short_label": "第二部 第二章 石の下の盗品と橋の上の鞭", "short_label_i18n": {"ja": "第二部 第二章 石の下の盗品と橋の上の鞭", "en": "Part II, Ch. II: Under the Stone & On the Bridge", "zh_tw": "第二部 第二章 巨石下的贓物與橋上一鞭", "zh_cn": "第二部 第二章 巨石下的赃物与桥上一鞭", "ko": "제2부 제2장 돌 밑의 장물과 다리 위의 채찍"}}, {"id": 10, "file": "vol10.html", "short_label": "第二部 第三章 高熱からの目覚めと送金", "short_label_i18n": {"ja": "第二部 第三章 高熱からの目覚めと送金", "en": "Part II, Ch. III: Waking from Delirium & Remittance", "zh_tw": "第二部 第三章 高燒初醒與母親匯款", "zh_cn": "第二部 第三章 高烧初醒与母亲汇款", "ko": "제2부 제3장 열병에서 깨어남과 송금"}}, {"id": 11, "file": "vol11.html", "short_label": "第二部 第四章 イヤリングの小箱と塗装工", "short_label_i18n": {"ja": "第二部 第四章 イヤリングの小箱と塗装工", "en": "Part II, Ch. IV: The Earring Case & the Painter", "zh_tw": "第二部 第四章 耳環小盒與油漆匠", "zh_cn": "第二部 第四章 耳环小盒与油漆匠", "ko": "제2부 제4장 귀걸이 상자와 페인트공"}}, {"id": 12, "file": "vol12.html", "short_label": "第二部 第五章 婚約者ルージンとの対決", "short_label_i18n": {"ja": "第二部 第五章 婚約者ルージンとの対決", "en": "Part II, Ch. V: Confrontation with Luzhin", "zh_tw": "第二部 第五章 與未婚夫盧仁的交鋒", "zh_cn": "第二部 第五章 与未婚夫卢仁的交锋", "ko": "제2부 제5장 약혼자 루진과의 대결"}}, {"id": 13, "file": "vol13.html", "short_label": "第二部 第六章 水晶宮の挑発と現場再訪", "short_label_i18n": {"ja": "第二部 第六章 水晶宮の挑発と現場再訪", "en": "Part II, Ch. VI: The Palais de Cristal & the Bell", "zh_tw": "第二部 第六章 水晶宮挑釁與重返現場", "zh_cn": "第二部 第六章 水晶宫挑衅与重返现场", "ko": "제2부 제6장 팔레 드 크리스탈의 도발과 현장 재방문"}}, {"id": 14, "file": "vol14.html", "short_label": "第二部 第七章 馬車事故と母・妹の再会", "short_label_i18n": {"ja": "第二部 第七章 馬車事故と母・妹の再会", "en": "Part II, Ch. VII: Marmeladov's Death & Reunion", "zh_tw": "第二部 第七章 馬車橫禍與母女重逢", "zh_cn": "第二部 第七章 马车横祸与母女重逢", "ko": "제2부 제7장 마차 사고와 모녀와의 재회"}}, {"id": 15, "file": "vol15.html", "short_label": "第三部 第一章 破談要求と夜の護送", "short_label_i18n": {"ja": "第三部 第一章 破談要求と夜の護送", "en": "Part III, Ch. I: Breaking Off & Night Escort", "zh_tw": "第三部 第一章 逼退婚約與深夜護送", "zh_cn": "第三部 第一章 逼退婚约与深夜护送", "ko": "제3부 제1장 파혼 요구와 밤길의 호송"}}, {"id": 16, "file": "vol16.html", "short_label": "第三部 第二章 ラズミーヒンの朝とルージンの手紙", "short_label_i18n": {"ja": "第三部 第二章 ラズミーヒンの朝とルージンの手紙", "en": "Part III, Ch. II: Razumihin's Morning & Luzhin's Note", "zh_tw": "第三部 第二章 拉祖米欣的清晨與盧仁來信", "zh_cn": "第三部 第二章 拉祖米欣的清晨与卢仁来信", "ko": "제3부 제2장 라주미힌의 아침과 루진의 편지"}}, {"id": 17, "file": "vol17.html", "short_label": "第三部 第三章 母・妹との対決と夜八時の約束", "short_label_i18n": {"ja": "第三部 第三章 母・妹との対決と夜八時の約束", "en": "Part III, Ch. III: Family Confrontation & 8 PM", "zh_tw": "第三部 第三章 兄妹交鋒與晚間八點之約", "zh_cn": "第三部 第三章 兄妹交锋与晚间八点之约", "ko": "제3부 제3장 남매의 대립과 저녁 여덟 시의 약속"}}, {"id": 18, "file": "vol18.html", "short_label": "第三部 第四章 ソーニャの来訪と尾行する謎の紳士", "short_label_i18n": {"ja": "第三部 第四章 ソーニャの来訪と尾行する謎の紳士", "en": "Part III, Ch. IV: Sonia's Visit & The Stranger", "zh_tw": "第三部 第四章 索尼婭來訪與尾隨的陌生紳士", "zh_cn": "第三部 第四章 索尼娅来访与尾随的陌生绅士", "ko": "제3부 제4장 소냐의 방문과 뒤밟는 낯선 신사"}}, {"id": 19, "file": "vol19.html", "short_label": "第三部 第五章 ポルフィーリイとの第一回対決", "short_label_i18n": {"ja": "第三部 第五章 ポルフィーリイとの第一回対決", "en": "Part III, Ch. V: First Duel with Porfiry", "zh_tw": "第三部 第五章 與波爾菲里的首度交鋒", "zh_cn": "第三部 第五章 与波尔菲里的首度交锋", "ko": "제3부 제5장 포르피리와의 첫 번째 대결"}}, {"id": 20, "file": "vol20.html", "short_label": "第三部 第六章 「人殺し！」と悪夢の老婆", "short_label_i18n": {"ja": "第三部 第六章 「人殺し！」と悪夢の老婆", "en": "Part III, Ch. VI: 'Murderer!' & The Nightmare", "zh_tw": "第三部 第六章 「殺人犯！」與狂笑老婦惡夢", "zh_cn": "第三部 第六章 “杀人犯！”与狂笑老妇恶梦", "ko": "제3부 제6장 살인자라는 탄핵과 웃는 노파의 악몽"}}, {"id": 21, "file": "vol21.html", "short_label": "第四部 第一章 スヴィドリガイロフと蜘蛛の永遠", "short_label_i18n": {"ja": "第四部 第一章 スヴィドリガイロフと蜘蛛の永遠", "en": "Part IV, Ch. I: Svidrigaïlov & Spiders in Eternity", "zh_tw": "第四部 第一章 斯維德里蓋洛夫與蜘蛛澡堂的永恆", "zh_cn": "第四部 第一章 斯维德里盖洛夫与蜘蛛澡堂的永恒", "ko": "제4부 제1장 스비드리가일로프와 거미 낀 영원"}}, {"id": 22, "file": "vol22.html", "short_label": "第四部 第二章 夜八時の会見とルージン追放", "short_label_i18n": {"ja": "第四部 第二章 夜八時の会見とルージン追放", "en": "Part IV, Ch. II: The Eight O'Clock Rupture with Luzhin", "zh_tw": "第四部 第二章 晚八點會面與驅逐盧仁", "zh_cn": "第四部 第二章 晚八点会面与驱逐卢仁", "ko": "제4부 제2장 밤 여덟 시의 회견과 루진 추방"}}, {"id": 23, "file": "vol23.html", "short_label": "第四部 第三章 出版計画と廊下の無言の告白", "short_label_i18n": {"ja": "第四部 第三章 出版計画と廊下の無言の告白", "en": "Part IV, Ch. III: Publishing Plans & Silent Confession", "zh_tw": "第四部 第三章 出版計畫與走廊裡的無言告白", "zh_cn": "第四部 第三章 出版计划与走廊里的无言告白", "ko": "제4부 제3장 출판 계획과 복도의 무언의 고백"}}, {"id": 24, "file": "vol24.html", "short_label": "第四部 第四章 ラザロの復活とソーニャの部屋", "short_label_i18n": {"ja": "第四部 第四章 ラザロの復活とソーニャの部屋", "en": "Part IV, Ch. IV: Sonia's Room & The Raising of Lazarus", "zh_tw": "第四部 第四章 索尼婭的房間與拉撒路復活", "zh_cn": "第四部 第四章 索尼娅的房间与拉撒路复活", "ko": "제4부 제4장 소냐의 방과 라자로의 부활"}}, {"id": 25, "file": "vol25.html", "short_label": "第四部 第五章 ろうそくの蛾と第二回対決", "short_label_i18n": {"ja": "第四部 第五章 ろうそくの蛾と第二回対決", "en": "Part IV, Ch. V: The Candle-Moth & Second Duel with Porfiry", "zh_tw": "第四部 第五章 飛蛾撲燭與波爾菲里再度交鋒", "zh_cn": "第四部 第五章 飞蛾扑烛与波尔菲理再度交锋", "ko": "제4부 제5장 촛불 주위의 나방과 두 번째 대결"}}, {"id": 26, "file": "vol26.html", "short_label": "第四部 第六章 ニコライの自白と町人の謝罪", "short_label_i18n": {"ja": "第四部 第六章 ニコライの自白と町人の謝罪", "en": "Part IV, Ch. VI: Nikolay's Confession & The Tradesman's Apology", "zh_tw": "第四部 第六章 尼古拉認罪與陌生小市民謝罪", "zh_cn": "第四部 第六章 尼古拉认罪与陌生小市民谢罪", "ko": "제4부 제6장 니콜라이의 자백과 낯선 장인의 사과"}}, {"id": 27, "file": "vol27.html", "short_label": "第五部 第一章 コミューン談義と十ルーブル", "short_label_i18n": {"ja": "第五部 第一章 コミューン談義と十ルーブル", "en": "Part V, Ch. I: Commune Talk & Ten Roubles", "zh_tw": "第五部 第一章 公社高論與十盧布", "zh_cn": "第五部 第一章 公社高论与十卢布", "ko": "제5부 제1장 코뮌 논쟁과 십 루블"}}, {"id": 28, "file": "vol28.html", "short_label": "第五部 第二章 狂乱の追悼会食", "short_label_i18n": {"ja": "第五部 第二章 狂乱の追悼会食", "en": "Part V, Ch. II: The Frantic Memorial Dinner", "zh_tw": "第五部 第二章 狂亂的追思宴", "zh_cn": "第五部 第二章 狂乱的追思宴", "ko": "제5부 제2장 광란의 추도 회식"}}, {"id": 29, "file": "vol29.html", "short_label": "第五部 第三章 百ルーブル紙幣の冤罪と暴露", "short_label_i18n": {"ja": "第五部 第三章 百ルーブル紙幣の冤罪と暴露", "en": "Part V, Ch. III: The Hundred-Rouble Trap & Exposure", "zh_tw": "第五部 第三章 百盧布栽贓與當眾揭穿", "zh_cn": "第五部 第三章 百卢布栽赃与当众揭穿", "ko": "제5부 제3장 백 루블 지폐의 누명과 폭로"}}, {"id": 30, "file": "vol30.html", "short_label": "第五部 第四章 殺害告白と糸杉の十字架", "short_label_i18n": {"ja": "第五部 第四章 殺害告白と糸杉の十字架", "en": "Part V, Ch. IV: The Confession & Cypress Cross", "zh_tw": "第五部 第四章 殺人懺悔與扁柏十字架", "zh_cn": "第五部 第四章 杀人忏悔与扁柏十字架", "ko": "제5부 제4장 살해 고백과 편백나무 십자가"}}, {"id": 31, "file": "vol31.html", "short_label": "第五部 第五章 運河河畔の狂乱とカテリーナの死", "short_label_i18n": {"ja": "第五部 第五章 運河河畔の狂乱とカテリーナの死", "en": "Part V, Ch. V: Frenzy by the Canal & Katerina's Death", "zh_tw": "第五部 第五章 運河畔的瘋狂與卡捷琳娜之死", "zh_cn": "第五部 第五章 运河畔的疯狂与卡捷琳娜之死", "ko": "제5부 제5장 운하변의 광란과 카테리나의 죽음"}}, {"id": 32, "file": "vol32.html", "short_label": "第六部 第一章 新鮮な空気とポルフィーリイの来訪", "short_label_i18n": {"ja": "第六部 第一章 新鮮な空気とポルフィーリイの来訪", "en": "Part VI, Ch. I: Fresh Air & Porfiry's Visit", "zh_tw": "第六部 第一章 新鮮空氣與波爾菲里來訪", "zh_cn": "第六部 第一章 新鲜空气与波尔菲里来访", "ko": "제6부 제1장 신선한 공기와 포르피리의 방문"}}, {"id": 33, "file": "vol33.html", "short_label": "第六部 第二章 ポルフィーリイとの最終対決", "short_label_i18n": {"ja": "第六部 第二章 ポルフィーリイとの最終対決", "en": "Part VI, Ch. II: Final Confrontation with Porfiry", "zh_tw": "第六部 第二章 與波爾菲里的最終交鋒", "zh_cn": "第六部 第二章 与波尔菲里的最终交锋", "ko": "제6부 제2장 포르피리와의 마지막 대결"}}];
     const CORPUS_RECORDS = Array.isArray(window.SHARED_GLOSSARY_CORPUS) ? window.SHARED_GLOSSARY_CORPUS : [];
 
-    // 清音化マップ（濁音・半濁音・小書き仮名を五十音見出しに合流）
     const VOICED_TO_SEION_MAP = {
       "ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","ゔ":"う",
       "が":"か","ぎ":"き","ぐ":"く","げ":"け","ご":"こ",
@@ -1455,9 +1438,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // =========================================================================
-    // 索引オーバーレイ開閉＆共通地図コントローラ（shared_map_controller.js）初期化
-    // =========================================================================
     const indexOverlayEl = document.getElementById("indexOverlay");
     const reopenIndexBtn = document.getElementById("reopenIndexBtn");
     const hideIndexViewMapBtn = document.getElementById("hideIndexViewMapBtn");
@@ -1533,12 +1513,6 @@
       return keys;
     }
 
-    // =========================================================================
-    // 4分類索引データ構築
-    // =========================================================================
-    // =========================================================================
-    // 多言語（en / ja / zh_tw / zh_cn / ko）。本編と保存キーを共有（volumes_registry.py から注入）
-    // =========================================================================
     const LANG_STORAGE_KEY = "crime_selected_lang";
     const BOOKMARK_STORAGE_KEY = "crime_last_reading_v1";
     const NAV_INDEX_I18N = {"ja": "📑 登場人物・ペテルブルク街区・用語 索引", "en": "📑 Index: Characters, Petersburg Map, Terms", "zh_tw": "📑 人物・彼得堡街區・用語 索引", "zh_cn": "📑 人物・彼得堡街区・用语 索引", "ko": "📑 인물·페테르부르크 거리·용어 색인"};
@@ -1601,7 +1575,6 @@
     let currentLang = window.resolveAppInitialLang ? window.resolveAppInitialLang() : "ja";
     if (SUPPORTED_LANGS.indexOf(currentLang) < 0) currentLang = "ja";
 
-    // 言語別の項目表示名：本文タグ {{kind:キー|表示語}} の表示語（各言語の最初の出現）から構築する
     const LOCAL_NAMES = {};
     function buildLocalNames() {
       CORPUS_RECORDS.forEach(function(rec) {
@@ -1618,7 +1591,6 @@
       });
     }
 
-    // 表示名：地名はマスターの name_i18n を最優先し、他は本文タグ表示語へフォールバック
     function localName(kind, key) {
       if (kind === "place" && PLACES_MASTER[key] && PLACES_MASTER[key].name_i18n && PLACES_MASTER[key].name_i18n[currentLang]) {
         return PLACES_MASTER[key].name_i18n[currentLang];
@@ -1629,7 +1601,6 @@
       return key;
     }
 
-    // 階層ツリー用CSSの注入
     (function injectHierarchyTreeStyles() {
       const st = document.createElement("style");
       st.textContent = [
@@ -1732,7 +1703,6 @@
       }).join("");
     }
 
-    // 言語別の肩書き（role_i18n）・解説（desc_i18n）：未登録時のみ日本語へ安全にフォールバック
     function masterOf(kind, key) {
       return kind === "person" ? PERSON_GLOSSARY[key]
         : (kind === "place" ? PLACES_MASTER[key] : (kind === "office" ? OFFICE_GLOSSARY[key] : SPECIAL_GLOSSARY[key]));
@@ -1747,12 +1717,11 @@
       if (!d || !d.desc_i18n) return "";
       return d.desc_i18n[currentLang] || d.desc_i18n.ja || "";
     }
-    // チップ副表示用の短い属性（「／」または「 / 」より前だけ）
+
     function shortRoleOf(kind, key) {
       return roleOf(kind, key).split("／")[0].split(" / ")[0].trim();
     }
 
-    // ハングル音節 → 初声グループ（Unicode: 0xAC00 起点、初声1文字あたり588音節、全11172音節）
     const HANGUL_SYLLABLE_BASE = 0xAC00;
     const HANGUL_SYLLABLES_PER_INITIAL = 588;
     const HANGUL_SYLLABLE_COUNT = 11172;
@@ -1767,7 +1736,7 @@
       Object.keys(master).forEach(function(k) {
         const d = master[k];
         const baseName = localName(cat, k);
-        // 辞書データ自体（master_glossary.py）の display_name が純粋な人物名にクリーン化済みのため小細工不要
+
         const label = baseName;
         const names = LOCAL_NAMES[cat + ":" + k] || {};
         const allNames = Object.keys(names).map(function(lg) { return names[lg]; }).join(" ");
@@ -1809,7 +1778,7 @@
         return (c >= "A" && c <= "Z") ? c : "#";
       }
       if (currentLang === "zh_tw" || currentLang === "zh_cn") {
-        // 辞書側 sort_key_i18n（ピンイン頭文字）でグループ化
+
         const c = String(it.sortKey).charAt(0).toUpperCase();
         return (c >= "A" && c <= "Z") ? c : "#";
       }
@@ -1866,7 +1835,7 @@
         htmlParts.push('<div class="chips-grid">');
         arr.forEach(function(it) {
           const selCls = (it.kind === selectedKind && it.key === selectedKey) ? " is-selected" : "";
-          // 日本語は読み仮名、他言語は短い肩書き（人物は名前と肩書きを併記済みのため副表示なし）
+
           let subHtml = "";
           if (currentLang === "ja") {
             subHtml = '<span class="chip-yomi">' + escapeHtml(it.yomi) + '</span>';
@@ -1909,9 +1878,6 @@
       selectGlossaryEntry(kind, key, true);
     });
 
-    // =========================================================================
-    // 右ペイン：解説サマリー＋該当本文カードレンダリング（スクロール連動なし）
-    // =========================================================================
     const TAG_REGEX = /\{\{(place|person|office|special):([^|}]+)\|([^}]+)\}\}/g;
     const headSummaryContainerEl = document.getElementById("headSummaryContainer");
     const matchingRecordsContainerEl = document.getElementById("matchingRecordsContainer");
@@ -2238,7 +2204,6 @@
       recordsScrollEl.scrollTop = 0;
     }
 
-    // 詳細ビューから索引一覧へ戻る（検索をクリアして一覧オーバーレイ＋初期案内カードを再表示）
     function returnToIndexList() {
       searchInputEl.value = "";
       setIndexOverlayVisible(true);
@@ -2246,7 +2211,6 @@
       chipsScrollEl.scrollTop = 0;
     }
 
-    // 言語切替：UI文言・ナビバー・索引・詳細・地図ピン表示名を一括更新
     function applyGlossaryLang() {
       const dict = GLOSS_I18N[currentLang] || GLOSS_I18N.ja;
       const gDict = GUIDE_I18N[currentLang] || GUIDE_I18N.ja;
@@ -2305,7 +2269,6 @@
       }
     });
 
-    // 本文内タグクリック（右ペインの読書位置・スクロールを1ミリも動かさず、地名は左地図移動、人物・称号・用語は左ペインモーダル表示）
     const modalEl = document.getElementById("glossaryModal");
     const modalTitleEl = document.getElementById("modalTitle");
     const modalBodyEl = document.getElementById("modalBody");
@@ -2414,7 +2377,6 @@
       }
     });
 
-    // ナビバー <select> で「索引」を再選択した場合も一覧画面へリセット復帰（同一値でも change が発火するよう開く時に未選択化）
     const volNavSelectEl = document.getElementById("volNavSelect");
     window.appNavChange = function(sel) {
       if (sel.value === "glossary.html") {
@@ -2431,7 +2393,6 @@
       });
     }
 
-    // 言語ボタン（EN / 日 / 繁 / 簡 / 韓）
     const langSwitchBarEl = document.getElementById("langSwitchBar");
     LANG_BUTTONS.forEach(function(item) {
       const btn = document.createElement("button");
@@ -2443,12 +2404,11 @@
       langSwitchBarEl.appendChild(btn);
     });
 
-    // 初期表示：『正史三國志』と同じく、左ペインは索引一覧を開いたまま、右ペインには「しおり＋すぐ試す代表タグ＋全公開章一覧」の初期案内カードを表示する
     buildLocalNames();
     applyGlossaryLang();
     renderIndexChips();
     renderInitialWelcomeScreen();
   })();
-  </script>
+</script>
 </body>
 </html>

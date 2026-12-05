@@ -11,14 +11,14 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon.png">
-  <!-- Google Analytics (G-310XSTTWSM) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -65,7 +65,6 @@
       align-self: flex-start;
     }
 
-    /* 文中インラインリンク（4分類） */
     .inline-place {
       border-bottom: 1.5px solid #2e7d32;
       color: #1b5e20;
@@ -204,7 +203,6 @@
       border: 1px solid #90a4ae;
     }
 
-    /* メイン分割コンテナ（PC：左右分割100% ／ スマホ：上下分割100%） */
     .main-container {
       display: flex;
       flex-direction: row;
@@ -242,7 +240,7 @@
       background: #faf8f5;
       overflow: hidden;
     }
-    /* 地図上の巻切り替えバー ＆ 地図と本文の間の段落切り替えバー */
+
     :root {
       --para-select-max-width-px: 440px;
       --vol-select-max-width-px: 230px;
@@ -323,7 +321,7 @@
       background: #5d4037;
       color: #fff;
     }
-    /* 左右矢印を画面内に固定し、中央のタイトル枠の後ろ側だけを見切れさせるラッパー */
+
     .para-select-wrap {
       flex: 1 1 0px;
       min-width: 0;
@@ -491,7 +489,6 @@
       margin-top: 8px;
     }
 
-    /* 地図ラベル */
     .custom-label {
       background: rgba(44, 36, 27, 0.92);
       color: #fff;
@@ -554,7 +551,6 @@
       box-shadow: none;
     }
 
-    /* 統一モーダル（PC・スマホともに地図カラム上にのみ表示し、本文には一切かぶらない） */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -774,7 +770,6 @@
       color: #fff;
     }
 
-    /* ワンクリック指摘フローティングバー（文字選択・タグクリック時） */
     .selection-feedback-bar {
       position: fixed;
       z-index: 12000;
@@ -841,7 +836,6 @@
     .sfb-btn.remove { background: #546e7a; }
     .sfb-btn.note { background: #f57f17; color: #111; }
 
-    /* 左半分の地図エリア右下に配置する指摘リストパネル */
     .feedback-tray {
       position: absolute;
       bottom: 14px;
@@ -971,7 +965,7 @@
       border-bottom: 1px solid #4e342e;
       font-size: 0.75rem;
     }
-    /* スマホ・縦長タブレット対応（上40%：地図 ／ 下60%：本文スクロール＋末尾広告） */
+
     @media (max-width: 900px) {
       .main-container {
         flex-direction: column;
@@ -1116,7 +1110,7 @@
         padding: 2px 6px;
       }
     }
-    /* 最新の更新・修正ジャンプバー（制作・校正時のみ表示） */
+
     .recent-updates-bar {
       background: #2b2118;
       border-bottom: 2px solid #ffb300;
@@ -1243,7 +1237,7 @@
     <div id="map" style="position:relative;">
       <div class="map-toast" id="mapToast"></div>
     </div>
-    <!-- 手元PC・制作時のみ表示される指摘リスト＆プレビュー切替パネル（一般公開時は完全非表示） -->
+
     <div class="feedback-tray" id="feedbackTray" style="display:none;">
       <div class="feedback-tray-header" onclick="toggleFeedbackTray()">
         <div class="feedback-tray-title">
@@ -1273,7 +1267,7 @@
         <button class="feedback-clear-btn" onclick="clearAllFeedback()">🗑️ 全消去</button>
       </div>
     </div>
-    <!-- 統一モーダル（PCでは左側の地図上に重ねて本文を隠さず、スマホでは全画面で見やすく表示） -->
+
     <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
       <div class="modal-box">
         <div class="modal-header">
@@ -6514,7 +6508,6 @@
   </div>
 </div>
 
-<!-- ワンクリック指摘フローティングバー -->
 <div class="selection-feedback-bar" id="selectionFeedbackBar">
   <div class="sfb-header">
     <div>
@@ -6550,7 +6543,6 @@
   const RIVER_LINES = [{"key": "隅田川", "name": "隅田川（大川）", "coords": [[35.747, 139.796], [35.7385, 139.8015], [35.7145, 139.801], [35.693, 139.792], [35.6815, 139.796], [35.662, 139.782]]}, {"key": "阿武隈川", "name": "阿武隈川", "coords": [[37.13, 140.18], [37.21, 140.34], [37.295, 140.39], [37.45, 140.41], [37.59, 140.45], [37.755, 140.475], [37.9, 140.62], [38.05, 140.86]]}, {"key": "名取川", "name": "名取川", "coords": [[38.22, 140.68], [38.2, 140.81], [38.18, 140.88], [38.17, 140.96]]}, {"key": "北上川", "name": "北上川", "coords": [[39.7, 141.14], [39.3, 141.13], [39.0, 141.125], [38.985, 141.13], [38.8, 141.22], [38.655, 141.28], [38.431, 141.31]]}, {"key": "衣川", "name": "衣川", "coords": [[39.02, 141.02], [39.008, 141.08], [39.005, 141.107], [39.0, 141.125]]}, {"key": "最上川", "name": "最上川", "coords": [[38.25, 140.28], [38.42, 140.36], [38.5564, 140.3769], [38.5958, 140.3753], [38.6225, 140.3694], [38.74, 140.25], [38.7322, 140.0881], [38.79, 139.95], [38.9144, 139.8364]]}, {"key": "黒部川", "name": "黒部川（黒部四十八ヶ瀬）", "coords": [[36.65, 137.65], [36.75, 137.62], [36.835, 137.56], [36.89, 137.45], [36.935, 137.415]]}];
   const PUBLISHED_MAX_PARA = 999;
 
-  // 【方法A：自動切り替え判定】
   const urlParams = new URLSearchParams(window.location.search);
   const IS_AUTHOR_EDIT_ENV = (
     window.location.protocol === 'file:' ||
@@ -6580,20 +6572,19 @@
   let readingHistoryStack = [];
   let activeHighlightLayers = [];
 
-  // 1. 地図の初期化（方法A：ズーム13まで鮮明な Esri 陰影白地図単一レイヤー、ズームボタンは右上に配置）
   const MAP_MAX_NATIVE_ZOOM_LEVEL = 13;
   const MAP_MAX_ZOOM_LEVEL = 13;
-  const PREFECTURE_STANDARD_MAX_ZOOM = 9;       // 地名クリック時の最大基準縮尺（何県のどこかがひと目でわかる県単位ズーム9）
-  const PIN_MARKER_PANE_Z_INDEX = 620;          // 通常の地点丸ピン専用ペイン（強調ポリゴン400より前面）
-  const SELECTED_PIN_PANE_Z_INDEX = 750;        // 選択中の地点丸ピン専用ペイン（通常名札650より前面）
-  const SELECTED_LABEL_PANE_Z_INDEX = 760;      // 選択中の地点赤名札・選択エリアバナー専用ペイン（最前面）
-  const PIN_MARKER_RADIUS_PX = 6.5;             // 地点丸ピンの半径(px)
-  const PIN_MARKER_BORDER_WEIGHT_PX = 1.8;      // 地点丸ピンの白縁線幅(px)
-  const PIN_TOOLTIP_OFFSET_Y_PX = -7;           // 地点ピン名札の上方向オフセット(px)
-  const PREFECTURE_FOCUS_CIRCLE_RADIUS_M = 4500; // 県単位ズーム9での地点強調サークル半径(m)
-  const WIDE_FOCUS_CIRCLE_RADIUS_M = 8000;      // ズーム8以下での地点強調サークル半径(m)
+  const PREFECTURE_STANDARD_MAX_ZOOM = 9;       
+  const PIN_MARKER_PANE_Z_INDEX = 620;          
+  const SELECTED_PIN_PANE_Z_INDEX = 750;        
+  const SELECTED_LABEL_PANE_Z_INDEX = 760;      
+  const PIN_MARKER_RADIUS_PX = 6.5;             
+  const PIN_MARKER_BORDER_WEIGHT_PX = 1.8;      
+  const PIN_TOOLTIP_OFFSET_Y_PX = -7;           
+  const PREFECTURE_FOCUS_CIRCLE_RADIUS_M = 4500; 
+  const WIDE_FOCUS_CIRCLE_RADIUS_M = 8000;      
   const MOBILE_MAP_LAYOUT_MAX_WIDTH_PX = 900;
-  // 写真・浮世絵トーストを地図の左半分（0%〜48%）に収め、歌枕の地点ピン・領域を右半分（50%〜100%）の中央へ表示する定数
+
   const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;
   const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25;
   const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26;
@@ -6603,7 +6594,6 @@
   const map = L.map('map', { maxZoom: MAP_MAX_ZOOM_LEVEL, zoomControl: false }).setView([34.45, 134.65], 7);
   L.control.zoom({ position: 'topright' }).addTo(map);
 
-  // 『正史三國志』と完全同一のペイン階層：ポリゴン(400) < 親枠バナー(600) < 通常丸ピン(620) < 通常名札(650) < 選択丸ピン(750) < 選択赤名札・選択エリアバナー(760)
   map.createPane('pinsTopPane');
   map.getPane('pinsTopPane').style.zIndex = String(PIN_MARKER_PANE_Z_INDEX);
   map.createPane('selectedPinTopPane');
@@ -6631,7 +6621,6 @@
   });
   shadedReliefLayer.addTo(map);
 
-  // 2. 山脈・大河
   const natureGroup = L.layerGroup().addTo(map);
   RIVER_LINES.forEach(river => {
     const rLine = L.polyline(river.coords, { color: '#1976d2', weight: 2.5, opacity: 0.75 }).addTo(natureGroup);
@@ -6647,12 +6636,11 @@
     L.marker([feat.lat, feat.lng], { icon: icon, interactive: false }).addTo(natureGroup);
   });
 
-  // 3. エリアおよび地点ピンのレイヤー
   const baseAreaGroup = L.layerGroup().addTo(map);
   const pinMarkerGroup = L.layerGroup().addTo(map);
 
   function getActivePlaceKeysSet(extraPlaceKey = '') {
-    // 案1：現在読んでいる章段（currentParaIndex）に登場する地名ピンと親エリアのみを表示する
+
     const paraRecs = getVisibleRecords().filter(rec => rec.para_index === currentParaIndex);
     const targetRecs = paraRecs.length > 0 ? paraRecs : getVisibleRecords();
     const usedKeys = new Set();
@@ -6692,7 +6680,6 @@
     pinMarkerGroup.clearLayers();
     const activeKeys = getActivePlaceKeysSet(extraPlaceKey);
 
-    // 『正史三國志』最新要領：他のピンはそのまま残し、選択中の地点ピン(750)＆赤名札(760)のみを最前面ペインへ配置する
     PLACES.filter(p => p.is_pin && activeKeys.has(p.key)).forEach(place => {
       const isSelected = (place.key === activeSelectedPinKey);
       const selCls = isSelected ? ' selected-pin' : '';
@@ -6733,7 +6720,6 @@
     map.invalidateSize();
   });
 
-  // 5. 地名クリック時の移動＆「エリア⊃地点」ハイライト処理（県単位縮尺ズーム9＆選択ピン最前面表示）
   function focusPlaceOnMap(placeKey, clickedRawSurface = '') {
     closeModal();
     const found = PLACES.find(p => p.key === placeKey);
@@ -6813,7 +6799,6 @@
         activeHighlightLayers.push(parentPoly, parentBanner);
       }
 
-      // 右半分の中央に地点ピンが来るように県単位縮尺（ズーム9）で移動
       setMapViewInRightHalf(found.lat, found.lng, pointZoom);
 
       const circleRadiusMeters = pointZoom >= PREFECTURE_STANDARD_MAX_ZOOM
@@ -6833,7 +6818,7 @@
     const toast = document.getElementById('mapToast');
     const safeSurface = (clickedRawSurface || found.key).replace(/'/g, "\'");
     const safeKey = found.key.replace(/'/g, "\'");
-    // 画像選択・URL入力のみ残す方針のため、校正ボタン（場所が違う等）は表示しない
+
     const toastFeedbackHtml = '';
     toast.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-shrink:0;">
@@ -6854,7 +6839,6 @@
     return true;
   }
 
-  // パブリックドメイン浮世絵・名勝写真（確定画像優先 ／ Wikimedia Commons NDL測定バー完全除外）自動取得キャッシュ
   const ukiyoeUrlCache = {};
   const ukiyoeResolvedMetaCache = {};
   const resolvedUkiyoeByIdCache = {};
@@ -6877,7 +6861,6 @@
     return placeImageOverrides[placeKey] || null;
   }
 
-  // source_matrix.html（別タブ）で1クリック切替された際に即座に同期反映する
   window.addEventListener('storage', (e) => {
     if (e.key === SOURCE_CFG_STORAGE_KEY) {
       try {
@@ -6909,7 +6892,6 @@
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // source_matrix.html（1対4ソース対照表）と完全に同一の除外パターン・画像取得定数
   const MATRIX_RESOLVED_CACHE_KEY = 'utamakura_matrix_resolved_cache_v3';
   const WIKI_API_THUMB_WIDTH_PX = 400;
   const WIKI_ARTICLE_IMG_LIMIT = 15;
@@ -6935,7 +6917,6 @@
     return MATRIX_EXCLUDE_PATTERNS.some(pat => pat.test(str));
   }
 
-  // source_matrix.html の fetchWikiArticleThumb と完全同一の個別Wiki画像取得
   async function fetchWikiLeadImage(wikiTitle) {
     if (!wikiTitle) return null;
     try {
@@ -6991,7 +6972,6 @@
     return null;
   }
 
-  // source_matrix.html の resolveUkiyoeThumb と完全同一の浮世絵画像取得
   async function resolveUkiyoeEntry(entry, placeKeyFallback) {
     if (!entry) return null;
     if (resolvedUkiyoeByIdCache[entry.id] !== undefined) {
@@ -7078,7 +7058,6 @@
     return r ? r.thumbUrl : null;
   }
 
-  // Wikipedia「おくのほそ道の風景地」下部 <gallery> 24枚と1対1固定対応（検索・流用なし）
   let fukeichiWikiParsedPromise = null;
   async function loadFukeichiWikiData() {
     if (fukeichiWikiParsedPromise) return fukeichiWikiParsedPromise;
@@ -7138,7 +7117,6 @@
     return fukeichiWikiParsedPromise;
   }
 
-  // 名勝画像はダウンロード済みの images/fukeichi/ または作品別名勝地DB（meisho_hyakunin / meisho_manyo）を地名に直接紐づける（通信・検索なし）
   async function getFukeichiCandidatesForPlace(placeObj) {
     if (!placeObj || !placeObj.fukeichi_image_path) return [];
     const targetWikiPage = placeObj.fukeichi_wiki_page || 'おくのほそ道の風景地';
@@ -7157,7 +7135,6 @@
     const cacheKey = placeObj.key;
     const defaultWiki = placeObj.wiki_title || '';
 
-    // 1. 画面上または1対4ソース対照表（source_matrix.html）でユーザーが選択したオーバーライド
     const ov = getPlaceImageOverride(cacheKey);
     if (ov) {
       if (ov.sourceType === 'none' || ov.sourceType === 'gmap') return null;
@@ -7197,7 +7174,6 @@
     if (placeObj.default_source_type === 'gmap') return null;
     if (ukiyoeUrlCache[cacheKey]) return ukiyoeUrlCache[cacheKey];
 
-    // 2. CONFIRMED_PLACE_IMAGES の実在確認済み確定画像（placeObj.fixed_image_url）
     if (placeObj.fixed_image_url) {
       ukiyoeUrlCache[cacheKey] = placeObj.fixed_image_url;
       ukiyoeResolvedMetaCache[cacheKey] = {
@@ -7207,8 +7183,6 @@
       return placeObj.fixed_image_url;
     }
 
-    // 3. 【第1優先】国指定名勝「おくのほそ道の風景地」の指定地：
-    //    ① Wiki「おくのほそ道の風景地」内の該当写真 ➔ ② その指定地の専用Wiki記事の実景写真 を浮世絵より優先
     if (placeObj.fukeichi_title) {
       const fukeichiMatches = await getFukeichiCandidatesForPlace(placeObj);
       if (fukeichiMatches.length > 0) {
@@ -7233,7 +7207,6 @@
       }
     }
 
-    // 4. placeObj.wiki_image_priority === true の場合は Wikipedia 記事（placeObj.wiki_title）の代表風景写真
     if (placeObj.wiki_image_priority === true && defaultWiki) {
       const wikiImg = await fetchWikiLeadImage(defaultWiki);
       if (wikiImg) {
@@ -7246,7 +7219,6 @@
       }
     }
 
-    // 5. 【第2優先】浮世絵DB（UKIYOE_DB）に該当作品がある場合は、Wikimedia Commons APIで実在確認した画像（測定バーなし版）
     const matchedUkiyoe = UKIYOE_DB.find(u => Array.isArray(u.places) && u.places.includes(placeObj.key))
       || (placeObj.ukiyoe_query ? UKIYOE_DB.find(u => u.commons_query === placeObj.ukiyoe_query || u.file_key === placeObj.ukiyoe_query) : null);
     if (matchedUkiyoe) {
@@ -7261,7 +7233,6 @@
       }
     }
 
-    // 6. 【第3優先】上記がいずれもない場合は 個別Wikipedia記事の代表風景写真
     if (defaultWiki) {
       const fallbackWikiImg = await fetchWikiLeadImage(defaultWiki);
       if (fallbackWikiImg) {
@@ -7282,7 +7253,6 @@
     const ov = getPlaceImageOverride(placeObj.key);
     const defaultWiki = placeObj.wiki_title || placeObj.key;
 
-    // 1. 画面上でユーザーが変更したオーバーライド
     if (ov) {
       if (ov.sourceType === 'none' || !(ov.thumbUrl || ov.url || resolvedUrl)) {
         return { isSet: false, sourceLabel: `未設定（候補: 浮世絵DB ／ Wiki「${defaultWiki}」）`, caption: '' };
@@ -7372,23 +7342,18 @@
     }
   }
 
-  // =========================================================================
-  // 地名モーダル（マップトースト）の複数ソースタブ表示
-  // source_matrix.html で「✅ 採用（ON）」にした列（最大4種類）だけをタブとして出し、読者が1クリックで切り替える。
-  // ON/OFF は列ごとに独立（択一ではない）。未操作の初期値は「データがあれば ON」。
-  // =========================================================================
   const SOURCE_CFG_STORAGE_KEY = 'utamakura_source_config_v1';
   const SOURCE_TAB_DEFS = [
     { col: 'wiki', label: '📷 現地風景' },
     { col: 'ukiyoe', label: '🎨 浮世絵・名所図会' }
   ];
-  // 名勝一覧Wikiの該当行から試す写真の最大件数
+
   const TOAST_FUKEICHI_MATCH_LIMIT = 3;
-  // 個別Wiki解説文の最大文字数
+
   const TOAST_WIKI_EXTRACT_MAX_CHARS = 140;
-  // 画像の読み込み可否確認のタイムアウト（ミリ秒）
+
   const TOAST_IMG_PROBE_TIMEOUT_MS = 12000;
-  // 現地マップ埋め込みの拡大率（スポット単位で見える縮尺）
+
   const TOAST_GMAP_ZOOM = 16;
 
   let sourceCfg = {};
@@ -7401,7 +7366,6 @@
   const toastSourcePromiseCache = {};
   const toastActiveColByPlace = {};
 
-  // 個別Wiki写真の選択（編集モード専用）。値は候補のファイル名、または「却下」。
   const WIKI_CHOICE_STORAGE_KEY = 'utamakura_wiki_choice_v1';
   const WIKI_CHOICE_REJECT = '__reject__';
   const WIKI_CANDIDATE_THUMB_WIDTH_PX = 400;
@@ -7413,12 +7377,10 @@
     wikiChoices = {};
   }
 
-  // 候補写真のプレビューURL（Wikimedia Commons。編集モードの確認表示にだけ使う）
   function getWikiCandidateUrl(fileName) {
     return `https://ja.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=${WIKI_CANDIDATE_THUMB_WIDTH_PX}`;
   }
 
-  // プルダウンの選択を保存し、ポップアップに即時反映する
   function setWikiChoice(placeKey, value) {
     if (value) wikiChoices[placeKey] = value; else delete wikiChoices[placeKey];
     try { localStorage.setItem(WIKI_CHOICE_STORAGE_KEY, JSON.stringify(wikiChoices)); } catch (e) {}
@@ -7431,7 +7393,6 @@
     if (placeObj) loadToastUkiyoePreview(placeObj);
   }
 
-  // 保存先サーバー（edit_server.py）。起動していれば wiki_choices.json に自動保存・読み込みする。
   const WIKI_CHOICE_SERVER_URL = 'http://127.0.0.1:8765/wiki_choices';
   let wikiServerOk = false;
 
@@ -7456,7 +7417,6 @@
     updateWikiSaveState();
   }
 
-  // 起動時：サーバーのファイルを正とする。ファイルが空でブラウザに選択があれば、それをファイルへ移す。
   async function loadWikiChoicesFromServer() {
     try {
       const res = await fetch(WIKI_CHOICE_SERVER_URL);
@@ -7476,7 +7436,6 @@
   }
   if (IS_AUTHOR_EDIT_ENV) loadWikiChoicesFromServer();
 
-  // Googleマップの選択（編集モード専用）。値は {url, name, lat, lng}、または「使わない」。
   const GMAP_CHOICE_STORAGE_KEY = 'utamakura_gmap_choice_v1';
   const GMAP_CHOICE_REJECT = '__reject__';
   const GMAP_CHOICE_SERVER_URL = 'http://127.0.0.1:8765/gmap_choices';
@@ -7503,7 +7462,6 @@
     updateWikiSaveState();
   }
 
-  // 起動時：サーバーのファイルを正とする。ファイルが空でブラウザに選択があれば、それをファイルへ移す。
   async function loadGmapChoicesFromServer() {
     try {
       const res = await fetch(GMAP_CHOICE_SERVER_URL);
@@ -7519,7 +7477,6 @@
   }
   if (IS_AUTHOR_EDIT_ENV) loadGmapChoicesFromServer();
 
-  // 選択を保存し、ポップアップ（選択欄と地図）に即時反映する
   function setGmapChoice(placeKey, value) {
     if (value) gmapChoices[placeKey] = value; else delete gmapChoices[placeKey];
     try { localStorage.setItem(GMAP_CHOICE_STORAGE_KEY, JSON.stringify(gmapChoices)); } catch (e) {}
@@ -7531,7 +7488,6 @@
     if (placeObj) loadToastUkiyoePreview(placeObj);
   }
 
-  // 貼り付けられた共有URLから、保存サーバーで地名と座標を取り出して選択にする
   async function setGmapChoiceFromUrl(placeKey, text) {
     const url = (text || '').trim();
     if (!url) return;
@@ -7557,13 +7513,11 @@
     setGmapChoice(placeKey, choice);
   }
 
-  // 「使う／使わない」の切り替え
   function setGmapUseState(placeKey, state) {
     if (state === 'reject') setGmapChoice(placeKey, GMAP_CHOICE_REJECT);
     else if (gmapChoices[placeKey] === GMAP_CHOICE_REJECT) setGmapChoice(placeKey, null);
   }
 
-  // 貼り付けられた写真ページのURL（「ファイル:〇〇.jpg」のページ）またはファイル名から、ファイル名を取り出す
   function parseWikiFileName(input) {
     let s = (input || '').trim();
     if (!s) return '';
@@ -7584,7 +7538,6 @@
     setWikiChoice(placeKey, name);
   }
 
-  // 編集モードのポップアップに出す、個別Wiki写真のプルダウンと、写真ページのURL入力欄
   function buildWikiPickerHtml(placeObj) {
     if (!isEditModeActive()) return '';
     const cands = WIKI_CANDIDATES[placeObj.key] || [];
@@ -7614,7 +7567,6 @@
     </div>`;
   }
 
-  // 列④：GoogleマップURL（https://www.google.com/maps/place/...）またはスポット名＋プラスコードから表示情報を組み立てる
   function resolveToastGmapTarget(spot, plusOrUrl) {
     const s = (spot || '').trim();
     const p = (plusOrUrl || '').trim();
@@ -7646,14 +7598,14 @@
   }
 
   function getSourceGmap(placeObj) {
-    // 編集モードで貼り付けた選択を最優先（座標があればピンの位置を正確に指す）
+
     const ch = isEditModeActive() ? gmapChoices[placeObj.key] : null;
     if (ch === GMAP_CHOICE_REJECT) return null;
     if (ch && ch.url) {
       const nm = ch.name || placeObj.gmap_spot_name || placeObj.key;
       return { spot: nm, plus: '', query: (ch.lat !== null && ch.lat !== undefined) ? `${ch.lat},${ch.lng}` : nm, openUrl: ch.url };
     }
-    // デプロイ済みの選択（places.py に固定）
+
     if (placeObj.gmap_rejected) return null;
     if (placeObj.gmap_embed_query) {
       return { spot: placeObj.gmap_spot_name || placeObj.key, plus: '', query: placeObj.gmap_embed_query, openUrl: placeObj.gmap_plus_code };
@@ -7663,9 +7615,9 @@
 
   function isSourceOn(placeObj, col, hasData) {
     if (!hasData) return false;
-    // 名勝・個別の写真・浮世絵は固定紐づけ済み（誤りなし）のため、過去の保存設定に関係なく、データがあれば表示する
+
     if (col === 'wiki' || col === 'ukiyoe') return true;
-    // 編集モードで地図URLを貼った地名は、初期設定に関係なく表示する
+
     if (col === 'gmap' && isEditModeActive() && gmapChoices[placeObj.key] && gmapChoices[placeObj.key] !== GMAP_CHOICE_REJECT) return true;
     if (placeObj.default_source_on && typeof placeObj.default_source_on[col] === 'boolean') return placeObj.default_source_on[col];
     return true;
@@ -7682,7 +7634,6 @@
     });
   }
 
-  // 候補URLを順に読み込み確認し、実際に表示できた最初の画像を返す（リンク切れを出さない）
   async function pickLoadableToastImage(urls) {
     for (const u of urls) {
       if (u && await probeToastImage(u)) return u;
@@ -7703,13 +7654,11 @@
     }
   }
 
-  // ①名勝写真・②個別Wiki写真と記事・③浮世絵 を解決する（source_matrix.html と完全同一ロジック。④は常に利用可能）
   function resolvePlaceSources(placeObj) {
     if (toastSourcePromiseCache[placeObj.key]) return toastSourcePromiseCache[placeObj.key];
     const p = (async () => {
       const out = { wiki: null, ukiyoe: null };
 
-      // WIKI写真（名勝地写真＋個別Wiki写真を1枠に統合）：保存済みローカル画像を直接表示する
       let wikiUrl = placeObj.wiki_image_path || '';
       if (isEditModeActive() && wikiChoices[placeObj.key]) {
         wikiUrl = wikiChoices[placeObj.key] === WIKI_CHOICE_REJECT ? '' : getWikiCandidateUrl(wikiChoices[placeObj.key]);
@@ -7727,7 +7676,6 @@
         };
       }
 
-      // 浮世絵はダウンロード済みの images/ukiyoe/ を地名に直接紐づける（通信・検索なし）
       if (placeObj.ukiyoe_image_path) {
         out.ukiyoe = {
           url: placeObj.ukiyoe_image_path,
@@ -7749,7 +7697,6 @@
     resolvePlaceSources(placeObj).then(s => renderToastSources(placeObj, s));
   }
 
-  // ON になっているソースだけをタブにし、選択中のソースの内容を表示する
   function renderToastSources(placeObj, sources) {
     const tabsEl = document.getElementById('toastSrcTabs');
     if (!tabsEl || tabsEl.dataset.place !== placeObj.key) return;
@@ -7819,7 +7766,7 @@
     }
     if (imgEl) {
       imgEl.onerror = () => {
-        // 表示直前に読み込めなくなった画像のタブは出さず、次のソースへ切り替える
+
         imgEl.onerror = null;
         sources[active] = null;
         renderToastSources(placeObj, sources);
@@ -7848,7 +7795,6 @@
     renderToastSources(placeObj, sources);
   }
 
-  // 6. データベースに埋め込まれた確定タグ（{type:key|surface}）を直接HTMLへ変換
   function getActivePersonsList() {
     return Array.from(new Set(
       getVisibleRecords().flatMap(r => (r.persons || '').split(',').map(s => s.trim()).filter(Boolean))
@@ -7887,7 +7833,6 @@
     });
   }
 
-  // 7. 本文・発句リーダー描画
   const recordListEl = document.getElementById('recordList');
   const paraTopNavEl = document.getElementById('paraTopNav');
   let currentParaIndex = 1;
@@ -7927,10 +7872,6 @@
     goToParagraph(currentParaIndex + delta);
   }
 
-  // =========================================================================
-  // Short Verse Studio 縦書き毛筆Canvasアニメーションエンジン（モーダル内直接再生）
-  // 基準：YouTubeショート規格 1080 x 1920 px / mask_layout.png 和紙領域 (X:108-809, Y:400-1499)
-  // =========================================================================
   const SVS_CANVAS_WIDTH_PX = 1080;
   const SVS_CANVAS_HEIGHT_PX = 1920;
   const SVS_PAPER_LEFT_X_PX = 108;
@@ -7959,7 +7900,6 @@
 
   const SVS_REMOTE_ASSET_BASE = 'https://wasabikarashi.com/tanka/';
 
-  // 各句に1対1で割り当てる専用背景＆Short Verse Studio 背景マスター
   const SVS_BG_THEMES = [
     { key: 'hina_peach', label: '🎎 桃の節句・雛の家（第1句専用背景）', bgPath: 'shortliterature/bg_hina_peach.jpg', customScene: 'hina' },
     { key: 'yukuharu_senju', label: '🌸 行く春・千住の舟出と矢立（第2句専用背景）', bgPath: 'shortliterature/bg_yukuharu_senju.jpg', customScene: 'yukuharu' },
@@ -8059,7 +7999,7 @@
     svsBgImages[url] = img;
     return img;
   }
-  // RECORDS内の全句のbg_theme/bg_pathを自動同期し、未登録による第1句へのフォールバックを完全に防止する
+
   RECORDS.forEach(rec => {
     if (rec.verse && rec.verse.bg_theme && rec.verse.bg_path) {
       const exists = SVS_BG_THEMES.some(t => t.key === rec.verse.bg_theme);
@@ -8100,7 +8040,7 @@
     ctx.save();
 
     if (sceneType === 'hina') {
-      // 🎎 桃の節句・草庵の雛（深川の草庵から春霞・桃色の彩りへ移り変わる情景）
+
       const bgGrad = ctx.createLinearGradient(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
       bgGrad.addColorStop(0, '#3a2328');
       bgGrad.addColorStop(0.45, '#593138');
@@ -8108,19 +8048,17 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 上部・右側の春霞と桃の花びらシルエット
       const glowGrad = ctx.createRadialGradient(860, 320, 40, 860, 320, 520);
       glowGrad.addColorStop(0, 'rgba(255, 183, 197, 0.32)');
       glowGrad.addColorStop(1, 'rgba(255, 183, 197, 0)');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 雛祭りの菱餅・ぼんぼりを思わせる雅な金砂子と桃色の霞帯
       ctx.strokeStyle = 'rgba(218, 175, 105, 0.35)';
       ctx.lineWidth = 3;
       ctx.strokeRect(SVS_PAPER_LEFT_X_PX - 14, SVS_PAPER_TOP_Y_PX - 14, (SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX) + 28, (SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX) + 28);
     } else {
-      // 🚣 千住の舟出・行く春の水辺（暁の朧月・隅田川の水面・霞む富士のシルエット）
+
       const skyGrad = ctx.createLinearGradient(0, 0, 0, SVS_CANVAS_HEIGHT_PX);
       skyGrad.addColorStop(0, '#1c2838');
       skyGrad.addColorStop(0.35, '#3b4d63');
@@ -8129,7 +8067,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 有明の朧月（右上）
       const moonGrad = ctx.createRadialGradient(880, 250, 15, 880, 250, 170);
       moonGrad.addColorStop(0, 'rgba(255, 243, 200, 0.75)');
       moonGrad.addColorStop(0.4, 'rgba(255, 235, 180, 0.22)');
@@ -8139,7 +8076,6 @@
       ctx.arc(880, 250, 170, 0, Math.PI * 2);
       ctx.fill();
 
-      // 下部の隅田川の水面さざ波
       ctx.strokeStyle = 'rgba(190, 215, 235, 0.22)';
       ctx.lineWidth = 2.5;
       for (let w = 0; w < 6; w++) {
@@ -8151,7 +8087,6 @@
       }
     }
 
-    // 中央の古典和紙短冊領域 (mask_layout.png 準拠: X:108-809, Y:400-1499)
     const paperW = SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX;
     const paperH = SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX;
     const washiGrad = ctx.createLinearGradient(SVS_PAPER_LEFT_X_PX, SVS_PAPER_TOP_Y_PX, SVS_PAPER_RIGHT_X_PX, SVS_PAPER_BOTTOM_Y_PX);
@@ -8170,7 +8105,6 @@
     ctx.fillRect(SVS_PAPER_LEFT_X_PX, SVS_PAPER_TOP_Y_PX, paperW, paperH);
     ctx.shadowBlur = 0;
 
-    // 和紙内の淡い金箔・内枠
     ctx.strokeStyle = 'rgba(168, 132, 87, 0.45)';
     ctx.lineWidth = 2;
     ctx.strokeRect(SVS_PAPER_LEFT_X_PX + 12, SVS_PAPER_TOP_Y_PX + 12, paperW - 24, paperH - 24);
@@ -8188,7 +8122,7 @@
   }
 
   function drawUkiyoeWithWashiFrame(ctx, img) {
-    // 浮世絵を1080x1920キャンバス全面にアスペクト比維持（cover）で描画し、中央に半透明の古典和紙短冊を重ねる
+
     const iw = img.naturalWidth || SVS_CANVAS_WIDTH_PX;
     const ih = img.naturalHeight || SVS_CANVAS_HEIGHT_PX;
     const scale = Math.max(SVS_CANVAS_WIDTH_PX / iw, SVS_CANVAS_HEIGHT_PX / ih);
@@ -8198,11 +8132,9 @@
     const dy = (SVS_CANVAS_HEIGHT_PX - dh) * 0.5;
     ctx.drawImage(img, dx, dy, dw, dh);
 
-    // 周囲を落ち着かせる淡いビネット
     ctx.fillStyle = 'rgba(20, 15, 10, 0.24)';
     ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-    // 中央の和紙短冊領域（浮世絵がほんのり透ける上品な和紙）
     const paperW = SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX;
     const paperH = SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX;
     ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
@@ -8231,7 +8163,6 @@
       drawUtamakuraCustomBackground(ctx, 'hina', elapsedMs);
     }
 
-    // 金砂子・桜花びらの舞うパーティクル描画
     const tSec = elapsedMs / SVS_MS_PER_SECOND;
     const isPetalTheme = (themeKey === 'hina_peach' || themeKey === 'yukuharu_senju' || themeKey === 'spring_sakura');
     for (const p of svsGoldParticles) {
@@ -8323,7 +8254,6 @@
       });
     });
 
-    // 作者名の縦書き描画（下揃え）
     if (author) {
       const authorChars = Array.from(author);
       const authorStartMs = SVS_INTRO_SILENCE_MS + lines.length * SVS_LINE_APPEAR_INTERVAL_MS;
@@ -8599,7 +8529,6 @@
     });
   }
 
-  // 8. 全カテゴリ統一モーダル
   function openUnifiedModal(categoryType, itemKey, clickedSurface = '') {
     let headerTitle = '';
     let wikiTargetTitle = '';
@@ -8860,9 +8789,6 @@
     return res;
   }
 
-  // =========================================================================
-  // 9. ワンクリック指摘・校正システム（正史三國志版と完全同一）
-  // =========================================================================
   const FEEDBACK_STORAGE_KEY = 'utamakura_vol01_feedback_clean_v1';
   const MAX_SELECTION_CHARS = 50;
   const CONTEXT_SNIPPET_RADIUS_CHARS = 10;
@@ -9223,10 +9149,6 @@
     saveFeedbackItems();
   }
 
-  // =========================================================================
-  // 9-B. 本編リーダー内・インライン地名画像＆ソース選択モーダル
-  //      （右半分の本文を読みながら、左半分のモーダルでその場の地名の画像とソースを選択）
-  // =========================================================================
   const inlinePlaceCandidatesCache = {};
   const inlineUkiyoeCandidatesCache = {};
   const INLINE_EXCLUDE_PATTERNS = [
@@ -9277,12 +9199,11 @@
     const dispSurface = surfaceText || placeObj.key;
     const ov = getPlaceImageOverride(placeKey);
     const defaultWikiTitle = placeObj.wiki_title || placeObj.key;
-    // 常に places.py の正式な専用Wikipedia記事名（例：「谷中 (台東区)」「草加松原」）を初期表示にする
+
     const currentWikiTitle = (ov && ov.articleTitle && ov.sourceType === 'wiki' && ov.articleTitle !== placeObj.key)
       ? ov.articleTitle
       : defaultWikiTitle;
 
-    // 浮世絵DB（UKIYOE_DB）の中でこの地名に紐づいているエントリを探す
     const matchedUkiyoe = UKIYOE_DB.find(u => Array.isArray(u.places) && u.places.includes(placeObj.key))
       || (placeObj.ukiyoe_query ? UKIYOE_DB.find(u => u.commons_query === placeObj.ukiyoe_query) : null);
     const currentUkiyoeId = matchedUkiyoe ? matchedUkiyoe.id : '';
@@ -9583,7 +9504,6 @@
       list = [];
       const seenKeys = new Set();
 
-      // A. 国指定名勝「おくのほそ道の風景地」の該当写真があれば先頭に追加
       if (wikiTitle === 'おくのほそ道の風景地') {
         const matchedF = await getFukeichiCandidatesForPlace(placeObj);
         const allF = await loadFukeichiWikiData();
@@ -9603,7 +9523,6 @@
         }
       }
 
-      // B. 指定されたWikipedia記事内の画像を取得（もし曖昧さ回避等で0件かつ placeObj.wiki_title が別にある場合は自動フォールバック）
       const titlesToTry = [wikiTitle];
       if (placeObj.wiki_title && placeObj.wiki_title !== wikiTitle) {
         titlesToTry.push(placeObj.wiki_title);
@@ -9631,7 +9550,7 @@
               }
             }
             if (imgTitles.length > 0) {
-              // フォールバック先の記事でヒットした場合は入力欄の表示も同期する
+
               const inputEl = document.getElementById('inlineWikiInput');
               if (inputEl && targetTitle !== wikiTitle) inputEl.value = targetTitle;
               const sliceStr = imgTitles.slice(0, 14).join('|');
@@ -9725,7 +9644,6 @@
     };
     savePlaceImageOverrides();
 
-    // 右下の指摘リスト（feedbackItems）にも同じ地名の古い画像指定を上書きする形で1行追加
     feedbackItems = feedbackItems.filter(it => !(it.currentTag === `地名(${placeKey})` && it.action.startsWith('🖼️ 画像・ソース指定:')));
     feedbackItems.push({
       id: Date.now() + Math.random(),
@@ -9738,7 +9656,6 @@
     });
     saveFeedbackItems();
 
-    // モーダルを閉じて地図上のプレビューを即座に更新
     closeModal();
     focusPlaceOnMap(placeKey, dispSurface || placeKey);
   }

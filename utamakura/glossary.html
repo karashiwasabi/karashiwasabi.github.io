@@ -12,14 +12,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-  <!-- Google Analytics (G-310XSTTWSM) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="shared_glossary_corpus.js?v=48268abaa7"></script>
@@ -39,7 +39,6 @@
       color: #222;
     }
 
-    /* 文中インラインリンク（本編と共通4分類＋検索対象強調） */
     .inline-place {
       border-bottom: 1.5px solid #2e7d32;
       color: #1b5e20;
@@ -185,7 +184,6 @@
       box-shadow: 0 0 0 1px #fbc02d;
     }
 
-    /* 左右2分割メインコンテナ（スマホでもFlex子要素が高さ超過しないよう min-height:0 を徹底） */
     .main-container {
       display: flex;
       flex-direction: row;
@@ -223,7 +221,6 @@
       overflow: hidden;
     }
 
-    /* 上部ナビゲーションバー（本編と完全統一） */
     .vol-nav-bar, .para-nav-bar {
       min-height: 40px;
       background: #2c241b;
@@ -287,7 +284,6 @@
       max-width: 72%;
     }
 
-    /* 左側：地図の上にかぶさる索引オーバーレイ */
     .index-overlay {
       position: absolute;
       top: 40px;
@@ -440,7 +436,6 @@
     .chip-label { font-weight: bold; }
     .chip-yomi { font-size: 0.72rem; color: #6d4c41; }
 
-    /* 地図表示中に索引を再展開する左上ボタン＆右上の地図固定ボタン（ズーム・レイヤーボタンと高さを一直線に統一） */
     .reopen-index-floating-btn {
       position: absolute;
       top: 10px;
@@ -460,8 +455,6 @@
     }
     .reopen-index-floating-btn:hover { background: #5d4037; color: #fff; }
 
-
-    /* 右側：解説＋Wikipedia＋本文リスト（子要素の縮小による見切れを完全防止） */
     .record-list {
       flex: 1 1 0%;
       min-height: 0;
@@ -581,7 +574,6 @@
     }
     .homonym-switch-btn:hover { background: #bf360c; }
 
-    /* 本文カード（本編と完全統一デザイン・クリック＆スクロール連動対応） */
     .record-card {
       border: 1px solid #ddd5c7;
       border-radius: 6px;
@@ -689,7 +681,6 @@
       line-height: 1.75;
     }
 
-    /* 地図ラベル・トースト（本編と完全統一・ラベル自体もクリック可能） */
     .custom-label {
       background: rgba(44, 36, 27, 0.92);
       color: #fff;
@@ -988,7 +979,6 @@
       <div class="map-toast" id="mapToast" onclick="event.stopPropagation()"></div>
     </div>
 
-    <!-- 左側（地図の上）にかぶさる五十音順・分類別 全3作品横断索引パネル -->
     <div class="index-overlay" id="indexOverlay">
       <div class="index-toolbar">
         <div class="index-search-row">
@@ -1000,7 +990,6 @@
       <div class="index-list-scroll" id="indexListScroll"></div>
     </div>
 
-    <!-- 短文動画（Short Verse Studio）再生モーダル -->
     <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeVideoModal()">
       <div class="modal-box">
         <div class="modal-header">
@@ -3250,7 +3239,7 @@
   const INITIAL_OVERVIEW_LNG = 137.4;
   const INITIAL_OVERVIEW_ZOOM = 6;
   const MOBILE_MAP_LAYOUT_MAX_WIDTH_PX = 900;
-  // 写真・浮世絵トーストを左半分（0%〜48%）に収め、歌枕の地点ピン・領域を右半分（50%〜100%）の中央へ表示する定数
+
   const MAP_LEFT_PANEL_WIDTH_RATIO = 0.48;
   const MAP_RIGHT_HALF_CENTER_OFFSET_RATIO = 0.25;
   const MAP_RIGHT_HALF_MOBILE_OFFSET_RATIO = 0.26;
@@ -3269,7 +3258,6 @@
     { id: 'classic', label: '📚 勅撰集・漢籍典拠・歴史故事・神事' }
   ];
 
-  // 高速参照用マップ
   const recordById = new Map();
   CORPUS.records.forEach(r => recordById.set(r.id, r));
   const volById = new Map();
@@ -3285,7 +3273,7 @@
 
   let activeCategory = 'place';
   let searchQuery = '';
-  let selectedItem = null; // { type, key }
+  let selectedItem = null; 
   let activeVolumeFilter = 'all';
   let selectionHistory = [];
   let currentActiveGlossaryRecId = null;
@@ -3304,9 +3292,6 @@
     return String(labelStr).replace(/：[^）]*）$/, '）');
   }
 
-  // =========================================================================
-  // 1. 共通地図コントローラ（shared_map_controller.js）による全巻統合マップ制御
-  // =========================================================================
   function showIndexOverlay() {
     document.getElementById('indexOverlay').classList.remove('hidden');
     document.getElementById('reopenIndexBtn').style.display = 'none';
@@ -3326,7 +3311,6 @@
     maxZoom: MAP_MAX_ZOOM_LEVEL
   }).addTo(map);
 
-  // 『正史三國志』と完全同一の最前面ペイン階層・県単位縮尺（ズーム9）定数
   const PREFECTURE_STANDARD_MAX_ZOOM = 9;
   const PIN_MARKER_PANE_Z_INDEX = 620;
   const SELECTED_PIN_PANE_Z_INDEX = 750;
@@ -3623,9 +3607,7 @@
     renderGlossaryToastSources(found);
   }
   window.addEventListener('resize', () => map.invalidateSize());
-  // Short Verse Studio 縦書き毛筆Canvasアニメーションエンジン（モーダル内直接再生）
-  // 基準：YouTubeショート規格 1080 x 1920 px / mask_layout.png 和紙領域 (X:108-809, Y:400-1499)
-  // =========================================================================
+
   const SVS_CANVAS_WIDTH_PX = 1080;
   const SVS_CANVAS_HEIGHT_PX = 1920;
   const SVS_PAPER_LEFT_X_PX = 108;
@@ -3654,7 +3636,6 @@
 
   const SVS_REMOTE_ASSET_BASE = 'https://wasabikarashi.com/tanka/';
 
-  // 各句に1対1で割り当てる専用背景＆Short Verse Studio 背景マスター
   const SVS_BG_THEMES = [
     { key: 'hina_peach', label: '🎎 桃の節句・雛の家（第1句専用背景）', bgPath: 'shortliterature/bg_hina_peach.jpg', customScene: 'hina' },
     { key: 'yukuharu_senju', label: '🌸 行く春・千住の舟出と矢立（第2句専用背景）', bgPath: 'shortliterature/bg_yukuharu_senju.jpg', customScene: 'yukuharu' },
@@ -3754,7 +3735,7 @@
     svsBgImages[url] = img;
     return img;
   }
-  // RECORDS内の全句のbg_theme/bg_pathを自動同期し、未登録による第1句へのフォールバックを完全に防止する
+
   CORPUS.records.forEach(rec => {
     if (rec.verse && rec.verse.bg_theme && rec.verse.bg_path) {
       const exists = SVS_BG_THEMES.some(t => t.key === rec.verse.bg_theme);
@@ -3795,7 +3776,7 @@
     ctx.save();
 
     if (sceneType === 'hina') {
-      // 🎎 桃の節句・草庵の雛（深川の草庵から春霞・桃色の彩りへ移り変わる情景）
+
       const bgGrad = ctx.createLinearGradient(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
       bgGrad.addColorStop(0, '#3a2328');
       bgGrad.addColorStop(0.45, '#593138');
@@ -3803,19 +3784,17 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 上部・右側の春霞と桃の花びらシルエット
       const glowGrad = ctx.createRadialGradient(860, 320, 40, 860, 320, 520);
       glowGrad.addColorStop(0, 'rgba(255, 183, 197, 0.32)');
       glowGrad.addColorStop(1, 'rgba(255, 183, 197, 0)');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 雛祭りの菱餅・ぼんぼりを思わせる雅な金砂子と桃色の霞帯
       ctx.strokeStyle = 'rgba(218, 175, 105, 0.35)';
       ctx.lineWidth = 3;
       ctx.strokeRect(SVS_PAPER_LEFT_X_PX - 14, SVS_PAPER_TOP_Y_PX - 14, (SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX) + 28, (SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX) + 28);
     } else {
-      // 🚣 千住の舟出・行く春の水辺（暁の朧月・隅田川の水面・霞む富士のシルエット）
+
       const skyGrad = ctx.createLinearGradient(0, 0, 0, SVS_CANVAS_HEIGHT_PX);
       skyGrad.addColorStop(0, '#1c2838');
       skyGrad.addColorStop(0.35, '#3b4d63');
@@ -3824,7 +3803,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-      // 有明の朧月（右上）
       const moonGrad = ctx.createRadialGradient(880, 250, 15, 880, 250, 170);
       moonGrad.addColorStop(0, 'rgba(255, 243, 200, 0.75)');
       moonGrad.addColorStop(0.4, 'rgba(255, 235, 180, 0.22)');
@@ -3834,7 +3812,6 @@
       ctx.arc(880, 250, 170, 0, Math.PI * 2);
       ctx.fill();
 
-      // 下部の隅田川の水面さざ波
       ctx.strokeStyle = 'rgba(190, 215, 235, 0.22)';
       ctx.lineWidth = 2.5;
       for (let w = 0; w < 6; w++) {
@@ -3846,7 +3823,6 @@
       }
     }
 
-    // 中央の古典和紙短冊領域 (mask_layout.png 準拠: X:108-809, Y:400-1499)
     const paperW = SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX;
     const paperH = SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX;
     const washiGrad = ctx.createLinearGradient(SVS_PAPER_LEFT_X_PX, SVS_PAPER_TOP_Y_PX, SVS_PAPER_RIGHT_X_PX, SVS_PAPER_BOTTOM_Y_PX);
@@ -3865,7 +3841,6 @@
     ctx.fillRect(SVS_PAPER_LEFT_X_PX, SVS_PAPER_TOP_Y_PX, paperW, paperH);
     ctx.shadowBlur = 0;
 
-    // 和紙内の淡い金箔・内枠
     ctx.strokeStyle = 'rgba(168, 132, 87, 0.45)';
     ctx.lineWidth = 2;
     ctx.strokeRect(SVS_PAPER_LEFT_X_PX + 12, SVS_PAPER_TOP_Y_PX + 12, paperW - 24, paperH - 24);
@@ -3883,7 +3858,7 @@
   }
 
   function drawUkiyoeWithWashiFrame(ctx, img) {
-    // 浮世絵を1080x1920キャンバス全面にアスペクト比維持（cover）で描画し、中央に半透明の古典和紙短冊を重ねる
+
     const iw = img.naturalWidth || SVS_CANVAS_WIDTH_PX;
     const ih = img.naturalHeight || SVS_CANVAS_HEIGHT_PX;
     const scale = Math.max(SVS_CANVAS_WIDTH_PX / iw, SVS_CANVAS_HEIGHT_PX / ih);
@@ -3893,11 +3868,9 @@
     const dy = (SVS_CANVAS_HEIGHT_PX - dh) * 0.5;
     ctx.drawImage(img, dx, dy, dw, dh);
 
-    // 周囲を落ち着かせる淡いビネット
     ctx.fillStyle = 'rgba(20, 15, 10, 0.24)';
     ctx.fillRect(0, 0, SVS_CANVAS_WIDTH_PX, SVS_CANVAS_HEIGHT_PX);
 
-    // 中央の和紙短冊領域（浮世絵がほんのり透ける上品な和紙）
     const paperW = SVS_PAPER_RIGHT_X_PX - SVS_PAPER_LEFT_X_PX;
     const paperH = SVS_PAPER_BOTTOM_Y_PX - SVS_PAPER_TOP_Y_PX;
     ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
@@ -3926,7 +3899,6 @@
       drawUtamakuraCustomBackground(ctx, 'hina', elapsedMs);
     }
 
-    // 金砂子・桜花びらの舞うパーティクル描画
     const tSec = elapsedMs / SVS_MS_PER_SECOND;
     const isPetalTheme = (themeKey === 'hina_peach' || themeKey === 'yukuharu_senju' || themeKey === 'spring_sakura');
     for (const p of svsGoldParticles) {
@@ -4018,7 +3990,6 @@
       });
     });
 
-    // 作者名の縦書き描画（下揃え）
     if (author) {
       const authorChars = Array.from(author);
       const authorStartMs = SVS_INTRO_SILENCE_MS + lines.length * SVS_LINE_APPEAR_INTERVAL_MS;
@@ -4129,13 +4100,11 @@
     }
   }
 
-
   function closeVideoModal() {
     stopSvsCanvasAnimation();
     const overlayEl = document.getElementById('modalOverlay');
     if (overlayEl) overlayEl.style.display = 'none';
   }
-
 
   function activateGlossaryRecordCard(recId) {
     if (!recId) return;
@@ -4145,9 +4114,6 @@
     });
   }
 
-  // =========================================================================
-  // 2. 左側：分類別・五十音順索引の描画（件数・あ〜わ行ボタン列なしのスッキリ構成）
-  // =========================================================================
   function setCategoryTab(catType) {
     activeCategory = catType;
     renderIndexControls();
@@ -4197,7 +4163,6 @@
   function renderIndexCatalogList() {
     const container = document.getElementById('indexListScroll');
 
-    // 検索文字が入力されている場合は4カテゴリ横断で一致項目を表示
     if (searchQuery) {
       const sections = [
         ['person', '👤 人物', CORPUS.catalog.person.filter(matchesSearch)],
@@ -4263,9 +4228,6 @@
     }
   }
 
-  // =========================================================================
-  // 3. 右側：Wikipedia概略＋一次史料解説＋第1巻〜最終巻の一致本文表示
-  // =========================================================================
   function selectGlossaryItem(catType, itemKey, pushHistory = true) {
     if (!catalogMapByType[catType] || !catalogMapByType[catType].has(itemKey)) return;
     if (pushHistory && selectedItem && (selectedItem.type !== catType || selectedItem.key !== itemKey)) {
@@ -4328,7 +4290,7 @@
 
   function handleResultInlineClick(event, tType, tKey) {
     event.stopPropagation();
-    // 記事本文中の緑色の地名をクリックしたときは記事を切り替えず、左の地図でその地名1箇所だけを表示（本編と動きを統一）
+
     if (tType === 'place') {
       focusSinglePlaceOnMap(tKey, selectedItem && (selectedItem.type !== 'place' || selectedItem.key !== tKey), false);
       return;
@@ -4456,7 +4418,6 @@
       if (rec) presentVolIds.add(rec.vol_id);
     });
 
-    // 複数巻に登場する場合のみ、件数なしのコンパクトな巻絞り込みボタンを表示
     let pillsHtml = '';
     if (presentVolIds.size > 1) {
       pillsHtml = `<button class="vol-pill ${activeVolumeFilter === 'all' ? 'active' : ''}" onclick="setRightVolumeFilter('all')">全作品</button>`;
@@ -4473,7 +4434,6 @@
       ${pillsHtml ? `<div class="vol-filter-strip">${pillsHtml}</div>` : ''}
     `;
 
-    // 先頭カード組み立て（同姓同名切替 ＋ Wikipedia先頭 ＋ 当サイト史料解説）
     let headingText = item.label;
     let descText = '';
     let wikiTitle = item.wiki_title || '';
@@ -4598,13 +4558,11 @@
     `;
     resultList.scrollTop = 0;
 
-
     if (wikiTitle) {
       loadLeadWikipediaBox(wikiTitle);
     }
   }
 
-  // 初期表示（URLパラメータ ?type=...&key=... があれば該当項目を即座に表示）
   renderIndexControls();
   renderIndexCatalogList();
   const initParams = new URLSearchParams(window.location.search);

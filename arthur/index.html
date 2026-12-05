@@ -26,12 +26,10 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
-    /* =========================================================================
-       『正史三國志』総合索引（glossary.html / index.html）ブラウン／羊皮紙テーマ
-       ========================================================================= */
+
     :root {
       --bg-header-dark: #2c241b;
       --bg-header-sub: #3d2f1d;
@@ -132,7 +130,6 @@
       min-height: 0;
     }
 
-    /* 地図上の巻切り替えバー（本家『正史三國志』と同一のスリム1行構成） */
     .vol-nav-bar {
       height: 38px;
       min-height: 38px;
@@ -218,7 +215,6 @@
       .vol-nav-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
 
-    /* 地図右上：[📌 地図固定] ボタン */
     .map-lock-btn {
       position: absolute;
       top: 10px;
@@ -243,7 +239,6 @@
       border-color: #7c1f15;
     }
 
-    /* 左下1行トースト */
     .map-toast {
       position: absolute;
       left: 10px;
@@ -330,7 +325,6 @@
       pointer-events: none;
     }
 
-    /* 左ペイン上の五十音順 総合索引オーバーレイ（省スペース：件数表記なし・行ボタン列なし） */
     .index-overlay {
       position: absolute;
       top: 50px;
@@ -469,7 +463,6 @@
       opacity: 0.78;
     }
 
-    /* 右ペイン：選択項目の解説サマリー＋該当本文カード一覧 */
     .right-pane {
       width: var(--desktop-pane-width-pct);
       height: 100%;
@@ -527,7 +520,6 @@
       padding: 12px 14px calc(var(--reader-bottom-safe-px) + env(safe-area-inset-bottom, 0px));
     }
 
-    /* 選択項目の先頭解説カード */
     .head-summary-card {
       background: #fcf7ec;
       border: 2px solid var(--accent-gold);
@@ -598,7 +590,6 @@
       line-height: 1.55;
     }
 
-    /* 該当本文カード */
     .record-card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
@@ -727,7 +718,7 @@
         bottom: 6px;
       }
     }
-    /* 右ペイン上部：vol01.html と同一のスリム1行バー（左：本編リンク／右端：言語切替） */
+
     .gloss-bar {
       height: 38px;
       min-height: 38px;
@@ -776,8 +767,7 @@
       margin-bottom: 8px;
     }
     .back-to-index-btn:hover { background: #5d4037; color: #ffffff; }
-    /* 地図内部（Leaflet の [+][-]・レイヤーボタン等 z-index 最大1000）を独立スタッキングに閉じ込め、
-       索引オーバーレイ（z-index 1500）の上に突き抜けて検索欄へ重なるのを防ぐ */
+
     #map {
       position: relative;
       z-index: 0;
@@ -786,7 +776,7 @@
     .index-overlay {
       z-index: 1500;
     }
-    /* 左ペイン上の解説モーダル（右ペインの本文スクロール位置を1ミリも動かさない） */
+
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -859,13 +849,13 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
-    /* SSR生テキストの初期非表示（クローラーはHTMLソースを全文インデックスし、ブラウザ表示では起動0秒目からチラつきゼロ） */
+
     .ssr-overview, .ssr-chapters, .ssr-glossary-section, .ssr-glossary-entry, .ssr-chapter-header, .ssr-article, .ssr-card { display: none; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 左ペイン：地図 ＋ 五十音順総合索引オーバーレイ ＋ 解説モーダル -->
+
     <section class="left-pane" aria-label="歴史地図と総合索引ペイン">
     <div class="vol-nav-bar">
       <a href="https://wasabikarashi.com/" class="home-top-link" title="Portal" data-i18n="{&quot;ja&quot;: &quot;🏠 トップ&quot;, &quot;en&quot;: &quot;🏠 Top&quot;, &quot;zh_tw&quot;: &quot;🏠 首頁&quot;, &quot;zh_cn&quot;: &quot;🏠 首页&quot;, &quot;ko&quot;: &quot;🏠 홈&quot;}">🏠 トップ</a>
@@ -1052,13 +1042,12 @@
     try {
       window.applyNavLang(window.resolveAppInitialLang());
     } catch (e) {}
-    </script>
+</script>
       <div id="map"></div>
       <button type="button" id="reopenIndexBtn" class="reopen-index-floating-btn">📑 索引</button>
 
       <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
 
-      <!-- 省スペース4分類索引パネル（件数表記・行ボタン列なし） -->
       <div id="indexOverlay" class="index-overlay">
         <div class="index-top-controls">
           <input type="search" id="indexSearchInput" class="index-search-input" placeholder="人物・地名・称号・用語を検索…" aria-label="用語検索">
@@ -1073,7 +1062,6 @@
         <div id="indexChipsScroll" class="index-chips-scroll"></div>
       </div>
 
-      <!-- 本文内タグクリック時の左ペイン解説モーダル（右ペインの読書位置を一切動かさない） -->
       <div id="glossaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
           <div class="modal-header">
@@ -1085,7 +1073,6 @@
       </div>
     </section>
 
-    <!-- 右ペイン：解説サマリー ＋ 登場本文カード一覧 -->
     <main class="right-pane" aria-label="解説と本文一覧ペイン">
       <div class="gloss-bar">
         <span id="rightTopBarTitle" style="font-size:0.88rem; font-weight:bold; color:#f7f1e5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📑 登場人物・地名・称号 索引</span>
@@ -1561,9 +1548,6 @@
   (function() {
     "use strict";
 
-    // =========================================================================
-    // 定数定義（マジックナンバー厳禁）
-    // =========================================================================
     const INITIAL_MAP_LAT = 51.85;
     const INITIAL_MAP_LNG = -2.6;
     const INITIAL_MAP_ZOOM = 6;
@@ -1577,7 +1561,6 @@
     const PUBLIC_VOLUMES = [{"id": 1, "file": "vol01.html", "short_label": "序章 ユーサー王とマーリン", "short_label_i18n": {"ja": "序章 ユーサー王とマーリン", "en": "Prologue: King Uther and Merlin", "zh_tw": "序章 烏瑟王與梅林", "zh_cn": "序章 乌瑟王与梅林", "ko": "프롤로그: 우서 왕과 멀린"}}, {"id": 2, "file": "vol02.html", "short_label": "第一章 石と鉄床の剣", "short_label_i18n": {"ja": "第一章 石と鉄床の剣", "en": "Chapter I: The Sword in the Stone", "zh_tw": "第一章 石中與鐵砧之劍", "zh_cn": "第一章 石中与铁砧之剑", "ko": "제1장 돌과 모루의 검"}}, {"id": 3, "file": "vol03.html", "short_label": "第二章 明かされた王の血統", "short_label_i18n": {"ja": "第二章 明かされた王の血統", "en": "Chapter II: The Royalty of Arthur Revealed", "zh_tw": "第二章 王室血統的揭曉", "zh_cn": "第二章 王室血统的揭晓", "ko": "제2장 밝혀진 왕의 혈통"}}, {"id": 4, "file": "vol04.html", "short_label": "第三章 王権の確立", "short_label_i18n": {"ja": "第三章 王権の確立", "en": "Chapter III: The Winning of Kinghood", "zh_tw": "第三章 王權的確立", "zh_cn": "第三章 王权的确立", "ko": "제3장 왕권의 확립"}}, {"id": 5, "file": "vol05.html", "short_label": "第二部 第一章 黒騎士の挑戦", "short_label_i18n": {"ja": "第二部 第一章 黒騎士の挑戦", "en": "Part II Ch. I: Quest of the Sable Knight", "zh_tw": "第二部 第一章 黑騎士的挑戰", "zh_cn": "第二部 第一章 黑骑士的挑战", "ko": "제2부 제1장 검은 기사의 도전"}}, {"id": 6, "file": "vol06.html", "short_label": "第二部 第二章 黒騎士との死闘", "short_label_i18n": {"ja": "第二部 第二章 黒騎士との死闘", "en": "Part II Ch. II: Battle with the Sable Knight", "zh_tw": "第二部 第二章 與黑騎士的死鬥", "zh_cn": "第二部 第二章 与黑骑士的死斗", "ko": "제2부 제2장 검은 기사와의 사투"}}, {"id": 7, "file": "vol07.html", "short_label": "第二部 第三章 宝剣エクスカリバー", "short_label_i18n": {"ja": "第二部 第三章 宝剣エクスカリバー", "en": "Part II Ch. III: Winning of Excalibur", "zh_tw": "第二部 第三章 寶劍艾克斯卡利伯", "zh_cn": "第二部 第三章 宝剑艾克斯卡利伯", "ko": "제2부 제3장 보검 엑스칼리버"}}, {"id": 8, "file": "vol08.html", "short_label": "第三部 第一章 王の変装", "short_label_i18n": {"ja": "第三部 第一章 王の変装", "en": "Part III Ch. I: The King in Disguise", "zh_tw": "第三部 第一章 國王的喬裝", "zh_cn": "第三部 第一章 国王的乔装", "ko": "제3부 제1장 왕의 변장"}}, {"id": 9, "file": "vol09.html", "short_label": "第三部 第二章 ノーサンバー公との決闘", "short_label_i18n": {"ja": "第三部 第二章 ノーサンバー公との決闘", "en": "Part III Ch. II: Duel with the Duke of North Umber", "zh_tw": "第三部 第二章 與諾森伯公爵的決鬥", "zh_cn": "第三部 第二章 与诺森伯公爵的决斗", "ko": "제3부 제2장 노섬버 공작과의 결투"}}, {"id": 10, "file": "vol10.html", "short_label": "第三部 第三章 四人の騎士との遭遇", "short_label_i18n": {"ja": "第三部 第三章 四人の騎士との遭遇", "en": "Part III Ch. III: Encounter with the Four Knights", "zh_tw": "第三部 第三章 與四位騎士的遭遇", "zh_cn": "第三部 第三章 与四位骑士的遭遇", "ko": "제3부 제3장 네 기사와의 조우"}}, {"id": 11, "file": "vol11.html", "short_label": "第三部 第四章 庭師の少年と四騎士", "short_label_i18n": {"ja": "第三部 第四章 庭師の少年と四騎士", "en": "Part III Ch. IV: The Gardener's Boy and the Four Knights", "zh_tw": "第三部 第四章 園丁少年與四騎士", "zh_cn": "第三部 第四章 园丁少年与四骑士", "ko": "제3부 제4장 정원사 소년과 네 기사"}}, {"id": 12, "file": "vol12.html", "short_label": "第三部 第五章 七騎士との決戦と婚約", "short_label_i18n": {"ja": "第三部 第五章 七騎士との決戦と婚約", "en": "Part III Ch. V: Battle of the Champions and the Betrothal", "zh_tw": "第三部 第五章 七騎士決戰與締結婚約", "zh_cn": "第三部 第五章 七骑士决战与缔结婚约", "ko": "제3부 제5장 일곱 기사와의 결전과 약혼"}}, {"id": 13, "file": "vol13.html", "short_label": "第三部 第六章 王の婚礼と円卓の創設（結語付）", "short_label_i18n": {"ja": "第三部 第六章 王の婚礼と円卓の創設（結語付）", "en": "Part III Ch. VI: Royal Wedding & Round Table (with Conclusion)", "zh_tw": "第三部 第六章 王室大婚與圓桌創立（附結語）", "zh_cn": "第三部 第六章 王室大婚与圆桌创立（附结语）", "ko": "제3부 제6장 왕의 혼례와 원탁의 창설(결어 포함)"}}, {"id": 14, "file": "vol14.html", "short_label": "第二巻 序章 モルガン王妃とアヴァロン島", "short_label_i18n": {"ja": "第二巻 序章 モルガン王妃とアヴァロン島", "en": "Book II Prologue: Queen Morgana and Avalon", "zh_tw": "第二卷 序章 摩根王妃與阿瓦隆島", "zh_cn": "第二卷 序章 摩根王妃与阿瓦隆岛", "ko": "제2권 프롤로그: 모르가나 왕비와 아발론 섬"}}, {"id": 15, "file": "vol15.html", "short_label": "第二巻 第一部 第一章 ヴィヴィアンと魔法の指輪", "short_label_i18n": {"ja": "第二巻 第一部 第一章 ヴィヴィアンと魔法の指輪", "en": "Book II Pt. I Ch. I: Vivien and the Magic Rings", "zh_tw": "第二卷 第一部 第一章 薇薇安與魔法戒指", "zh_cn": "第二卷 第一部 第一章 薇薇安与魔法戒指", "ko": "제2권 제1부 제1장 비비안과 마법의 반지"}}, {"id": 16, "file": "vol16.html", "short_label": "第二巻 第一部 第二章 幻の城と封じられた賢者", "short_label_i18n": {"ja": "第二巻 第一部 第二章 幻の城と封じられた賢者", "en": "Book II Pt. I Ch. II: The Enchantment of Merlin", "zh_tw": "第二卷 第一部 第二章 幻象之城與被封印的賢者", "zh_cn": "第二卷 第一部 第二章 幻象之城与被封印的贤者", "ko": "제2권 제1부 제2장 환영의 성과 봉인된 현자"}}, {"id": 17, "file": "vol17.html", "short_label": "第二巻 第一部 第三章 魔法の船と黒のドマス卿の牢", "short_label_i18n": {"ja": "第二巻 第一部 第三章 魔法の船と黒のドマス卿の牢", "en": "Book II Pt. I Ch. III: The Magic Ship & Sir Domas's Dungeon", "zh_tw": "第二卷 第一部 第三章 魔法之船與黑多馬斯的地牢", "zh_cn": "第二卷 第一部 第三章 魔法之船与黑多马斯的地牢", "ko": "제2권 제1부 제3장 마법의 배와 검은 도마스 경의 감옥"}}, {"id": 18, "file": "vol18.html", "short_label": "第二巻 第一部 第四章 アカロン卿との決闘と失われた鞘（結語付）", "short_label_i18n": {"ja": "第二巻 第一部 第四章 アカロン卿との決闘と失われた鞘（結語付）", "en": "Book II Pt. I Ch. IV: Duel with Sir Accalon & the Lost Sheath (with Conclusion)", "zh_tw": "第二卷 第一部 第四章 與阿卡隆決鬥及遺失的劍鞘（附結語）", "zh_cn": "第二卷 第一部 第四章 与阿卡隆决斗及遗失的剑鞘（附结语）", "ko": "제2권 제1부 제4장 아칼론 경과의 결투와 잃어버린 칼집(결어 포함)"}}, {"id": 19, "file": "vol19.html", "short_label": "第二巻 第二部 第一章 侍女パーセネットと魔法の首飾り", "short_label_i18n": {"ja": "第二巻 第二部 第一章 侍女パーセネットと魔法の首飾り", "en": "Book II Pt. II Ch. I: Parcenet & the Magic Collar", "zh_tw": "第二卷 第二部 第一章 侍女帕瑟涅特與魔法項鍊", "zh_cn": "第二卷 第二部 第一章 侍女帕瑟涅特与魔法项链", "ko": "제2권 제2부 제1장 시녀 파세네트와 마법의 목걸이"}}, {"id": 20, "file": "vol20.html", "short_label": "第二巻 第二部 第二章 七つの塔の赤い騎士", "short_label_i18n": {"ja": "第二巻 第二部 第二章 七つの塔の赤い騎士", "en": "Book II Pt. II Ch. II: The Red Knight of Seven Towers", "zh_tw": "第二卷 第二部 第二章 七塔的紅騎士", "zh_cn": "第二卷 第二部 第二章 七塔的红骑士", "ko": "제2권 제2부 제2장 일곱 탑의 붉은 기사"}}, {"id": 21, "file": "vol21.html", "short_label": "第二巻 第二部 第三章 グラントメヌルのエタード姫", "short_label_i18n": {"ja": "第二巻 第二部 第三章 グラントメヌルのエタード姫", "en": "Book II Pt. II Ch. III: Lady Ettard of Grantmesnle", "zh_tw": "第二卷 第二部 第三章 格蘭特梅尼爾的艾塔德夫人", "zh_cn": "第二卷 第二部 第三章 格兰特梅尼尔的艾塔德夫人", "ko": "제2권 제2부 제3장 그란트메닐의 에타드 부인"}}, {"id": 22, "file": "vol22.html", "short_label": "第二巻 第二部 第四章 ガウェイン卿の追放とマーハウス卿", "short_label_i18n": {"ja": "第二巻 第二部 第四章 ガウェイン卿の追放とマーハウス卿", "en": "Book II Pt. II Ch. IV: Banishment of Sir Gawaine & Sir Marhaus", "zh_tw": "第二卷 第二部 第四章 高文爵士的放逐與馬豪斯爵士", "zh_cn": "第二卷 第二部 第四章 高文爵士的放逐与马豪斯爵士", "ko": "제2권 제2부 제4장 가웨인 경의 추방과 마하우스 경"}}, {"id": 23, "file": "vol23.html", "short_label": "第二巻 第二部 第五章 甲冑の交換とガウェイン卿の裏切り", "short_label_i18n": {"ja": "第二巻 第二部 第五章 甲冑の交換とガウェイン卿の裏切り", "en": "Book II Pt. II Ch. V: The Exchange of Armor & Sir Gawaine's Betrayal", "zh_tw": "第二卷 第二部 第五章 互換甲冑與高文爵士的背叛", "zh_cn": "第二卷 第二部 第五章 互换甲胄与高文爵士的背叛", "ko": "제2권 제2부 제5장 갑옷 교환과 가웨인 경의 배신"}}, {"id": 24, "file": "vol24.html", "short_label": "第二巻 第二部 第六章 ガウェイン卿との決闘と湖の乙女", "short_label_i18n": {"ja": "第二巻 第二部 第六章 ガウェイン卿との決闘と湖の乙女", "en": "Book II Pt. II Ch. VI: Duel with Sir Gawaine & the Lady of the Lake", "zh_tw": "第二卷 第二部 第六章 與高文決鬥及湖中仙女", "zh_cn": "第二卷 第二部 第六章 与高文决斗及湖中仙女", "ko": "제2권 제2부 제6장 가웨인 경과의 결투와 호수의 여인"}}, {"id": 25, "file": "vol25.html", "short_label": "第二巻 第三部 第一章 白鹿と白い猟犬の追跡", "short_label_i18n": {"ja": "第二巻 第三部 第一章 白鹿と白い猟犬の追跡", "en": "Book II Pt. III Ch. I: Quest of the White Hart & White Brachet", "zh_tw": "第二卷 第三部 第一章 追尋白鹿與白獵犬", "zh_cn": "第二卷 第三部 第一章 追寻白鹿与白猎犬", "ko": "제2권 제3부 제1장 흰 수사슴과 흰 사냥개의 추적"}}, {"id": 26, "file": "vol26.html", "short_label": "第二巻 第三部 第二章 首切り遊びと女の望みの謎", "short_label_i18n": {"ja": "第二巻 第三部 第二章 首切り遊びと女の望みの謎", "en": "Book II Pt. III Ch. II: The Beheading Sport & the Riddle", "zh_tw": "第二卷 第三部 第二章 斬首之戲與女人心願之謎", "zh_cn": "第二卷 第三部 第二章 斩首之戏与女人心愿之谜", "ko": "제2권 제3부 제2장 목 베기 놀이와 여인의 소원 수수께끼"}}, {"id": 27, "file": "vol27.html", "short_label": "第二巻 第三部 第三章 ガウェイン卿の婚礼と湖の乙女（結語付）", "short_label_i18n": {"ja": "第二巻 第三部 第三章 ガウェイン卿の婚礼と湖の乙女（結語付）", "en": "Book II Pt. III Ch. III: Wedding of Sir Gawaine & the Lady (with Conclusion)", "zh_tw": "第二卷 第三部 第三章 高文爵士的婚禮與湖中仙女（附結語）", "zh_cn": "第二卷 第三部 第三章 高文爵士的婚礼与湖中仙女（附结语）", "ko": "제2권 제3부 제3장 가웨인 경의 혼례와 호수의 여인(결어 포함)"}}, {"id": 28, "file": "vol28.html", "short_label": "第三巻 序章 バン王の最期と湖の貴婦人", "short_label_i18n": {"ja": "第三巻 序章 バン王の最期と湖の貴婦人", "en": "Book III Prologue: King Ban and the Lady of the Lake", "zh_tw": "第三卷 序章 班王之死與湖中貴婦人", "zh_cn": "第三卷 序章 班王之死与湖中贵妇人", "ko": "제3권 프롤로그 반 왕의 최후와 호수의 귀부인"}}, {"id": 29, "file": "vol29.html", "short_label": "第三巻 第一章 ランスロット卿の登場と騎士叙任", "short_label_i18n": {"ja": "第三巻 第一章 ランスロット卿の登場と騎士叙任", "en": "Book III Ch. I: Sir Launcelot Enters the World & Is Made Knight", "zh_tw": "第三卷 第一章 蘭斯洛特爵士入世與受封騎士", "zh_cn": "第三卷 第一章 兰斯洛特爵士入世与受封骑士", "ko": "제3권 제1장 란슬롯 경의 출세와 기사 서임"}}, {"id": 30, "file": "vol30.html", "short_label": "第三巻 第二章 タークィン卿と囚われの騎士たち", "short_label_i18n": {"ja": "第三巻 第二章 タークィン卿と囚われの騎士たち", "en": "Book III Ch. II: Sir Turquine & the Captive Knights", "zh_tw": "第三卷 第二章 塔奎因爵士與被囚騎士", "zh_cn": "第三卷 第二章 塔奎因爵士与被囚骑士", "ko": "제3권 제2장 터퀸 경과 사로잡힌 기사들"}}, {"id": 31, "file": "vol31.html", "short_label": "第三巻 第三章 四人の女王と魔法の城", "short_label_i18n": {"ja": "第三巻 第三章 四人の女王と魔法の城", "en": "Book III Ch. III: The Four Queens & Chateaubras", "zh_tw": "第三卷 第三章 四位女王與魔法城堡", "zh_cn": "第三卷 第三章 四位女王与魔法城堡", "ko": "제3권 제3장 네 명의 여왕과 마법의 성"}}, {"id": 32, "file": "vol32.html", "short_label": "第三巻 第四章 タークィン卿との決戦", "short_label_i18n": {"ja": "第三巻 第四章 タークィン卿との決戦", "en": "Book III Ch. IV: The Great Battle with Sir Turquine", "zh_tw": "第三卷 第四章 與塔奎因爵士的決戰", "zh_cn": "第三卷 第四章 与塔奎因爵士的决战", "ko": "제3권 제4장 터퀸 경과의 결전"}}, {"id": 33, "file": "vol33.html", "short_label": "第三巻 第五章 乙女クロワゼットとペリス卿", "short_label_i18n": {"ja": "第三巻 第五章 乙女クロワゼットとペリス卿", "en": "Book III Ch. V: Croisette & Sir Peris", "zh_tw": "第三卷 第五章 少女克魯瓦塞特與佩里斯爵士", "zh_cn": "第三卷 第五章 少女克鲁瓦塞特与佩里斯爵士", "ko": "제3권 제5장 처녀 크루아제트와 페리스 경"}}, {"id": 34, "file": "vol34.html", "short_label": "第三巻 第六章 ボードマガス王の馬上槍試合", "short_label_i18n": {"ja": "第三巻 第六章 ボードマガス王の馬上槍試合", "en": "Book III Ch. VI: Tournament of King Bagdemagus", "zh_tw": "第三卷 第六章 巴格德馬古斯王的比武大會", "zh_cn": "第三卷 第六章 巴格德马古斯王的比武大会", "ko": "제3권 제6장 바그데마구스 왕의 마상창시합"}}, {"id": 35, "file": "vol35.html", "short_label": "第三巻 第七章 フェロット卿の罠と巨人たちの城", "short_label_i18n": {"ja": "第三巻 第七章 フェロット卿の罠と巨人たちの城", "en": "Book III Ch. VII: Sir Phelot & the Giants' Castle", "zh_tw": "第三卷 第七章 費洛特爵士的陷阱與巨人城堡", "zh_cn": "第三卷 第七章 费洛特爵士的陷阱与巨人城堡", "ko": "제3권 제7장 펠롯 경의 함정과 거인들의 성"}}, {"id": 36, "file": "vol36.html", "short_label": "第三巻 第八章 ケイ卿との甲冑交換とキャメロット凱旋（結語付）", "short_label_i18n": {"ja": "第三巻 第八章 ケイ卿との甲冑交換とキャメロット凱旋（結語付）", "en": "Book III Ch. VIII: Armor Exchange with Sir Kay & Return to Camelot (with Conclusion)", "zh_tw": "第三卷 第八章 與凱爵士互換甲冑暨凱旋卡美洛（附結語）", "zh_cn": "第三卷 第八章 与凯爵士互换甲胄暨凯旋卡美洛（附结语）", "ko": "제3권 제8장 케이 경과의 갑옷 교환과 카멜롯 개선(결어 포함)"}}, {"id": 37, "file": "vol37.html", "short_label": "第四巻 序章 トリストラム卿の生誕", "short_label_i18n": {"ja": "第四巻 序章 トリストラム卿の生誕", "en": "Book IV Prologue: Birth of Sir Tristram", "zh_tw": "第四卷 序章 崔斯坦爵士之誕生", "zh_cn": "第四卷 序章 崔斯坦爵士之诞生", "ko": "제4권 프롤로그 트리스탄 경의 탄생"}}, {"id": 38, "file": "vol38.html", "short_label": "第四巻 第一章 継母の陰謀とフランスへの旅立ち", "short_label_i18n": {"ja": "第四巻 第一章 継母の陰謀とフランスへの旅立ち", "en": "Book IV Ch. I: The Queen's Treachery & Sojourn in France", "zh_tw": "第四卷 第一章 繼母的毒計與遠赴法蘭西", "zh_cn": "第四卷 第一章 继母的毒计与远赴法兰西", "ko": "제4권 제1장 계모의 음모와 프랑스로의 여정"}}, {"id": 39, "file": "vol39.html", "short_label": "第四巻 第二章 騎士叙任とマーハウス卿との決闘", "short_label_i18n": {"ja": "第四巻 第二章 騎士叙任とマーハウス卿との決闘", "en": "Book IV Ch. II: Knighthood & Battle with Sir Marhaus", "zh_tw": "第四卷 第二章 受封騎士與馬豪斯爵士之決戰", "zh_cn": "第四卷 第二章 受封骑士与马豪斯爵士之决战", "ko": "제4권 제2장 기사 서임과 마하우스 경과의 결투"}}, {"id": 40, "file": "vol40.html", "short_label": "第四巻 第三章 ベル・イゾルデとパロミデス卿", "short_label_i18n": {"ja": "第四巻 第三章 ベル・イゾルデとパロミデス卿", "en": "Book IV Ch. III: Belle Isoult & Sir Palamydes", "zh_tw": "第四卷 第三章 麗人伊索德與帕洛米德斯爵士", "zh_cn": "第四卷 第三章 丽人伊索德与帕洛米德斯爵士", "ko": "제4권 제3장 벨 이졸데와 팔로미데스 경"}}, {"id": 41, "file": "vol41.html", "short_label": "第四巻 第四章 アイルランドの大試合と素性発覚", "short_label_i18n": {"ja": "第四巻 第四章 アイルランドの大試合と素性発覚", "en": "Book IV Ch. IV: The Irish Tourney & Tristram's Departure", "zh_tw": "第四卷 第四章 愛爾蘭比武大會與身世敗露", "zh_cn": "第四卷 第四章 爱尔兰比武大会与身世败露", "ko": "제4권 제4장 아일랜드의 마상창시합과 정체 발각"}}, {"id": 42, "file": "vol42.html", "short_label": "第四巻 第五章 マーク王の花嫁迎えの使節", "short_label_i18n": {"ja": "第四巻 第五章 マーク王の花嫁迎えの使節", "en": "Book IV Ch. V: King Mark's Quest & Landing near Camelot", "zh_tw": "第四卷 第五章 馬克王的求親使節與漂抵卡美洛", "zh_cn": "第四卷 第五章 马克王的求亲使节与漂抵卡美洛", "ko": "제4권 제5장 마크 왕의 구혼 사절과 카멜롯 표착"}}, {"id": 43, "file": "vol43.html", "short_label": "第四巻 第六章 円卓の三騎士との槍合わせとアーサー王との対面", "short_label_i18n": {"ja": "第四巻 第六章 円卓の三騎士との槍合わせとアーサー王との対面", "en": "Book IV Ch. VI: Battle with Three Knights & Meeting King Arthur", "zh_tw": "第四卷 第六章 與圓桌三騎士交鋒暨晉見亞瑟王", "zh_cn": "第四卷 第六章 与圆桌三骑士交锋暨晋见亚瑟王", "ko": "제4권 제6장 원탁의 세 기사와의 겨룸과 아서 왕 알현"}}, {"id": 44, "file": "vol44.html", "short_label": "第四巻 第七章 アンガス王の決闘裁判と恋の秘薬", "short_label_i18n": {"ja": "第四巻 第七章 アンガス王の決闘裁判と恋の秘薬", "en": "Book IV Ch. VII: Tristram Champions King Angus & the Love Potion", "zh_tw": "第四卷 第七章 安格斯王的決鬥審判與愛情靈藥", "zh_cn": "第四卷 第七章 安格斯王的决斗审判与爱情灵药", "ko": "제4권 제7장 앵거스 왕의 결투 재판과 사랑의 묘약"}}, {"id": 45, "file": "vol45.html", "short_label": "第四巻 第二部 第一章 ラモラック卿との義兄弟の誓い", "short_label_i18n": {"ja": "第四巻 第二部 第一章 ラモラック卿との義兄弟の誓い", "en": "Book IV Pt. II Ch. I: Sir Tristram & Sir Lamorack", "zh_tw": "第四卷 第二部 第一章 與拉莫拉克爵士結為義兄弟", "zh_cn": "第四卷 第二部 第一章 与拉莫拉克爵士结为义兄弟", "ko": "제4권 제2부 제1장 라모라크 경과의 의형제 맹세"}}, {"id": 46, "file": "vol46.html", "short_label": "第四巻 第二部 第二章 黒のナボン卿との対決", "short_label_i18n": {"ja": "第四巻 第二部 第二章 黒のナボン卿との対決", "en": "Book IV Pt. II Ch. II: Battle with Sir Nabon le Noir", "zh_tw": "第四卷 第二部 第二章 與黑納邦爵士之戰", "zh_cn": "第四卷 第二部 第二章 与黑纳邦爵士之战", "ko": "제4권 제2부 제2장 검은 나본 경과의 대결"}}, {"id": 47, "file": "vol47.html", "short_label": "第四巻 第二部 第三章 島での裁きとラモラック卿の解放", "short_label_i18n": {"ja": "第四巻 第二部 第三章 島での裁きとラモラック卿の解放", "en": "Book IV Pt. II Ch. III: Justice on the Isle & Sir Lamorack Freed", "zh_tw": "第四卷 第二部 第三章 島嶼裁決與釋放拉莫拉克爵士", "zh_cn": "第四卷 第二部 第三章 岛屿裁决与释放拉莫拉克爵士", "ko": "제4권 제2부 제3장 섬에서의 심판과 라모라크 경의 석방"}}, {"id": 48, "file": "vol48.html", "short_label": "第四巻 第三部 第一章 ティンタジェル脱出と森での放浪", "short_label_i18n": {"ja": "第四巻 第三部 第一章 ティンタジェル脱出と森での放浪", "en": "Book IV Pt. III Ch. I: Escape from Tintagel & Wandering", "zh_tw": "第四卷 第三部 第一章 逃離廷塔哲與林間狂奔流離", "zh_cn": "第四卷 第三部 第一章 逃离廷塔哲与林间狂奔流离", "ko": "제4권 제3부 제1장 틴타겔 탈출과 숲속의 방황"}}, {"id": 49, "file": "vol49.html", "short_label": "第四巻 第三部 第二章 ケイ卿の剣と森の巨人討伐", "short_label_i18n": {"ja": "第四巻 第三部 第二章 ケイ卿の剣と森の巨人討伐", "en": "Book IV Pt. III Ch. II: Sir Kay's Sword & Return to Tintagel", "zh_tw": "第四卷 第三部 第二章 凱爵士之劍與返抵廷塔哲", "zh_cn": "第四卷 第三部 第二章 凯爵士之剑与返抵廷塔哲", "ko": "제4권 제3부 제2장 케이 경의 검과 틴타겔 귀환"}}, {"id": 50, "file": "vol50.html", "short_label": "第四巻 第三部 第三章 ティンタジェルでの発覚と脱出", "short_label_i18n": {"ja": "第四巻 第三部 第三章 ティンタジェルでの発覚と脱出", "en": "Book IV Pt. III Ch. III: Discovery at Tintagel & Escape", "zh_tw": "第四卷 第三部 第三章 廷塔哲身分敗露與脫逃", "zh_cn": "第四卷 第三部 第三章 廷塔哲身分败露与脱逃", "ko": "제4권 제3부 제3장 틴타겔에서의 정체 발각과 탈출"}}, {"id": 51, "file": "vol51.html", "short_label": "第四巻 第三部 第四章 トリストラムとイゾルデの最期", "short_label_i18n": {"ja": "第四巻 第三部 第四章 トリストラムとイゾルデの最期", "en": "Book IV Pt. III Ch. IV: Return to Cornwall & End of Days", "zh_tw": "第四卷 第三部 第四章 重返康瓦爾與二人之終焉", "zh_cn": "第四卷 第三部 第四章 重返康沃尔与二人之终焉", "ko": "제4권 제3부 제4장 콘월 귀환과 두 사람의 최후"}}, {"id": 52, "file": "vol52.html", "short_label": "第五巻 序章 パーシヴァル卿の生い立ち", "short_label_i18n": {"ja": "第五巻 序章 パーシヴァル卿の生い立ち", "en": "Book V Prologue: Boyhood of Sir Percival", "zh_tw": "第五卷 序章 珀西瓦爾爵士之早年身世", "zh_cn": "第五卷 序章 珀西瓦尔爵士之早年身世", "ko": "제5권 프롤로그 퍼시벌 경의 성장"}}, {"id": 53, "file": "vol53.html", "short_label": "第五巻 第一章 天幕の乙女と最初の冒険", "short_label_i18n": {"ja": "第五巻 第一章 天幕の乙女と最初の冒険", "en": "Book V Ch. I: The Pavilion Damsel & First Adventure", "zh_tw": "第五卷 第一章 帳幕少女與首次歷險", "zh_cn": "第五卷 第一章 帐幕少女与首次历险", "ko": "제5권 제1장 천막의 아가씨와 첫 모험"}}, {"id": 54, "file": "vol54.html", "short_label": "第五巻 第二章 騎士叙任とランスロット卿の指南", "short_label_i18n": {"ja": "第五巻 第二章 騎士叙任とランスロット卿の指南", "en": "Book V Ch. II: Knighthood & Training under Launcelot", "zh_tw": "第五卷 第二章 受封騎士與蘭斯洛特之教導", "zh_cn": "第五卷 第二章 受封骑士与兰斯洛特之教导", "ko": "제5권 제2장 기사 서임과 란슬롯 경의 가르침"}}, {"id": 55, "file": "vol55.html", "short_label": "第五巻 第三章 魔女ヴィヴィアンと悲嘆の騎士の救済", "short_label_i18n": {"ja": "第五巻 第三章 魔女ヴィヴィアンと悲嘆の騎士の救済", "en": "Book V Ch. III: Enchantress Vivien & Sir Percydes", "zh_tw": "第五卷 第三章 女巫薇薇安與解救受難騎士", "zh_cn": "第五卷 第三章 女巫薇薇安与解救受难骑士", "ko": "제5권 제3장 마녀 비비안과 고난에 빠진 기사의 구원"}}, {"id": 56, "file": "vol56.html", "short_label": "第五巻 第四章 ボーレペール城の冒険とブランシュフルール姫", "short_label_i18n": {"ja": "第五巻 第四章 ボーレペール城の冒険とブランシュフルール姫", "en": "Book V Ch. IV: Castle of Beaurepaire & Blanchefleur", "zh_tw": "第五卷 第四章 博爾佩爾城堡與布蘭琪弗勒公主", "zh_cn": "第五卷 第四章 博尔佩尔城堡与布朗什弗勒公主", "ko": "제5권 제4장 보르페르 성의 모험과 블랑슈플뢰르 공주"}}, {"id": 57, "file": "vol57.html", "short_label": "第五巻 第五章 ケイ卿への返礼と聖杯の幻視（結語付）", "short_label_i18n": {"ja": "第五巻 第五章 ケイ卿への返礼と聖杯の幻視（結語付）", "en": "Book V Ch. V: Repayment to Sir Kay & Vision of the Sangreal (with Conclusion)", "zh_tw": "第五卷 第五章 回報凱爵士與聖杯幻象（附結語）", "zh_cn": "第五卷 第五章 回报凯爵士与圣杯幻象（附结语）", "ko": "제5권 제5장 케이 경에 대한 보답과 성배의 환시(결어 포함)"}}, {"id": 58, "file": "vol58.html", "short_label": "第六巻 序章 王妃の五月遊びと拉致", "short_label_i18n": {"ja": "第六巻 序章 王妃の五月遊びと拉致", "en": "Book VI Prologue: Queen Guinevere's Maying & Abduction", "zh_tw": "第六卷 序章 王后的五月郊遊與被擄", "zh_cn": "第六卷 序章 王后的五月郊游与被掳", "ko": "제6권 프롤로그 왕비의 오월 나들이와 납치"}}, {"id": 59, "file": "vol59.html", "short_label": "第六巻 第一章 荷車の騎士・小姓デニーズと出撃", "short_label_i18n": {"ja": "第六巻 第一章 荷車の騎士・小姓デニーズと出撃", "en": "Book VI Pt. I Ch. I: Denneys's Tidings & Launcelot's Ride", "zh_tw": "第六卷 第一章 丹尼斯的急報與蘭斯洛特出征", "zh_cn": "第六卷 第一章 丹尼斯的急报与兰斯洛特出征", "ko": "제6권 제1장 데니스의 급보와 란슬롯의 출진"}}, {"id": 60, "file": "vol60.html", "short_label": "第六巻 第二章 荷車に乗る騎士とメレアガンス城の罠", "short_label_i18n": {"ja": "第六巻 第二章 荷車に乗る騎士とメレアガンス城の罠", "en": "Book VI Pt. I Ch. II: The Knight of the Cart & Mellegrans's Trap", "zh_tw": "第六卷 第二章 乘車騎士與梅萊格蘭斯城堡的陷阱", "zh_cn": "第六卷 第二章 乘车骑士与梅莱格兰斯城堡的陷阱", "ko": "제6권 제2장 수레 탄 기사와 멜레그란스 성의 함정"}}, {"id": 61, "file": "vol61.html", "short_label": "第六巻 第三章 地下牢からの脱出とメレアガンス卿討伐", "short_label_i18n": {"ja": "第六巻 第三章 地下牢からの脱出とメレアガンス卿討伐", "en": "Book VI Pt. I Ch. III: Escape from the Pit & Slaying of Sir Mellegrans", "zh_tw": "第六卷 第三章 逃出地牢與討伐梅萊格蘭斯爵士", "zh_cn": "第六卷 第三章 逃出地牢与讨伐梅莱格兰斯爵士", "ko": "제6권 제3장 지하 감옥 탈출과 멜레그란스 경 토벌"}}, {"id": 62, "file": "vol62.html", "short_label": "第六巻 第二部 第一章 ガレス王子の参上と厨房のボーマン", "short_label_i18n": {"ja": "第六巻 第二部 第一章 ガレス王子の参上と厨房のボーマン", "en": "Book VI Pt. II Ch. I: Sir Gareth at Court & Beaumains", "zh_tw": "第六卷 第二部 第一章 加雷斯赴宮廷與廚房少年博曼", "zh_cn": "第六卷 第二部 第一章 加雷斯赴宫廷与厨房少年博曼", "ko": "제6권 제2부 제1장 가레스 왕자의 참배와 부엌의 보맹"}}, {"id": 63, "file": "vol63.html", "short_label": "第六巻 第二部 第二章 ガレスの出立とケイ卿との一騎打ち", "short_label_i18n": {"ja": "第六巻 第二部 第二章 ガレスの出立とケイ卿との一騎打ち", "en": "Book VI Pt. II Ch. II: Gareth's Quest, Sir Kay & Sir Launcelot", "zh_tw": "第六卷 第二部 第二章 加雷斯出征與力克凱爵士", "zh_cn": "第六卷 第二部 第二章 加雷斯出征与力克凯爵士", "ko": "제6권 제2부 제2장 가레스의 출정과 케이 경과의 대결"}}, {"id": 64, "file": "vol64.html", "short_label": "第六巻 第二部 第三章 渡し場の二騎士と黒騎士ペラード", "short_label_i18n": {"ja": "第六巻 第二部 第三章 渡し場の二騎士と黒騎士ペラード", "en": "Book VI Pt. II Ch. III: Knights of the Ford & the Black Knight", "zh_tw": "第六卷 第二部 第三章 渡口雙騎士與黑騎士佩拉德", "zh_cn": "第六卷 第二部 第三章 渡口双骑士与黑骑士佩拉德", "ko": "제6권 제2부 제3장 여울목의 두 기사와 흑기사 페라드"}}, {"id": 65, "file": "vol65.html", "short_label": "第六巻 第二部 第四章 パーサヴァント卿と危険城のライオネス姫", "short_label_i18n": {"ja": "第六巻 第二部 第四章 パーサヴァント卿と危険城のライオネス姫", "en": "Book VI Pt. II Ch. IV: Sir Percevant & Lady Layonnesse", "zh_tw": "第六卷 第二部 第四章 佩爾塞萬特爵士與萊昂妮絲夫人", "zh_cn": "第六卷 第二部 第四章 佩尔塞万特爵士与莱昂妮丝夫人", "ko": "제6권 제2부 제4장 퍼서반트 경과 위험의 성의 라이오네스 부인"}}, {"id": 66, "file": "vol66.html", "short_label": "第六巻 第二部 第五章 赤騎士アイアンサイドとの決戦とガレスの名乗り", "short_label_i18n": {"ja": "第六巻 第二部 第五章 赤騎士アイアンサイドとの決戦とガレスの名乗り", "en": "Book VI Pt. II Ch. V: Battle with the Red Knight & Gareth Revealed", "zh_tw": "第六卷 第二部 第五章 決戰紅騎士艾恩賽德與加雷斯顯名", "zh_cn": "第六卷 第二部 第五章 决战红骑士艾恩赛德与加雷斯显名", "ko": "제6권 제2부 제5장 붉은 기사 아이언사이드와의 결전과 가레스의 명성"}}, {"id": 67, "file": "vol67.html", "short_label": "第六巻 第三部 第一章 ランスロット卿の旅とコルビンの大蛇", "short_label_i18n": {"ja": "第六巻 第三部 第一章 ランスロット卿の旅とコルビンの大蛇", "en": "Book VI Pt. III Ch. I: Sir Launcelot & the Worm of Corbin", "zh_tw": "第六卷 第三部 第一章 蘭斯洛特遠行與科爾賓巨蛇", "zh_cn": "第六卷 第三部 第一章 兰斯洛特远行与科尔宾巨蛇", "ko": "제6권 제3부 제1장 란슬롯 경의 편력과 코르빈의 큰 뱀"}}, {"id": 68, "file": "vol68.html", "short_label": "第六巻 第三部 第二章 コルビンの大蛇討伐とエレイン姫との出会い", "short_label_i18n": {"ja": "第六巻 第三部 第二章 コルビンの大蛇討伐とエレイン姫との出会い", "en": "Book VI Pt. III Ch. II: Slaying the Worm & Lady Elaine", "zh_tw": "第六卷 第三部 第二章 斬殺科爾賓巨蛇與初會伊萊恩", "zh_cn": "第六卷 第三部 第二章 斩杀科尔宾巨蛇与初会伊莱恩", "ko": "제6권 제3부 제2장 코르빈의 큰 뱀 퇴치와 일레인 공주"}}, {"id": 69, "file": "vol69.html", "short_label": "第六巻 第三部 第三章 アストラットの馬上槍試合の布告と道中の戦い", "short_label_i18n": {"ja": "第六巻 第三部 第三章 アストラットの馬上槍試合の布告と道中の戦い", "en": "Book VI Pt. III Ch. III: Tournament Proclaimed at Astolat", "zh_tw": "第六卷 第三部 第三章 阿斯托拉特比武宣召與沿途交鋒", "zh_cn": "第六卷 第三部 第三章 阿斯托拉特比武宣召与沿途交锋", "ko": "제6권 제3부 제3장 아스톨랏 마상창시합 선포와 여정의 대결"}}, {"id": 70, "file": "vol70.html", "short_label": "第六巻 第三部 第四章 エレイン姫の紅袖とアストラットの大試合", "short_label_i18n": {"ja": "第六巻 第三部 第四章 エレイン姫の紅袖とアストラットの大試合", "en": "Book VI Pt. III Ch. IV: The Tournament at Astolat", "zh_tw": "第六卷 第三部 第四章 紅袖為記與阿斯托拉特比武大會", "zh_cn": "第六卷 第三部 第四章 红袖为记与阿斯托拉特比武大会", "ko": "제6권 제3부 제4장 일레인 공주의 붉은 소매와 아스톨랏 마상창시합"}}, {"id": 71, "file": "vol71.html", "short_label": "第六巻 第三部 第五章 重傷のランスロット卿とガウェイン卿の探索", "short_label_i18n": {"ja": "第六巻 第三部 第五章 重傷のランスロット卿とガウェイン卿の探索", "en": "Book VI Pt. III Ch. V: Sir Launcelot Wounded & Sir Gawaine's Quest", "zh_tw": "第六卷 第三部 第五章 負傷遁走林間與高文追查紅袖", "zh_cn": "第六卷 第三部 第五章 负伤遁走林间与高文追查红袖", "ko": "제6권 제3부 제5장 중상을 입은 란슬롯 경과 가웨인 경의 탐색"}}, {"id": 72, "file": "vol72.html", "short_label": "第六巻 第三部 第六章 エレイン姫の看病とランスロット卿の帰還", "short_label_i18n": {"ja": "第六巻 第三部 第六章 エレイン姫の看病とランスロット卿の帰還", "en": "Book VI Pt. III Ch. VI: Lady Elaine's Quest & Sir Launcelot's Return", "zh_tw": "第六卷 第三部 第六章 伊萊恩林間探傷與蘭斯洛特返朝", "zh_cn": "第六卷 第三部 第六章 伊莱恩林间探伤与兰斯洛特返朝", "ko": "제6권 제3부 제6장 일레인 공주의 간병과 란슬롯 경의 귀환"}}, {"id": 73, "file": "vol73.html", "short_label": "第六巻 第四部 第一章 森の狂人となったランスロット卿とブライアント卿の城", "short_label_i18n": {"ja": "第六巻 第四部 第一章 森の狂人となったランスロット卿とブライアント卿の城", "en": "Book VI Pt. IV Ch. I: Sir Launcelot's Madness & Sir Blyant's Castle", "zh_tw": "第六卷 第四部 第一章 蘭斯洛特發狂流落森林與布萊恩特城堡", "zh_cn": "第六卷 第四部 第一章 兰斯洛特发狂流落森林与布莱恩特城堡", "ko": "제6권 제4부 제1장 숲의 미치광이가 된 란슬롯 경과 브라이언트 경의 성"}}, {"id": 74, "file": "vol74.html", "short_label": "第六巻 第四部 第二章 ブライアント卿の救出とリスティノワーズの大猪", "short_label_i18n": {"ja": "第六巻 第四部 第二章 ブライアント卿の救出とリスティノワーズの大猪", "en": "Book VI Pt. IV Ch. II: Rescue of Sir Blyant & the Boar of Lystenesse", "zh_tw": "第六卷 第四部 第二章 救主布萊恩特與利斯蒂努瓦茲巨豬", "zh_cn": "第六卷 第四部 第二章 救主布莱恩特与利斯蒂努瓦兹巨猪", "ko": "제6권 제4부 제2장 브라이언트 경 구출과 리스티누아즈의 멧돼지"}}, {"id": 75, "file": "vol75.html", "short_label": "第六巻 第四部 第三章 コルビンへの帰還とジョイアス・アイル", "short_label_i18n": {"ja": "第六巻 第四部 第三章 コルビンへの帰還とジョイアス・アイル", "en": "Book VI Pt. IV Ch. III: Return to Corbin & Joyous Isle", "zh_tw": "第六卷 第四部 第三章 重返科爾賓與隱居歡樂島", "zh_cn": "第六卷 第四部 第三章 重返科尔宾与隐居欢乐岛", "ko": "제6권 제4부 제3장 코르빈 귀환과 조이어스 아일"}}, {"id": 76, "file": "vol76.html", "short_label": "第六巻 第五部 第一章 ユーウェイン卿とサグラモール卿の体験談", "short_label_i18n": {"ja": "第六巻 第五部 第一章 ユーウェイン卿とサグラモール卿の体験談", "en": "Book VI Pt. V Ch. I: Sir Ewaine & Sir Sagramore's Story", "zh_tw": "第六卷 第五部 第一章 尤溫爵士與薩格拉莫爾的歷險見聞", "zh_cn": "第六卷 第五部 第一章 尤温爵士与萨格拉莫尔的历险见闻", "ko": "제6권 제5부 제1장 유웨인 경과 사그라모르 경의 모험담"}}, {"id": 77, "file": "vol77.html", "short_label": "第六巻 第五部 第二章 魔法の泉の挑戦と黒騎士との死闘", "short_label_i18n": {"ja": "第六巻 第五部 第二章 魔法の泉の挑戦と黒騎士との死闘", "en": "Book VI Pt. V Ch. II: Sir Ewaine & the Black Knight of the Fountain", "zh_tw": "第六卷 第五部 第二章 挑戰魔法之泉與激戰黑騎士", "zh_cn": "第六卷 第五部 第二章 挑战魔法之泉与激战黑骑士", "ko": "제6권 제5부 제2장 마법의 샘 도전과 흑기사와의 사투"}}, {"id": 78, "file": "vol78.html", "short_label": "第六巻 第五部 第三章 侍女エローズの救出と泉の貴婦人レゾリー", "short_label_i18n": {"ja": "第六巻 第五部 第三章 侍女エローズの救出と泉の貴婦人レゾリー", "en": "Book VI Pt. V Ch. III: Elose's Succor & Lady Lesolie of the Fountain", "zh_tw": "第六卷 第五部 第三章 侍女艾洛絲營救與噴泉貴婦人萊索莉", "zh_cn": "第六卷 第五部 第三章 侍女艾洛丝营救与喷泉贵妇人莱索莉", "ko": "제6권 제5부 제3장 시녀 엘로즈의 구출과 샘의 귀부인 레졸리"}}, {"id": 79, "file": "vol79.html", "short_label": "第六巻 第五部 第四章 アーサー王宮廷への帰還と忘却の指輪", "short_label_i18n": {"ja": "第六巻 第五部 第四章 アーサー王宮廷への帰還と忘却の指輪", "en": "Book VI Pt. V Ch. IV: Sir Ewaine's Return & the Ring of Forgetfulness", "zh_tw": "第六卷 第五部 第四章 重返亞瑟王廷與遺忘之戒", "zh_cn": "第六卷 第五部 第四章 重返亚瑟王廷与遗忘之戒", "ko": "제6권 제5부 제4장 아서 왕 궁정 귀환과 망각의 반지"}}, {"id": 80, "file": "vol80.html", "short_label": "第六巻 第五部 第五章 貴婦人の救護と泉の貴婦人への帰還", "short_label_i18n": {"ja": "第六巻 第五部 第五章 貴婦人の救護と泉の貴婦人への帰還", "en": "Book VI Pt. V Ch. V: Sir Ewaine Healed & Return to Lady Lesolie", "zh_tw": "第六卷 第五部 第五章 貴婦人的救護與重返噴泉貴婦人身邊", "zh_cn": "第六卷 第五部 第五章 贵妇人的救护与重返喷泉贵妇人身边", "ko": "제6권 제5부 제5장 귀부인의 구호와 샘의 귀부인 곁으로의 귀환"}}, {"id": 81, "file": "vol81.html", "short_label": "第六巻 第六部 第一章 パーシヴァル卿と兄弟ラモラックの再会", "short_label_i18n": {"ja": "第六巻 第六部 第一章 パーシヴァル卿と兄弟ラモラックの再会", "en": "Book VI Pt. VI Ch. I: Sir Percival & Sir Lamorack Reunited", "zh_tw": "第六卷 第六部 第一章 珀西瓦爾爵士與兄長拉莫拉克重逢", "zh_cn": "第六卷 第六部 第一章 珀西瓦尔爵士与兄长拉莫拉克重逢", "ko": "제6권 제6부 제1장 퍼시벌 경과 형제 라모라크의 재회"}}, {"id": 82, "file": "vol82.html", "short_label": "第六巻 第六部 第二章 ジョイアス・アイルの城とランスロット卿との再会", "short_label_i18n": {"ja": "第六巻 第六部 第二章 ジョイアス・アイルの城とランスロット卿との再会", "en": "Book VI Pt. VI Ch. II: Joyous Isle & Sir Launcelot Found", "zh_tw": "第六卷 第六部 第二章 歡樂島之城與重逢蘭斯洛特", "zh_cn": "第六卷 第六部 第二章 欢乐岛之城与重逢兰斯洛特", "ko": "제6권 제6부 제2장 조이어스 아일의 성과 란슬롯 경과의 재회"}}, {"id": 83, "file": "vol83.html", "short_label": "第六巻 第六部 第三章 泉の冒険とキャメロットへの帰還（結語付）", "short_label_i18n": {"ja": "第六巻 第六部 第三章 泉の冒険とキャメロットへの帰還（結語付）", "en": "Book VI Pt. VI Ch. III: Adventure of the Fountain & Return to Camelot (with Conclusion)", "zh_tw": "第六卷 第六部 第三章 魔法之泉歷險暨凱旋卡美洛（附結語）", "zh_cn": "第六卷 第六部 第三章 魔法之泉历险暨凯旋卡美洛（附结语）", "ko": "제6권 제6부 제3장 샘의 모험과 카멜롯 귀환(결어 포함)"}}, {"id": 84, "file": "vol84.html", "short_label": "第六巻 第七部 第一章 小人になったガウェイン卿とマーリンの予言", "short_label_i18n": {"ja": "第六巻 第七部 第一章 小人になったガウェイン卿とマーリンの予言", "en": "Book VI Pt. VII Ch. I: Sir Gawaine's Enchantment & Merlin's Prophecy", "zh_tw": "第六卷 第七部 第一章 化作侏儒的高文與梅林聖杯預言", "zh_cn": "第六卷 第七部 第一章 化作侏儒的高文与梅林圣杯预言", "ko": "제6권 제7부 제1장 난쟁이가 된 가웨인 경과 멀린의 성배 예언"}}, {"id": 85, "file": "vol85.html", "short_label": "第六巻 第七部 第二章 ガラハッドの生誕とエレイン姫の最期（結語付）", "short_label_i18n": {"ja": "第六巻 第七部 第二章 ガラハッドの生誕とエレイン姫の最期（結語付）", "en": "Book VI Pt. VII Ch. II: Nativity of Galahad & Passing of Elaine (with Conclusion)", "zh_tw": "第六卷 第七部 第二章 加拉哈德誕生與伊萊恩之逝（附結語）", "zh_cn": "第六卷 第七部 第二章 加拉哈德诞生与伊莱恩之逝（附结语）", "ko": "제6권 제7부 제2장 갤러해드의 탄생과 일레인의 죽음(결어 포함)"}}, {"id": 86, "file": "vol86.html", "short_label": "第七巻 序章 カーレオンの狩猟とゲライント卿の旅立ち", "short_label_i18n": {"ja": "第七巻 序章 カーレオンの狩猟とゲライント卿の旅立ち", "en": "Book VII Prologue: Hunting at Carleon & Sir Geraint's Departure", "zh_tw": "第七卷 序章 卡利恩狩獵與傑蘭特爵士啟程", "zh_cn": "第七卷 序章 卡利恩狩猎与杰兰特爵士启程", "ko": "제7권 프롤로그 칼리언 사냥과 게라인트 경의 출정"}}, {"id": 87, "file": "vol87.html", "short_label": "第七巻 第一部 第一章 ゲライント卿の追跡と荒城のイーニッド姫", "short_label_i18n": {"ja": "第七巻 第一部 第一章 ゲライント卿の追跡と荒城のイーニッド姫", "en": "Book VII Pt. I Ch. I: Sir Geraint, the Ruined Castle & Enid", "zh_tw": "第七卷 第一部 第一章 傑蘭特追尋與荒城伊妮德", "zh_cn": "第七卷 第一部 第一章 杰兰特追寻与荒城伊妮德", "ko": "제7권 제1부 제1장 게라인트 경의 추적과 폐허 성의 이니드"}}, {"id": 88, "file": "vol88.html", "short_label": "第七巻 第一部 第二章 ハイタカの騎士との決闘とイーニッド姫の入宮", "short_label_i18n": {"ja": "第七巻 第一部 第二章 ハイタカの騎士との決闘とイーニッド姫の入宮", "en": "Book VII Pt. I Ch. II: Duel with the Sparrow-Hawk & Return to Court", "zh_tw": "第七卷 第一部 第二章 決戰雀鷹騎士與伊妮德入宮", "zh_cn": "第七卷 第一部 第二章 决战雀鹰骑士与伊妮德入宫", "ko": "제7권 제1부 제2장 새매의 기사와의 결투와 이니드의 입궁"}}, {"id": 89, "file": "vol89.html", "short_label": "第七巻 第一部 第三章 ゲライント卿の疑念と森の三度の遭遇戦", "short_label_i18n": {"ja": "第七巻 第一部 第三章 ゲライント卿の疑念と森の三度の遭遇戦", "en": "Book VII Pt. I Ch. III: Sir Geraint's Doubt & Three Forest Encounters", "zh_tw": "第七卷 第一部 第三章 傑蘭特生疑與林中三場遭遇戰", "zh_cn": "第七卷 第一部 第三章 杰兰特生疑与林中三场遭遇战", "ko": "제7권 제1부 제3장 게라인트 경의 의심과 숲속 세 번의 교전"}}, {"id": 90, "file": "vol90.html", "short_label": "第七巻 第一部 第四章 伯爵領の宿屋と伯爵の追跡", "short_label_i18n": {"ja": "第七巻 第一部 第四章 伯爵領の宿屋と伯爵の追跡", "en": "Book VII Pt. I Ch. IV: The Inn & Pursuit of the Earl", "zh_tw": "第七卷 第一部 第四章 伯爵領旅店與伯爵的追擊", "zh_cn": "第七卷 第一部 第四章 伯爵领旅店与伯爵的追击", "ko": "제7권 제1부 제4장 백작령 여관과 백작의 추격"}}, {"id": 91, "file": "vol91.html", "short_label": "第七巻 第一部 第五章 小王との激闘とアーサー王の救護", "short_label_i18n": {"ja": "第七巻 第一部 第五章 小王との激闘とアーサー王の救護", "en": "Book VII Pt. I Ch. V: Duel with the Little King & King Arthur's Care", "zh_tw": "第七卷 第一部 第五章 與小王激戰及亞瑟王相救", "zh_cn": "第七卷 第一部 第五章 与小王激战及亚瑟王相救", "ko": "제7권 제1부 제5장 작은 왕과의 격전과 아서 왕의 구호"}}, {"id": 92, "file": "vol92.html", "short_label": "第七巻 第一部 第六章 三巨人討伐とリムール伯の撃破（結語付）", "short_label_i18n": {"ja": "第七巻 第一部 第六章 三巨人討伐とリムール伯の撃破（結語付）", "en": "Book VII Pt. I Ch. VI: Three Giants & the Earl of Limours (with Conclusion)", "zh_tw": "第七卷 第一部 第六章 斬殺三巨人與擊敗利穆爾伯爵（附結語）", "zh_cn": "第七卷 第一部 第六章 斩杀三巨人与击败利穆尔伯爵（附结语）", "ko": "제7권 제1부 제6장 세 거인 토벌과 리무르 백작 격파(결어 포함)"}}, {"id": 93, "file": "vol93.html", "short_label": "第七巻 第二部 第一章 ガラハッドの叙任と聖杯の顕現", "short_label_i18n": {"ja": "第七巻 第二部 第一章 ガラハッドの叙任と聖杯の顕現", "en": "Book VII Pt. II Ch. I: Knighting of Sir Galahad & the Marvels at Court", "zh_tw": "第七卷 第二部 第一章 加拉哈德授封與聖杯奇蹟", "zh_cn": "第七卷 第二部 第一章 加拉哈德授封与圣杯奇迹", "ko": "제7권 제2부 제1장 갤러해드 경의 기사 서임과 궁정의 기적"}}, {"id": 94, "file": "vol94.html", "short_label": "第七巻 第二部 第二章 白衣修道院の赤十字の盾と盾の由来", "short_label_i18n": {"ja": "第七巻 第二部 第二章 白衣修道院の赤十字の盾と盾の由来", "en": "Book VII Pt. II Ch. II: The Red-Cross Shield at the White Friars", "zh_tw": "第七卷 第二部 第二章 白衣修道院的紅十字盾牌與其由來", "zh_cn": "第七卷 第二部 第二章 白衣修道院的红十字盾牌与其由来", "ko": "제7권 제2부 제2장 백의 수도원의 붉은 십자가 방패와 그 내력"}}, {"id": 95, "file": "vol95.html", "short_label": "第七巻 第二部 第三章 メリアス卿の救出と乙女たちの城", "short_label_i18n": {"ja": "第七巻 第二部 第三章 メリアス卿の救出と乙女たちの城", "en": "Book VII Pt. II Ch. III: Sir Melyas & the Castle of Maidens", "zh_tw": "第七卷 第二部 第三章 營救梅利亞斯爵士與少女之城", "zh_cn": "第七卷 第二部 第三章 营救梅利亚斯爵士与少女之城", "ko": "제7권 제2부 제3장 멜리아스 경 구출과 처녀들의 성"}}, {"id": 96, "file": "vol96.html", "short_label": "第七巻 第二部 第四章 ガラハッドとの遭遇とランスロットの聖杯の夢", "short_label_i18n": {"ja": "第七巻 第二部 第四章 ガラハッドとの遭遇とランスロットの聖杯の夢", "en": "Book VII Pt. II Ch. IV: Encounter with Galahad & Launcelot's Grail Vision", "zh_tw": "第七卷 第二部 第四章 與加拉哈德相遇及蘭斯洛特夢見聖杯", "zh_cn": "第七卷 第二部 第四章 与加拉哈德相遇及兰斯洛特梦见圣杯", "ko": "제7권 제2부 제4장 갤러해드와의 조우와 란슬롯의 성배 꿈"}}, {"id": 97, "file": "vol97.html", "short_label": "第七巻 第二部 第五章 パーシヴァル卿の誘惑と聖なる舟", "short_label_i18n": {"ja": "第七巻 第二部 第五章 パーシヴァル卿の誘惑と聖なる舟", "en": "Book VII Pt. II Ch. V: Sir Percival's Temptation & the Boat", "zh_tw": "第七卷 第二部 第五章 珀西瓦爾爵士的誘惑與聖舟", "zh_cn": "第七卷 第二部 第五章 珀西瓦尔爵士的诱惑与圣舟", "ko": "제7권 제2부 제5장 퍼시벌 경의 유혹과 성스러운 배"}}, {"id": 98, "file": "vol98.html", "short_label": "第七巻 第二部 第六章 ボールス卿の試練と海辺の船での再会", "short_label_i18n": {"ja": "第七巻 第二部 第六章 ボールス卿の試練と海辺の船での再会", "en": "Book VII Pt. II Ch. VI: Adventures of Sir Bors & the Boat", "zh_tw": "第七卷 第二部 第六章 鮑斯爵士的試煉與海濱聖舟", "zh_cn": "第七卷 第二部 第六章 鲍斯爵士的试炼与海滨圣舟", "ko": "제7권 제2부 제6장 보스 경의 시련과 바닷가 배에서의 재회"}}, {"id": 99, "file": "vol99.html", "short_label": "第七巻 第二部 第七章 聖杯の成就とガラハッド卿の昇天（結語付）", "short_label_i18n": {"ja": "第七巻 第二部 第七章 聖杯の成就とガラハッド卿の昇天（結語付）", "en": "Book VII Pt. II Ch. VII: Achievement of the Grail & Passing of Galahad (with Conclusion)", "zh_tw": "第七卷 第二部 第七章 聖杯的成就與加拉哈德升天（附結語）", "zh_cn": "第七卷 第二部 第七章 圣杯的成就与加拉哈德升天（附结语）", "ko": "제7권 제2부 제7장 성배의 성취와 갤러해드의 승천(결어 포함)"}}, {"id": 100, "file": "vol100.html", "short_label": "第七巻 第三部 第一章 森から戻ったランスロット卿と再度の出奔", "short_label_i18n": {"ja": "第七巻 第三部 第一章 森から戻ったランスロット卿と再度の出奔", "en": "Book VII Pt. III Ch. I: Launcelot's Return & Second Departure", "zh_tw": "第七卷 第三部 第一章 蘭斯洛特重返宮廷與再度離去", "zh_cn": "第七卷 第三部 第一章 兰斯洛特重返宫廷与再度离去", "ko": "제7권 제3부 제1장 숲에서 돌아온 란슬롯 경과 두 번째 출분"}}, {"id": 101, "file": "vol101.html", "short_label": "第七巻 第三部 第二章 王妃の祝宴と毒林檎の悲劇", "short_label_i18n": {"ja": "第七巻 第三部 第二章 王妃の祝宴と毒林檎の悲劇", "en": "Book VII Pt. III Ch. II: The Queen's Feast & Poisoned Apple", "zh_tw": "第七卷 第三部 第二章 王后的宴會與毒蘋果事件", "zh_cn": "第七卷 第三部 第二章 王后的宴会与毒苹果事件", "ko": "제7권 제3부 제2장 왕비의 연회와 독 사과의 비극"}}, {"id": 102, "file": "vol102.html", "short_label": "第七巻 第三部 第三章 決闘裁判とマドール・ド・ラ・ポルト卿の敗北", "short_label_i18n": {"ja": "第七巻 第三部 第三章 決闘裁判とマドール・ド・ラ・ポルト卿の敗北", "en": "Book VII Pt. III Ch. III: Judicial Combat & Overthrow of Sir Mador", "zh_tw": "第七卷 第三部 第三章 決鬥裁判與擊敗馬多爾爵士", "zh_cn": "第七卷 第三部 第三章 决斗裁判与击败马多尔爵士", "ko": "제7권 제3부 제3장 결투 재판과 마도르 경의 패배"}}, {"id": 103, "file": "vol103.html", "short_label": "第七巻 第三部 第四章 王妃の居室での襲撃とガレス卿らの悲劇", "short_label_i18n": {"ja": "第七巻 第三部 第四章 王妃の居室での襲撃とガレス卿らの悲劇", "en": "Book VII Pt. III Ch. IV: Ambush in the Queen's Bower & Rescue", "zh_tw": "第七卷 第三部 第四章 王后寢宮遭襲與加雷斯之悲劇", "zh_cn": "第七卷 第三部 第四章 王后寝宫遭袭与加雷斯之悲剧", "ko": "제7권 제3부 제4장 왕비 처소의 습격과 가레스 경의 비극"}}, {"id": 104, "file": "vol104.html", "short_label": "第七巻 第三部 第五章 ジョイアス・ガード包囲戦とライオネル卿の死", "short_label_i18n": {"ja": "第七巻 第三部 第五章 ジョイアス・ガード包囲戦とライオネル卿の死", "en": "Book VII Pt. III Ch. V: Siege of Joyous Gard & Peace", "zh_tw": "第七卷 第三部 第五章 歡樂堡圍城戰與萊昂內爾之死", "zh_cn": "第七卷 第三部 第五章 欢乐堡围城战与莱昂内尔之死", "ko": "제7권 제3부 제5장 조이어스 가드 공성전과 라이오넬 경의 죽음"}}, {"id": 105, "file": "vol105.html", "short_label": "第七巻 第三部 第六章 王妃返還・フランス追放とシヨン包囲戦", "short_label_i18n": {"ja": "第七巻 第三部 第六章 王妃返還・フランス追放とシヨン包囲戦", "en": "Book VII Pt. III Ch. VI: Return of the Queen & Siege of Chillion", "zh_tw": "第七卷 第三部 第六章 歸還王后、放逐法蘭西與希永圍城", "zh_cn": "第七卷 第三部 第六章 归还王后、放逐法兰西与希永围城", "ko": "제7권 제3부 제6장 왕비 반환·프랑스 추방과 시용 공성전"}}, {"id": 106, "file": "vol106.html", "short_label": "第七巻 第三部 第七章 ランスロット卿とガウェイン卿の決闘・王の帰国", "short_label_i18n": {"ja": "第七巻 第三部 第七章 ランスロット卿とガウェイン卿の決闘・王の帰国", "en": "Book VII Pt. III Ch. VII: Launcelot vs. Gawaine & Return", "zh_tw": "第七卷 第三部 第七章 蘭斯洛特與高文決戰暨王師返國", "zh_cn": "第七卷 第三部 第七章 兰斯洛特与高文决战暨王师返国", "ko": "제7권 제3부 제7장 란슬롯 경과 가웨인 경의 결투·왕의 귀환"}}, {"id": 107, "file": "vol107.html", "short_label": "第七巻 第三部 第八章 アーサー王の帰還とソールズベリの会戦", "short_label_i18n": {"ja": "第七巻 第三部 第八章 アーサー王の帰還とソールズベリの会戦", "en": "Book VII Pt. III Ch. VIII: Arthur's Return & Battle of Salisbury", "zh_tw": "第七卷 第三部 第八章 亞瑟王歸國與索爾茲伯里會戰", "zh_cn": "第七卷 第三部 第八章 亚瑟王归国与索尔兹伯里会战", "ko": "제7권 제3부 제8장 아서 왕의 귀환과 솔즈베리 회전"}}, {"id": 108, "file": "vol108.html", "short_label": "第七巻 第三部 第九章 アーサー王の最期とアヴァロンへの旅立ち", "short_label_i18n": {"ja": "第七巻 第三部 第九章 アーサー王の最期とアヴァロンへの旅立ち", "en": "Book VII Pt. III Ch. IX: Passing of Arthur to Avalon", "zh_tw": "第七卷 第三部 第九章 亞瑟王之逝與前往阿瓦隆", "zh_cn": "第七卷 第三部 第九章 亚瑟王之逝与前往阿瓦隆", "ko": "제7권 제3부 제9장 아서 왕의 최후와 아발론으로의 떠남"}}, {"id": 109, "file": "vol109.html", "short_label": "第七巻 第三部 第十章 ランスロット卿とグィネヴィア王妃の最期（全四部作結語付）", "short_label_i18n": {"ja": "第七巻 第三部 第十章 ランスロット卿とグィネヴィア王妃の最期（結語付）", "en": "Book VII Pt. III Ch. X: Passing of Launcelot & Conclusion", "zh_tw": "第七卷 第三部 第十章 蘭斯洛特與桂妮薇兒之逝（附全書結語）", "zh_cn": "第七卷 第三部 第十章 兰斯洛特与桂妮薇儿之逝（附全书结语）", "ko": "제7권 제3부 제10장 란슬롯 경과 기네비어의 최후(전 4부작 결어 포함)"}}];
     const CORPUS_RECORDS = Array.isArray(window.SHARED_GLOSSARY_CORPUS) ? window.SHARED_GLOSSARY_CORPUS : [];
 
-    // 清音化マップ（濁音・半濁音・小書き仮名を五十音見出しに合流）
     const VOICED_TO_SEION_MAP = {
       "ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","ゔ":"う",
       "が":"か","ぎ":"き","ぐ":"く","げ":"け","ご":"こ",
@@ -1625,9 +1608,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // =========================================================================
-    // 索引オーバーレイ開閉＆共通地図コントローラ（shared_map_controller.js）初期化
-    // =========================================================================
     const indexOverlayEl = document.getElementById("indexOverlay");
     const reopenIndexBtn = document.getElementById("reopenIndexBtn");
     const hideIndexViewMapBtn = document.getElementById("hideIndexViewMapBtn");
@@ -1703,12 +1683,6 @@
       return keys;
     }
 
-    // =========================================================================
-    // 4分類索引データ構築
-    // =========================================================================
-    // =========================================================================
-    // 多言語（en / ja / zh_tw / zh_cn / ko）。本編と保存キーを共有（volumes_registry.py から注入）
-    // =========================================================================
     const LANG_STORAGE_KEY = "arthur_selected_lang";
     const BOOKMARK_STORAGE_KEY = "arthur_last_reading_v1";
     const NAV_INDEX_I18N = {"ja": "📑 登場人物・地名・称号 索引", "en": "📑 Index: People, Places, Titles", "zh_tw": "📑 人物・地名・稱號 索引", "zh_cn": "📑 人物・地名・称号 索引", "ko": "📑 인물·지명·칭호 색인"};
@@ -1771,7 +1745,6 @@
     let currentLang = window.resolveAppInitialLang ? window.resolveAppInitialLang() : "ja";
     if (SUPPORTED_LANGS.indexOf(currentLang) < 0) currentLang = "ja";
 
-    // 言語別の項目表示名：本文タグ {{kind:キー|表示語}} の表示語（各言語の最初の出現）から構築する
     const LOCAL_NAMES = {};
     function buildLocalNames() {
       CORPUS_RECORDS.forEach(function(rec) {
@@ -1788,7 +1761,6 @@
       });
     }
 
-    // 表示名：地名はマスターの name_i18n を最優先し、他は本文タグ表示語へフォールバック
     function localName(kind, key) {
       if (kind === "place" && PLACES_MASTER[key] && PLACES_MASTER[key].name_i18n && PLACES_MASTER[key].name_i18n[currentLang]) {
         return PLACES_MASTER[key].name_i18n[currentLang];
@@ -1799,7 +1771,6 @@
       return key;
     }
 
-    // 階層ツリー用CSSの注入
     (function injectHierarchyTreeStyles() {
       const st = document.createElement("style");
       st.textContent = [
@@ -1902,7 +1873,6 @@
       }).join("");
     }
 
-    // 言語別の肩書き（role_i18n）・解説（desc_i18n）：未登録時のみ日本語へ安全にフォールバック
     function masterOf(kind, key) {
       return kind === "person" ? PERSON_GLOSSARY[key]
         : (kind === "place" ? PLACES_MASTER[key] : (kind === "office" ? OFFICE_GLOSSARY[key] : SPECIAL_GLOSSARY[key]));
@@ -1917,12 +1887,11 @@
       if (!d || !d.desc_i18n) return "";
       return d.desc_i18n[currentLang] || d.desc_i18n.ja || "";
     }
-    // チップ副表示用の短い属性（「／」または「 / 」より前だけ）
+
     function shortRoleOf(kind, key) {
       return roleOf(kind, key).split("／")[0].split(" / ")[0].trim();
     }
 
-    // ハングル音節 → 初声グループ（Unicode: 0xAC00 起点、初声1文字あたり588音節、全11172音節）
     const HANGUL_SYLLABLE_BASE = 0xAC00;
     const HANGUL_SYLLABLES_PER_INITIAL = 588;
     const HANGUL_SYLLABLE_COUNT = 11172;
@@ -1937,7 +1906,7 @@
       Object.keys(master).forEach(function(k) {
         const d = master[k];
         const baseName = localName(cat, k);
-        // 辞書データ自体（master_glossary.py）の display_name が純粋な人物名にクリーン化済みのため小細工不要
+
         const label = baseName;
         const names = LOCAL_NAMES[cat + ":" + k] || {};
         const allNames = Object.keys(names).map(function(lg) { return names[lg]; }).join(" ");
@@ -1979,7 +1948,7 @@
         return (c >= "A" && c <= "Z") ? c : "#";
       }
       if (currentLang === "zh_tw" || currentLang === "zh_cn") {
-        // 辞書側 sort_key_i18n（ピンイン頭文字）でグループ化
+
         const c = String(it.sortKey).charAt(0).toUpperCase();
         return (c >= "A" && c <= "Z") ? c : "#";
       }
@@ -2036,7 +2005,7 @@
         htmlParts.push('<div class="chips-grid">');
         arr.forEach(function(it) {
           const selCls = (it.kind === selectedKind && it.key === selectedKey) ? " is-selected" : "";
-          // 日本語は読み仮名、他言語は短い肩書き（人物は名前と肩書きを併記済みのため副表示なし）
+
           let subHtml = "";
           if (currentLang === "ja") {
             subHtml = '<span class="chip-yomi">' + escapeHtml(it.yomi) + '</span>';
@@ -2079,9 +2048,6 @@
       selectGlossaryEntry(kind, key, true);
     });
 
-    // =========================================================================
-    // 右ペイン：解説サマリー＋該当本文カードレンダリング（スクロール連動なし）
-    // =========================================================================
     const TAG_REGEX = /\{\{(place|person|office|special):([^|}]+)\|([^}]+)\}\}/g;
     const headSummaryContainerEl = document.getElementById("headSummaryContainer");
     const matchingRecordsContainerEl = document.getElementById("matchingRecordsContainer");
@@ -2408,7 +2374,6 @@
       recordsScrollEl.scrollTop = 0;
     }
 
-    // 詳細ビューから索引一覧へ戻る（検索をクリアして一覧オーバーレイ＋初期案内カードを再表示）
     function returnToIndexList() {
       searchInputEl.value = "";
       setIndexOverlayVisible(true);
@@ -2416,7 +2381,6 @@
       chipsScrollEl.scrollTop = 0;
     }
 
-    // 言語切替：UI文言・ナビバー・索引・詳細・地図ピン表示名を一括更新
     function applyGlossaryLang() {
       const dict = GLOSS_I18N[currentLang] || GLOSS_I18N.ja;
       const gDict = GUIDE_I18N[currentLang] || GUIDE_I18N.ja;
@@ -2475,7 +2439,6 @@
       }
     });
 
-    // 本文内タグクリック（右ペインの読書位置・スクロールを1ミリも動かさず、地名は左地図移動、人物・称号・用語は左ペインモーダル表示）
     const modalEl = document.getElementById("glossaryModal");
     const modalTitleEl = document.getElementById("modalTitle");
     const modalBodyEl = document.getElementById("modalBody");
@@ -2584,7 +2547,6 @@
       }
     });
 
-    // ナビバー <select> で「索引」を再選択した場合も一覧画面へリセット復帰（同一値でも change が発火するよう開く時に未選択化）
     const volNavSelectEl = document.getElementById("volNavSelect");
     window.appNavChange = function(sel) {
       if (sel.value === "glossary.html") {
@@ -2601,7 +2563,6 @@
       });
     }
 
-    // 言語ボタン（EN / 日 / 繁 / 簡 / 韓）
     const langSwitchBarEl = document.getElementById("langSwitchBar");
     LANG_BUTTONS.forEach(function(item) {
       const btn = document.createElement("button");
@@ -2613,12 +2574,11 @@
       langSwitchBarEl.appendChild(btn);
     });
 
-    // 初期表示：『正史三國志』と同じく、左ペインは索引一覧を開いたまま、右ペインには「しおり＋すぐ試す代表タグ＋全公開章一覧」の初期案内カードを表示する
     buildLocalNames();
     applyGlossaryLang();
     renderIndexChips();
     renderInitialWelcomeScreen();
   })();
-  </script>
+</script>
 </body>
 </html>

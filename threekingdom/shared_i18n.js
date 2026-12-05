@@ -1,23 +1,13 @@
-// -*- coding: utf-8 -*-
-/**
- * 『正史三國志』4言語（日 / 繁 / 簡 / 韓）切替 共通フレームワーク（shared_i18n.js）
- *
- * 【固定仕様（PROJECT_RULES.md 第9節）】
- * 1. 言語コードは ja / zh_tw / zh_cn / ko（初期値 ja）。localStorage キー threekingdom_selected_lang で全ページ共有。
- * 2. ja は現行どおり「原文＋書き下し文＋現代日本語訳」の3段（現行出力と100%同一）。
- *    zh_tw / zh_cn / ko は「原文＋現代語訳」の2段（書き下し段は非表示）。
- * 3. 翻訳データ（window.THREEKINGDOM_I18N：shared_i18n_data.js）が無いレコード・辞書項目は
- *    原文＋日本語訳（または日本語キー）へ安全にフォールバックする。
- * 4. 内部マスターキー KEY は日本語キー1本に統一し、表示名（SURFACE・地名ラベル）のみ言語別に差し替える。
- */
+
+
 (function (global) {
   'use strict';
 
-  const LANG_STORAGE_KEY = 'threekingdom_selected_lang'; // 全ページ共有の言語保存キー
-  const DEFAULT_LANG = 'ja';                              // 初期言語
-  const SWITCH_FONT_SIZE_REM = 0.78;                      // 言語ボタンの文字サイズ(rem)
-  const SWITCH_BTN_PADDING = '2px 8px';                   // 言語ボタンの余白（スリム1行バーに収める）
-  const SWITCH_BTN_GAP_PX = 3;                            // 言語ボタン間の間隔(px)
+  const LANG_STORAGE_KEY = 'threekingdom_selected_lang';
+  const DEFAULT_LANG = 'ja';
+  const SWITCH_FONT_SIZE_REM = 0.78;
+  const SWITCH_BTN_PADDING = '2px 8px';
+  const SWITCH_BTN_GAP_PX = 3;
 
   const LANGS = [
     { code: 'ja',    label: '日', title: '日本語',   htmlLang: 'ja' },
@@ -25,9 +15,9 @@
     { code: 'zh_cn', label: '簡', title: '简体中文', htmlLang: 'zh-Hans' },
     { code: 'ko',    label: '韓', title: '한국어',   htmlLang: 'ko' }
   ];
-  // 言語切替バーを自動マウントする既存の上部スリムバーID（本編：paraTopNav／索引：rightTopBar）
+
   const HOST_BAR_IDS = ['paraTopNav', 'rightTopBar'];
-  // 言語切替時に再描画する既存ページ側のグローバル関数名（存在するもののみ呼ぶ）
+
   const RERENDER_FN_NAMES = ['renderCatTabs', 'renderIndexControls', 'renderReaderList', 'renderIndexCatalogList', 'renderRightResultPane'];
   const TYPE_TO_DATA_KEY = { place: 'places', person: 'persons', office: 'offices', special: 'specials' };
   const FALLBACK_NOTE = {
@@ -44,7 +34,6 @@
     return LANGS.some(l => l.code === code);
   }
 
-  /** URL ?lang= 等で渡された言語指定を正規の4コードへ正規化する（無効値は null）。 */
   function normalizeQueryLang(raw) {
     if (!raw) return null;
     const s = String(raw).trim().toLowerCase().replace(/-/g, '_');
@@ -56,7 +45,6 @@
     return null;
   }
 
-  /** URL に有効な ?lang= がある場合、最優先で適用し localStorage にも保存する（同一 search 文字列につき1回適用）。 */
   function applyUrlLangIfPresent() {
     try {
       const searchStr = (global.location && typeof global.location.search === 'string') ? global.location.search : '';
@@ -65,14 +53,13 @@
       const params = new URLSearchParams(searchStr);
       const qLang = normalizeQueryLang(params.get('lang'));
       if (qLang) {
-        try { global.localStorage.setItem(LANG_STORAGE_KEY, qLang); } catch (e) { /* ignore */ }
+        try { global.localStorage.setItem(LANG_STORAGE_KEY, qLang); } catch (e) {  }
         return qLang;
       }
-    } catch (e) { /* URLSearchParams 不可環境は無視 */ }
+    } catch (e) {  }
     return null;
   }
 
-  /** localStorage 未保存の初回訪問時にブラウザ言語（navigator.language）から初期表示言語を判定する。 */
   function detectBrowserLang() {
     try {
       const navObj = global.navigator;
@@ -90,7 +77,7 @@
         return 'zh_tw';
       }
       if (lc.startsWith('zh')) return 'zh_cn';
-    } catch (e) { /* ignore */ }
+    } catch (e) {  }
     return DEFAULT_LANG;
   }
 
@@ -100,14 +87,12 @@
     try {
       const saved = global.localStorage.getItem(LANG_STORAGE_KEY);
       if (isValidLang(saved)) return saved;
-    } catch (e) { /* localStorage 不可環境はブラウザ言語判定へ */ }
+    } catch (e) {  }
     return detectBrowserLang();
   }
 
-  // スクリプト読込時点で URL ?lang= があれば即座に取り込んでおく
   applyUrlLangIfPresent();
 
-  /** 辞書項目（place/person/office/special）の表示名を返す。未翻訳は fallback、無ければ日本語キー。 */
   function localName(type, key, fallback) {
     const base = fallback !== undefined && fallback !== null ? fallback : key;
     const lang = getLang();
@@ -117,7 +102,6 @@
     return entry && entry.name ? entry.name : base;
   }
 
-  /** 地名の「現在の場所」文字列。未翻訳は fallback。 */
   function localPlaceModern(key, fallback) {
     const lang = getLang();
     if (lang === DEFAULT_LANG) return fallback;
@@ -126,15 +110,10 @@
     return entry && entry.modern ? entry.modern : fallback;
   }
 
-  /**
-   * 本文カード内の段構成HTMLを返す。
-   * @param {Object} rec レコード
-   * @param {Function} renderTags タグ付き文字列→HTML の既存描画関数
-   */
   function renderCardBody(rec, renderTags) {
     const lang = getLang();
     if (lang === DEFAULT_LANG) {
-      // 現行品質100%維持：従来の3段をそのまま出力
+
       return `
         <div class="raw-text">${renderTags(rec.raw_tagged)}</div>
         <div class="kakikudashi">${renderTags(rec.kakikudashi_tagged)}</div>
@@ -149,7 +128,7 @@
         <div class="translation">${renderTags(tr.translation_tagged)}</div>
       `;
     }
-    // 未翻訳：原文＋日本語訳で安全にフォールバック
+
     return `
         <div class="raw-text">${renderTags(rawTagged)}</div>
         <div class="translation">${renderTags(rec.translation_tagged)}</div>
@@ -196,7 +175,7 @@
 
   function setLang(code) {
     if (!isValidLang(code)) return;
-    try { global.localStorage.setItem(LANG_STORAGE_KEY, code); } catch (e) { /* 保存不可でも表示は切替 */ }
+    try { global.localStorage.setItem(LANG_STORAGE_KEY, code); } catch (e) {  }
     const meta = LANGS.find(l => l.code === code);
     document.documentElement.lang = meta.htmlLang;
     refreshSwitches();
@@ -210,7 +189,6 @@
     if (typeof cb === 'function') listeners.push(cb);
   }
 
-  /** 上部スリムバーの右端へ言語切替ボタンを常駐させる（バー内容が再描画されても自動再装着）。 */
   function mountOnHost(host) {
     const ensure = () => {
       if (!host.querySelector('.lang-switch')) host.appendChild(buildSwitch());
@@ -227,7 +205,7 @@
       const host = document.getElementById(id);
       if (host) mountOnHost(host);
     });
-    // 保存済み言語が ja 以外の場合、ページ側の初期描画後に再描画して反映
+
     if (getLang() !== DEFAULT_LANG) {
       RERENDER_FN_NAMES.forEach(name => {
         if (typeof global[name] === 'function') global[name]();
@@ -247,7 +225,7 @@
   };
 
   if (typeof document !== 'undefined' && document.addEventListener) {
-    // ページ側スクリプト（末尾で renderReaderList 等を初回実行）より後に初期化する
+
     global.addEventListener('load', init);
   }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
@@ -74,7 +74,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Multi-language Dynamic Visibility */
     .lang-content { display: none; }
     body.lang-ja .lang-content.ja { display: block; }
     body.lang-en .lang-content.en { display: block; }
@@ -482,7 +481,6 @@
       line-height: 1.6;
     }
 
-    /* Lightbox Modal */
     .modal {
       display: none;
       position: fixed;
@@ -551,7 +549,6 @@
         padding: 1.25rem 1rem;
       }
     }
-  
 
     .sample-grid {
       display: grid;
@@ -671,7 +668,7 @@
     @media (max-width: 760px) {
       .feature-shot-grid { grid-template-columns: 1fr; }
     }
-  
+
     .hero-shot-box {
       max-width: 860px;
       margin: 1.1rem auto 0;
@@ -1038,6 +1035,6 @@
       else if (browserLang.indexOf('ko') === 0) setLang('ko');
       else setLang('ja');
     })();
-  </script>
+</script>
 </body>
 </html>

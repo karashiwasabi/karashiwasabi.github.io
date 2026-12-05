@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google tag (gtag.js) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
   <meta name="google-site-verification" content="PFRdOaNa6WskdaOeknn25M0Lw6TsZ5F0srdl46PWHEY" />
   <title>わさびとからし</title>
@@ -197,7 +197,6 @@
       color: var(--text-sub);
     }
 
-    /* ツール部門：2列カード */
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -304,7 +303,6 @@
       border-color: #94a3b8;
     }
 
-    /* よみもの・短詩部門：2列×3段グリッド */
     .reading-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -449,7 +447,6 @@
       <p id="intro-desc">ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。</p>
     </section>
 
-    <!-- 1. ツール部門（広告なし） -->
     <section id="dept-tools" class="dept-section">
       <div class="dept-header">
         <h2 class="dept-title" id="tools-heading">🛠 ツール</h2>
@@ -457,14 +454,14 @@
       </div>
 
       <div class="tools-grid">
-        <!-- Line-aligned -->
+
         <article class="tool-card">
           <div>
             <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 縦書き・横書き混在エディタ</a></h3>
-            <p class="card-lead" id="la-lead">1枚の紙面に縦書き・横書き・表・写真回り込み・ルビ訓読をズレなく箱組み。広報紙・漢文教材・同人誌・Kindle電子書籍までブラウザ1つで作成できます。</p>
+            <p class="card-lead" id="la-lead">横罫線（左綴じ）・縦罫線（右綴じ）・400字原稿用紙を選び、手元の原稿を読み込むだけで段落や表がグリッド箱に自動整列。通常文書から広報紙・漢文教材・同人誌・Kindle本までブラウザ1つで作成できます。</p>
             <ul class="card-points">
-              <li id="la-p1">Googleドキュメント・Word（.docx）・小説テキスト（.txt）の直接読込とGoogleドライブ保存に対応</li>
-              <li id="la-p2">3枠パネルでのルビ・送り仮名・合体返り点、上下2/3段組、A4〜文庫5判型・ノド余白、日中韓台の縦書に対応</li>
+              <li id="la-p1">.txt・Googleドキュメント・Word（.docx）・Markdown（.md）の直接読込とGoogleドライブ保存に対応</li>
+              <li id="la-p2">箱ごとの縦横切替・並び替え、横書き・縦書き両対応のルビ・送り仮名・合体返り点、段組、書籍5判型・ノド余白に対応</li>
               <li id="la-p3">編集と見本7種は登録不要で無料体験可 ／ 印刷・PDF・PNG・EPUB 3出力は買い切りライセンス（980円〜）</li>
             </ul>
           </div>
@@ -474,7 +471,6 @@
           </div>
         </article>
 
-        <!-- Visual Guide Studio -->
         <article class="tool-card is-vg">
           <div>
             <h3 class="card-title"><a href="/visual-guide-studio.html" id="vg-title">Visual Guide Studio — 図面・画面連動手順書スタジオ</a></h3>
@@ -493,7 +489,6 @@
       </div>
     </section>
 
-    <!-- 2. よみもの・短詩部門 -->
     <section id="dept-reading" class="dept-section">
       <div class="dept-header">
         <h2 class="dept-title" id="reading-heading">📚 よみもの・短詩</h2>
@@ -501,7 +496,7 @@
       </div>
 
       <div class="reading-grid">
-        <!-- 三国志 -->
+
         <article class="reading-card">
           <div>
             <h3 class="card-title"><a href="/threekingdom/" id="tk-title">地図と一緒によむ三国志</a></h3>
@@ -511,7 +506,6 @@
           <a href="/threekingdom/" class="btn-read" id="tk-btn">開く ➔</a>
         </article>
 
-        <!-- 歌枕 -->
         <article class="reading-card is-ut">
           <div>
             <h3 class="card-title"><a href="/utamakura/" id="ut-title">地図と一緒によむ歌枕</a></h3>
@@ -521,7 +515,6 @@
           <a href="/utamakura/" class="btn-read" id="ut-btn">開く ➔</a>
         </article>
 
-        <!-- 罪と罰 -->
         <article class="reading-card is-cr">
           <div>
             <h3 class="card-title"><a href="/crime/" id="cr-title">地図と一緒によむ罪と罰</a></h3>
@@ -531,7 +524,6 @@
           <a href="/crime/" class="btn-read" id="cr-btn">開く ➔</a>
         </article>
 
-        <!-- 八十日間世界一周 -->
         <article class="reading-card is-80">
           <div>
             <h3 class="card-title"><a href="/80days/" id="d80-title">地図と一緒によむ八十日間世界一周</a></h3>
@@ -541,7 +533,6 @@
           <a href="/80days/" class="btn-read" id="d80-btn">開く ➔</a>
         </article>
 
-        <!-- アーサー王物語 -->
         <article class="reading-card is-ar">
           <div>
             <h3 class="card-title"><a href="/arthur/" id="ar-title">地図と一緒によむアーサー王物語</a></h3>
@@ -551,7 +542,6 @@
           <a href="/arthur/" class="btn-read" id="ar-btn">開く ➔</a>
         </article>
 
-        <!-- Short Verse Studio -->
         <article class="reading-card is-sv">
           <div>
             <h3 class="card-title"><a href="/tanka/" id="sv-title">Short Verse Studio — 短歌・俳句・短詩スタジオ</a></h3>
@@ -587,9 +577,9 @@
         toolsHeading: '🛠 ツール',
         toolsSub: 'インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ',
         laTitle: 'Line-aligned — 縦書き・横書き混在エディタ',
-        laLead: '1枚の紙面に縦書き・横書き・表・写真回り込み・ルビ訓読をズレなく箱組み。広報紙・漢文教材・同人誌・Kindle電子書籍までブラウザ1つで作成できます。',
-        laP1: 'Googleドキュメント・Word（.docx）・小説テキスト（.txt）の直接読込とGoogleドライブ保存に対応',
-        laP2: '3枠パネルでのルビ・送り仮名・合体返り点、上下2/3段組、A4〜文庫5判型・ノド余白、日中韓台の縦書に対応',
+        laLead: '横罫線（左綴じ）・縦罫線（右綴じ）・400字原稿用紙を選び、手元の原稿を読み込むだけで段落や表がグリッド箱に自動整列。通常文書から広報紙・漢文教材・同人誌・Kindle本までブラウザ1つで作成できます。',
+        laP1: '.txt・Googleドキュメント・Word（.docx）・Markdown（.md）の直接読込とGoogleドライブ保存に対応',
+        laP2: '箱ごとの縦横切替・並び替え、横書き・縦書き両対応のルビ・送り仮名・合体返り点、段組、書籍5判型・ノド余白に対応',
         laP3: '編集と見本7種は登録不要で無料体験可 ／ 印刷・PDF・PNG・EPUB 3出力は買い切りライセンス（980円〜）',
         laBtnDetail: '📖 詳しい説明・見本',
         laBtnApp: '🚀 アプリを開く',
@@ -637,9 +627,9 @@
         toolsHeading: '🛠 Tools',
         toolsSub: 'Practical browser-based web apps — try instantly with no installation or sign-up',
         laTitle: 'Line-aligned — Vertical & Horizontal Mixed Layout Editor',
-        laLead: 'Combine vertical columns, horizontal callout boxes, tables, wrapped photos, furigana, and Kanbun marks on one grid-locked sheet for newsletters, worksheets, zines, and Kindle books.',
-        laP1: 'Direct import from Google Docs, Word (.docx), and plain-text novels (.txt) with Google Drive saving',
-        laP2: '3-box furigana/Kanbun input, 2/3-tier columns, 5 book trim sizes with spine gutter, and JP/TW/KR vertical modes',
+        laLead: 'Pick Horizontal Notebook Rules or Vertical Grids, import existing manuscripts into grid-locked boxes, and mix horizontal & vertical layouts for reports, worksheets, zines, and Kindle books.',
+        laP1: 'Direct import of .txt, Google Docs, Word (.docx), and Markdown (.md) with Google Drive saving',
+        laP2: 'Per-box direction switching, horizontal & vertical furigana/Kanbun marks, 2/3 columns, and 5 book trim sizes',
         laP3: 'Free trial with 7 live samples; unlock printing, vector PDF, 300 dpi PNG & EPUB 3 for a one-time license (from ¥980)',
         laBtnDetail: '📖 Overview & Samples',
         laBtnApp: '🚀 Open App',
@@ -687,8 +677,8 @@
         toolsHeading: '🛠 实用工具',
         toolsSub: '免注册免安装，打开浏览器即可试用的排版与图文手册Web应用',
         laTitle: 'Line-aligned — 竖排·横排混排编辑器',
-        laLead: '在同一张纸面精准混排竖排正文、横排专栏、表格、图片绕排与注音训读，轻松制作宣传报、讲义试卷、小册子与 Kindle 电子书。',
-        laP1: '支持直接读取 Google 文档、Word（.docx）及纯文本小说（.txt），并可保存至 Google 云端硬盘',
+        laLead: '支持横罫线（左装订）、竖罫线与400字稿纸，导入原稿即可自动拆分为对齐格线的段落与表格方块，轻松制作日常报告、讲义试卷、小册子与电子书。',
+        laP1: '支持直接读取 .txt、Google 文档、Word（.docx）与 Markdown（.md），并可保存至 Google 云端硬盘',
         laP2: '支持注音/训读输入、上下2/3栏、A4至文库本5种书籍开本与装订留白，内置中日韩台竖排模式',
         laP3: '全部编辑功能与7种范例可免费试用；打印、矢量PDF、300dpi PNG与EPUB 3导出为买断制（980日元起）',
         laBtnDetail: '📖 详细介绍与范例',
@@ -737,8 +727,8 @@
         toolsHeading: '🛠 實用工具',
         toolsSub: '免註冊免安裝，開啟瀏覽器即可試用的直橫排版與圖文手冊Web應用',
         laTitle: 'Line-aligned — 直書・橫書混排編輯器',
-        laLead: '在同一張紙面精準混排直書內文、橫書專欄、表格、圖片繞排與注音訓讀，輕鬆製作宣傳報、講義考卷、同人誌與 Kindle 電子書。',
-        laP1: '支援直接讀取 Google 文件、Word（.docx）及純文字小說（.txt），並可儲存至 Google 雲端硬碟',
+        laLead: '支援橫罫線（左裝訂）、直罫線（右裝訂）與400字稿紙，匯入原稿即自動拆分為貼齊格線的方塊，輕鬆完成報告、班刊、考卷、同人誌與 Kindle 電子書。',
+        laP1: '支援直接讀取 .txt、Google 文件、Word（.docx）與 Markdown（.md），並可儲存至 Google 雲端硬碟',
         laP2: '支援台灣直書（置中標點・單欄注音）、上下2/3欄、A4至文庫本5種書籍開本與裝訂留白',
         laP3: '全部編輯功能與7種範例可免費試用；列印、向量PDF、300dpi PNG與EPUB 3匯出為買斷制（980日圓起）',
         laBtnDetail: '📖 詳細介紹與範例',
@@ -787,8 +777,8 @@
         toolsHeading: '🛠 도구',
         toolsSub: '설치·가입 없이 브라우저에서 바로 체험하는 조판 및 매뉴얼 제작 웹앱',
         laTitle: 'Line-aligned — 세로쓰기·가로쓰기 혼용 에디터',
-        laLead: '한 장의 지면에 세로쓰기·가로쓰기·표·사진 둘러싸기·루비/한문 훈독을 어긋남 없이 박스 조판. 소식지·교재·동인지·Kindle 전자책까지 완성합니다.',
-        laP1: 'Google 문서, Word(.docx), 소설 텍스트(.txt) 직접 불러오기 및 Google 드라이브 저장 지원',
+        laLead: '가로 노트 괘선(좌철)·세로 괘선(우철)·400자 원고지를 고르고 원고를 불러오면 단락과 표가 그리드 상자로 자동 정렬되어 보고서·교재·소식지·동인지·전자책을 손쉽게 완성합니다.',
+        laP1: '.txt, Google 문서, Word(.docx), Markdown(.md) 직접 불러오기 및 Google 드라이브 저장 지원',
         laP2: '한국 세로쓰기(한글·한자 음훈 루비·반각 마침표 정립)·일본·대만 모드, 상하 2/3단, A4~문고 5판형·제본 여백 탑재',
         laP3: '편집 기능과 샘플 7종 무료 체험 가능 / 인쇄·PDF·PNG·EPUB 3 출력은 영구 라이선스(980엔~)',
         laBtnDetail: '📖 상세 설명·샘플',
@@ -926,6 +916,6 @@
         applyPortalLang('en');
       }
     })();
-  </script>
+</script>
 </body>
 </html>

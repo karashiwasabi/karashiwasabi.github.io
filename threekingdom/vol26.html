@@ -16,14 +16,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="manifest" href="manifest.webmanifest?v=3">
-  <!-- Google Analytics (G-310XSTTWSM) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="shared_cross_index.js?v=00bff339"></script>
@@ -69,7 +69,6 @@
       align-self: flex-start;
     }
 
-    /* 文中インラインリンク（4分類） */
     .inline-place {
       border-bottom: 1.5px solid #2e7d32;
       color: #1b5e20;
@@ -103,7 +102,6 @@
     }
     .inline-special:hover { background: #e1bee7; }
 
-    /* メイン分割コンテナ（PC：左右分割100% ／ スマホ：上下分割100%・Flex子要素の高さ超過防止） */
     .main-container {
       display: flex;
       flex-direction: row;
@@ -139,7 +137,7 @@
       background: #faf8f5;
       overflow: hidden;
     }
-    /* 地図上の巻切り替えバー ＆ 地図と本文の間の段落切り替えバー */
+
     .vol-nav-bar,
     .para-nav-bar {
       height: 38px;
@@ -329,7 +327,6 @@
       border-radius: 4px;
     }
 
-    /* 地図ラベル（ラベル自体もクリック可能） */
     .custom-label {
       background: rgba(44, 36, 27, 0.92);
       color: #fff;
@@ -393,7 +390,6 @@
       box-shadow: none;
     }
 
-    /* 統一モーダル（PC・スマホともに地図カラム上にのみ表示し、本文には一切かぶらない） */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -601,7 +597,6 @@
       color: #fff;
     }
 
-    /* ワンクリック指摘フローティングバー（文字選択・タグクリック時） */
     .selection-feedback-bar {
       position: fixed;
       z-index: 12000;
@@ -668,7 +663,6 @@
     .sfb-btn.remove { background: #546e7a; }
     .sfb-btn.note { background: #f57f17; color: #111; }
 
-    /* 左半分の地図エリア右下に配置する指摘リストパネル（右側の本文には一切かぶらない） */
     .feedback-tray {
       position: absolute;
       bottom: 14px;
@@ -798,7 +792,7 @@
       border-bottom: 1px solid #4e342e;
       font-size: 0.75rem;
     }
-    /* スマホ・縦長タブレット対応（上40%：地図 ／ 下60%：本文スクロール＋末尾広告） */
+
     @media (max-width: 900px) {
       .main-container {
         flex-direction: column;
@@ -878,7 +872,7 @@
         max-height: 36vh;
       }
     }
-    /* 全巻横断検索・同姓同名相互切替・巻またぎ復帰UI */
+
     .homonym-alert-box {
       background: #fff8e1;
       border: 2px solid #f57c00;
@@ -1076,7 +1070,7 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
-    /* 最新の更新・修正ジャンプバー（制作・校正時のみ表示） */
+
     .recent-updates-bar {
       background: #2b2118;
       border-bottom: 2px solid #ffb300;
@@ -1245,7 +1239,7 @@
     <div id="map" style="position:relative;">
       <div class="map-toast" id="mapToast"></div>
     </div>
-    <!-- 手元PC・制作時のみ表示される指摘リスト＆プレビュー切替パネル（一般公開時は完全非表示） -->
+
     <div class="feedback-tray" id="feedbackTray" style="display:none;">
       <div class="feedback-tray-header" onclick="toggleFeedbackTray()">
         <div class="feedback-tray-title">
@@ -1275,7 +1269,7 @@
         <button class="feedback-clear-btn" onclick="clearAllFeedback()">🗑️ 全消去</button>
       </div>
     </div>
-    <!-- 統一モーダル（PCでは左側の地図上に重ねて本文を隠さず、スマホでは全画面で見やすく表示） -->
+
     <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
       <div class="modal-box">
         <div class="modal-header">
@@ -1345,7 +1339,6 @@
   </div>
 </div>
 
-<!-- ワンクリック指摘フローティングバー -->
 <div class="selection-feedback-bar" id="selectionFeedbackBar">
   <div class="sfb-header">
     <div>
@@ -1379,16 +1372,13 @@
   const PUBLISHED_MAX_PARA = 31;
   const CURRENT_VOL_ID = 26;
   const INITIAL_MAP_VIEW = {"lat": 34.5, "lng": 115.2, "zoom": 5};
-  const CROSS_JUMP_STORAGE_KEY = 'threekingdom_cross_vol_return_v1'; // 巻またぎジャンプ時の復帰先保存キー
-  const LAST_READING_STORAGE_KEY = 'threekingdom_last_reading_v1';   // サイト全体で最後に読んでいた巻・段落のしおりキー
-  const PER_VOL_READING_STORAGE_KEY = 'threekingdom_vol_pos_v1';     // 各巻ごとの最後に読んでいた段落のしおりキー
-  const CROSS_JUMP_SCROLL_DELAY_MS = 80;      // 初期描画後にジャンプ先カードへスクロールする待機時間(ms)
-  const CROSS_JUMP_FLASH_DURATION_MS = 2400;  // ジャンプ着地カードの点滅クラス保持時間(ms)
-  let isBookmarkTrackingReady = false;        // 初期復元完了後にしおり保存を有効化するフラグ
+  const CROSS_JUMP_STORAGE_KEY = 'threekingdom_cross_vol_return_v1'; 
+  const LAST_READING_STORAGE_KEY = 'threekingdom_last_reading_v1';   
+  const PER_VOL_READING_STORAGE_KEY = 'threekingdom_vol_pos_v1';     
+  const CROSS_JUMP_SCROLL_DELAY_MS = 80;      
+  const CROSS_JUMP_FLASH_DURATION_MS = 2400;  
+  let isBookmarkTrackingReady = false;        
 
-  // 【方法A：自動切り替え判定】
-  // 手元のPC（file:// または localhost）で開いた時、または URL に ?edit=1 を付けた時だけ制作・指摘環境を有効化。
-  // github.io 等へアップロードして一般読者が開いた時は、自動的に公開モード（指摘リスト非表示＆完了段落のみ表示）になる。
   const urlParams = new URLSearchParams(window.location.search);
   const IS_AUTHOR_EDIT_ENV = (
     window.location.protocol === 'file:' ||
@@ -1416,7 +1406,7 @@
 
   let currentActiveId = null;
   let readingHistoryStack = [];
-  // 1. 共通地図コントローラ（shared_map_controller.js）による地図初期化・地名ピン制御
+
   function buildAuthorToastFeedbackHtml(found, clickedRawSurface) {
     if (!isEditModeActive()) return '';
     const safeSurface = (clickedRawSurface || found.key).replace(/'/g, "\'");
@@ -1463,7 +1453,6 @@
     return keys;
   }
 
-  // 段落移動・表示モード切替時は、該当段落の地名ピン・エリア枠に入れ替えるのみ（中心移動・fitBoundsは一切行わない）
   function renderMapLayersForCurrentMode(extraPlaceKey = '') {
     const showAll = isEditModeActive() && document.getElementById('toggleShowAllParas') && document.getElementById('toggleShowAllParas').checked;
     const visRecs = getVisibleRecords();
@@ -1477,12 +1466,10 @@
     mapController.renderPlaceKeys(directKeys);
   }
 
-  // 読者が地名（本文の緑文字・地図ピン）を明示的にクリックした時のみ移動・ズーム7表示
   function focusPlaceOnMap(placeKey, clickedRawSurface = '', showToast = true) {
     return mapController.focusPlace(placeKey, clickedRawSurface, showToast);
   }
 
-  // 6. データベースに埋め込まれた確定タグ（{type:key|surface}）を直接HTMLへ変換
   function getActivePersonsList() {
     return Array.from(new Set(
       getVisibleRecords().flatMap(r => (r.persons || '').split(',').map(s => s.trim()).filter(Boolean))
@@ -1539,7 +1526,6 @@
     });
   }
 
-  // 7. 本文・裴注リーダー描画（「1段落＝本文＋裴注」ずつの切り替え表示）
   const recordListEl = document.getElementById('recordList');
   const paraTopNavEl = document.getElementById('paraTopNav');
   let currentParaIndex = 1;
@@ -1586,7 +1572,6 @@
       currentParaIndex = maxVis;
     }
 
-    // 地図と本文の間の段落切り替えバー（← 第 1 / ○ →）を更新
     if (paraTopNavEl) {
       if (!showAll) {
         const prevDisabled = currentParaIndex <= 1 ? 'disabled' : '';
@@ -1609,7 +1594,6 @@
     Array.from(recordListEl.children).forEach(el => { if (el.id !== 'admaxFooterSlot') el.remove(); });
     const appendRecordNode = (el) => recordListEl.insertBefore(el, document.getElementById('admaxFooterSlot'));
 
-    // 他巻からのジャンプ復帰履歴がある場合は最上部にワンクリック復帰バーを表示
     const crossReturnState = getSavedCrossVolumeReturnState();
     if (crossReturnState && crossReturnState.fromVolId !== CURRENT_VOL_ID) {
       const crossBarEl = document.createElement('div');
@@ -1633,7 +1617,6 @@
       appendRecordNode(crossBarEl);
     }
 
-    // 自巻内の読書履歴スタックがある場合は最上部に「元の場所に戻る」ボタンを表示
     if (readingHistoryStack.length > 0) {
       const lastId = readingHistoryStack[readingHistoryStack.length - 1];
       const backBtnEl = document.createElement('button');
@@ -1703,7 +1686,6 @@
     saveReadingBookmark(recId);
   }
 
-  // 8. 全カテゴリ統一モーダル（確定構造化タグによる全巻横断出現抽出・同姓同名相互切替・巻またぎジャンプ）
   const VOLUME_META_FALLBACK = [
     { id: 1, file: 'vol01.html', short_label: '魏書一 武帝紀', full_label: '魏書一　武帝紀' },
     { id: 17, file: 'vol17.html', short_label: '魏書十七 五将軍伝', full_label: '魏書十七　張樂于張徐傳' },
@@ -1828,10 +1810,8 @@
     const byVol = new Map();
     getVolumesMetaList().forEach(v => byVol.set(v.id, []));
 
-    // 自巻は常に現在の表示モード（公開段落または制作中全段落）と完全同期した localOccs を採用
     byVol.set(CURRENT_VOL_ID, localOccs);
 
-    // 他巻は shared_cross_index.js の確定構造化データから取得
     sharedList.forEach(entry => {
       const rec = shared.records && shared.records[entry.rec_id];
       if (!rec || rec.vol_id === CURRENT_VOL_ID) return;
@@ -2177,7 +2157,6 @@ bodyEl.innerHTML = `
       return;
     }
 
-    // URLパラメータなしの通常アクセス：トップURL（index.html または /）なら全体の最終読書位置を再開、個別巻URLならその巻の最終段落を復元
     const pathLower = (window.location.pathname || '').toLowerCase();
     const isExplicitVolPage = /vol\d+\.html$/.test(pathLower);
 
@@ -2261,15 +2240,12 @@ bodyEl.innerHTML = `
     return res;
   }
 
-  // =========================================================================
-  // 9. ワンクリック指摘・校正システム（手元PCまたは ?edit=1 時のみ自動表示）
-  // =========================================================================
   const FEEDBACK_STORAGE_KEY = 'threekingdom_vol26_feedback_clean_v1';
-  const MAX_SELECTION_CHARS = 50;          // ポップアップを出す最大選択文字数
-  const CONTEXT_SNIPPET_RADIUS_CHARS = 10; // 前後の文脈として切り出す文字数
-  const POPUP_OFFSET_Y_PX = 10;            // 選択箇所からポップアップまでの縦オフセット(px)
-  const POPUP_VIEWPORT_MARGIN_PX = 12;     // 画面端からの最小マージン(px)
-  const COORD_DECIMAL_DIGITS = 2;          // 地図クリック時の緯度・経度の小数桁数
+  const MAX_SELECTION_CHARS = 50;          
+  const CONTEXT_SNIPPET_RADIUS_CHARS = 10; 
+  const POPUP_OFFSET_Y_PX = 10;            
+  const POPUP_VIEWPORT_MARGIN_PX = 12;     
+  const COORD_DECIMAL_DIGITS = 2;          
 
   let feedbackItems = [];
   let pendingFeedbackContext = null;
@@ -2377,7 +2353,6 @@ bodyEl.innerHTML = `
     const proofreadLabelEl = document.getElementById('proofreadModeLabel');
     const showAllLabelEl = document.getElementById('showAllParasLabel');
 
-    // 手元PCまたは ?edit=1 の時だけ制作トレイを表示（本番Webでは完全非表示）
     if (trayEl) trayEl.style.display = IS_AUTHOR_EDIT_ENV ? 'flex' : 'none';
     if (trayBodyEl) trayBodyEl.style.display = editActive ? 'flex' : 'none';
     if (trayFooterEl) trayFooterEl.style.display = editActive ? 'flex' : 'none';
@@ -2517,7 +2492,6 @@ bodyEl.innerHTML = `
       const exactOffset = getRangeCharOffsetInContainer(blockEl, range);
       const contextStr = extractSurroundingContext(blockEl, selectedText, exactOffset);
 
-      // 選択箇所が既存のタグ内かどうかを判定
       const inlineTagEl = anchorEl.closest('.inline-place, .inline-person, .inline-office, .inline-special');
       let currentTag = '未タグ';
       if (inlineTagEl) {
@@ -2598,7 +2572,6 @@ bodyEl.innerHTML = `
     }
   }
 
-  // 地図左下の地名トースト内からのワンクリック指摘
   function addPlaceToastFeedback(placeKey, surfaceText, actionText) {
     feedbackItems.push({
       id: Date.now() + Math.random(),
@@ -2612,7 +2585,6 @@ bodyEl.innerHTML = `
     saveFeedbackItems();
   }
 
-  // 地図上をクリックして「本当の場所（緯度・経度）」をワンクリック指定するモード
   function startMapCoordPicker(placeKey, surfaceText) {
     mapCoordPickerState = {
       recId: currentActiveId,

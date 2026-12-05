@@ -16,14 +16,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="manifest" href="manifest.webmanifest?v=3">
-  <!-- Google Analytics (G-310XSTTWSM) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="shared_i18n_data.js?v=899d96cc"></script>
@@ -47,7 +47,6 @@
       color: #222;
     }
 
-    /* 文中インラインリンク（本編と共通4分類＋検索対象強調） */
     .inline-place {
       border-bottom: 1.5px solid #2e7d32;
       color: #1b5e20;
@@ -88,7 +87,6 @@
       box-shadow: 0 0 0 1px #fbc02d;
     }
 
-    /* 左右2分割メインコンテナ（スマホでもFlex子要素が高さ超過しないよう min-height:0 を徹底） */
     .main-container {
       display: flex;
       flex-direction: row;
@@ -126,7 +124,6 @@
       overflow: hidden;
     }
 
-    /* 上部ナビゲーションバー（本編と完全統一） */
     .vol-nav-bar, .para-nav-bar {
       min-height: 40px;
       background: #2c241b;
@@ -211,7 +208,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* 左側：地図の上にかぶさる索引オーバーレイ */
     .index-overlay {
       position: absolute;
       top: 40px;
@@ -364,7 +360,6 @@
     .chip-label { font-weight: bold; }
     .chip-yomi { font-size: 0.72rem; color: #6d4c41; }
 
-    /* 地図表示中に索引を再展開する左上ボタン＆右上の地図固定ボタン（ズーム・レイヤーボタンと高さを一直線に統一） */
     .reopen-index-floating-btn {
       position: absolute;
       top: 10px;
@@ -384,8 +379,6 @@
     }
     .reopen-index-floating-btn:hover { background: #5d4037; color: #fff; }
 
-
-    /* 右側：解説＋Wikipedia＋本文リスト（子要素の縮小による見切れを完全防止） */
     .record-list {
       flex: 1 1 0%;
       min-height: 0;
@@ -505,7 +498,6 @@
     }
     .homonym-switch-btn:hover { background: #bf360c; }
 
-    /* 本文カード（本編と完全統一デザイン・クリック＆スクロール連動対応） */
     .record-card {
       border: 1px solid #ddd5c7;
       border-radius: 6px;
@@ -613,7 +605,6 @@
       line-height: 1.75;
     }
 
-    /* 地図ラベル・トースト（本編と完全統一・ラベル自体もクリック可能） */
     .custom-label {
       background: rgba(44, 36, 27, 0.92);
       color: #fff;
@@ -667,7 +658,7 @@
     .nat-Geo-label.mountain { color: rgba(78, 52, 46, 0.78); font-size: 12.5px; }
     .leaflet-tooltip.transparent-box { background: transparent; border: none; box-shadow: none; padding: 0; }
     .leaflet-tooltip-top.transparent-box:before { display: none; }
-    /* 左ペイン上の解説モーダル（右ペインの本文スクロール位置を1ミリも動かさない） */
+
     .modal-overlay {
       position: absolute;
       top: 40px;
@@ -884,7 +875,6 @@
       <div class="map-toast" id="mapToast" onclick="event.stopPropagation()"></div>
     </div>
 
-    <!-- 左側（地図の上）にかぶさる五十音順・分類別 全巻索引パネル（不要な行ボタン・件数を省いた省スペース構成） -->
     <div class="index-overlay" id="indexOverlay">
       <div class="index-toolbar">
         <div class="index-search-row">
@@ -896,7 +886,6 @@
       <div class="index-list-scroll" id="indexListScroll"></div>
     </div>
 
-    <!-- 本文内タグクリック時の左ペイン解説モーダル（右ペインの読書位置を一切動かさない） -->
     <div id="glossaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeInlineGlossaryModal()">
       <div class="modal-box">
         <div class="modal-header">
@@ -1169,7 +1158,7 @@
 
   const CROSS_JUMP_STORAGE_KEY = 'threekingdom_cross_vol_return_v1';
   const LAST_READING_STORAGE_KEY = 'threekingdom_last_reading_v1';
-  const OVERLAY_RESIZE_DELAY_MS = 30; // 索引オーバーレイ非表示後の地図サイズ再計算待機時間(ms)
+  const OVERLAY_RESIZE_DELAY_MS = 30; 
 
   const GOJUON_ROW_CHARS = ['あ', 'か', 'さ', 'た', 'な', 'は', 'ま', 'や', 'ら', 'わ'];
   const PINYIN_LETTERS = ['A','B','C','D','E','F','G','H','J','K','L','M','N','O','P','Q','R','S','T','W','X','Y','Z'];
@@ -1234,7 +1223,6 @@
     { id: 'term', label: '🔖 歴史用語・年号・故事' }
   ];
 
-  // 高速参照用マップ
   const recordById = new Map();
   CORPUS.records.forEach(r => recordById.set(r.id, r));
   const volById = new Map();
@@ -1250,7 +1238,7 @@
 
   let activeCategory = 'person';
   let searchQuery = '';
-  let selectedItem = null; // { type, key }
+  let selectedItem = null; 
   let activeVolumeFilter = 'all';
   let selectionHistory = [];
   let currentActiveGlossaryRecId = null;
@@ -1277,9 +1265,6 @@
     return rawLabel;
   }
 
-  // =========================================================================
-  // 1. 共通地図コントローラ（shared_map_controller.js）による全巻統合マップ制御
-  // =========================================================================
   function showIndexOverlay() {
     document.getElementById('indexOverlay').classList.remove('hidden');
     document.getElementById('reopenIndexBtn').style.display = 'none';
@@ -1338,9 +1323,6 @@
     });
   }
 
-  // =========================================================================
-  // 2. 左側：分類別・五十音順／ピンイン／ハングル索引の描画
-  // =========================================================================
   function setCategoryTab(catType) {
     activeCategory = catType;
     renderIndexControls();
@@ -1380,7 +1362,7 @@
       const v = String(s || '').trim();
       if (v && !out.includes(v)) out.push(v);
     };
-    // 1. 日本語・中国語・韓国語の見出し文字列から「字（あざな）・幼名・諱」のみを抽出（他人物を含む事績文は除外）
+
     const sources = [item.name_heading || '', item.title || '', item.full_label || ''];
     const i18nData = window.THREEKINGDOM_I18N;
     const secKey = { person: 'persons', place: 'places', office: 'offices', special: 'specials' }[catType];
@@ -1396,7 +1378,7 @@
         m[1].split('·').forEach(pushClean);
       }
     });
-    // 2. 実際に全巻本文のタグ表面形として出現した2文字以上の別称・字（例：孟徳、雲長、公瑾、子敬）
+
     const occList = (CORPUS.occurrences[catType] && CORPUS.occurrences[catType][item.key]) || [];
     occList.forEach(o => {
       (o.surfaces || []).forEach(sf => {
@@ -1406,11 +1388,6 @@
     return out;
   }
 
-  /**
-   * 検索クエリに対する一致度スコアを返す（不一致は -1）。
-   * 長文解説（ai_desc / desc）や括弧内の他人物事績文は検索対象から除外し、
-   * 0: 見出し・よみがな完全一致 -> 1: 見出し・よみがな前方一致 -> 2: 字・別称完全/前方一致 -> 3: 部分一致 の順とする。
-   */
   function scoreSearchMatch(item, catType) {
     if (!searchQuery) return 0;
     const tokens = searchQuery.split(/\s+/).filter(Boolean);
@@ -1436,7 +1413,6 @@
     const normPrimary = primaryNames.map(s => String(s || '').trim().toLowerCase()).filter(Boolean);
     const normAliases = extractCourtesyAndAliases(item, catType).map(s => s.toLowerCase());
 
-    // スペース区切りの2語目以降がある場合のみ、同姓同名識別や短い肩書き（role / dispName）での絞り込みを許可
     if (tokens.length > 1) {
       const rolePool = [
         ...normPrimary,
@@ -1483,7 +1459,7 @@
     }
     const lang = (window.ThreeKingdomI18n && window.ThreeKingdomI18n.getLang) ? window.ThreeKingdomI18n.getLang() : 'ja';
     const dispLabel = getItemDispName(catType, item);
-    // ja のみひらがな読みを表示し、zh_tw / zh_cn / ko では非表示
+
     const yomiHtml = (lang === 'ja' && item.yomi) ? `<span class="chip-yomi">${escapeHtml(item.yomi)}</span>` : '';
     return `
       <button class="index-chip ${catType} ${isSel ? 'selected' : ''}" onclick="selectGlossaryItem('${catType}', '${safeKey}', false)">
@@ -1498,7 +1474,6 @@
     const I = window.ThreeKingdomI18n;
     const lang = I ? I.getLang() : 'ja';
 
-    // 検索文字が入力されている場合は4カテゴリ横断で一致項目を表示
     if (searchQuery) {
       const pLabel = I ? I.t('tabPerson') : '👤 人物';
       const plLabel = I ? I.t('tabPlace') : '📍 地名';
@@ -1526,7 +1501,6 @@
       return;
     }
 
-    // 通常一覧（カテゴリ別）
     if (activeCategory === 'person' || activeCategory === 'place') {
       const rawList = activeCategory === 'person' ? CORPUS.catalog.person : CORPUS.catalog.place;
       const blocks = [];
@@ -1627,9 +1601,6 @@
     }
   }
 
-  // =========================================================================
-  // 3. 右側：第1巻〜最終巻の一致本文ずらずら表示（解説は左ペイン小窓に常時表示）
-  // =========================================================================
   function getSavedVolumeReturnState() {
     try {
       const raw = sessionStorage.getItem(CROSS_JUMP_STORAGE_KEY);
@@ -1808,7 +1779,7 @@
 
   function handleResultInlineClick(event, tType, tKey) {
     event.stopPropagation();
-    // 右ペインの読書位置・記事一覧を一切動かさず、地名は左地図フォーカス、人物・官職・用語は左ペインモーダル表示
+
     if (tType === 'place') {
       closeInlineGlossaryModal();
       focusSinglePlaceOnMap(tKey, selectedItem && (selectedItem.type !== 'place' || selectedItem.key !== tKey), false);
@@ -1961,7 +1932,7 @@
     `;
   }
 
-  const INLINE_VOL_PILL_MAX_COUNT = 4; // 右上バーで1行ピル展開する最大巻数（超過時は1行プルダウンに切り替え）
+  const INLINE_VOL_PILL_MAX_COUNT = 4; 
 
   function renderRightResultPane() {
     const resultList = document.getElementById('resultList');
@@ -1985,7 +1956,6 @@
       if (rec) presentVolIds.add(rec.vol_id);
     });
 
-    // 巻絞り込みUI（4巻以下はピル、5巻以上は1行プルダウンにして本文領域の押し下げを防止）
     let volFilterControlHtml = '';
     if (presentVolIds.size > 1) {
       const allBtnLabel = I ? I.t('allVolsBtn') : '📚 全巻';
@@ -2115,7 +2085,6 @@
     resultList.scrollTop = 0;
   }
 
-  // 初期表示（URLパラメータ ?type=...&key=... があれば該当項目を即座に表示）
   renderIndexControls();
   renderIndexCatalogList();
   const initParams = new URLSearchParams(window.location.search);

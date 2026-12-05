@@ -158,7 +158,6 @@
     }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
 
-    /* 4列マスターDBテーブル見出し＆行グリッド */
     .db-grid-cols {
       display: grid;
       grid-template-columns: 1.25fr 1.15fr 1.05fr 1.1fr;
@@ -206,7 +205,6 @@
       .db-cell + .db-cell { border-left: none; border-top: 1px solid #ece7dc; padding-left: 0; padding-top: 10px; }
     }
 
-    /* ① うたまくら列 */
     .place-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
     .place-name {
       font-family: "Yu Mincho", "MS PMincho", serif;
@@ -249,7 +247,6 @@
     }
     .mini-btn.manyo-btn { background: #0f766e; }
 
-    /* ② WIKI列 ＆ ③ 浮世絵列 のビジュアルカード */
     .media-card {
       position: relative;
       border: 1px solid #cbd5e1;
@@ -342,7 +339,6 @@
     .mini-btn.off-btn { background: #64748b; }
     .mini-btn.gmap-ext { background: #d97706; }
 
-    /* ④ Googleマップ列 */
     .gmap-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -369,7 +365,6 @@
       background: #fff;
     }
 
-    /* 行内検索ドロワー（WIKI写真／浮世絵・名所図会 共用） */
     .search-drawer {
       margin-top: 10px;
       padding-top: 10px;
@@ -580,7 +575,6 @@
   <div class="db-list" id="dbList"></div>
 </div>
 
-<!-- ライトボックス -->
 <div class="modal-bg" id="lightboxModal" onclick="closeLightbox()">
   <div style="text-align:center;">
     <img id="lightboxImg" class="lightbox-img" src="" alt="" />
@@ -588,7 +582,6 @@
   </div>
 </div>
 
-<!-- 一括保管・反映用エクスポートモーダル -->
 <div class="modal-bg" id="exportModal" onclick="if(event.target===this) closeExportModal()">
   <div class="modal-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -610,7 +603,6 @@ const MANYO_META = {"base_url": "https://manyo-hyakka.pref.nara.jp/db/", "form_a
 const ITEM_BY_KEY = {};
 ITEMS.forEach(it => { ITEM_BY_KEY[it.key] = it; });
 
-// UI・検索・地図用の定数定義
 const STORAGE_KEY_DB_EDITS = 'utamakura_master_db_edits_v2';
 const MAP_INIT_LAT = 36.5;
 const MAP_INIT_LNG = 138.2;
@@ -635,7 +627,7 @@ try {
 } catch (e) {
   edits = {};
 }
-// すでにローカル保管・本登録または審査完了した選択データは自動的に仮状態から解除する
+
 const REJECTED_REVIEWED_FILES = new Set(['Yura river bridge01.jpg']);
 Object.keys(edits).forEach(k => {
   const it = ITEM_BY_KEY[k];
@@ -657,7 +649,6 @@ Object.keys(edits).forEach(k => {
 });
 try { localStorage.setItem(STORAGE_KEY_DB_EDITS, JSON.stringify(edits)); } catch (e) {}
 
-// 地域（五畿七道）プルダウンの初期化
 (() => {
   const provSel = document.getElementById('provFilter');
   const provs = Array.from(new Set(ITEMS.map(x => x.province).filter(Boolean)));
@@ -669,8 +660,8 @@ try { localStorage.setItem(STORAGE_KEY_DB_EDITS, JSON.stringify(edits)); } catch
   });
 })();
 
-const liveCache = {}; // key -> { slot: 'wiki'|'ukiyoe', query: string, list: [...] }
-const openDrawerSlotBySeq = {}; // seq -> 'wiki' | 'ukiyoe' | ''
+const liveCache = {}; 
+const openDrawerSlotBySeq = {}; 
 
 const map = L.map('overviewMap', { maxZoom: MAP_MAX_ZOOM }).setView([MAP_INIT_LAT, MAP_INIT_LNG], MAP_INIT_ZOOM);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', {
@@ -1167,7 +1158,6 @@ function buildRowHtml(it) {
   const safeKey = it.key.replace(/'/g, "\'");
   const activeSlot = openDrawerSlotBySeq[it.seq] || '';
 
-  // ① うたまくら列
   const appHtml = it.appearances.map(a => {
     const cls = a.work === '小倉百人一首' ? 'hyakunin' : (a.work === '万葉集' ? 'manyoshu' : '');
     const href = a.rec_id
@@ -1194,8 +1184,6 @@ function buildRowHtml(it) {
     </div>
   `;
 
-  // ② WIKI列（名勝＋個別Wiki統合済 ＋ 商用・改変OKフィルタ済Flickr 1クリック検索）
-  // Flickr license IDs: 4=CC BY, 5=CC BY-SA, 7=No known restrictions, 9=CC0, 10=PDM (商用・改変とも許可のみ)
   const FLICKR_COMMERCIAL_MODS_LICENSES = '4,5,7,9,10';
   const cleanWikiBase = (it.wiki_link_label || '').replace(/\s*[（(][^）)]*[）)]/g, '').trim();
   const prefMatch = (it.modern || '').match(/^(北海道|東京都|大阪府|京都府|.{2,3}県)/);
@@ -1248,7 +1236,6 @@ function buildRowHtml(it) {
   }
   const col2 = `<div class="db-cell">${col2Body}</div>`;
 
-  // ③ 浮世絵列（4倉庫DBからAI検品・登録するためCommons検索ボタンは非表示）
   let col3Body = '';
   if (st.ukiyoeUrl || it.ukiyoe_img) {
     const dispUk = st.ukiyoeUrl || it.ukiyoe_img;
@@ -1272,7 +1259,6 @@ function buildRowHtml(it) {
   }
   const col3 = `<div class="db-cell">${col3Body}</div>`;
 
-  // ④ Googleマップ列（行内1発URL貼付登録＋地図で探す＋消す）
   const gst = getGmapState(it);
   const searchFallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.key + ' ' + (it.modern || ''))}`;
   let col4Body = '';
@@ -1312,7 +1298,6 @@ function buildRowHtml(it) {
   }
   const col4 = `<div class="db-cell">${col4Body}</div>`;
 
-  // 展開ドロワー（WIKI現地写真専用）
   let drawerHtml = '';
   if (activeSlot === 'wiki') {
     const kws = activeSlot === 'ukiyoe' ? (it.ukiyoe_keywords || []) : (it.wiki_keywords || []);
@@ -1342,7 +1327,6 @@ function buildRowHtml(it) {
   return `<div class="db-grid-cols">${col1}${col2}${col3}${col4}</div>${drawerHtml}`;
 }
 
-// ④ Googleマップ特定モーダル＆行内1発登録＆状態管理
 const STORAGE_KEY_GMAP_EDITS = 'utamakura_master_db_gmap_v1';
 const GMAP_MODAL_ZOOM = 16;
 let gmapEdits = {};
@@ -1723,7 +1707,6 @@ function clearAllEdits() {
   renderBoard();
 }
 
-// ⑤ 確定ロック機構 ＆ 全245件×3列 監査判定バッジ統合
 const STORAGE_KEY_LOCK_EDITS = 'utamakura_master_db_locks_v1';
 let lockEdits = {};
 try {

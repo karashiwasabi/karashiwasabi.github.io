@@ -7,7 +7,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <meta name="description" content="Line-aligned（縦書き・横書き混在エディタ）で小説テキスト（.txt）を取り込み、書籍判型（B6・文庫等）やノド余白を整えて Kindle 用 EPUB 3 や印刷用PDFとして書き出す図解ガイド。色付きの言葉を押すと該当箇所が拡大表示されます。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/novel-epub-guide.html">
   <link rel="icon" type="image/png" sizes="64x64" href="/images/paper-editor/icon_64x64.png">
@@ -270,7 +270,7 @@
       drawPins();
       map.fitBounds([[0, 0], [LAYOUT.sheet_height, LAYOUT.sheet_width]], { padding: [16, 16] });
     }
-    // 印刷・PDF出力用定数（左＝解説文・右＝フォーカス切り抜き画像の対を生成）
+
     const PRINT_BASE_VIEW_WIDTH_PX = 620;
     const PRINT_BASE_VIEW_HEIGHT_PX = 400;
     const PRINT_MIN_CROP_WIDTH_PX = 140;
@@ -457,6 +457,6 @@
     drawPins();
     fitWhole();
     setTimeout(() => { ensurePrintManualBuilt().catch(() => {}); }, PRINT_PREPARE_DELAY_MS);
-  </script>
+</script>
 </body>
 </html>

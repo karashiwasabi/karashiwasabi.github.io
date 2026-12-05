@@ -7,7 +7,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <meta name="description" content="Line-aligned（縦書き・横書き混在エディタ）でふりがな（ルビ）・送り仮名・合体返り点（一レ・二レ）を縦書き位置そのままの3枠パネルから入れる図解ガイド。説明文のボタン名を押すと画面が拡大移動します。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/ruby-guide.html">
   <link rel="icon" type="image/png" sizes="64x64" href="/images/paper-editor/icon_64x64.png">
@@ -270,7 +270,7 @@
       drawPins();
       map.fitBounds([[0, 0], [LAYOUT.sheet_height, LAYOUT.sheet_width]], { padding: [16, 16] });
     }
-    // 印刷・PDF出力用定数（左＝解説文・右＝フォーカス切り抜き画像の対を生成）
+
     const PRINT_BASE_VIEW_WIDTH_PX = 620;
     const PRINT_BASE_VIEW_HEIGHT_PX = 400;
     const PRINT_MIN_CROP_WIDTH_PX = 140;
@@ -457,6 +457,6 @@
     drawPins();
     fitWhole();
     setTimeout(() => { ensurePrintManualBuilt().catch(() => {}); }, PRINT_PREPARE_DELAY_MS);
-  </script>
+</script>
 </body>
 </html>

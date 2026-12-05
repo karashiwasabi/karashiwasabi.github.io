@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
-  <title>Line-aligned | 縦書き・横書き混在エディタ（Googleドキュメント・Word直接読込／箱組み／PDF・PNG出力）</title>
-  <meta name="description" content="1枚の紙面に縦書きと横書き、表、写真回り込み、ルビ・漢文訓読（合体返り点）をズレなく自在に混在レイアウトできるWeb組版エディタ『Line-aligned』。Googleドキュメント・Word（.docx）直接読み込み、Googleドライブ保存対応。登録不要で今すぐ無料体験できます。">
+  <title>Line-aligned | 横罫線・縦罫線＆縦横混在エディタ（Googleドキュメント・Word・.txt・.md読込／PDF・EPUB出力）</title>
+  <meta name="description" content="横罫線ノート（左綴じ）・縦罫線（右綴じ）・400字詰め原稿用紙を選び、.txt・Googleドキュメント・Word（.docx）・Markdown（.md）を読み込むだけで段落や表がグリッド箱に自動整列。箱ごとの縦横切替・並び替え、縦書き・横書き両対応のルビ・送り仮名・合体返り点（一レ・二レ）、PDF・PNG・Kindle EPUB 3出力に対応したWeb組版エディタ『Line-aligned』。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/">
-  <meta property="og:title" content="Line-aligned | 縦書き・横書き混在エディタ（Googleドキュメント・Word読込対応）">
-  <meta property="og:description" content="縦書きと横書きが1枚の紙面でピタッと揃う箱組みWeb組版エディタ。Googleドキュメント・Word(.docx)直接読込・ルビ訓読・表・段組対応。登録不要で無料体験可能。">
+  <meta property="og:title" content="Line-aligned | 横罫線・縦罫線＆縦書き・横書き混在エディタ">
+  <meta property="og:description" content="横罫線（左綴じ）・縦罫線（右綴じ）・400字原稿用紙対応。.txt・Googleドキュメント・Word(.docx)・.mdの4形式直接読込、縦横両対応のルビ・送り仮名・合体返り点、PDF・EPUB 3出力を備えたWeb組版エディタ。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
@@ -98,7 +98,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Multi-language Dynamic Visibility */
     .lang-content { display: none; }
     body.lang-ja .lang-content.ja { display: block; }
     body.lang-en .lang-content.en { display: block; }
@@ -526,7 +525,6 @@
       line-height: 1.6;
     }
 
-    /* Lightbox Modal */
     .modal {
       display: none;
       position: fixed;
@@ -599,7 +597,6 @@
 </head>
 <body class="lang-ja">
 
-  <!-- Sticky Header -->
   <header style="background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #1e293b;">
     <div style="display: flex; align-items: center; gap: 0.75rem;">
       <a href="/" class="nav-pill" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0;">
@@ -762,31 +759,30 @@
     }
   </style>
 
-  <!-- Hero & 1-Click Live Sample Launcher -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">
-        ✦ <span class="lang-content ja">VERTICAL × HORIZONTAL — 縦書き・横書き自由混在（Googleドキュメント・Word .docx 直接読込 ＆ ドライブ保存）</span>
-        <span class="lang-content en">VERTICAL × HORIZONTAL — Precision Mixed-Direction Layout (Direct Google Docs &amp; Word .docx Import)</span>
-        <span class="lang-content zh">VERTICAL × HORIZONTAL — 直書・橫書自由混排（支援 Google 文件・Word .docx 直接讀取與雲端硬碟儲存）</span>
-        <span class="lang-content ko">VERTICAL × HORIZONTAL — 세로·가로 자유 혼용 조판 (Google 문서 · Word .docx 직접 불러오기 &amp; 드라이브 저장)</span>
+        ✦ <span class="lang-content ja">HORIZONTAL &amp; VERTICAL GRID — 横罫線ノート・縦罫線・400字原稿用紙対応（.txt・Googleドキュメント・Word .docx・.md 直接読込）</span>
+        <span class="lang-content en">HORIZONTAL &amp; VERTICAL GRID — Ruled Notebook, Vertical Grid &amp; 400-Char Manuscript (.txt, Google Docs, .docx &amp; .md Import)</span>
+        <span class="lang-content zh">HORIZONTAL &amp; VERTICAL GRID — 橫罫線筆記・直罫線・400字稿紙（支援 .txt・Google 文件・Word .docx・.md 直接讀取）</span>
+        <span class="lang-content ko">HORIZONTAL &amp; VERTICAL GRID — 가로 노트 괘선·세로 괘선·400자 원고지 (.txt · Google 문서 · Word .docx · .md 직접 불러오기)</span>
       </div>
 
       <h1>
         Line-aligned
         <span class="hero-subname">
           <span class="lang-content ja">縦書き・横書き混在エディタ</span>
-          <span class="lang-content en">Vertical &amp; Horizontal Mixed Layout Editor</span>
+          <span class="lang-content en">Horizontal &amp; Vertical Grid-Aligned Layout Editor</span>
           <span class="lang-content zh">直書・橫書混排編輯器</span>
           <span class="lang-content ko">세로쓰기·가로쓰기 혼용 에디터</span>
         </span>
       </h1>
 
       <p class="hero-lead">
-        <span class="lang-content ja">一般的なワープロでは崩れやすい<strong>「1枚の紙面に縦書きと横書き、表、写真の回り込み、ルビ・漢文訓読」</strong>を、長方形の箱を積むだけで1ミリの狂いもなく整列。マイドライブの <strong>Googleドキュメント</strong> や手元の <strong>Word（.docx）原稿の直接読み込み</strong>・Googleドライブ保存に対応し、冊子・ZINE・会報・広報紙・教材プリントを<strong>登録不要で今すぐブラウザから無料体験</strong>できます。</span>
-        <span class="lang-content en">Combine vertical columns, horizontal callouts, merged tables, photo text-wrapping, furigana, and Kanbun annotations on the same sheet with zero layout drift. Import existing <strong>Google Docs and Word (.docx)</strong> manuscripts directly and try every tool instantly in your browser—no sign-up needed.</span>
-        <span class="lang-content zh">解決一般文書軟體文字方塊容易跑版的痛點，只需堆疊長方形區塊即可在同一張紙面精準混排「直書段落、橫書專欄、表格、圖片繞排與漢文返點」。支援直接讀取 <strong>Google 文件與 Word（.docx）</strong>，免註冊即可在瀏覽器免費試用。</span>
-        <span class="lang-content ko">일반 워드프로세서에서 틀어지기 쉬운 「한 장 안의 세로쓰기·가로쓰기·표·사진 둘러싸기·후리가나·한문 훈독」을 직사각형 블록 배치만으로 정밀하게 정렬합니다. <strong>Google 문서 및 Word(.docx)</strong> 직접 불러오기를 지원하며 가입 없이 바로 무료 체험할 수 있습니다.</span>
+        <span class="lang-content ja">文書の土台となる<strong>「横罫線（左綴じ）」または「縦罫線（右綴じ）・400字原稿用紙」</strong>を選び、手元の <strong><code>.txt</code>・Googleドキュメント・Word（<code>.docx</code>）・Markdown（<code>.md</code>）</strong> を読み込むだけで、段落や表が罫線グリッドぴったりの箱に自動分割。箱ごとの縦横切替・ドラッグ並び替え、表・写真回り込み、<strong>横書き・縦書き両対応のふりがな・送り仮名・合体返り点（一レ・二レ）</strong>まで、登録不要で今すぐブラウザから無料体験できます。</span>
+        <span class="lang-content en">Pick <strong>Horizontal Notebook Rules (left-bound)</strong> or <strong>Vertical Rules (right-bound)</strong>, import existing <strong><code>.txt</code>, Google Docs, Word (<code>.docx</code>), or Markdown (<code>.md</code>)</strong> files, and watch every paragraph and table snap into grid-aligned boxes. Reorder blocks, mix horizontal &amp; vertical layouts, and add furigana, okurigana, or Kanbun marks in both directions—instantly in your browser with no sign-up needed.</span>
+        <span class="lang-content zh">先選擇<strong>「橫罫線（左裝訂）」或「直罫線（右裝訂）・400字稿紙」</strong>，直接匯入 <strong><code>.txt</code>、Google 文件、Word（<code>.docx</code>）或 Markdown（<code>.md</code>）</strong>，段落與表格即會自動拆分為貼齊格線的方塊。支援逐框切換直書／橫書、拖曳排序、圖片繞排，以及橫直雙向振假名、送假名與合體返點，免註冊即可免費試用。</span>
+        <span class="lang-content ko">문서 바탕인 <strong>「가로 괘선(좌철)」 또는 「세로 괘선(우철)·400자 원고지」</strong>를 고르고 <strong><code>.txt</code> · Google 문서 · Word(<code>.docx</code>) · Markdown(<code>.md</code>)</strong> 원고를 불러오면 단락과 표가 그리드 상자로 자동 정렬됩니다. 상자별 세로·가로 전환, 드래그 순서 변경, 가로·세로 양방향 루비·오쿠리가나·합체 반점까지 가입 없이 바로 체험할 수 있습니다.</span>
       </p>
 
       <div class="quick-launch-card" style="border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);">
@@ -832,7 +828,7 @@
             <span class="sample-launch-title" style="color: #166534;">🔍 <span class="lang-content ja">図解ズーム手順書：ルビ・訓読の入れ方</span><span class="lang-content en">Zoomable Guide: How to Add Furigana</span><span class="lang-content zh">圖解縮放指南：振假名與訓讀輸入法</span><span class="lang-content ko">도해 줌 가이드: 후리가나·훈독 입력법</span></span>
             <span class="sample-launch-sub"><span class="lang-content ja">説明文のボタン名を押すと画面の該当箇所へ拡大移動 →</span><span class="lang-content en">Click button names in text to zoom straight to UI spots →</span><span class="lang-content zh">點擊說明文中的按鈕名稱即可自動放大對應畫面位置 →</span><span class="lang-content ko">설명문의 버튼 이름을 누르면 화면 해당 위치로 확대 이동 →</span></span>
           </a>
-        
+
           <a href="/linealigned/novel-epub-guide.html" class="sample-launch-btn" style="margin-top: 8px; background: #eff6ff; border-color: #93c5fd; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;" target="_blank" rel="noopener">
             <span class="sample-launch-title" style="color: #1e3a8a;">📚 <span class="lang-content ja">図解ズーム手順書：小説 .txt 読込〜書籍判型・Kindle EPUB出力</span><span class="lang-content en">Zoomable Guide: Novel .txt Import to Book Trim &amp; Kindle EPUB</span><span class="lang-content zh">圖解縮放指南：小說 .txt 讀取、書籍開本與 Kindle EPUB 匯出</span><span class="lang-content ko">도해 줌 가이드: 소설 .txt 불러오기·서적 판형·Kindle EPUB 출력</span></span>
             <span class="sample-launch-sub"><span class="lang-content ja">ボタン名クリックで該当箇所へ拡大移動 ／ 特集ページも見る →</span><span class="lang-content en">Click UI labels to zoom straight to each control →</span><span class="lang-content zh">點擊說明文按鈕名稱即可自動放大對應畫面位置 →</span><span class="lang-content ko">버튼 이름을 누르면 화면 해당 위치로 확대 이동 →</span></span>
@@ -844,7 +840,7 @@
             ✏️ <span class="lang-content ja">白紙からエディタを開く（無料お試し）</span><span class="lang-content en">Open Blank Editor (Free Trial)</span><span class="lang-content zh">開啟空白編輯器（免費試用）</span><span class="lang-content ko">빈 화면으로 에디터 열기 (무료 체험)</span>
           </a>
           <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            📘 <span class="lang-content ja">全15章の使い方説明書（画像付き）</span><span class="lang-content en">15-Chapter Visual Manual</span><span class="lang-content zh">全15章圖解使用說明書</span><span class="lang-content ko">전 15장 사진 사용 설명서</span>
+            📘 <span class="lang-content ja">全12章 拡大図解マニュアル（5言語）</span><span class="lang-content en">12-Step Interactive Zoom Manual</span><span class="lang-content zh">全12章互動放大說明書（5語）</span><span class="lang-content ko">전 12장 클릭 확대 설명서 (5개 국어)</span>
           </a>
           <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
             🔑 <span class="lang-content ja">製品版キーを購入（先着10名 980円 ／ 通常 2,980円）</span><span class="lang-content en">Buy License (First 10: ¥980 / Reg. ¥2,980)</span><span class="lang-content zh">購買正式版授權碼（前10名 980日圓 ／ 原價 2,980日圓）</span><span class="lang-content ko">정식판 라이선스 구매 (선착순 10명 980엔 / 정가 2,980엔)</span>
@@ -857,18 +853,25 @@
         </div>
       </div>
 
-      <div style="max-width: 920px; margin: 1.35rem auto 0; background: #0f172a; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 10px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/01_paper_margin.png')">
-        <img src="../images/paper-editor/01_paper_margin.png" alt="Line-aligned 縦書き・横書き混在エディタの実機画面" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+      <div style="max-width: 940px; margin: 1.35rem auto 0; background: #0f172a; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 12px; box-shadow: 0 22px 50px rgba(0,0,0,0.45);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+          <div style="cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/manual_01_rail_and_paper.png')">
+            <img src="../images/paper-editor/manual_01_rail_and_paper.png" alt="横罫線ノートモードの実機編集画面" style="width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.15);" />
+          </div>
+          <div style="cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png')">
+            <img src="../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦罫線×横書き箱組み混在モードの実機編集画面" style="width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.15);" />
+          </div>
+        </div>
         <div style="font-size: 0.8rem; color: #cbd5e1; margin-top: 8px; font-weight: 600;">
-          ▲ <span class="lang-content ja">実際の『Line-aligned』編集画面（縦書き×横書き混在レイアウト：クリックで原寸拡大）</span>
-          <span class="lang-content en">Actual Line-aligned Screen (Mixed Vertical &amp; Horizontal Layout — Click to enlarge)</span>
-          <span class="lang-content zh">實際『Line-aligned』畫面（直書×橫書混排：點擊放大）</span>
-          <span class="lang-content ko">실제 『Line-aligned』 화면 (세로×가로 혼용 레이아웃: 클릭 시 확대)</span>
+          ▲ <span class="lang-content ja">左：横罫線ノート（左綴じ） ／ 右：縦罫線×横書き囲みの混在箱組み（クリックで原寸拡大）</span>
+          <span class="lang-content en">Left: Horizontal Notebook Rules (Left-Bound) · Right: Mixed Vertical &amp; Horizontal Box Layout (Click to enlarge)</span>
+          <span class="lang-content zh">左：橫罫線筆記模式（左裝訂） ／ 右：直罫線×橫書方塊混排（點擊放大）</span>
+          <span class="lang-content ko">좌: 가로 노트 괘선(좌철) ／ 우: 세로 괘선×가로 상자 혼용 조판 (클릭 시 확대)</span>
         </div>
       </div>
 
       <nav class="step-jump-nav" aria-label="ページ内移動" style="margin-top: 1.25rem;">
-        <a href="#why-linealigned" class="step-jump-link" style="background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.22);"><span class="lang-content ja">選ばれる理由・Googleドキュメント／Word読込</span><span class="lang-content en">Why Line-aligned &amp; Google Docs / .docx Import</span><span class="lang-content zh">核心優勢與 Google 文件／Word 匯入</span><span class="lang-content ko">핵심 강점 및 Google 문서·Word 불러오기</span></a>
+        <a href="#why-linealigned" class="step-jump-link" style="background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.22);"><span class="lang-content ja">横罫線・縦罫線 ＆ 4形式原稿の自動箱割り</span><span class="lang-content en">Horizontal/Vertical Rules &amp; 4-Format Import</span><span class="lang-content zh">橫直罫線與 4 種原稿自動分框</span><span class="lang-content ko">가로·세로 괘선 및 4형식 원고 불러오기</span></a>
         <a href="#features" class="step-jump-link" style="background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.22);"><span class="lang-content ja">実機で見る6つの機能</span><span class="lang-content en">6 Key Capabilities</span><span class="lang-content zh">6大實機排版功能</span><span class="lang-content ko">6가지 핵심 조판 기능</span></a>
         <a href="#license" class="step-jump-link" style="background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.22);"><span class="lang-content ja">無料お試し範囲と買い切り版（先着10名 980円〜）</span><span class="lang-content en">Free Trial &amp; License (From ¥980)</span><span class="lang-content zh">免費試用與買斷版（前10名 980日圓起）</span><span class="lang-content ko">무료 체험 및 영구 라이선스 (선착순 980엔~)</span></a>
       </nav>
@@ -877,46 +880,44 @@
 
   <main class="container">
 
-    <!-- Section 1: Why Line-aligned & Word .docx / Google Drive Workflow -->
     <section id="why-linealigned" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge" style="background: #0f172a;">特長</span>
         <div>
           <h2 class="phase-title">
-            <span class="lang-content ja">なぜ『Line-aligned』なのか？ — 縦書きと横書きが「整数グリッド」でピタッと揃う</span>
-            <span class="lang-content en">Why Line-aligned? — Vertical &amp; Horizontal Blocks Locked to One Precision Grid</span>
-            <span class="lang-content zh">為什麼選擇『Line-aligned』？— 直書與橫書完美對齊同一套整數格線</span>
-            <span class="lang-content ko">왜 『Line-aligned』인가? — 세로쓰기와 가로쓰기가 정수 그리드에 완벽히 정렬</span>
+            <span class="lang-content ja">横罫線も縦罫線も1ミリの狂いなし — 原稿を読み込むだけで「整った箱」に自動分割</span>
+            <span class="lang-content en">Horizontal Notebook Rules &amp; Vertical Grids — Import Any Manuscript into Crisp Grid Boxes</span>
+            <span class="lang-content zh">橫罫線與直罫線皆零誤差 — 匯入原稿即自動拆分為整齊方塊</span>
+            <span class="lang-content ko">가로 괘선도 세로 괘선도 오차 제로 — 원고를 불러오면 정돈된 상자로 자동 분할</span>
           </h2>
         </div>
       </div>
       <p class="phase-desc">
-        <span class="lang-content ja">テキストボックスを目分量で並べる従来のワープロとは根本から異なり、すべての段落・表・画像を<strong>行間ピッチ（6 / 7 / 8mm）の整数倍グリッド</strong>上で決定論的に計算。誰が作っても印刷所レベルの整然とした紙面に仕上がります。</span>
-        <span class="lang-content en">Instead of eyeballing floating text boxes, Line-aligned snaps every vertical column, horizontal block, table, and image to integer multiples of your chosen line pitch (6 / 7 / 8 mm).</span>
-        <span class="lang-content zh">徹底告別傳統文書軟體手動拉文字方塊對不齊的困擾，所有直書欄、橫書區塊、表格與圖片皆依行距（6 / 7 / 8mm）整數倍格線精準計算。</span>
-        <span class="lang-content ko">텍스트 상자를 눈대중으로 맞추는 방식과 달리, 모든 세로 단락·가로 상자·표·이미지를 줄간격(6 / 7 / 8mm) 정수배 그리드에 맞춰 정밀하게 배치합니다.</span>
+        <span class="lang-content ja">テキストボックスを目分量で並べる従来のワープロとは異なり、<strong>横罫線（左綴じ）・縦罫線（右綴じ）・400字詰め原稿用紙</strong>のすべてを行間ピッチ（6 / 7 / 8mm）の整数倍グリッドで決定論的に計算。横書きでは下罫線の少し上（+0.50mm）に文字が揃って上のルビも欠けず、誰が作っても印刷所レベルの紙面に仕上がります。</span>
+        <span class="lang-content en">Unlike floating word-processor text boxes, Line-aligned locks every paragraph, heading, table, and image to integer multiples of your chosen line pitch (6 / 7 / 8 mm) across Horizontal Rules, Vertical Rules, and 400-character manuscript grids.</span>
+        <span class="lang-content zh">告別傳統文書軟體手動拉文字方塊對不齊的困擾，無論是橫罫線（左裝訂）、直罫線（右裝訂）或 400 字稿紙，所有段落、表格與圖片皆依行距（6 / 7 / 8mm）整數倍格線精準對齊。</span>
+        <span class="lang-content ko">텍스트 상자를 눈대중으로 맞추는 워드프로세서와 달리, 가로 괘선(좌철)·세로 괘선(우철)·400자 원고지 모두 줄간격(6 / 7 / 8mm) 정수배 그리드에 맞춰 한 치의 어긋남 없이 정렬됩니다.</span>
       </p>
 
       <div class="compare-grid">
         <div class="compare-box">
-          <h3>📐 <span class="lang-content ja">縦横混在の「箱組み」を直感操作で</span><span class="lang-content en">Effortless 2D Mixed-Direction Layout</span><span class="lang-content zh">直覺完成「直橫混排」二維版面</span><span class="lang-content ko">직관적인 2차원 세로·가로 혼용 조판</span></h3>
+          <h3>📐 <span class="lang-content ja">罫線の向き切替 ＆ 箱ごとの縦横混在・並び替え</span><span class="lang-content en">Switch Rule Axis, Reorder Boxes &amp; Mix Directions</span><span class="lang-content zh">切換罫線方向、逐框直橫混排與拖曳排序</span><span class="lang-content ko">괘선 방향 전환 · 상자별 세로/가로 혼용 및 순서 변경</span></h3>
           <ul>
-            <li><span class="lang-content ja"><strong>縦書きの真下に横書きや表を積める：</strong>短い段落の下に自動生成される「空き箱」をクリックするだけで、横書き囲み記事・写真・表が隙間なく収まります。</span><span class="lang-content en"><strong>Stack horizontal blocks right below vertical columns:</strong> Click any open space box beneath a short paragraph to place horizontal callouts, tables, or photos cleanly.</span><span class="lang-content zh"><strong>在直書下方直接堆疊橫書或表格：</strong>點擊短段落下方自動產生的空位框，即可無縫置入橫書專欄、圖片或表格。</span><span class="lang-content ko"><strong>세로 단락 바로 아래에 가로 상자·표 쌓기:</strong> 짧은 단락 아래의 빈칸을 클릭하는 것만으로 가로 글상자나 표가 깔끔하게 들어갑니다.</span></li>
-            <li><span class="lang-content ja"><strong>幅広い制作物に対応：</strong>同人誌・ZINE・文芸冊子・研究紀要・国語／漢文の試験問題・会報・PTA広報紙・学級新聞までこれ1本で完結。</span><span class="lang-content en"><strong>Versatile output:</strong> Ideal for zines, booklets, academic handouts, Japanese/Kanbun worksheets, club newsletters, and flyers.</span><span class="lang-content zh"><strong>適用多元出版物：</strong>同人誌、文藝手冊、研究講義、國語文與漢文考卷、會訊、宣傳報皆可一機搞定。</span><span class="lang-content ko"><strong>폭넓은 활용:</strong> 동인지, 소책자, 연구 유인물, 국어·한문 시험지, 회보, 소식지까지 하나로 완성됩니다.</span></li>
+            <li><span class="lang-content ja"><strong>横罫線ノートも縦横混在の箱組みも自在：</strong>普段のレポート・規約・議事録は「横罫線」でスッキリ作成し、広報紙・国語漢文プリント・同人誌では箱ごとに縦書き・横書きを切り替えたり、短い段落の下の「空き箱」に別の枠や表を隙間なく積めます（<code>⠿</code> ドラッグで順序入れ替え対応）。</span><span class="lang-content en"><strong>Clean horizontal notes or 2D vertical/horizontal layouts:</strong> Write everyday reports and guides on Horizontal Rules, or stack horizontal callouts and tables right beneath vertical columns and drag <code>⠿</code> handles to reorder boxes anytime.</span><span class="lang-content zh"><strong>橫線筆記與直橫混排一機搞定：</strong>日常報告與講義可用「橫罫線」快速排版；製作班刊、國語文考卷或同人誌時，可逐框切換直書／橫書、在下方空位堆疊方塊，或拖曳 <code>⠿</code> 調整順序。</span><span class="lang-content ko"><strong>가로 노트부터 세로×가로 박스 조판까지:</strong> 일반 보고서·안내문은 가로 괘선으로 깔끔하게 작성하고, 소식지·교재·동인지에서는 상자별 세로/가로 전환, 빈칸 쌓기, <code>⠿</code> 드래그 순서 변경을 자유롭게 활용할 수 있습니다.</span></li>
+            <li><span class="lang-content ja"><strong>87種以上の Google Fonts ＋ PC内の全フォント対応：</strong>文字サイズ（6〜72pt）に応じて必要な行数・列数を自動確保し、2行取りの大見出しに罫線が食い込むこともありません。</span><span class="lang-content en"><strong>87+ Curated Google Fonts + All Local PC Fonts:</strong> Font sizes from 6 to 72 pt automatically reserve the exact integer number of ruled lines so headings never collide with grid lines.</span><span class="lang-content zh"><strong>內建 87+ 種 Google 字體並支援電腦本機字體：</strong>字級（6〜72pt）自動計算所需整數格數，大標題絕不被格線貫穿。</span><span class="lang-content ko"><strong>87종 이상의 Google Fonts 및 PC 내장 글꼴 지원:</strong> 글자 크기(6~72pt)에 맞춰 필요한 줄·열 수를 자동 확보하여 큰 제목도 괘선과 겹치지 않습니다.</span></li>
           </ul>
         </div>
 
         <div class="compare-box is-editor">
-          <h3>📂 <span class="lang-content ja">Googleドキュメント・Word（.docx）直接読込 ＆ ☁ ドライブ保存</span><span class="lang-content en">Direct Google Docs &amp; Word (.docx) Import + ☁ Drive Sync</span><span class="lang-content zh">直接讀取 Google 文件・Word（.docx）＆ ☁ 雲端硬碟儲存</span><span class="lang-content ko">Google 문서 · Word(.docx) 직접 불러오기 &amp; ☁ 드라이브 저장</span></h3>
+          <h3>📂 <span class="lang-content ja">4形式原稿（.txt・Googleドキュメント・.docx・.md）直接読込 ＆ ☁ ドライブ保存</span><span class="lang-content en">Direct Import of 4 Formats (.txt, Google Docs, .docx, .md) + ☁ Drive Sync</span><span class="lang-content zh">直接讀取 4 種原稿（.txt・Google 文件・.docx・.md）＆ ☁ 雲端儲存</span><span class="lang-content ko">4가지 원고(.txt · Google 문서 · .docx · .md) 직접 불러오기 &amp; ☁ 드라이브 저장</span></h3>
           <ul>
-            <li><span class="lang-content ja"><strong>Googleドキュメントも Word 文書も1クリック取り込み：</strong>「☁ ドライブから開く」でマイドライブ上の <strong>Googleドキュメント</strong> や <code>.docx</code> を選ぶだけ（PC内の <code>.docx</code> も対応）。見出し・装飾・ルビ・表・埋め込み画像・脚注を保持したまま盤面へ変換します（元の文書は上書きしない安全設計）。</span><span class="lang-content en"><strong>Open Google Docs &amp; .docx files in one click:</strong> Select any <strong>Google Doc</strong> or <code>.docx</code> directly from Google Drive (or local PC) with headings, ruby, tables, images, and footnotes preserved—without overwriting your original file.</span><span class="lang-content zh"><strong>一鍵匯入 Google 文件與 Word 原稿：</strong>從「☁ 從雲端硬碟開啟」直接選取 <strong>Google 文件</strong> 或 <code>.docx</code> 檔案（亦支援本機 <code>.docx</code>），自動保留標題、注音、表格、圖片與腳註（安全保護原始檔不被覆寫）。</span><span class="lang-content ko"><strong>Google 문서와 Word 원고를 원클릭 가져오기:</strong> 「☁ 드라이브에서 열기」로 내 드라이브의 <strong>Google 문서</strong>나 <code>.docx</code>(PC 로컬 파일 포함)를 선택하면 원본 훼손 없이 제목·루비·표·이미지·각주를 그대로 불러옵니다.</span></li>
-            <li><span class="lang-content ja"><strong>OS不問・インストール不要：</strong>Windows・Mac・Chromebook のブラウザだけで動作し、<code>Ctrl+S</code> で PC 本体にも Googleドライブにも直接上書き保存できます。</span><span class="lang-content en"><strong>Runs in any desktop browser:</strong> Works identically on Windows, Mac, and Chromebook with direct local &amp; Google Drive saving.</span><span class="lang-content zh"><strong>免安裝跨平台運作：</strong>支援 Windows、Mac 與 Chromebook 瀏覽器，按 <code>Ctrl+S</code> 即可直接儲存至本機或 Google 雲端硬碟。</span><span class="lang-content ko"><strong>설치 불필요·크로스 플랫폼:</strong> Windows·Mac·Chromebook 브라우저에서 동일하게 작동하며 PC와 Google 드라이브에 바로 저장됩니다.</span></li>
+            <li><span class="lang-content ja"><strong>手元の原稿を1クリックで箱割り取り込み：</strong>マイドライブ上の <strong>Googleドキュメント</strong>、<strong>Word（<code>.docx</code>）</strong>、小説・青空文庫形式の <strong><code>.txt</code></strong>、<strong>Markdown（<code>.md</code>）</strong> を選ぶだけ。見出し・装飾・ルビ・表・埋め込み画像・脚注を保ったまま盤面へ変換します（縦書き設定の <code>.docx</code> は自動で縦罫線に切り替わり、元のファイルは一切上書きしません）。</span><span class="lang-content en"><strong>One-click structured import:</strong> Open <strong>Google Docs</strong>, <strong>Word (<code>.docx</code>)</strong>, <strong><code>.txt</code></strong>, or <strong>Markdown (<code>.md</code>)</strong> with headings, ruby, tables, images, and footnotes preserved—vertical <code>.docx</code> files even switch to Vertical Rules automatically without touching your original file.</span><span class="lang-content zh"><strong>一鍵匯入既有原稿：</strong>支援直接選取雲端硬碟的 <strong>Google 文件</strong>、本機或雲端的 <strong>Word（<code>.docx</code>）</strong>、<strong><code>.txt</code></strong> 與 <strong>Markdown（<code>.md</code>）</strong>，完整保留標題、注音、表格、圖片與腳註（直書 <code>.docx</code> 會自動切換為直罫線，且絕不覆寫原始檔案）。</span><span class="lang-content ko"><strong>기존 원고 원클릭 자동 상자 분할:</strong> <strong>Google 문서</strong>, <strong>Word(<code>.docx</code>)</strong>, <strong><code>.txt</code></strong>, <strong>Markdown(<code>.md</code>)</strong>을 선택하면 원본 수정 없이 제목·루비·표·이미지·각주를 유지한 채 그리드 상자로 불러옵니다.</span></li>
+            <li><span class="lang-content ja"><strong>Windows・Mac・Chromebook・Linux 対応：</strong>インストール不要でブラウザだけで動作し、<code>Ctrl+S</code> で PC 本体にも Googleドライブにも直接保存できます。</span><span class="lang-content en"><strong>Runs on Windows, Mac, Chromebook &amp; Linux:</strong> Zero installation required, with direct local saving, Google Drive sync, and Markdown/text export.</span><span class="lang-content zh"><strong>支援 Windows・Mac・Chromebook・Linux：</strong>免安裝開啟瀏覽器即可運作，支援本機儲存、Google 雲端硬碟同步與 Markdown／純文字匯出。</span><span class="lang-content ko"><strong>Windows·Mac·Chromebook·Linux 완벽 지원:</strong> 설치 없이 브라우저에서 바로 작동하며 PC 로컬 저장 및 Google 드라이브 동기화를 지원합니다.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: 6 Real Screenshots -->
     <section id="features" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge step3">機能</span>
@@ -934,32 +935,32 @@
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">01</span>
-            <div class="phone-step-title"><span class="lang-content ja">縦書き×横書きの「空き箱積み」と自動続き流し込み</span><span class="lang-content en">Vertical &amp; Horizontal Box Stacking</span><span class="lang-content zh">直書×橫書「下方空位堆疊」與自動續排</span><span class="lang-content ko">세로×가로 「빈칸 쌓기」 및 자동 이어쓰기</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">横罫線・縦罫線・400字原稿用紙 ＆ 4形式原稿の自動箱割り</span><span class="lang-content en">Horizontal/Vertical Rules, 400-Char Grid &amp; 4-Format Import</span><span class="lang-content zh">橫直罫線、400字稿紙與 4 種原稿自動分框</span><span class="lang-content ko">가로·세로 괘선, 400자 원고지 및 4형식 원고 자동 분할</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/02_vertical_horizontal_stack.png')">
-            <img src="../images/paper-editor/02_vertical_horizontal_stack.png" alt="縦書き段落と横書き囲み枠の空き箱積みレイアウト" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_02_import_4formats_boxes.png')">
+            <img src="../images/paper-editor/manual_02_import_4formats_boxes.png" alt="横罫線モードでの原稿読込と自動箱割り" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">短い横書き囲み枠の下にできる赤い「空き段落」をクリックするだけで、その真下に別の縦書き・横書き段落や表をピタッと積めます。入りきらない文章は消えずに自動で左隣のレーンへ回り込み、<code>⠿</code> ハンドルのドラッグで順番入れ替えも自在です。</span>
-            <span class="lang-content en">Click the red free-space box beneath any short block to stack another vertical/horizontal block or table right underneath; overflow flows cleanly into the next column to the left.</span>
-            <span class="lang-content zh">點擊短段落下方自動產生的紅色空位框，即可在正下方堆疊新的直書／橫書段落或表格；超出高度的文字會自動延續至左側欄位。</span>
-            <span class="lang-content ko">짧은 가로 단락 아래에 생기는 빨간 빈칸을 클릭하면 그 바로 아래에 세로·가로 단락이나 표를 쌓을 수 있으며, 넘치는 글은 왼쪽 열로 자동 연결됩니다.</span>
+            <span class="lang-content ja">左サイドバー最上部で<strong>「横罫線（左綴じ）」「縦罫線（右綴じ）」「400字詰め原稿用紙（緑・茶・青・灰）」</strong>をいつでも切替可能。<code>.txt</code>・Googleドキュメント・Word（<code>.docx</code>）・Markdown（<code>.md</code>）を読み込むと、見出し・本文・表が罫線グリッドに沿った独立ボックスとして綺麗に並びます。</span>
+            <span class="lang-content en">Switch anytime between Horizontal Rules, Vertical Rules, and 400-character manuscript grids (4 classic colors). Importing <code>.txt</code>, Google Docs, <code>.docx</code>, or <code>.md</code> automatically splits headings, paragraphs, and tables into clean grid boxes.</span>
+            <span class="lang-content zh">於左側欄頂端隨時切換「橫罫線」、「直罫線」與「400字稿紙（綠・茶・藍・灰）」。匯入 <code>.txt</code>、Google 文件、<code>.docx</code> 或 <code>.md</code> 時，標題、段落與表格會自動排列為獨立格線方塊。</span>
+            <span class="lang-content ko">왼쪽 사이드바 상단에서 「가로 괘선」「세로 괘선」「400자 원고지(4색)」를 언제든 전환할 수 있으며, <code>.txt</code>·Google 문서·<code>.docx</code>·<code>.md</code>를 불러오면 제목·본문·표가 깔끔한 상자로 자동 정렬됩니다.</span>
           </div>
         </div>
 
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">02</span>
-            <div class="phone-step-title"><span class="lang-content ja">ふりがな・送り仮名・合体返り点（一レ・二レ）完全対応</span><span class="lang-content en">Furigana, Okurigana &amp; Compound Kaeriten</span><span class="lang-content zh">支援振假名、送假名與合體返點（一レ・二レ）</span><span class="lang-content ko">후리가나·오쿠리가나·합체 반점(一レ·二レ) 완벽 지원</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">横書き・縦書き両対応のルビ・送り仮名・合体返り点（一レ・二レ）</span><span class="lang-content en">Horizontal &amp; Vertical Furigana, Okurigana &amp; Compound Kaeriten</span><span class="lang-content zh">橫書・直書雙向支援：振假名、送假名與合體返點（一レ・二レ）</span><span class="lang-content ko">가로·세로 양방향 루비·오쿠리가나·합체 반점(一レ·二レ) 지원</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/05_ruby_kundoku.png')">
-            <img src="../images/paper-editor/05_ruby_kundoku.png" alt="ふりがな・送り仮名・合体返り点の漢文訓読組版" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_10_ruby_kundoku_3box.png')">
+            <img src="../images/paper-editor/manual_10_ruby_kundoku_3box.png" alt="横書き・縦書き両対応のふりがな・送り仮名・合体返り点3枠パネル" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">文字を選んで「ルビ・訓読」を押すと、中央の親文字（縦書き）を囲むように<strong>「右上＝読み仮名・右下＝送り仮名・左下＝返り点（レ・一・二・一レ・二レ等の1クリックボタン）」</strong>が紙面と同じ位置で開き、迷わず直感入力できます。「一レ」「二レ」などの合体返り点も左罫線を飛び出さず二分枠1マスに美しく収まります。</span>
-            <span class="lang-content en">Click "Ruby / Kundoku" to open a spatial vertical panel around the base character—top-right for furigana, bottom-right for okurigana, and bottom-left for 1-click kaeriten buttons including compound marks (一レ, 二レ).</span>
-            <span class="lang-content zh">點擊「振假名・訓讀」即會圍繞直書漢字展開與紙面位置一致的三框面板（右上＝注音、右下＝送假名、左下＝一鍵選擇「レ・一・二・一レ・二レ」返點），合體返點精準收於左下二分格內不超出格線。</span>
-            <span class="lang-content ko">「루비·훈독」을 누르면 세로쓰기 한자 주변에 지면 배치 그대로 3칸 패널(우상단=후리가나, 우하단=오쿠리가나, 좌하단=원클릭 반점 선택 버튼)이 열려 직관적으로 입력할 수 있습니다.</span>
+            <span class="lang-content ja">文字を選んで「ルビ・訓読」を押すと、親文字を囲む<strong>「3枠パネル（読み仮名・送り仮名・返り点1クリックボタン）」</strong>が起動。<strong>縦書きだけでなく横書きボックス内でも、親文字上のルビ・右上送り仮名・右下返り点（レ・一・二・一レ・二レ等）が欠けずに美しく組版</strong>されます（台湾ボポモフォ単欄注音・韓国音訓ルビにも対応）。</span>
+            <span class="lang-content en">Select characters and open the spatial 3-box panel for furigana, okurigana, and 1-click kaeriten buttons (including compound marks <code>一レ</code>, <code>二レ</code>). Renders crisply in <strong>both vertical columns and horizontal ruled lines</strong>, plus Taiwan Bopomofo and Korean Hangul/Hanja modes.</span>
+            <span class="lang-content zh">選取文字點擊「振假名・訓讀」即可開啟直覺三框面板。<strong>不僅支援直書，在橫罫線區塊內也能精準呈現上方振假名、右上送假名與右下返點（含一レ・二レ）</strong>，並內建台灣直書注音與韓國音訓旁註模式。</span>
+            <span class="lang-content ko">글자를 선택해 「루비·훈독」을 누르면 3칸 패널이 열립니다. <strong>세로쓰기뿐만 아니라 가로쓰기 상자 안에서도 윗줄 후리가나·우상단 오쿠리가나·우하단 반점(一レ·二レ 포함)이 깨짐 없이 정밀하게 조판</strong>되며 한국 음훈 루비·대만 주음도 지원합니다.</span>
           </div>
           <div style="margin-top: 12px; padding: 12px; background: #0f172a; border-radius: 12px; border: 1px solid #334155; text-align: center;">
             <div style="font-size: 0.83rem; font-weight: 800; color: #93c5fd; margin-bottom: 8px;">
@@ -985,70 +986,69 @@
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">03</span>
-            <div class="phone-step-title"><span class="lang-content ja">上下2・3段組（段間水平線・均等配分）＆ JIS禁則処理</span><span class="lang-content en">2 &amp; 3-Tier Newspaper Columns &amp; JIS Kinsoku</span><span class="lang-content zh">報紙上下2・3欄（欄間線・均等分配）與避頭尾</span><span class="lang-content ko">상하 2·3단 신문 다단(단간선·균등 배분) 및 금칙처리</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">縦書き×横書きの「空き箱積み」とドラッグ並び替え</span><span class="lang-content en">Vertical × Horizontal Box Stacking &amp; Drag Reordering</span><span class="lang-content zh">直書×橫書「下方空位堆疊」與拖曳排序</span><span class="lang-content ko">세로×가로 「빈칸 쌓기」 및 드래그 순서 변경</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/09_columns_pagebreak.png')">
-            <img src="../images/paper-editor/09_columns_pagebreak.png" alt="縦書き上下2段組・3段組と段間水平線" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png')">
+            <img src="../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦書き段落と横書き囲み枠の空き箱積みとドラッグ並び替え" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">新聞紙面に欠かせない上下2段組・3段組（段間水平区切り線・最終ページの列数自動バランシング・段区切り対応）を搭載。句読点や括弧の行頭・行末禁則（JIS X 4051）、14書体、圏点、囲み枠・網掛け、多形式リスト、末尾自動展開の脚注も完備しています。</span>
-            <span class="lang-content en">Includes authentic 2-tier and 3-tier vertical newspaper columns with horizontal dividers, automatic column balancing, JIS X 4051 line-breaking rules, 14 fonts, callout borders, lists, and auto-numbered footnotes.</span>
-            <span class="lang-content zh">內建報刊必備的上下2欄／3欄排版（含欄間水平分隔線與自動欄寬平衡）、JIS X 4051 避頭尾禁則、14種字體、框線網底、多樣式編號與文末自動腳註。</span>
-            <span class="lang-content ko">신문 지면에 필수적인 상하 2·3단 다단 조판(단간 수평선 및 자동 균등 배분), JIS 금칙처리, 14종 글꼴, 테두리·음영, 다형식 목록, 문말 자동 각주를 모두 갖추고 있습니다.</span>
+            <span class="lang-content ja">短い横書き囲み枠の下にできる「空き段落」をクリックするだけで、その真下に別の縦書き・横書き段落や表をピタッと積めます。入りきらない文章は自動で次のレーンへ回り込み、<code>⠿</code> ハンドルのドラッグで箱の順番入れ替えもワンタッチです。</span>
+            <span class="lang-content en">Click the open space box beneath any short block to stack another vertical/horizontal block or table right underneath; overflow flows cleanly into the next column, and <code>⠿</code> handles let you drag-reorder boxes anytime.</span>
+            <span class="lang-content zh">點擊短段落下方自動產生的空位框，即可在正下方堆疊新的直書／橫書段落或表格；超出高度的文字自動延續至下一欄，並可拖曳 <code>⠿</code> 快速調整順序。</span>
+            <span class="lang-content ko">짧은 단락 아래의 빈칸을 클릭하면 그 바로 아래에 세로·가로 단락이나 표를 쌓을 수 있으며, <code>⠿</code> 핸들을 드래그해 상자 순서를 자유롭게 바꿀 수 있습니다.</span>
           </div>
         </div>
 
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">04</span>
-            <div class="phone-step-title"><span class="lang-content ja">縦書き90度転置表・横書き表（セル結合・網掛け対応）</span><span class="lang-content en">Vertical &amp; Horizontal Tables with Merged Cells</span><span class="lang-content zh">直書90度轉置表格與橫書表格（支援合併儲存格）</span><span class="lang-content ko">세로 90도 전치 표·가로 표 (셀 병합·배경색 지원)</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">段組（2・3段）・囲み枠・自動ぶら下げ脚注 ＆ JIS禁則処理</span><span class="lang-content en">2/3-Column Newspaper Tiers, Callouts &amp; Auto-Hanging Footnotes</span><span class="lang-content zh">2・3欄排版、框線網底、自動凸排腳註與避頭尾</span><span class="lang-content ko">2·3단 다단 조판, 글상자, 자동 내어쓰기 각주 및 금칙처리</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/11_tables.png')">
-            <img src="../images/paper-editor/11_tables.png" alt="縦書き転置表・横書き表とセル結合エディタ" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_05_columns_callout_footnote.png')">
+            <img src="../images/paper-editor/manual_05_columns_callout_footnote.png" alt="2段組・囲み枠・自動ぶら下げ脚注と禁則処理" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">行事予定表や時間割・人物対照表を、縦書き紙面に馴染む「縦書き転置表」としても「横書き表」としても配置可能。専用セルエディタで右結合・下結合・セル塗り・垂直揃えを直感的に編集でき、行間ピッチの整数倍に自動で揃います。</span>
-            <span class="lang-content en">Insert schedules or comparison tables in either vertical-transposed or horizontal orientation with row/column merging, cell shading, and automatic grid-pitch snapping.</span>
-            <span class="lang-content zh">支援將行程表或對照表以「直書轉置表」或「橫書表」置入版面，內建儲存格合併、底色與對齊編輯器，並自動對齊格線整數倍。</span>
-            <span class="lang-content ko">행사 일정표나 대조표를 세로 전치 표 또는 가로 표로 자유롭게 배치할 수 있으며, 셀 병합·배경색·수직 정렬을 직관적으로 편집할 수 있습니다.</span>
+            <span class="lang-content ja">横罫線の左右2・3列段組、縦罫線の上下2・3段組（段間区切り線・列均等配分）に両対応。囲み枠・背景色、多形式リスト、<code>[1]</code>〜<code>[10]</code> 以降の2桁番号でもマーカー幅を実測して美しく揃う末尾自動ぶら下げ脚注、JIS X 4051 禁則処理を完備しています。</span>
+            <span class="lang-content en">Supports 2/3-column layouts in both horizontal and vertical modes with dividers and column balancing, callout borders/fills, multi-style lists, JIS X 4051 line-breaking, and auto-numbered footnotes with dynamic hanging indents for 2-digit markers.</span>
+            <span class="lang-content zh">同時支援橫書左右 2・3 欄與直書上下 2・3 欄（含欄間分隔線與自動平衡）、框線底色、多樣式清單、JIS 避頭尾禁則，以及雙位數編號也能精準對齊的文末自動凸排腳註。</span>
+            <span class="lang-content ko">가로 좌우 2·3단 및 세로 상하 2·3단(단간선·균등 배분)을 모두 지원하며, 테두리·배경색, 목록, 금칙처리, 2자리 번호(<code>[10]</code> 이상)도 겹침 없이 정렬되는 자동 내어쓰기 각주를 갖추고 있습니다.</span>
           </div>
         </div>
 
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">05</span>
-            <div class="phone-step-title"><span class="lang-content ja">写真の回り込み・行内・上下配置（Ctrl+V 貼り付け対応）</span><span class="lang-content en">Photo Text-Wrapping, Inline &amp; Top/Bottom Placement</span><span class="lang-content zh">圖片文字繞排、行內與上下配置（支援 Ctrl+V 貼上）</span><span class="lang-content ko">사진 둘러싸기·줄 안·상하 배치 (Ctrl+V 붙여넣기 지원)</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">縦横テーブル（セル結合・網掛け）＆ 写真回り込み・前面／背面シール</span><span class="lang-content en">Merged-Cell Tables, Photo Text-Wrapping &amp; Front/Back Stickers</span><span class="lang-content zh">直橫表格（合併儲存格）＆ 圖片繞排・前景／背景貼圖</span><span class="lang-content ko">가로·세로 표(셀 병합) 및 사진 둘러싸기·전면/배면 스티커</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/12_images_wrap_updown.png')">
-            <img src="../images/paper-editor/12_images_wrap_updown.png" alt="縦書き・横書きでの写真回り込みと上下配置" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_06_table_editor_merge.png')">
+            <img src="../images/paper-editor/manual_06_table_editor_merge.png" alt="セル結合・背景色対応の表エディタと写真配置" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">手元の写真やイラストをドラッグ＆ドロップまたは <code>Ctrl+V</code> で挿入し、「行内 ／ 回り込み ／ 上下」をワンクリック切替。縦書きでも横書きでも、写真の大きさ（1mm刻み調整可）を避けて本文が自然に流れます。</span>
-            <span class="lang-content en">Drop or paste images via <code>Ctrl+V</code> and switch between Inline, Square Wrap, and Top/Bottom modes in both vertical and horizontal blocks.</span>
-            <span class="lang-content zh">支援拖曳或 <code>Ctrl+V</code> 貼上圖片，一鍵切換「行內／文字繞排／上下」三種配置，直書與橫書皆能自動避開圖片流暢換行。</span>
-            <span class="lang-content ko">사진을 드래그하거나 <code>Ctrl+V</code>로 붙여넣고 「줄 안 / 둘러싸기 / 상하」 배치를 원클릭 전환할 수 있습니다.</span>
+            <span class="lang-content ja">右結合・下結合・セル塗り対応の専用エディタで「横書き表」も「縦書き90度転置表」も直感編集。写真は <code>Ctrl+V</code> 貼り付けから「行内 ／ 回り込み ／ 上下」を1クリック切替でき、文字組を動かさない前面印章・背面透かしシールも自在に配置できます。</span>
+            <span class="lang-content en">Build horizontal or vertical-transposed tables with merged cells and shading, paste photos via <code>Ctrl+V</code> with Inline / Square Wrap / Top-Bottom flow, and overlay front stamps or back watermarks without shifting text.</span>
+            <span class="lang-content zh">內建支援合併儲存格與底色的「橫書表／直書轉置表」編輯器；圖片支援 <code>Ctrl+V</code> 貼上與「行內／文字繞排／上下」切換，並可自由疊加不影響文字排版的印章與背景浮水印。</span>
+            <span class="lang-content ko">셀 병합·배경색을 지원하는 가로 표·세로 전치 표 편집기와 <code>Ctrl+V</code> 사진 붙여넣기(줄 안/둘러싸기/상하), 글자 조판을 건드리지 않는 전면 직인·배면 워터마크 기능을 제공합니다.</span>
           </div>
         </div>
 
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">06</span>
-            <div class="phone-step-title"><span class="lang-content ja">前面・背面シール（印章・透かし）＆ A4縦横 PDF／300dpi PNG出力</span><span class="lang-content en">Front/Back Stickers &amp; Vector PDF / 300 dpi PNG Export</span><span class="lang-content zh">前景印章・背景浮水印與向量 PDF／300dpi PNG 匯出</span><span class="lang-content ko">전면·배면 스티커 및 벡터 PDF / 300dpi PNG 출력</span></div>
+            <div class="phone-step-title"><span class="lang-content ja">書籍5判型（ノド余白・柱・ノンブル）＆ PDF / PNG / EPUB 3 / .md 出力</span><span class="lang-content en">5 Book Trim Sizes (Gutter/Headers/Folio) &amp; PDF / PNG / EPUB 3 / .md Export</span><span class="lang-content zh">5種書籍開本（裝訂邊・頁眉・頁碼）＆ PDF / PNG / EPUB 3 / .md 匯出</span><span class="lang-content ko">5종 서적 판형(제본 여백·머리말·쪽번호) 및 PDF / PNG / EPUB 3 / .md 출력</span></div>
           </div>
-          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/13_stickers_front_back.png')">
-            <img src="../images/paper-editor/13_stickers_front_back.png" alt="前面・背面シールのマウス移動とサイズ調整" loading="lazy" />
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/manual_08_book_gutter_header_nombre.png')">
+            <img src="../images/paper-editor/manual_08_book_gutter_header_nombre.png" alt="書籍判型・ノド余白・柱・ノンブル設定と出力" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">文字の組版を一切動かさずに、上から落款印やカット絵を重ねたり、文字の背面に透かしイラストを敷いたりできます（マウスドラッグ・不透明度調整対応）。用紙は A4横／A4縦・四辺余白（0〜30mm）・行間（6／7／8mm）をいつでも切替可能です。</span>
-            <span class="lang-content en">Freely drag stamps in front of text or watermarks behind text with opacity control, and switch anytime between A4 Landscape/Portrait, 0–30 mm margins, and 6/7/8 mm pitches.</span>
-            <span class="lang-content zh">可在不改變文字排版的狀態下自由拖曳前景印章或背景浮水印（支援透明度調整），並隨時切換 A4 橫／直向、0〜30mm 邊距與 6／7／8mm 行距。</span>
-            <span class="lang-content ko">글자 조판을 건드리지 않고 직인이나 배경 워터마크를 마우스로 자유롭게 배치할 수 있으며, A4 가로/세로·여백(0~30mm)·줄간격(6/7/8mm)을 언제든 전환할 수 있습니다.</span>
+            <span class="lang-content ja">A4縦横に加えて文庫・新書・B6・四六・A5の書籍5判型、奇偶ページ自動反転のノド余白、柱（ランニングヘッダー）・ページ番号（ノンブル）を搭載。印刷用ベクターPDF、300dpi PNG、目次自動生成の Kindle 向け EPUB 3、<code>.md</code>・<code>.txt</code> 書き出しまで完結します。</span>
+            <span class="lang-content en">Choose A4 Portrait/Landscape or 5 book sizes (Bunko to A5) with alternating spine gutters, running headers, and page numbers, then export to crisp Vector PDF, 300 dpi PNG, Kindle-ready EPUB 3 (reflowable or fixed), <code>.md</code>, or <code>.txt</code>.</span>
+            <span class="lang-content zh">除 A4 直橫向外，亦內建文庫、新書、B6、四六、A5 五種書籍開本、奇偶頁自動對稱裝訂留白、頁眉與頁碼；支援匯出印刷級向量 PDF、300dpi PNG、自動目錄 Kindle EPUB 3、<code>.md</code> 與 <code>.txt</code>。</span>
+            <span class="lang-content ko">A4 가로·세로 외에 문고·신서·B6·46판·A5 5종 서적 판형과 홀짝 교차 제본 여백, 머리말·쪽번호를 지원하며, 벡터 PDF·300dpi PNG·자동 목차 Kindle EPUB 3·<code>.md</code>·<code>.txt</code> 출력을 지원합니다.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2b: Specialized Use-Case Guides (Tier 2) -->
     <section id="usecase-guides" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge" style="background: #0369a1;">用途別</span>
@@ -1077,7 +1077,6 @@
       </div>
     </section>
 
-    <!-- Section 3: Free Trial vs One-Time License -->
     <section id="license" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge step2">料金</span>
@@ -1098,7 +1097,7 @@
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
             <li><span class="lang-content ja">全編集機能（箱組み・ルビ・訓読・段組・表・画像・シール）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, image, and sticker editing tools</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片、印章）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지·스티커 편집 기능 무제한 체험</span></li>
             <li><span class="lang-content ja">完成見本 7種類（小説・B6判見本を含む）のワンクリック読み込み・編集（日本・台湾直書・韓国縦書モード対応）</span><span class="lang-content en">One-click loading and editing of all 7 built-in samples including B6 novel layout (JP / TW / KR vertical modes)</span><span class="lang-content zh">內建 7 種完成範例（含 B6 小說範例）一鍵載入與修改（支援日本・台灣直書・韓國縱書模式）</span><span class="lang-content ko">B6 소설 샘플을 포함한 완성 샘플 7종 원클릭 불러오기 및 편집 (일본·대만·한국 세로쓰기 모드 지원)</span></li>
-            <li><span class="lang-content ja"><strong>小説テキスト（.txt）・Googleドキュメント・Word（.docx）の直接読み込み ＆ 1枚以内の原稿データ（.json）の手元・Googleドライブ保存</strong></span><span class="lang-content en">Direct novel text (.txt), Google Docs &amp; Word (.docx) import + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援小說純文字（.txt）・Google 文件・Word（.docx）直接讀取，以及 1 頁以內原稿（.json）本機與雲端硬碟儲存</span><span class="lang-content ko">소설 텍스트(.txt) · Google 문서 · Word(.docx) 직접 불러오기 및 1페이지 이내 원고(.json) PC·드라이브 저장</span></li>
+            <li><span class="lang-content ja"><strong>4形式原稿（.txt・Googleドキュメント・Word .docx・Markdown .md）の直接読み込み ＆ 1枚以内の原稿データ（.json）の手元・Googleドライブ保存</strong></span><span class="lang-content en">Direct 4-format import (.txt, Google Docs, Word .docx &amp; Markdown .md) + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援 4 種原稿（.txt・Google 文件・Word .docx・Markdown .md）直接讀取，以及 1 頁以內原稿（.json）本機與雲端硬碟儲存</span><span class="lang-content ko">4형식 원고(.txt · Google 문서 · Word .docx · Markdown .md) 직접 불러오기 및 1페이지 이내 원고(.json) PC·드라이브 저장</span></li>
           </ul>
           <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
             📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
@@ -1110,9 +1109,9 @@
           <div class="price-tag">980<small> 円〜（先着10名 980円 ／ 次の20名 1,980円 ／ 通常 2,980円・買い切り）</small></div>
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
             <li><span class="lang-content ja"><strong>自宅・職場のプリンターで直接印刷 ＆ 印刷用ベクター PDF 出力</strong>（文字が拡大してもぼやけないくっきり品質）</span><span class="lang-content en"><strong>Direct Local Printing &amp; Crisp Vector PDF Export</strong> ready for home, school, or print-shop printing</span><span class="lang-content zh">解鎖<strong>印表機直接列印 ＆ 印刷級向量 PDF 匯出</strong>（文字放大依然銳利清晰）</span><span class="lang-content ko"><strong>프린터 직접 인쇄 &amp; 인쇄용 벡터 PDF 출력</strong> (확대해도 깨지지 않는 선명한 품질)</span></li>
-            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力 ＆ Kindle・電子書籍向け EPUB 3 出力</strong>（見出しから目次を自動生成する縦書きリフロー型／300dpi固定レイアウト型）</span><span class="lang-content en"><strong>High-Res 300 dpi PNG &amp; Kindle-Ready EPUB 3 Export</strong> (vertical reflowable EPUB with auto TOC &amp; fixed-layout EPUB)</span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 與 Kindle 電子書 EPUB 3 匯出</strong>（自動產生目錄的直書流式／300dpi固定版面）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 및 Kindle 전자책용 EPUB 3 출력</strong> (목차 자동 생성 세로 리플로우형·고정 레이아웃형)</span></li>
+            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力、Kindle向け EPUB 3 出力（目次自動生成リフロー型／固定型）、Markdown（.md）・テキスト（.txt）書き出し</strong></span><span class="lang-content en"><strong>High-Res 300 dpi PNG, Kindle-Ready EPUB 3 (Reflowable &amp; Fixed) &amp; Markdown (.md) / Plain Text (.txt) Export</strong></span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 與 Kindle 電子書 EPUB 3 匯出</strong>（自動產生目錄的直書流式／300dpi固定版面）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 및 Kindle 전자책용 EPUB 3 출력</strong> (목차 자동 생성 세로 리플로우형·고정 레이아웃형)</span></li>
             <li><span class="lang-content ja"><strong>2枚以上の複数ページ原稿（.json）の無制限保存（PC本体 ＆ ☁ Googleドライブ上書き／別名保存・Chromebook完全対応）</strong></span><span class="lang-content en"><strong>Unlimited Multi-Page JSON Saving (Local PC &amp; Direct Google Drive Overwrite / Save-As for Chromebook)</strong></span><span class="lang-content zh">解鎖<strong>多頁原稿（.json）無頁數限制儲存（支援本機與 ☁ Google 雲端硬碟直接覆寫／另存，完美支援 Chromebook）</strong></span><span class="lang-content ko"><strong>다페이지 원고(.json) 무제한 저장 (PC 및 ☁ Google 드라이브 직접 덮어쓰기·다른 이름 저장, Chromebook 완벽 지원)</strong></span></li>
-            <li><span class="lang-content ja">Google アカウントに1対1で永久紐づけ：一度登録すれば、<strong>職場PC・自宅PC・Mac・Chromebook をまたいでも買い直し不要</strong>でそのまま使えます。</span><span class="lang-content en">Bound permanently to your Google account—use across work PC, home PC, Mac, or Chromebook with no re-purchase needed.</span><span class="lang-content zh">綁定您的 Google 帳號永久有效，跨辦公室電腦、家用電腦、Mac 或 Chromebook 登入即可直接使用。</span><span class="lang-content ko">Google 계정에 영구 연동되어 직장 PC·집 PC·Mac·Chromebook 어디서든 추가 구매 없이 그대로 사용할 수 있습니다.</span></li>
+            <li><span class="lang-content ja">Google アカウントに1対1で永久紐づけ：一度登録すれば、<strong>職場PC・自宅PC・Mac・Chromebook・Linux をまたいでも買い直し不要</strong>でそのまま使えます。</span><span class="lang-content en">Bound permanently to your Google account—use across work PC, home PC, Mac, Chromebook, or Linux with no re-purchase needed.</span><span class="lang-content zh">綁定您的 Google 帳號永久有效，跨辦公室電腦、家用電腦、Mac 或 Chromebook 登入即可直接使用。</span><span class="lang-content ko">Google 계정에 영구 연동되어 직장 PC·집 PC·Mac·Chromebook 어디서든 추가 구매 없이 그대로 사용할 수 있습니다.</span></li>
           </ul>
           <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
             🔑 <span class="lang-content ja">Gumroad 公式ページで残り枠を確認・購入（即時発行）</span><span class="lang-content en">Check Remaining Early-Bird Spots &amp; Buy on Gumroad</span><span class="lang-content zh">前往 Gumroad 查看剩餘名額並購買授權碼（即時發送）</span><span class="lang-content ko">Gumroad 공식 페이지에서 잔여 수량 확인 및 구매 (즉시 발급)</span>
@@ -1166,12 +1165,10 @@
 
   </main>
 
-  <!-- Lightbox Modal -->
   <div id="imageModal" class="modal" onclick="closeModal()">
     <img id="modalImg" src="" alt="拡大プレビュー" />
   </div>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-links">
       <a href="/">わさびとからし 総合トップ</a>
@@ -1216,6 +1213,6 @@
       else if (browserLang.startsWith('ko')) setLang('ko');
       else setLang('ja');
     })();
-  </script>
+</script>
 </body>
 </html>

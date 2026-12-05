@@ -26,12 +26,10 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
-    /* =========================================================================
-       『正史三國志』総合索引（glossary.html / index.html）ブラウン／羊皮紙テーマ
-       ========================================================================= */
+
     :root {
       --bg-header-dark: #2c241b;
       --bg-header-sub: #3d2f1d;
@@ -132,7 +130,6 @@
       min-height: 0;
     }
 
-    /* 地図上の巻切り替えバー（本家『正史三國志』と同一のスリム1行構成） */
     .vol-nav-bar {
       height: 38px;
       min-height: 38px;
@@ -218,7 +215,6 @@
       .vol-nav-select { flex: 1 1 0px; width: 0; min-width: 0; max-width: 230px; font-size: 0.85rem; padding: 2px 6px; }
     }
 
-    /* 地図右上：[📌 地図固定] ボタン */
     .map-lock-btn {
       position: absolute;
       top: 10px;
@@ -243,7 +239,6 @@
       border-color: #7c1f15;
     }
 
-    /* 左下1行トースト */
     .map-toast {
       position: absolute;
       left: 10px;
@@ -330,7 +325,6 @@
       pointer-events: none;
     }
 
-    /* 左ペイン上の五十音順 総合索引オーバーレイ（省スペース：件数表記なし・行ボタン列なし） */
     .index-overlay {
       position: absolute;
       top: 50px;
@@ -469,7 +463,6 @@
       opacity: 0.78;
     }
 
-    /* 右ペイン：選択項目の解説サマリー＋該当本文カード一覧 */
     .right-pane {
       width: var(--desktop-pane-width-pct);
       height: 100%;
@@ -527,7 +520,6 @@
       padding: 12px 14px calc(var(--reader-bottom-safe-px) + env(safe-area-inset-bottom, 0px));
     }
 
-    /* 選択項目の先頭解説カード */
     .head-summary-card {
       background: #fcf7ec;
       border: 2px solid var(--accent-gold);
@@ -598,7 +590,6 @@
       line-height: 1.55;
     }
 
-    /* 該当本文カード */
     .record-card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
@@ -727,7 +718,7 @@
         bottom: 6px;
       }
     }
-    /* 右ペイン上部：vol01.html と同一のスリム1行バー（左：本編リンク／右端：言語切替） */
+
     .gloss-bar {
       height: 38px;
       min-height: 38px;
@@ -776,8 +767,7 @@
       margin-bottom: 8px;
     }
     .back-to-index-btn:hover { background: #5d4037; color: #ffffff; }
-    /* 地図内部（Leaflet の [+][-]・レイヤーボタン等 z-index 最大1000）を独立スタッキングに閉じ込め、
-       索引オーバーレイ（z-index 1500）の上に突き抜けて検索欄へ重なるのを防ぐ */
+
     #map {
       position: relative;
       z-index: 0;
@@ -786,7 +776,7 @@
     .index-overlay {
       z-index: 1500;
     }
-    /* 左ペイン上の解説モーダル（右ペインの本文スクロール位置を1ミリも動かさない） */
+
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -859,13 +849,13 @@
     .amz-bar { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: system-ui, -apple-system, sans-serif; flex-shrink: 0; } .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; transition: background 0.15s; } .amz-btn:hover { background: #ffefc7; } .amz-pr { font-size: 0.65rem; color: #8c7b65; }
      .rakuten-slim-box { margin: 6px auto 2px; display: flex; justify-content: center; min-height: 48px; }
     .admax-slim-slot { margin-top: 10px; text-align: center; line-height: 1.4; flex-shrink: 0; max-width: 100%; overflow-x: hidden; } .admax-sp-box { width: 320px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } .admax-sp-box div, .admax-sp-box ins, .admax-sp-box iframe { transform: none !important; -webkit-transform: none !important; zoom: 1 !important; max-width: 320px !important; } .admax-pc-box { width: 300px; max-width: 100%; margin: 6px auto 0; overflow: hidden; } @media (max-width: 767px) { .admax-pc-box { display: none; } } @media (min-width: 768px) { .admax-sp-box { display: none; } }
-    /* SSR生テキストの初期非表示（クローラーはHTMLソースを全文インデックスし、ブラウザ表示では起動0秒目からチラつきゼロ） */
+
     .ssr-overview, .ssr-chapters, .ssr-glossary-section, .ssr-glossary-entry, .ssr-chapter-header, .ssr-article, .ssr-card { display: none; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 左ペイン：地図 ＋ 五十音順総合索引オーバーレイ ＋ 解説モーダル -->
+
     <section class="left-pane" aria-label="歴史地図と総合索引ペイン">
     <div class="vol-nav-bar">
       <a href="https://wasabikarashi.com/" class="home-top-link" title="Portal" data-i18n="{&quot;ja&quot;: &quot;🏠 トップ&quot;, &quot;en&quot;: &quot;🏠 Top&quot;, &quot;zh_tw&quot;: &quot;🏠 首頁&quot;, &quot;zh_cn&quot;: &quot;🏠 首页&quot;, &quot;ko&quot;: &quot;🏠 홈&quot;}">🏠 トップ</a>
@@ -980,13 +970,12 @@
     try {
       window.applyNavLang(window.resolveAppInitialLang());
     } catch (e) {}
-    </script>
+</script>
       <div id="map"></div>
       <button type="button" id="reopenIndexBtn" class="reopen-index-floating-btn">📑 索引</button>
 
       <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
 
-      <!-- 省スペース4分類索引パネル（件数表記・行ボタン列なし） -->
       <div id="indexOverlay" class="index-overlay">
         <div class="index-top-controls">
           <input type="search" id="indexSearchInput" class="index-search-input" placeholder="人物・地名・称号・用語を検索…" aria-label="用語検索">
@@ -1001,7 +990,6 @@
         <div id="indexChipsScroll" class="index-chips-scroll"></div>
       </div>
 
-      <!-- 本文内タグクリック時の左ペイン解説モーダル（右ペインの読書位置を一切動かさない） -->
       <div id="glossaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
           <div class="modal-header">
@@ -1013,7 +1001,6 @@
       </div>
     </section>
 
-    <!-- 右ペイン：解説サマリー ＋ 登場本文カード一覧 -->
     <main class="right-pane" aria-label="解説と本文一覧ペイン">
       <div class="gloss-bar">
         <span id="rightTopBarTitle" style="font-size:0.88rem; font-weight:bold; color:#f7f1e5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📑 登場人物・寄港地・用語 索引</span>
@@ -1511,9 +1498,6 @@
   (function() {
     "use strict";
 
-    // =========================================================================
-    // 定数定義（マジックナンバー厳禁）
-    // =========================================================================
     const INITIAL_MAP_LAT = 30.0;
     const INITIAL_MAP_LNG = 25.0;
     const INITIAL_MAP_ZOOM = 2;
@@ -1527,7 +1511,6 @@
     const PUBLIC_VOLUMES = [{"id": 1, "file": "vol01.html", "short_label": "第一章 フォッグ氏とパスパルトゥー", "short_label_i18n": {"ja": "第一章 フォッグ氏とパスパルトゥー", "en": "Chapter I: Phileas Fogg and Passepartout", "zh_tw": "第一章 福格先生與路路通", "zh_cn": "第一章 福格先生与路路通", "ko": "제1장 필리어스 포그와 파스파르투"}}, {"id": 2, "file": "vol02.html", "short_label": "第二章 パスパルトゥーの理想", "short_label_i18n": {"ja": "第二章 パスパルトゥーの理想", "en": "Chapter II: Passepartout's Ideal", "zh_tw": "第二章 路路通的理想歸宿", "zh_cn": "第二章 路路通的理想归宿", "ko": "제2장 파스파르투의 이상"}}, {"id": 3, "file": "vol03.html", "short_label": "第三章 八十日間世界一周の賭け", "short_label_i18n": {"ja": "第三章 八十日間世界一周の賭け", "en": "Chapter III: The Great Wager", "zh_tw": "第三章 八十天環遊之賭", "zh_cn": "第三章 八十天环游之赌", "ko": "제3장 80일 세계일주 내기"}}, {"id": 4, "file": "vol04.html", "short_label": "第四章 ロンドン出発", "short_label_i18n": {"ja": "第四章 ロンドン出発", "en": "Chapter IV: Departure from London", "zh_tw": "第四章 倉促啟程離倫敦", "zh_cn": "第四章 仓促启程离伦敦", "ko": "제4장 런던 출발"}}, {"id": 5, "file": "vol05.html", "short_label": "第五章 ロンドンの賭け相場", "short_label_i18n": {"ja": "第五章 ロンドンの賭け相場", "en": "Chapter V: A New Species of Funds", "zh_tw": "第五章 倫敦賭盤新行情", "zh_cn": "第五章 伦敦赌盘新行情", "ko": "제5장 런던의 내기 열풍"}}, {"id": 6, "file": "vol06.html", "short_label": "第六章 スエズ港のフィックス刑事", "short_label_i18n": {"ja": "第六章 スエズ港のフィックス刑事", "en": "Chapter VI: Detective Fix at Suez", "zh_tw": "第六章 蘇伊士港的費克斯警探", "zh_cn": "第六章 苏伊士港的费克斯警探", "ko": "제6장 수에즈항의 픽스 형사"}}, {"id": 7, "file": "vol07.html", "short_label": "第七章 スエズ領事館の旅券査証", "short_label_i18n": {"ja": "第七章 スエズ領事館の旅券査証", "en": "Chapter VII: Passport Visa at Suez", "zh_tw": "第七章 蘇伊士領事館簽證", "zh_cn": "第七章 苏伊士领事馆签证", "ko": "제7장 수에즈 영사관 여권 사증"}}, {"id": 8, "file": "vol08.html", "short_label": "第八章 パスパルトゥーの不用意な会話", "short_label_i18n": {"ja": "第八章 パスパルトゥーの不用意な会話", "en": "Chapter VIII: Passepartout Talks Too Freely", "zh_tw": "第八章 路路通的失言", "zh_cn": "第八章 路路通的失言", "ko": "제8장 파스파르투의 수다"}}, {"id": 9, "file": "vol09.html", "short_label": "第九章 紅海・インド洋の航海", "short_label_i18n": {"ja": "第九章 紅海・インド洋の航海", "en": "Chapter IX: Red Sea & Indian Ocean", "zh_tw": "第九章 紅海與印度洋航程", "zh_cn": "第九章 红海与印度洋航程", "ko": "제9장 홍해와 인도양 항해"}}, {"id": 10, "file": "vol10.html", "short_label": "第十章 パスパルトゥー靴のまま寺院へ", "short_label_i18n": {"ja": "第十章 パスパルトゥー靴のまま寺院へ", "en": "Chapter X: Passepartout Loses His Shoes", "zh_tw": "第十章 路路通誤闖神廟", "zh_cn": "第十章 路路通误闯神庙", "ko": "제10장 파스파르투 신발을 잃다"}}, {"id": 11, "file": "vol11.html", "short_label": "第十一章 鉄道途絶と象キウニ購入", "short_label_i18n": {"ja": "第十一章 鉄道途絶と象キウニ購入", "en": "Chapter XI: Buying Kiouni the Elephant", "zh_tw": "第十一章 鐵路中斷與買象", "zh_cn": "第十一章 铁路中断与买象", "ko": "제11장 철도 단절과 코끼리 구입"}}, {"id": 12, "file": "vol12.html", "short_label": "第十二章 ブンデルカンドの密林行", "short_label_i18n": {"ja": "第十二章 ブンデルカンドの密林行", "en": "Chapter XII: Through Bundelcund Forests", "zh_tw": "第十二章 穿越本德爾坎德叢林", "zh_cn": "第十二章 穿越本德尔坎德丛林", "ko": "제12장 분델칸드 밀림 횡단"}}, {"id": 13, "file": "vol13.html", "short_label": "第十三章 アウダ夫人救出", "short_label_i18n": {"ja": "第十三章 アウダ夫人救出", "en": "Chapter XIII: Rescuing Aouda", "zh_tw": "第十三章 營救艾歐達", "zh_cn": "第十三章 营救艾欧达", "ko": "제13장 아우다 부인 구출"}}, {"id": 14, "file": "vol14.html", "short_label": "第十四章 ガンジス渓谷・カルカッタ到着", "short_label_i18n": {"ja": "第十四章 ガンジス渓谷・カルカッタ到着", "en": "Chapter XIV: Down the Ganges to Calcutta", "zh_tw": "第十四章 順恆河谷抵加爾各答", "zh_cn": "第十四章 顺恒河谷抵加尔各答", "ko": "제14장 갠지스 계곡을 따라 캘커타로"}}, {"id": 15, "file": "vol15.html", "short_label": "第十五章 カルカッタの法廷と保釈", "short_label_i18n": {"ja": "第十五章 カルカッタの法廷と保釈", "en": "Chapter XV: Trial and Bail at Calcutta", "zh_tw": "第十五章 加爾各答公堂交保", "zh_cn": "第十五章 加尔各答公堂交保", "ko": "제15장 캘커타 법정과 보석"}}, {"id": 16, "file": "vol16.html", "short_label": "第十六章 アンダマン諸島・ラングーン号航海", "short_label_i18n": {"ja": "第十六章 アンダマン諸島・ラングーン号航海", "en": "Chapter XVI: The Rangoon & Andaman Islands", "zh_tw": "第十六章 蘭貢號與安達曼群島", "zh_cn": "第十六章 兰贡号与安达曼群岛", "ko": "제16장 랑군호와 안다만 제도"}}, {"id": 17, "file": "vol17.html", "short_label": "第十七章 マラッカ海峡・シンガポール寄港", "short_label_i18n": {"ja": "第十七章 マラッカ海峡・シンガポール寄港", "en": "Chapter XVII: Singapore to the China Sea", "zh_tw": "第十七章 麻六甲海峽與新加坡", "zh_cn": "第十七章 马六甲海峡与新加坡", "ko": "제17장 말라카 해협과 싱가포르"}}, {"id": 18, "file": "vol18.html", "short_label": "第十八章 南シナ海の嵐と香港到着", "short_label_i18n": {"ja": "第十八章 南シナ海の嵐と香港到着", "en": "Chapter XVIII: Storm & Arrival in Hong Kong", "zh_tw": "第十八章 南中國海風暴抵香港", "zh_cn": "第十八章 南中国海风暴抵香港", "ko": "제18장 남중국해 폭풍과 홍콩 도착"}}, {"id": 19, "file": "vol19.html", "short_label": "第十九章 香港とフィックスの罠", "short_label_i18n": {"ja": "第十九章 香港とフィックスの罠", "en": "Chapter XIX: Hong Kong & Fix's Plot", "zh_tw": "第十九章 香港與費克斯的計謀", "zh_cn": "第十九章 香港与费克斯的计谋", "ko": "제19장 홍콩과 픽스의 음모"}}, {"id": 20, "file": "vol20.html", "short_label": "第二十章 タンカデール号チャーター", "short_label_i18n": {"ja": "第二十章 タンカデール号チャーター", "en": "Chapter XX: Chartering the Tankadere", "zh_tw": "第二十章 包租坦卡德爾號", "zh_cn": "第二十章 包租坦卡德尔号", "ko": "제20장 탄카데르호 전세"}}, {"id": 21, "file": "vol21.html", "short_label": "第二十一章 台風突破と上海沖合", "short_label_i18n": {"ja": "第二十一章 台風突破と上海沖合", "en": "Chapter XXI: Typhoon to Shanghai", "zh_tw": "第二十一章 穿破颱風抵上海", "zh_cn": "第二十一章 穿破台风抵上海", "ko": "제21장 태풍 돌파와 상하이 앞바다"}}, {"id": 22, "file": "vol22.html", "short_label": "第二十二章 カルナティック号航海と横浜上陸", "short_label_i18n": {"ja": "第二十二章 カルナティック号航海と横浜上陸", "en": "Chapter XXII: The Carnatic & Yokohama", "zh_tw": "第二十二章 卡納提克號抵橫濱", "zh_cn": "第二十二章 卡纳提克号抵横滨", "ko": "제22장 카르나틱호 항해와 요코하마 상륙"}}, {"id": 23, "file": "vol23.html", "short_label": "第二十三章 バタルカル一座と長鼻連", "short_label_i18n": {"ja": "第二十三章 バタルカル一座と長鼻連", "en": "Chapter XXIII: Batulcar's Long Noses", "zh_tw": "第二十三章 巴圖卡爾劇團與長鼻團", "zh_cn": "第二十三章 巴图卡尔剧团与长鼻团", "ko": "제23장 바탈칼 극단과 긴코단"}}, {"id": 24, "file": "vol24.html", "short_label": "第二十四章 太平洋横断と180度線", "short_label_i18n": {"ja": "第二十四章 太平洋横断と180度線", "en": "Chapter XXIV: Crossing the Pacific Ocean", "zh_tw": "第二十四章 橫渡太平洋與180度線", "zh_cn": "第二十四章 横渡太平洋与180度线", "ko": "제24장 태평양 횡단과 180도선"}}, {"id": 25, "file": "vol25.html", "short_label": "第二十五章 サンフランシスコの選挙騒動", "short_label_i18n": {"ja": "第二十五章 サンフランシスコの選挙騒動", "en": "Chapter XXV: A Glimpse of San Francisco", "zh_tw": "第二十五章 舊金山選舉風波", "zh_cn": "第二十五章 旧金山选举风波", "ko": "제25장 샌프란시스코의 선거 소동"}}, {"id": 26, "file": "vol26.html", "short_label": "第二十六章 太平洋鉄道の旅", "short_label_i18n": {"ja": "第二十六章 太平洋鉄道の旅", "en": "Chapter XXVI: By the Pacific Railroad", "zh_tw": "第二十六章 搭乘太平洋鐵路", "zh_cn": "第二十六章 搭乘太平洋铁路", "ko": "제26장 태평양 철도 여행"}}, {"id": 27, "file": "vol27.html", "short_label": "第二十七章 モルモン教講話と大塩湖", "short_label_i18n": {"ja": "第二十七章 モルモン教講話と大塩湖", "en": "Chapter XXVII: A Course of Mormon History", "zh_tw": "第二十七章 摩門教講座與大鹽湖", "zh_cn": "第二十七章 摩门教讲座与大盐湖", "ko": "제27장 몰몬교 강연과 대염호"}}, {"id": 28, "file": "vol28.html", "short_label": "第二十八章 メディシン・ボウの吊橋", "short_label_i18n": {"ja": "第二十八章 メディシン・ボウの吊橋", "en": "Chapter XXVIII: Medicine Bow Bridge", "zh_tw": "第二十八章 梅迪辛博斷橋驚魂", "zh_cn": "第二十八章 梅迪辛博断桥惊魂", "ko": "제28장 메디신보우의 현수교"}}, {"id": 29, "file": "vol29.html", "short_label": "第二十九章 決闘とスー族の列車襲撃", "short_label_i18n": {"ja": "第二十九章 決闘とスー族の列車襲撃", "en": "Chapter XXIX: Incidents on American Railroads", "zh_tw": "第二十九章 車廂決鬥與蘇族劫車", "zh_cn": "第二十九章 车厢决斗与苏族劫车", "ko": "제29장 결투와 수족의 열차 습격"}}, {"id": 30, "file": "vol30.html", "short_label": "第三十章 カーニー砦の救出出撃", "short_label_i18n": {"ja": "第三十章 カーニー砦の救出出撃", "en": "Chapter XXX: Phileas Fogg Does His Duty", "zh_tw": "第三十章 卡尼堡營救出擊", "zh_cn": "第三十章 卡尼堡营救出击", "ko": "제30장 포트 카니 구출 작전"}}, {"id": 31, "file": "vol31.html", "short_label": "第三十一章 氷上帆走ソリと大平原疾走", "short_label_i18n": {"ja": "第三十一章 氷上帆走ソリと大平原疾走", "en": "Chapter XXXI: Fix Furthers Fogg’s Interests", "zh_tw": "第三十一章 冰原帆橇與橫越北美", "zh_cn": "第三十一章 冰原帆橇与横越北美", "ko": "제31장 돛단 썰매와 대평원 질주"}}, {"id": 32, "file": "vol32.html", "short_label": "第三十二章 不運との戦いとヘンリエッタ号", "short_label_i18n": {"ja": "第三十二章 不運との戦いとヘンリエッタ号", "en": "Chapter XXXII: A Direct Struggle with Bad Fortune", "zh_tw": "第三十二章 抗衡厄運與亨利埃塔號", "zh_cn": "第三十二章 抗衡厄运与亨利埃塔号", "ko": "제32장 불운과의 정면 승부"}}, {"id": 33, "file": "vol33.html", "short_label": "第三十三章 大西洋横断と木造船体燃焼", "short_label_i18n": {"ja": "第三十三章 大西洋横断と木造船体燃焼", "en": "Chapter XXXIII: Equal to the Occasion", "zh_tw": "第三十三章 橫渡大西洋與拆船燒木", "zh_cn": "第三十三章 横渡大西洋与拆船烧木", "ko": "제33장 대서양 횡단과 뱃머리 돌파"}}, {"id": 34, "file": "vol34.html", "short_label": "第三十四章 誤認逮捕とロンドン帰着", "short_label_i18n": {"ja": "第三十四章 誤認逮捕とロンドン帰着", "en": "Chapter XXXIV: Phileas Fogg Reaches London", "zh_tw": "第三十四章 誤捕獲釋與重返倫敦", "zh_cn": "第三十四章 误捕获释与重返伦敦", "ko": "제34장 오인 체포와 런던 귀환"}}, {"id": 35, "file": "vol35.html", "short_label": "第三十五章 サヴィル・ロウの静寂と求婚", "short_label_i18n": {"ja": "第三十五章 サヴィル・ロウの静寂と求婚", "en": "Chapter XXXV: Orders to Passepartout", "zh_tw": "第三十五章 薩維爾街的沉寂與求婚", "zh_cn": "第三十五章 萨维尔街的沉寂与求婚", "ko": "제35장 새빌 로의 고요와 청혼"}}, {"id": 36, "file": "vol36.html", "short_label": "第三十六章 リフォーム・クラブの決戦", "short_label_i18n": {"ja": "第三十六章 リフォーム・クラブの決戦", "en": "Chapter XXXVI: At a Premium on ’Change", "zh_tw": "第三十六章 改良俱樂部的最後一秒", "zh_cn": "第三十六章 改良俱乐部的最后一秒", "ko": "제36장 리폼 클럽의 마지막 카운트다운"}}, {"id": 37, "file": "vol37.html", "short_label": "第三十七章 東回り一日の奇跡と大団円", "short_label_i18n": {"ja": "第三十七章 東回り一日の奇跡と大団円", "en": "Chapter XXXVII: Nothing Unless Happiness", "zh_tw": "第三十七章 東行贏得一日與圓滿結局", "zh_cn": "第三十七章 东行赢得一日与圆满结局", "ko": "제37장 동쪽 일주의 기적과 대단원"}}];
     const CORPUS_RECORDS = Array.isArray(window.SHARED_GLOSSARY_CORPUS) ? window.SHARED_GLOSSARY_CORPUS : [];
 
-    // 清音化マップ（濁音・半濁音・小書き仮名を五十音見出しに合流）
     const VOICED_TO_SEION_MAP = {
       "ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","ゔ":"う",
       "が":"か","ぎ":"き","ぐ":"く","げ":"け","ご":"こ",
@@ -1575,9 +1558,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // =========================================================================
-    // 索引オーバーレイ開閉＆共通地図コントローラ（shared_map_controller.js）初期化
-    // =========================================================================
     const indexOverlayEl = document.getElementById("indexOverlay");
     const reopenIndexBtn = document.getElementById("reopenIndexBtn");
     const hideIndexViewMapBtn = document.getElementById("hideIndexViewMapBtn");
@@ -1653,12 +1633,6 @@
       return keys;
     }
 
-    // =========================================================================
-    // 4分類索引データ構築
-    // =========================================================================
-    // =========================================================================
-    // 多言語（en / ja / zh_tw / zh_cn / ko）。本編と保存キーを共有（volumes_registry.py から注入）
-    // =========================================================================
     const LANG_STORAGE_KEY = "days80_selected_lang";
     const BOOKMARK_STORAGE_KEY = "days80_last_reading_v1";
     const NAV_INDEX_I18N = {"ja": "📑 登場人物・寄港地・用語 索引", "en": "📑 Index: People, Places, Terms", "zh_tw": "📑 人物・地點・用語 索引", "zh_cn": "📑 人物・地点・用语 索引", "ko": "📑 인물·지명·용어 색인"};
@@ -1721,7 +1695,6 @@
     let currentLang = window.resolveAppInitialLang ? window.resolveAppInitialLang() : "ja";
     if (SUPPORTED_LANGS.indexOf(currentLang) < 0) currentLang = "ja";
 
-    // 言語別の項目表示名：本文タグ {{kind:キー|表示語}} の表示語（各言語の最初の出現）から構築する
     const LOCAL_NAMES = {};
     function buildLocalNames() {
       CORPUS_RECORDS.forEach(function(rec) {
@@ -1738,7 +1711,6 @@
       });
     }
 
-    // 表示名：地名はマスターの name_i18n を最優先し、他は本文タグ表示語へフォールバック
     function localName(kind, key) {
       if (kind === "place" && PLACES_MASTER[key] && PLACES_MASTER[key].name_i18n && PLACES_MASTER[key].name_i18n[currentLang]) {
         return PLACES_MASTER[key].name_i18n[currentLang];
@@ -1749,7 +1721,6 @@
       return key;
     }
 
-    // 階層ツリー用CSSの注入
     (function injectHierarchyTreeStyles() {
       const st = document.createElement("style");
       st.textContent = [
@@ -1852,7 +1823,6 @@
       }).join("");
     }
 
-    // 言語別の肩書き（role_i18n）・解説（desc_i18n）：未登録時のみ日本語へ安全にフォールバック
     function masterOf(kind, key) {
       return kind === "person" ? PERSON_GLOSSARY[key]
         : (kind === "place" ? PLACES_MASTER[key] : (kind === "office" ? OFFICE_GLOSSARY[key] : SPECIAL_GLOSSARY[key]));
@@ -1867,12 +1837,11 @@
       if (!d || !d.desc_i18n) return "";
       return d.desc_i18n[currentLang] || d.desc_i18n.ja || "";
     }
-    // チップ副表示用の短い属性（「／」または「 / 」より前だけ）
+
     function shortRoleOf(kind, key) {
       return roleOf(kind, key).split("／")[0].split(" / ")[0].trim();
     }
 
-    // ハングル音節 → 初声グループ（Unicode: 0xAC00 起点、初声1文字あたり588音節、全11172音節）
     const HANGUL_SYLLABLE_BASE = 0xAC00;
     const HANGUL_SYLLABLES_PER_INITIAL = 588;
     const HANGUL_SYLLABLE_COUNT = 11172;
@@ -1887,7 +1856,7 @@
       Object.keys(master).forEach(function(k) {
         const d = master[k];
         const baseName = localName(cat, k);
-        // 辞書データ自体（master_glossary.py）の display_name が純粋な人物名にクリーン化済みのため小細工不要
+
         const label = baseName;
         const names = LOCAL_NAMES[cat + ":" + k] || {};
         const allNames = Object.keys(names).map(function(lg) { return names[lg]; }).join(" ");
@@ -1929,7 +1898,7 @@
         return (c >= "A" && c <= "Z") ? c : "#";
       }
       if (currentLang === "zh_tw" || currentLang === "zh_cn") {
-        // 辞書側 sort_key_i18n（ピンイン頭文字）でグループ化
+
         const c = String(it.sortKey).charAt(0).toUpperCase();
         return (c >= "A" && c <= "Z") ? c : "#";
       }
@@ -1986,7 +1955,7 @@
         htmlParts.push('<div class="chips-grid">');
         arr.forEach(function(it) {
           const selCls = (it.kind === selectedKind && it.key === selectedKey) ? " is-selected" : "";
-          // 日本語は読み仮名、他言語は短い肩書き（人物は名前と肩書きを併記済みのため副表示なし）
+
           let subHtml = "";
           if (currentLang === "ja") {
             subHtml = '<span class="chip-yomi">' + escapeHtml(it.yomi) + '</span>';
@@ -2029,9 +1998,6 @@
       selectGlossaryEntry(kind, key, true);
     });
 
-    // =========================================================================
-    // 右ペイン：解説サマリー＋該当本文カードレンダリング（スクロール連動なし）
-    // =========================================================================
     const TAG_REGEX = /\{\{(place|person|office|special):([^|}]+)\|([^}]+)\}\}/g;
     const headSummaryContainerEl = document.getElementById("headSummaryContainer");
     const matchingRecordsContainerEl = document.getElementById("matchingRecordsContainer");
@@ -2358,7 +2324,6 @@
       recordsScrollEl.scrollTop = 0;
     }
 
-    // 詳細ビューから索引一覧へ戻る（検索をクリアして一覧オーバーレイ＋初期案内カードを再表示）
     function returnToIndexList() {
       searchInputEl.value = "";
       setIndexOverlayVisible(true);
@@ -2366,7 +2331,6 @@
       chipsScrollEl.scrollTop = 0;
     }
 
-    // 言語切替：UI文言・ナビバー・索引・詳細・地図ピン表示名を一括更新
     function applyGlossaryLang() {
       const dict = GLOSS_I18N[currentLang] || GLOSS_I18N.ja;
       const gDict = GUIDE_I18N[currentLang] || GUIDE_I18N.ja;
@@ -2425,7 +2389,6 @@
       }
     });
 
-    // 本文内タグクリック（右ペインの読書位置・スクロールを1ミリも動かさず、地名は左地図移動、人物・称号・用語は左ペインモーダル表示）
     const modalEl = document.getElementById("glossaryModal");
     const modalTitleEl = document.getElementById("modalTitle");
     const modalBodyEl = document.getElementById("modalBody");
@@ -2534,7 +2497,6 @@
       }
     });
 
-    // ナビバー <select> で「索引」を再選択した場合も一覧画面へリセット復帰（同一値でも change が発火するよう開く時に未選択化）
     const volNavSelectEl = document.getElementById("volNavSelect");
     window.appNavChange = function(sel) {
       if (sel.value === "glossary.html") {
@@ -2551,7 +2513,6 @@
       });
     }
 
-    // 言語ボタン（EN / 日 / 繁 / 簡 / 韓）
     const langSwitchBarEl = document.getElementById("langSwitchBar");
     LANG_BUTTONS.forEach(function(item) {
       const btn = document.createElement("button");
@@ -2563,12 +2524,11 @@
       langSwitchBarEl.appendChild(btn);
     });
 
-    // 初期表示：『正史三國志』と同じく、左ペインは索引一覧を開いたまま、右ペインには「しおり＋すぐ試す代表タグ＋全公開章一覧」の初期案内カードを表示する
     buildLocalNames();
     applyGlossaryLang();
     renderIndexChips();
     renderInitialWelcomeScreen();
   })();
-  </script>
+</script>
 </body>
 </html>

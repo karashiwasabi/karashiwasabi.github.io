@@ -4,29 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
-  <!-- Google tag (gtag.js) - wasabikarashi.com 共通 GA4 計測タグ -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-310XSTTWSM');
-  </script>
+</script>
   <title>Short Verse Studio</title>
   <link rel="icon" type="image/png" href="favicon.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 全OS・全端末（iPhone/Android/Linux/Windows）で100%同一の字形を保証するジャンル別Webフォント（デジタル書体 Share Tech Mono / DotGothic16 含む） -->
+
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DotGothic16&family=Gowun+Batang:wght@700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700&family=Yuji+Mai&family=Yuji+Syuku&display=swap" rel="stylesheet">
-  <!-- Google公式 OAuth クライアントライブラリ -->
+
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <!-- WebCodecs 高精細MP4書き出し用マルチプレクサ -->
+
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <style>
-    /* ==================================================
-       レイアウト定数（CSS変数）
-       ================================================== */
+
     :root {
       --bg-color-main: #f5f2eb;
       --bg-color-card: #ffffff;
@@ -72,7 +70,6 @@
       position: relative;
     }
 
-    /* ヘッダー：Short Verse Studio と 言語切替 & 〇/× YouTube account（常に1段に収める） */
     .header {
       padding: 10px 12px;
       background-color: #fdfbf7;
@@ -160,9 +157,6 @@
       color: #137333;
     }
 
-    /* --------------------------------------------------
-       ステップ1：入力画面
-       -------------------------------------------------- */
     .step-input {
       padding: 18px 18px 28px;
       display: flex;
@@ -170,7 +164,6 @@
       gap: 15px;
     }
 
-    /* 全8ジャンル選択グリッド（2列×4段） */
     .genre-selector {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -195,7 +188,6 @@
       font-weight: 700;
     }
 
-    /* 背景テーマ選択チップ群（ステップ1・ステップ2共通） */
     .bg-theme-section {
       display: flex;
       flex-direction: column;
@@ -328,9 +320,6 @@
       text-decoration: underline;
     }
 
-    /* --------------------------------------------------
-       ステップ2：全画面プレビュー画面
-       -------------------------------------------------- */
     .step-preview {
       display: none;
       flex-direction: column;
@@ -378,7 +367,6 @@
       cursor: not-allowed;
     }
 
-    /* 動画・静止画の保存／共有 2列×2段グリッド（完全対称レイアウト） */
     .media-action-grid {
       display: grid;
       grid-template-columns: repeat(var(--media-grid-columns), 1fr);
@@ -452,8 +440,6 @@
       margin-top: 8px;
     }
 
-
-    /* 上部1行キャッチコピー＆使い方ジャンプリンク */
     .intro-bar {
       display: flex;
       justify-content: space-between;
@@ -484,7 +470,6 @@
       background: #fdf2f2;
     }
 
-    /* 下部：使い方・創作のコツ・短詩ガイド（言葉による丁寧な解説） */
     .guide-section {
       margin-top: 14px;
       padding: 18px 16px;
@@ -552,15 +537,13 @@
     </div>
   </header>
 
-  <!-- ステップ1：入力画面 -->
   <main id="inputStep" class="step-input">
-    <!-- 1行案内バー（登録不要の安心感と使い方セクションへのスムーズ移動） -->
+
     <div class="intro-bar">
       <span id="introCatchText">✨ 登録不要・ブラウザ完結で短詩を縦型動画(MP4)に</span>
       <a href="#howToUseSection" id="introGuideLink" class="intro-guide-btn">📖 使い方 ↓</a>
     </div>
 
-    <!-- 全8ジャンルの選択ボタン（多言語連動） -->
     <div class="genre-selector" id="genreSelector">
       <button type="button" class="genre-btn active" data-genre="haiku">俳句 (Haiku)</button>
       <button type="button" class="genre-btn" data-genre="tanka">短歌 (Tanka)</button>
@@ -572,7 +555,6 @@
       <button type="button" class="genre-btn" data-genre="epigram">エピグラム (Epigram)</button>
     </div>
 
-    <!-- 選択したジャンルに応じて動的に切り替わるテキストボックス群 -->
     <div id="linesContainer" class="lines-container"></div>
 
     <div class="form-group">
@@ -583,7 +565,6 @@
       <input type="text" id="authorInput" class="text-input" placeholder="芭蕉" value="芭蕉" maxlength="24">
     </div>
 
-    <!-- 背景テーマ選択（標準＋春夏秋冬・雨・星月夜・古典和紙） -->
     <div class="bg-theme-section">
       <div class="form-label">
         <span id="bgThemeLabelText">🎨 背景テーマ (Background)</span>
@@ -607,8 +588,6 @@
       </button>
     </div>
 
-
-    <!-- 使い方・創作のコツ・世界8つの短詩ガイド（言葉による解説セクション） -->
     <section id="howToUseSection" class="guide-section" aria-label="使い方と短詩ガイド">
       <div class="guide-block" id="guideContentJa">
         <h2>📖 Short Verse Studio の使い方（3ステップ）</h2>
@@ -672,7 +651,6 @@
     </footer>
   </main>
 
-  <!-- ステップ2：全画面プレビュー & 送信画面 -->
   <section id="previewStep" class="step-preview">
     <button type="button" id="privacyToggleBtn" class="badge-private" title="クリックで非公開 / 公開を切り替え">
       🔒 YouTube™ Private (非公開) ⇄
@@ -723,9 +701,7 @@
 </div>
 
 <script>
-  /* ==================================================
-     Google OAuth 2.0 & YouTube API 定数設定
-     ================================================== */
+
   const GOOGLE_CLIENT_ID = '435490220637-8s3venub2beh3lddb19d6j85gbt2hnvt.apps.googleusercontent.com';
   const YOUTUBE_SCOPES = 'https://www.googleapis.com/auth/youtube.upload';
   const STORAGE_KEY_TOKEN = 'svs_yt_access_token';
@@ -738,35 +714,26 @@
   let accessToken = null;
   let tokenClient = null;
 
-  /* ==================================================
-     レイアウト定数定義（マジックナンバー厳禁）
-     基準：YouTubeショート規格 1080 x 1920 px
-     根拠：mask_layout.png の厳密な紙面領域 (X: 108〜809, Y: 400〜1499)
-     ================================================== */
   const CANVAS_WIDTH_PX = 1080;
   const CANVAS_HEIGHT_PX = 1920;
 
-  // mask_layout.png で定義された紙面の絶対領域
   const PAPER_LEFT_X_PX = 108;
   const PAPER_RIGHT_X_PX = 809;
   const PAPER_TOP_Y_PX = 400;
   const PAPER_BOTTOM_Y_PX = 1499;
 
-  // 縦書き・横書き共通の紙面内安全領域（YouTube Shorts等の右側ボタン・下部タイトルを避け、紙面の左上〜中央を最大限広く使う）
   const PAPER_SAFE_LEFT_X_PX = 135;
   const PAPER_SAFE_RIGHT_X_PX = 775;
-  const PAPER_SAFE_CENTER_X_PX = Math.round((PAPER_SAFE_LEFT_X_PX + PAPER_SAFE_RIGHT_X_PX) / 2); // = 455px
-  const PAPER_SAFE_WIDTH_PX = PAPER_SAFE_RIGHT_X_PX - PAPER_SAFE_LEFT_X_PX; // = 640px
+  const PAPER_SAFE_CENTER_X_PX = Math.round((PAPER_SAFE_LEFT_X_PX + PAPER_SAFE_RIGHT_X_PX) / 2); 
+  const PAPER_SAFE_WIDTH_PX = PAPER_SAFE_RIGHT_X_PX - PAPER_SAFE_LEFT_X_PX; 
   const PAPER_SAFE_TOP_Y_PX = 465;
   const PAPER_SAFE_BOTTOM_Y_PX = 1420;
 
-  // リメリック用（左にノートの綴じ目、右に真鍮クリップがあるため安全範囲内で最大限広げる）
   const LIMERICK_SAFE_LEFT_X_PX = 195;
   const LIMERICK_SAFE_RIGHT_X_PX = 735;
-  const LIMERICK_SAFE_CENTER_X_PX = Math.round((LIMERICK_SAFE_LEFT_X_PX + LIMERICK_SAFE_RIGHT_X_PX) / 2); // = 465px
-  const LIMERICK_SAFE_WIDTH_PX = LIMERICK_SAFE_RIGHT_X_PX - LIMERICK_SAFE_LEFT_X_PX; // = 540px
+  const LIMERICK_SAFE_CENTER_X_PX = Math.round((LIMERICK_SAFE_LEFT_X_PX + LIMERICK_SAFE_RIGHT_X_PX) / 2); 
+  const LIMERICK_SAFE_WIDTH_PX = LIMERICK_SAFE_RIGHT_X_PX - LIMERICK_SAFE_LEFT_X_PX; 
 
-  // 宇宙俳句（Project Suncatcher ワイドホログラムHUDフレーム中央配置定数）
   const SUNCATCHER_SAFE_CENTER_X_PX = 540;
   const SUNCATCHER_SAFE_WIDTH_PX = 840;
   const SUNCATCHER_START_Y_3LINES_PX = 640;
@@ -775,7 +742,6 @@
   const SUNCATCHER_GLOW_BLUR_PX = 18;
   const SUNCATCHER_AUTHOR_GLOW_BLUR_PX = 12;
 
-  // 【縦書き用】列X座標定数（右から左へ紙面いっぱいに広く使う）
   const HAIKU_LINE_X_COORDS_PX = [665, 495, 325];
   const HAIKU_AUTHOR_X_PX = 180;
   const HAIKU_LINE_INDENT_Y_PX = [40, 76, 112];
@@ -784,12 +750,10 @@
   const TANKA_AUTHOR_X_PX = 165;
   const TANKA_LINE_INDENT_Y_PX = [30, 54, 78, 102, 126];
 
-  // 絶句（竹簡4行＋作者）：竹簡および和紙の中央に美しく収まる4列＋作者列（天頭揃え）
   const JUEJU_LINE_X_COORDS_PX = [690, 560, 430, 300];
   const JUEJU_AUTHOR_X_PX = 175;
-  const JUEJU_LINE_INDENT_Y_PX = [85, 85, 85, 85]; // 漢詩（絶句）は天頭を揃えつつ紙面上端に窮屈にならないよう85px下げる
+  const JUEJU_LINE_INDENT_Y_PX = [85, 85, 85, 85]; 
 
-  // 【横書き用】Y座標定数（YouTube Shortsの下部UIを避け、上寄りに大きく配置）
   const HORIZONTAL_START_Y_3LINES_PX = 620;
   const HORIZONTAL_LINE_PITCH_3LINES_PX = 175;
   const HORIZONTAL_START_Y_4LINES_PX = 575;
@@ -801,7 +765,6 @@
   const HORIZONTAL_MIN_FONT_SIZE_PX = 26;
   const HORIZONTAL_FONT_SHRINK_STEP_PX = 2;
 
-  // 【縦書き用】自動縮小・雅号組版定数
   const VERTICAL_MIN_FONT_SIZE_PX = 44;
   const VERTICAL_FONT_SPACING_RATIO = 0.78;
   const VERTICAL_AUTHOR_MAX_HEIGHT_PX = 480;
@@ -811,33 +774,28 @@
   const VERTICAL_AUTHOR_FONT_SPACING_RATIO = 0.76;
   const VERTICAL_AUTHOR_BOTTOM_OFFSET_PX = 30;
 
-  // アニメーション・静止画キャプチャ時間定数（ミリ秒）
   const STATIC_CAPTURE_TAIL_OFFSET_MS = 100;
   const OBJECT_URL_REVOKE_DELAY_MS = 10000;
   const INTRO_SILENCE_MS = 1400;
   const LINE_APPEAR_INTERVAL_MS = 2000;
   const FADE_DURATION_MS = 1000;
-  const LINE_WRITE_SPAN_MS = 1350; // 1行の先頭文字から末尾文字まで順番に書き進める時間
-  const AUTHOR_WRITE_SPAN_MS = 700; // 作者名を先頭から順番に書き進める時間
-  const CHAR_FADE_DURATION_MS = 450; // 各文字が筆致のように浮かび上がるフェード時間
-  const RTL_CLIP_FEATHER_STEPS = 8; // アラビア・ペルシャ文字(RTL)を右から左へ滑らかに書き進めるグラデーション分割数
-  const RTL_CLIP_FEATHER_WIDTH_PX = 48; // RTL書き進め先端のフェザー幅
-  const BG_IMAGE_LOAD_TIMEOUT_MS = 4000; // 背景画像のロード完了待機上限
+  const LINE_WRITE_SPAN_MS = 1350; 
+  const AUTHOR_WRITE_SPAN_MS = 700; 
+  const CHAR_FADE_DURATION_MS = 450; 
+  const RTL_CLIP_FEATHER_STEPS = 8; 
+  const RTL_CLIP_FEATHER_WIDTH_PX = 48; 
+  const BG_IMAGE_LOAD_TIMEOUT_MS = 4000; 
   const OUTRO_HOLD_MS = 3000;
 
-  // 動画エンコード品質定数（スマホでも固まらず超高速・高画質に処理できる設定）
   const VIDEO_CAPTURE_FPS = 30;
-  const VIDEO_BITRATE_BPS = 8000000; // YouTube 1080p30 公式推奨の8Mbps（高画質かつスマホメモリに優しい軽量サイズ）
+  const VIDEO_BITRATE_BPS = 8000000; 
   const MICROSECONDS_PER_SEC = 1000000;
   const KEYFRAME_INTERVAL_FRAMES = 15;
-  const MAX_ENCODER_QUEUE_SIZE = 2; // スマホのハードウェアエンコーダが詰まらないようキュー上限を2フレームに制限
+  const MAX_ENCODER_QUEUE_SIZE = 2; 
   const PROGRESS_UI_UPDATE_FRAME_INTERVAL = 5;
   const PROGRESS_MAX_DURING_ENCODE_PERCENT = 99;
   const GOLD_PARTICLE_COUNT = 22;
 
-  /* ==================================================
-     全8ジャンルの完全設定（背景・Webフォント・文字色・組版方向・既定テキスト）
-     ================================================== */
   const GENRE_CONFIGS = {
     haiku: {
       id: 'haiku',
@@ -932,7 +890,7 @@
       id: 'rubaiyat',
       label: 'ルバイヤート (Rubaiyat)',
       bgPath: 'shortliterature/ルバイヤート.jpg',
-      layoutMode: 'horizontal_auto_rtl', // アラビア・ペルシャ文字なら自動で右横書き(RTL)に切替
+      layoutMode: 'horizontal_auto_rtl', 
       fontFamily: '"Amiri", "Shippori Mincho", serif',
       fontLabel: 'Amiri (ペルシャ古典書体)',
       fontWeight: '700',
@@ -957,7 +915,7 @@
       fontFamily: '"Amiri", "Shippori Mincho", serif',
       fontLabel: 'Amiri (金泥書体)',
       fontWeight: '700',
-      textColor: '#f5e6c4', // 深い群青色の紙面に映える金泥・シャンパンゴールド色
+      textColor: '#f5e6c4', 
       authorColor: '#d4b475',
       startY: HORIZONTAL_START_Y_4LINES_PX,
       linePitchY: HORIZONTAL_LINE_PITCH_4LINES_PX,
@@ -1034,10 +992,6 @@
     }
   };
 
-  /* ==================================================
-     背景テーマ設定（ジャンル標準＋春夏秋冬・雨・星月夜・古典和紙）
-     すべての追加背景は mask_layout.png (X:108-809, Y:400-1499) の和紙領域に完全準拠
-     ================================================== */
   const WASHI_DARK_TEXT_COLOR = '#181412';
   const WASHI_DARK_AUTHOR_COLOR = '#3a2b22';
 
@@ -1060,14 +1014,11 @@
     { key: 'classic_alt', bgPath: 'shortliterature/Haiku（俳句）.jpg' }
   ];
 
-  /* ==================================================
-     状態管理 & 全背景画像・Webフォントのプリロード
-     ================================================== */
   let currentGenreKey = 'haiku';
   let currentBgThemeKey = 'default';
   let currentLines = [];
   let currentAuthor = '';
-  let youtubePrivacyStatus = 'private'; // 初期状態は安全な「private（非公開）」
+  let youtubePrivacyStatus = 'private'; 
 
   const bgImages = {};
   function preloadBgImage(path) {
@@ -1108,7 +1059,6 @@
     };
   }
 
-  // OSに依存せず指定のWebフォントが100%ロード完了するのを待機する関数
   async function ensureGenreFontsLoaded(config) {
     if (!document.fonts || !document.fonts.load) return;
     try {
@@ -1119,7 +1069,6 @@
     }
   }
 
-  // 初回アクセス時や通信が細い環境でも背景画像が確実にロードされてから動画生成・描画を行う待機関数
   async function ensureBgImageLoaded(bgPath) {
     if (!bgPath) return;
     const img = preloadBgImage(bgPath);
@@ -1141,9 +1090,6 @@
     phase: i * 0.7
   }));
 
-  /* ==================================================
-     多言語辞書データ（日・英・台[繁]・中[簡]・韓・ペルシャ/アラビア）
-     ================================================== */
   const I18N_DICT = {
     'ja': {
       authorLabel: '雅号 / 作者 (Author)',
@@ -1461,9 +1407,6 @@
 
   let currentUiLang = detectInitialLanguage();
 
-  /* ==================================================
-     DOM要素 & フォーム動的生成
-     ================================================== */
   const langSelect = document.getElementById('langSelect');
   const authStatusBtn = document.getElementById('authStatusBtn');
   const authSymbol = document.getElementById('authSymbol');
@@ -1505,15 +1448,13 @@
   let animationStartTime = 0;
   let isRecordingVideo = false;
 
-  // アラビア語・ペルシャ語などのRTL（右から左）文字が含まれているか判定する正規表現
   const RTL_CHAR_REGEX = /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/;
-  // かな・漢字（CJK縦書き文字）を含むかどうかの判定（現代短歌等で英単語が一部混じる場合も縦書きを維持する基準）
+
   const CJK_VERTICAL_CHAR_REGEX = /[\u3040-\u30FF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
-  // ラテン文字・キリル文字・ギリシャ文字・ハングル・アラビア文字等の横書きスクリプト判定正規表現
+
   const HORIZONTAL_SCRIPT_CHAR_REGEX = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC\uAC00-\uD7AF]/;
   const HANGUL_CHAR_REGEX = /[\uAC00-\uD7AF]/;
 
-  // 多言語入力上限および縦書きジャンルの欧文・横書き自動組版フォールバック定数
   const MAX_MULTILINGUAL_LINE_CHARS = 45;
   const MAX_MULTILINGUAL_AUTHOR_CHARS = 36;
   const HORIZONTAL_FALLBACK_3LINES_FONT_SIZE_PX = 54;
@@ -1568,7 +1509,6 @@
     }
   };
 
-  // 縦書き3ジャンル（俳句・短歌・絶句）も英語等の横書き短詩を入力できるよう文字数上限を拡張し、日本語既定値を保持する
   ['haiku', 'tanka', 'jueju'].forEach((gKey) => {
     const cfg = GENRE_CONFIGS[gKey];
     if (!cfg) return;
@@ -1595,7 +1535,6 @@
     });
   }
 
-  // かな・漢字を含まず英語（ラテン文字・ハングル・RTL等）のみで入力された場合は、縦書きジャンルも自動で欧文・横書き組版に切り替える
   const baseGetEffectiveConfig = getEffectiveConfig;
   getEffectiveConfig = function () {
     const resolved = baseGetEffectiveConfig();
@@ -1663,7 +1602,6 @@
   function applyUiLanguage(langKey) {
     if (!I18N_DICT[langKey]) langKey = 'en';
 
-    // 言語切替前に、入力欄が既定サンプルのまま（未編集）かどうかを判定する
     const activeCfg = GENRE_CONFIGS[currentGenreKey];
     const lineInputs = Array.from(document.querySelectorAll('.line-field'));
     const prevDefaults = activeCfg ? activeCfg.fields.map((f) => f.defaultText) : [];
@@ -1686,7 +1624,6 @@
       portalTopLink.title = homeInfo.title;
     }
 
-    // ジャンルボタンのラベル更新
     document.querySelectorAll('.genre-btn').forEach((btn) => {
       const gKey = btn.dataset.genre;
       if (dict.genres[gKey]) {
@@ -1694,7 +1631,6 @@
       }
     });
 
-    // 各行のラベル・ヒント更新（未編集サンプル状態なら言語別サンプルへ連動、手入力中のテキストは維持）
     const config = GENRE_CONFIGS[currentGenreKey];
     config.fields.forEach((field, idx) => {
       const labelSpan = document.getElementById(`lineLabel_${idx}`);
@@ -1760,12 +1696,10 @@
     updatePrivacyToggleUI();
   }
 
-
   function renderInputFieldsForGenre(genreKey) {
     currentGenreKey = genreKey;
     const config = GENRE_CONFIGS[genreKey];
     linesContainer.innerHTML = '';
-
 
     config.fields.forEach((field, idx) => {
       const isRtlDefault = RTL_CHAR_REGEX.test(field.defaultText);
@@ -1833,7 +1767,6 @@
     latestGeneratedMp4File = null;
     latestGeneratedPngFile = null;
 
-    // ステップ2（プレビュー画面）表示中に背景を切り替えた場合は即座に再描画＆MP4・PNGを再生成する
     if (previewStep.style.display === 'flex') {
       setMediaButtonsDisabled(true);
       try {
@@ -1857,9 +1790,6 @@
   renderInputFieldsForGenre('haiku');
   applyUiLanguage(currentUiLang);
 
-  /* ==================================================
-     利用規約・自己責任同意チェックボックス（初回のみ必須・以降は自動維持）
-     ================================================== */
   function syncTermsAgreementState() {
     const agreed = localStorage.getItem(STORAGE_KEY_TERMS_AGREED) === '1';
     termsAgreeCheckbox.checked = agreed;
@@ -1878,9 +1808,6 @@
 
   syncTermsAgreementState();
 
-  /* ==================================================
-     Google Identity Services 認証管理
-     ================================================== */
   window.addEventListener('load', () => {
     restoreSavedToken();
     initGoogleAuth();
@@ -1933,7 +1860,7 @@
   }
 
   authStatusBtn.addEventListener('click', () => {
-    // すでに接続済みの状態でヘッダーボタンを押した場合は一度トークンをクリアし、OAuth同意画面を再表示できるようにする
+
     if (accessToken) {
       clearSavedToken();
     }
@@ -1970,9 +1897,6 @@
     }
   }
 
-  /* ==================================================
-     画面遷移 & 1サイクル時間計算
-     ================================================== */
   function getTotalCycleMs() {
     const activeLineCount = currentLines.length > 0 ? currentLines.length : GENRE_CONFIGS[currentGenreKey].fields.length;
     const authorStepCount = currentAuthor.length > 0 ? 1 : 0;
@@ -1996,7 +1920,7 @@
     const inputs = document.querySelectorAll('.line-field');
     const trimmedLines = Array.from(inputs).map((inp) => inp.value.trim());
     const hasAnyUserLine = trimmedLines.some((line) => line.length > 0);
-    // 1行でも入力されていれば空欄行にデフォルト例文を復活させず、入力された行のみを採用する（全行空欄のときだけ見本を表示）
+
     currentLines = hasAnyUserLine
       ? trimmedLines.filter((line) => line.length > 0)
       : config.fields.map((f) => f.defaultText);
@@ -2011,8 +1935,6 @@
     successBox.style.display = 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // プレビュー画面を開いた時点でMP4・PNGの両ファイルを事前生成しておくことで、
-    // 「動画で保存／共有」「静止画で保存／共有」「YouTube™送信」のすべてを1回目のタップで即座（0秒）に発動させる
     setMediaButtonsDisabled(true);
     try {
       await ensureGenreFontsLoaded(config);
@@ -2031,9 +1953,6 @@
     inputStep.style.display = 'flex';
   });
 
-  /* ==================================================
-     描画ループ & ジャンル別組版エンジン（1080 x 1920）
-     ================================================== */
   function startCanvasAnimation() {
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
     isRecordingVideo = false;
@@ -2056,17 +1975,14 @@
     const config = getEffectiveConfig();
     ctx.clearRect(0, 0, CANVAS_WIDTH_PX, CANVAS_HEIGHT_PX);
 
-    // 1. 背景テンプレート画像と微細な金砂子エフェクト
     drawTemplateBackground(config.bgPath, elapsedMs);
 
-    // 2. 冒頭の一拍（INTRO_SILENCE_MS）を引いた時間で各行のフェードを計算
     const textElapsed = elapsedMs - INTRO_SILENCE_MS;
 
     if (config.layoutMode === 'vertical') {
-      // 【縦書きジャンル：俳句・短歌・絶句】
-      // 全行の中で最も文字数が多い行に合わせて本文全体のフォントサイズを統一し、行ごとの文字サイズ不揃いを防ぐ
+
       const unifiedVerticalFontSize = computeUnifiedVerticalFontSize(currentLines, config);
-      // 自由律俳句（1行のみ）など入力行数が少ない場合でも紙面の左右中央に美しく配置されるようX座標を自動補正する
+
       const totalCols = config.lineXCoords.length;
       const activeCols = Math.max(1, currentLines.length);
       const centerOffsetX = (config.lineXCoords[totalCols - 1] - config.lineXCoords[activeCols - 1]) / 2;
@@ -2085,10 +2001,9 @@
         }
       }
     } else {
-      // 【横書きジャンル：時調・ルバイヤート(RTL対応)・ガザル(RTL対応)・リメリック・エピグラム・宇宙俳句】
-      // 全行の中で最も横幅が長い行に合わせて本文全体のフォントサイズを統一する（時調などで2行目だけ大きくなる現象を防止）
+
       const unifiedHorizontalFontSize = computeUnifiedHorizontalFontSize(currentLines, config);
-      // 4行枠に2行だけ入力された場合などでも紙面の上下中央に美しく収まるよう開始Y座標を自動補正する
+
       const missingLineCount = Math.max(0, config.fields.length - currentLines.length);
       const dynamicStartY = config.startY + (missingLineCount * config.linePitchY) / 2;
       for (let i = 0; i < currentLines.length; i++) {
@@ -2108,7 +2023,6 @@
     }
   }
 
-  // 1行内の各文字が先頭から順番に筆致のように浮かび上がるアルファ値（0.0〜1.0）を計算する
   function getCharWriteAlpha(lineElapsedMs, charIndex, totalChars, writeSpanMs) {
     if (lineElapsedMs <= 0) return 0;
     const effectiveSpanMs = totalChars > 1 ? writeSpanMs : 0;
@@ -2120,7 +2034,6 @@
     return Math.min(1, charElapsedMs / CHAR_FADE_DURATION_MS);
   }
 
-  // 縦書き全行で統一されたフォントサイズを算出する
   function computeUnifiedVerticalFontSize(lines, config) {
     let unifiedFontSize = config.baseFontSize;
     for (let i = 0; i < lines.length; i++) {
@@ -2138,7 +2051,6 @@
     return unifiedFontSize;
   }
 
-  // 横書き全行で統一されたフォントサイズを算出する（全行を同じ文字サイズに揃える）
   function computeUnifiedHorizontalFontSize(lines, config) {
     const isLimerick = (config.layoutMode === 'horizontal_limerick');
     const isSuncatcher = (config.layoutMode === 'horizontal_suncatcher');
@@ -2162,7 +2074,6 @@
     return unifiedFontSize;
   }
 
-  // 縦書き本文1行を上から下へ1文字ずつ順番に書き進めながら紙面の安全領域内に描画する
   function drawSafeVerticalLine(text, x, startY, config, lineElapsedMs, unifiedFontSize) {
     if (!text) return;
     const chars = Array.from(text);
@@ -2195,7 +2106,6 @@
     ctx.restore();
   }
 
-  // 縦書き雅号を上から下へ1文字ずつ順番に紙面左下の安全領域に描画する
   function drawSafeVerticalAuthor(authorText, x, config, authorElapsedMs) {
     if (!authorText) return;
     const chars = Array.from(authorText);
@@ -2228,7 +2138,6 @@
     ctx.restore();
   }
 
-  // 横書き本文1行（全行統一フォントサイズ＋左から右へ1文字ずつ実際に書いているように現れる演出、アラビア・ペルシャ文字は右から左へ滑らかに表示）
   function drawSafeHorizontalLine(text, y, config, lineElapsedMs, unifiedFontSize) {
     if (!text) return;
     const isLimerick = (config.layoutMode === 'horizontal_limerick');
@@ -2259,7 +2168,7 @@
     const renderedWidth = rawWidth * scaleX;
 
     if (isRtlText) {
-      // アラビア語・ペルシャ語（RTL）は文字連結（リガチャ）を一切崩さないよう、右端から左端へ滑らかに書き進める
+
       ctx.direction = 'rtl';
       ctx.textAlign = 'center';
       const totalWriteMs = LINE_WRITE_SPAN_MS + CHAR_FADE_DURATION_MS;
@@ -2288,7 +2197,7 @@
         }
       }
     } else {
-      // 韓国語（時調）・英語・日本語等の横書き（LTR）：中央揃えの最終位置を保ったまま、左から右へ1文字ずつ順番に浮かび上がる
+
       ctx.direction = 'ltr';
       ctx.textAlign = 'left';
       const chars = Array.from(text);
@@ -2316,7 +2225,6 @@
     ctx.restore();
   }
 
-  // 横書き作者名を紙面下部に左から右へ（RTLは右から左へ）順番に書き進めて描画する
   function drawSafeHorizontalAuthor(authorText, y, config, authorElapsedMs) {
     if (!authorText) return;
     const isLimerick = (config.layoutMode === 'horizontal_limerick');
@@ -2403,9 +2311,6 @@
     ctx.restore();
   }
 
-  /* ==================================================
-     高精細動画生成（WebCodecs VideoEncoder + Mp4Muxer）
-     ================================================== */
   async function generateVideoBlob(onProgress) {
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
     isRecordingVideo = true;
@@ -2445,7 +2350,7 @@
       });
 
       for (let i = 0; i < totalFrames; i++) {
-        // スマホのハードウェアエンコーダのバッファ溢れ（フリーズ）を防ぐバックプレッシャー制御
+
         while (videoEncoder.encodeQueueSize > MAX_ENCODER_QUEUE_SIZE) {
           await new Promise((r) => setTimeout(r, 4));
         }
@@ -2483,7 +2388,6 @@
     }
   }
 
-  // 生成済みMP4・PNGファイルを保持し、保存ボタンと共有ボタン（Transient Activation必須）を1タップ0秒で動作させる
   let latestGeneratedMp4File = null;
   let latestGeneratedPngFile = null;
 
@@ -2520,7 +2424,6 @@
     return latestGeneratedMp4File;
   }
 
-  // 全文字・雅号が表示完了した静止画フレーム（1080×1920）からPNG Fileを生成してキャッシュする
   async function ensurePngFileReady() {
     if (latestGeneratedPngFile) {
       return latestGeneratedPngFile;
@@ -2548,7 +2451,6 @@
     }
   }
 
-  // 「🎬 動画で保存」ボタン：MP4動画を端末へダウンロード保存する
   recordVideoBtn.addEventListener('click', async () => {
     trackAnalyticsEvent('download_mp4');
     recordVideoBtn.disabled = true;
@@ -2562,7 +2464,6 @@
     }
   });
 
-  // 「🖼️ 静止画で保存」ボタン：完成静止画（PNG）を端末へダウンロード保存する
   savePngBtn.addEventListener('click', async () => {
     trackAnalyticsEvent('download_png');
     savePngBtn.disabled = true;
@@ -2576,7 +2477,6 @@
     }
   });
 
-  // 全ジャンル＆背景テーマごとの最適ハッシュタグ定義（共有・YouTube投稿時に自動付与）
   const GENRE_HASHTAGS_MAP = {
     haiku: '#俳句 #Haiku #自由律俳句 #詩 #ShortVerseStudio',
     tanka: '#短歌 #tanka #現代短歌 #うたの日 #ShortVerseStudio',
@@ -2614,7 +2514,6 @@
     return bgTags ? `${genreTags} ${bgTags}` : genreTags;
   }
 
-  // 動画ファイルまたは静止画ファイルをOS標準の共有メニュー（X / Instagram / LINE 等）へ1タップで渡す共通関数
   async function shareMediaFile(file) {
     const hashtags = getAutoHashtagsString();
     const authorPart = currentAuthor ? ` — ${currentAuthor}` : '';
@@ -2637,7 +2536,6 @@
     }
   }
 
-  // 「📤 動画で共有」ボタン：事前生成済みMP4を await なしで即座に共有メニューへ渡す
   shareNowBtn.addEventListener('click', async () => {
     trackAnalyticsEvent('share_video');
     const file = latestGeneratedMp4File || await ensureMp4FileReady();
@@ -2646,14 +2544,13 @@
     try {
       await shareMediaFile(file);
     } catch (err) {
-      // 共有メニューのキャンセル時は何もしない
+
     } finally {
       recordVideoBtn.disabled = false;
       shareNowBtn.disabled = false;
     }
   });
 
-  // 「📤 静止画で共有」ボタン：事前生成済みPNGを await なしで即座に共有メニューへ渡す
   sharePngBtn.addEventListener('click', async () => {
     trackAnalyticsEvent('share_png');
     const file = latestGeneratedPngFile || await ensurePngFileReady();
@@ -2662,16 +2559,13 @@
     try {
       await shareMediaFile(file);
     } catch (err) {
-      // 共有メニューのキャンセル時は何もしない
+
     } finally {
       savePngBtn.disabled = false;
       sharePngBtn.disabled = false;
     }
   });
 
-  /* ==================================================
-     YouTube Data API v3 へのアップロード（非公開 / 公開 トグル対応）
-     ================================================== */
   function updatePrivacyToggleUI() {
     const dict = I18N_DICT[currentUiLang] || I18N_DICT['ja'];
     if (youtubePrivacyStatus === 'public') {
