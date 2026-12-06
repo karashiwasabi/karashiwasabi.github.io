@@ -1,4 +1,4 @@
-/* Family Recipe Note — Stage 2 大分類カード（材料・手順）＆ 3色枠ハイライト・手動調整・ドック */
+/* Family Recipe Note — Stage 2 大分類カード（材料・手順）＆ 4色枠ハイライト・手動調整・ドック */
 "use strict";
 
 const MaxInlineSelectChars = 22;
@@ -7,6 +7,54 @@ const MaxExtractedEnWords = 5;
 const FreePrefixLookbackChars = 24;
 const FreeSuffixLookaheadChars = 12;
 const TagBoundaryCharRegex = /[\s　、。，．・：:；;（）()「」『』【】［］\[\]\/／]/;
+
+// 手順本文中の「食器・道具」表現と UtensilCatalog ID の対応定義（複合語・限定表現を先に評価）
+const UtensilInlinePatternDefs = [
+  { id: "frypan", re: /フライパン|\bskillet\b|\bfrying pan\b/gi },
+  { id: "pot", re: /(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|鍋(?!底|肌))|\b(?:saucepan|dutch oven|pot)\b/gi },
+  { id: "lid", re: /(?:落とし蓋|落し蓋|ふた|フタ|蓋)|\b(?:lid|cover)\b/gi },
+  { id: "zaru", re: /(?:ザル|ざる)|\b(?:colander|strainer|sieve)\b/gi },
+  { id: "oroshi", re: /(?:すりおろし器|すりおろして|すりおろし|すりおろす|おろし金|おろし器)|\b(?:grater|grate)\b/gi },
+  { id: "peeler", re: /(?:皮をむいて|皮をむき|皮をむく|皮をむ|ピーラー)|\b(?:peeler|peel)\b/gi },
+  { id: "scissors", re: /(?:キッチンバサミ|キッチンばさみ|ハサミ)|\b(?:kitchen shears|shears|scissors)\b/gi },
+  { id: "tenpan", re: /(?:天板|耐熱皿|耐熱容器|グラタン皿)|\b(?:sheet pan|baking sheet|roasting pan|baking dish)\b/gi },
+  { id: "toaster", re: /(?:オーブントースター|トースター|オーブン|魚焼きグリル|グリル)|\b(?:toaster|oven|roast|bake|broil)\b/gi },
+  { id: "microwave", re: /(?:電子レンジ|レンジ)|\bmicrowave\b/gi },
+  { id: "otama", re: /(?:お玉|おたま|レードル)|\bladle\b/gi },
+  { id: "hera", re: /(?:木べら|ゴムべら|スパチュラ|ヘラ)|\bspatula\b/gi },
+  { id: "tongs", re: /トング|\btongs\b/gi },
+  { id: "hashi_raw", re: /生肉箸|\braw meat tongs\b/gi },
+  { id: "hashi", re: /菜箸|\bchopsticks\b/gi },
+  { id: "kobachi", re: /小鉢|\bsmall bowl\b/gi },
+  { id: "donburi", re: /丼|\brice bowl\b/gi },
+  { id: "bowl", re: /ボウル|\bbowl\b/gi },
+  { id: "bat", re: /(?:バット|ポリ袋|アイラップ|ジッパー袋|保存袋)|\b(?:zip-top bag|zip-top|tray)\b/gi },
+  { id: "kozara", re: /(?:小皿|ココット)|\bsmall dish\b/gi },
+  { id: "chuzara", re: /中皿|\bmedium plate\b/gi },
+  { id: "measure", re: /計量カップ|\bmeasuring cup\b/gi },
+  { id: "sara", re: /(?:皿に盛る|皿に盛り|器に盛る|器に盛り|盛り付ける|盛り付け|皿に敷く|皿に敷き|盛皿)|\b(?:serving plate|transfer to a plate|garnish and serve|serve)\b/gi }
+];
+
+function findUtensilCatalogItem(utensilId) {
+  for (let i = 0; i < UtensilCatalog.length; i++) {
+    if (UtensilCatalog[i].id === utensilId) return UtensilCatalog[i];
+  }
+  return null;
+}
+
+function detectUtensilIdFromPhrase(phrase) {
+  const text = String(phrase || "").trim();
+  if (!text) return "";
+  for (let i = 0; i < UtensilInlinePatternDefs.length; i++) {
+    const def = UtensilInlinePatternDefs[i];
+    def.re.lastIndex = 0;
+    const m = def.re.exec(text);
+    if (m && m.index === 0 && m[0].length === text.length) {
+      return def.id;
+    }
+  }
+  return "";
+}
 
 let manualExcludedIngNames = {};
 let manualRenamedIngMap = {};
@@ -85,13 +133,13 @@ function isFalsePositiveSingleCharMatch(lineText, startIdx, surface) {
   return false;
 }
 
-// 1行から「青枠＝分量」「橙枠＝時間・火加減」「緑枠＝食材・調味料」の3種スパンを重複なく抽出する
-function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
+// 1行から「青枠＝分量」「紫枠＝食器・道具」「橙枠＝時間・火加減」「緑枠＝食材・調味料」の4種スパンを重複なく抽出する
+function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeUtensilMap) {
   if (!lineText) return [];
   const occupied = new Array(lineText.length).fill(false);
   const spans = [];
 
-  function tryClaim(startIdx, endIdx, spanType, targetBaseName) {
+  function tryClaim(startIdx, endIdx, spanType, targetBaseName, utensilId) {
     if (startIdx < 0 || endIdx <= startIdx || endIdx > lineText.length) return false;
     for (let k = startIdx; k < endIdx; k++) {
       if (occupied[k]) return false;
@@ -102,7 +150,8 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
       endIdx: endIdx,
       spanType: spanType,
       surfaceWord: lineText.slice(startIdx, endIdx),
-      targetBaseName: targetBaseName || ""
+      targetBaseName: targetBaseName || "",
+      utensilId: utensilId || ""
     });
     return true;
   }
@@ -111,29 +160,40 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
   const jaQtyGlobalRe = new RegExp("(?:各\\s*)?(?:約\\s*)?(?:" + FreeQtyPatternSrc + ")", "gi");
   let qm;
   while ((qm = jaQtyGlobalRe.exec(lineText)) !== null) {
-    tryClaim(qm.index, qm.index + qm[0].length, "qty", "");
+    tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
   const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|g|kg|ml|L|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch)\b/gi;
   while ((qm = enQtyGlobalRe.exec(lineText)) !== null) {
-    tryClaim(qm.index, qm.index + qm[0].length, "qty", "");
+    tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
 
-  // 2) 橙枠：時間・火加減（手順ブロックのみ：3分、12分、中火、弱火、600W 等）
+  // 2) 紫枠：食器・道具 ＆ 3) 橙枠：時間・火加減（手順ブロックのみ）
   if (!isIngBlock) {
+    if (activeUtensilMap) {
+      UtensilInlinePatternDefs.forEach(function (def) {
+        if (!(activeUtensilMap[def.id] > 0)) return;
+        def.re.lastIndex = 0;
+        let um;
+        while ((um = def.re.exec(lineText)) !== null) {
+          tryClaim(um.index, um.index + um[0].length, "utensil", "", def.id);
+        }
+      });
+    }
+
     const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*[〜~\-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?![a-zA-Z])/gi;
     let tm;
     while ((tm = timeGlobalRe.exec(lineText)) !== null) {
       const prevCh = tm.index > 0 ? lineText.charAt(tm.index - 1) : "";
       if (prevCh === "等" || prevCh === "人" || prevCh === "半") continue;
-      tryClaim(tm.index, tm.index + tm[0].length, "meta", "");
+      tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }
-    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|電子レンジ|レンジ\s*[0-9]+\s*W|[56]00\s*W|オーブン|トースター|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
+    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|[0-9]{3,4}\s*W|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
     while ((tm = heatGlobalRe.exec(lineText)) !== null) {
-      tryClaim(tm.index, tm.index + tm[0].length, "meta", "");
+      tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }
   }
 
-  // 3) 緑枠：食材・調味料
+  // 4) 緑枠：食材・調味料
   ingMatchers.forEach(function (m) {
     const w = m.surface;
     if (!w) return;
@@ -158,7 +218,7 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
         searchFrom = idx + 1;
         continue;
       }
-      tryClaim(idx, end, "ing", m.targetBaseName);
+      tryClaim(idx, end, "ing", m.targetBaseName, "");
       searchFrom = end;
     }
   });
@@ -254,7 +314,7 @@ function renderStage2() {
   const blocksHost = document.getElementById("blocksScroll");
   blocksHost.innerHTML = "";
 
-  // 3色枠の凡例 ＋ 操作ガイド
+  // 4色枠の凡例 ＋ 操作ガイド
   const guideBar = document.createElement("div");
   guideBar.className = "stage2-tag-guide";
   const legendRow = document.createElement("div");
@@ -270,6 +330,11 @@ function renderStage2() {
   bChip.textContent = currentLang === "en" ? "Amount" : "分量";
   legendRow.appendChild(bChip);
 
+  const uLegendChip = document.createElement("span");
+  uLegendChip.className = "utensil-inline-tag";
+  uLegendChip.textContent = currentLang === "en" ? "Dish / Tool" : "食器・道具";
+  legendRow.appendChild(uLegendChip);
+
   const oChip = document.createElement("span");
   oChip.className = "meta-inline-tag";
   oChip.textContent = currentLang === "en" ? "Time / Heat" : "時間・火加減";
@@ -278,8 +343,8 @@ function renderStage2() {
   guideBar.appendChild(legendRow);
   const guideNote = document.createElement("div");
   guideNote.textContent = currentLang === "en"
-    ? "Tap any box to adjust or edit the line. Select unboxed text to add as an ingredient."
-    : "色枠を押すと範囲調整・行の手直し、囲まれていない文字を選択すると食材に足せます。";
+    ? "Tap any box to adjust, remove, or edit the line. Select unboxed text to add."
+    : "色枠を押すと範囲調整・外す・行の手直し、囲まれていない文字を選択すると足せます。";
   guideBar.appendChild(guideNote);
   blocksHost.appendChild(guideBar);
 
@@ -401,7 +466,7 @@ function renderStage2() {
         if (wait) {
           lineDiv.appendChild(document.createTextNode("💡 "));
         }
-        const spans = findAllAnnotationSpansInLine(lineText, matchers, isIngBlock);
+        const spans = findAllAnnotationSpansInLine(lineText, matchers, isIngBlock, p.utensils);
         let cursor = 0;
         spans.forEach(function (sp) {
           if (sp.startIdx > cursor) {
@@ -417,9 +482,11 @@ function renderStage2() {
           );
           const baseClass = sp.spanType === "qty"
             ? "qty-inline-tag"
-            : sp.spanType === "meta"
-              ? "meta-inline-tag"
-              : "ing-inline-tag";
+            : sp.spanType === "utensil"
+              ? "utensil-inline-tag"
+              : sp.spanType === "meta"
+                ? "meta-inline-tag"
+                : "ing-inline-tag";
           tagSpan.className = baseClass + (isCurrentActive ? " active-tag" : "");
           tagSpan.textContent = sp.surfaceWord;
           tagSpan.addEventListener("click", function (ev) {
@@ -437,7 +504,8 @@ function renderStage2() {
                 endIdx: sp.endIdx,
                 spanType: sp.spanType,
                 surfaceWord: sp.surfaceWord,
-                targetBaseName: sp.targetBaseName
+                targetBaseName: sp.targetBaseName,
+                utensilId: sp.utensilId || ""
               };
             }
             renderStage2();
@@ -528,12 +596,24 @@ function renderStage2() {
 
         const lbl = document.createElement("span");
         lbl.style.fontWeight = "700";
-        const kindPrefix = activeTagEdit.spanType === "qty"
-          ? (currentLang === "en" ? "Amount " : "分量")
-          : activeTagEdit.spanType === "meta"
-            ? (currentLang === "en" ? "Time/Heat " : "時間・火")
-            : (currentLang === "en" ? "Ingredient " : "食材");
-        lbl.textContent = kindPrefix + "「" + activeTagEdit.surfaceWord + "」：";
+        if (activeTagEdit.spanType === "utensil") {
+          const uItem = findUtensilCatalogItem(activeTagEdit.utensilId);
+          const uLabel = uItem ? utensilName(uItem) : "";
+          const uIcon = uItem ? uItem.icon : "";
+          const extraNote = uLabel && uLabel.toLowerCase() !== activeTagEdit.surfaceWord.toLowerCase()
+            ? (currentLang === "en" ? " (" + uLabel + ")" : "（" + uLabel + "）")
+            : "";
+          lbl.textContent = currentLang === "en"
+            ? (uIcon + "Dish/Tool \"" + activeTagEdit.surfaceWord + "\"" + extraNote + ": ")
+            : (uIcon + "食器・道具「" + activeTagEdit.surfaceWord + "」" + extraNote + "：");
+        } else {
+          const kindPrefix = activeTagEdit.spanType === "qty"
+            ? (currentLang === "en" ? "Amount " : "分量")
+            : activeTagEdit.spanType === "meta"
+              ? (currentLang === "en" ? "Time/Heat " : "時間・火")
+              : (currentLang === "en" ? "Ingredient " : "食材");
+          lbl.textContent = kindPrefix + "「" + activeTagEdit.surfaceWord + "」：";
+        }
         adjBar.appendChild(lbl);
 
         if (activeTagEdit.spanType === "ing") {
@@ -560,7 +640,8 @@ function renderStage2() {
               endIdx: activeTagEdit.endIdx,
               spanType: "ing",
               surfaceWord: newWord,
-              targetBaseName: newWord
+              targetBaseName: newWord,
+              utensilId: ""
             };
             renderStage2();
           });
@@ -584,7 +665,8 @@ function renderStage2() {
               endIdx: newEnd,
               spanType: "ing",
               surfaceWord: newWord,
-              targetBaseName: newWord
+              targetBaseName: newWord,
+              utensilId: ""
             };
             renderStage2();
           });
@@ -615,6 +697,18 @@ function renderStage2() {
             renderStage2();
           });
           adjBar.appendChild(btnRemove);
+        } else if (activeTagEdit.spanType === "utensil" && activeTagEdit.utensilId) {
+          const btnRemoveUtensil = document.createElement("button");
+          btnRemoveUtensil.type = "button";
+          btnRemoveUtensil.className = "tag-adj-btn danger";
+          btnRemoveUtensil.textContent = currentLang === "en" ? "Remove" : "外す";
+          btnRemoveUtensil.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            p.utensils[activeTagEdit.utensilId] = 0;
+            activeTagEdit = null;
+            renderStage2();
+          });
+          adjBar.appendChild(btnRemoveUtensil);
         }
 
         const btnClose = document.createElement("button");
@@ -637,36 +731,60 @@ function renderStage2() {
         addBar.className = "tag-adjust-bar";
         addBar.addEventListener("click", function (ev) { ev.stopPropagation(); });
 
+        const matchedUtensilId = !isIngBlock ? detectUtensilIdFromPhrase(pendingSelectAdd.word) : "";
+        const matchedUtensilItem = matchedUtensilId ? findUtensilCatalogItem(matchedUtensilId) : null;
+        const canAddAsUtensil = Boolean(matchedUtensilItem && !(p.utensils[matchedUtensilId] > 0));
+
         const addLbl = document.createElement("span");
         addLbl.style.fontWeight = "700";
-        addLbl.textContent = "「" + pendingSelectAdd.word + "」：";
+        if (canAddAsUtensil) {
+          addLbl.textContent = currentLang === "en"
+            ? (matchedUtensilItem.icon + "Dish/Tool \"" + pendingSelectAdd.word + "\": ")
+            : (matchedUtensilItem.icon + "食器・道具「" + pendingSelectAdd.word + "」：");
+        } else {
+          addLbl.textContent = "「" + pendingSelectAdd.word + "」：";
+        }
         addBar.appendChild(addLbl);
 
-        const alreadyExists = editableIngredients.some(function (it) {
-          return it.baseName === pendingSelectAdd.word;
-        });
-        if (!alreadyExists) {
-          const btnAddWord = document.createElement("button");
-          btnAddWord.type = "button";
-          btnAddWord.className = "tag-adj-btn primary";
-          btnAddWord.textContent = currentLang === "en" ? "Add Ingredient" : "足す";
-          btnAddWord.addEventListener("click", function (ev) {
+        if (canAddAsUtensil) {
+          const btnAddUtensil = document.createElement("button");
+          btnAddUtensil.type = "button";
+          btnAddUtensil.className = "tag-adj-btn primary";
+          btnAddUtensil.textContent = currentLang === "en" ? "Add" : "足す";
+          btnAddUtensil.addEventListener("click", function (ev) {
             ev.stopPropagation();
-            const w = pendingSelectAdd.word;
-            const q = pendingSelectAdd.qty || "";
-            if (typeof rememberUserIngredientWord === "function") {
-              rememberUserIngredientWord(w);
-            }
-            delete manualExcludedIngNames[w];
-            manualAddedIngList.push({ baseName: w, baseQty: q, stepNum: isIngBlock ? 0 : displayStepNum });
-            insertIngredientGrouped(editableIngredients, {
-              baseName: w,
-              parts: [{ stepNum: isIngBlock ? 0 : displayStepNum, partStr: "", baseQty: q, prepText: "", keepPrepWithQty: false }]
-            });
+            p.utensils[matchedUtensilId] = matchedUtensilItem.perPerson ? baseServings : 1;
             pendingSelectAdd = null;
             renderStage2();
           });
-          addBar.appendChild(btnAddWord);
+          addBar.appendChild(btnAddUtensil);
+        } else {
+          const alreadyExists = editableIngredients.some(function (it) {
+            return it.baseName === pendingSelectAdd.word;
+          });
+          if (!alreadyExists) {
+            const btnAddWord = document.createElement("button");
+            btnAddWord.type = "button";
+            btnAddWord.className = "tag-adj-btn primary";
+            btnAddWord.textContent = currentLang === "en" ? "Add" : "足す";
+            btnAddWord.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              const w = pendingSelectAdd.word;
+              const q = pendingSelectAdd.qty || "";
+              if (typeof rememberUserIngredientWord === "function") {
+                rememberUserIngredientWord(w);
+              }
+              delete manualExcludedIngNames[w];
+              manualAddedIngList.push({ baseName: w, baseQty: q, stepNum: isIngBlock ? 0 : displayStepNum });
+              insertIngredientGrouped(editableIngredients, {
+                baseName: w,
+                parts: [{ stepNum: isIngBlock ? 0 : displayStepNum, partStr: "", baseQty: q, prepText: "", keepPrepWithQty: false }]
+              });
+              pendingSelectAdd = null;
+              renderStage2();
+            });
+            addBar.appendChild(btnAddWord);
+          }
         }
 
         const btnEditFromSel = document.createElement("button");

@@ -1651,3 +1651,23 @@ body {
   color: #22201d;
   background: #ffffff;
 }
+
+
+/* 食器・道具（4色目枠タグ） */
+.utensil-inline-tag {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1.5px solid #7c5295;
+  border-radius: 4px;
+  background: #f5eef9;
+  color: #532c6d;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.utensil-inline-tag.active-tag {
+  background: #7c5295;
+  border-color: #532c6d;
+  color: #ffffff;
+}
