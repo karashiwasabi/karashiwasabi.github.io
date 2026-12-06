@@ -735,16 +735,16 @@ window.WagayaVocab = (function () {
     emptyBookMsg: "まだ保存されたレシピはありません。書いたレシピを「💾 保存」するとここに並びます。",
     untitledFallbackSuffix: " のレシピ",
     untitledEmpty: "無題のレシピ",
-    backupSectionTitle: "機種変更・万一の控え（スマホのドライブやKeepメモへ預けられます）",
-    exportBackupBtn: "📦 まるごと控えを共有・保存",
-    importBackupBtn: "📂 控えファイルを読み込む",
+    backupSectionTitle: "バックアップ（機種変更・データ引継ぎ）",
+    exportBackupBtn: "📦 バックアップを保存",
+    importBackupBtn: "📂 バックアップから復元",
     toastSaved: "✓ レシピ帳に保存しました",
     toastDeleted: "レシピを削除しました",
     toastEmptyDraft: "手順または料理名を書いてから保存してください",
     confirmDelete: "このレシピをレシピ帳から削除しますか？",
-    importedMsgPrefix: "✓ 控えファイルから ",
+    importedMsgPrefix: "✓ バックアップから ",
     importedMsgSuffix: " 件のレシピを復元しました",
-    importErrorMsg: "控えファイル（.json）の形式を読み取れませんでした"
+    importErrorMsg: "バックアップファイル（.json）を読み取れませんでした"
   });
 
   Object.assign(en.ui, {
