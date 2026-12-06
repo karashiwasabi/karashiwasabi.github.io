@@ -9,11 +9,15 @@
 </head>
 <body>
   <div class="shell">
-    <!-- 最上部：3段階切替 -->
+    <!-- 最上部：3段階切替 ＋ レシピ帳ボタン -->
     <nav class="step-nav">
       <button type="button" id="nav1" class="nav-btn active">① 一気に書く</button>
       <button type="button" id="nav2" class="nav-btn">② 分ける・食器</button>
       <button type="button" id="nav3" class="nav-btn">③ 完成・送る</button>
+      <button type="button" id="btnOpenBook" class="book-open-btn">
+        <span id="lblBookBtn">📖 帳</span>
+        <span id="bookCountBadge" class="book-badge">0</span>
+      </button>
     </nav>
 
     <!-- ① 一気に書く -->
@@ -154,11 +158,45 @@
         <div id="cardTimeline"></div>
       </div>
 
-      <div class="share-bar">
-        <button type="button" id="btnSharePng" class="share-main-btn">📤 この人数の1枚画像（PNG）で送る・保存</button>
+      <div class="share-bar share-bar-split">
+        <button type="button" id="btnSaveRecipe" class="save-book-btn">💾 保存</button>
+        <button type="button" id="btnSharePng" class="share-main-btn">📤 1枚画像（PNG）で送る</button>
       </div>
     </section>
   </div>
+
+  <!-- スマホ内 IndexedDB レシピ帳モーダル（一覧・呼び出し・まるごと控え共有） -->
+  <div id="recipeBookModal" class="book-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="book-modal-sheet">
+      <div class="book-modal-head">
+        <span id="lblBookModalTitle" class="book-modal-title">📖 わが家のレシピ帳</span>
+        <button type="button" id="btnCloseBook" class="book-close-btn" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="book-top-actions">
+        <button type="button" id="btnModalSaveCurrent" class="book-save-cur-btn">💾 いまの内容をレシピ帳に保存</button>
+        <button type="button" id="btnModalSaveCopy" class="book-sub-act-btn hidden">＋別名で保存</button>
+        <button type="button" id="btnModalNewBlank" class="book-sub-act-btn">📄 白紙から書く</button>
+      </div>
+
+      <div class="book-search-wrap">
+        <input type="search" id="bookSearchInput" class="book-search-input" placeholder="🔍 料理名・食材で探す">
+      </div>
+
+      <div id="bookListContainer" class="book-list-scroll"></div>
+
+      <div class="book-backup-footer">
+        <div id="lblBackupHint" class="book-backup-hint">機種変更・万一の控え（スマホのドライブやKeepメモへ預けられます）</div>
+        <div class="book-backup-btns">
+          <button type="button" id="btnExportBackup" class="book-backup-btn primary">📦 まるごと控えを共有・保存</button>
+          <button type="button" id="btnImportBackup" class="book-backup-btn">📂 控えファイルを読み込む</button>
+          <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appToast" class="app-toast hidden"></div>
 
   <script src="vocab_curated.js"></script>
   <script src="app.js"></script>

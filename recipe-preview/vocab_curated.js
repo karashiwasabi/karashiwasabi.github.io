@@ -722,5 +722,55 @@ window.WagayaVocab = (function () {
     defaultStartWords: ["Pork", "Chicken", "Beef", "eggs", "Onion", "skillet", "cold saucepan"]
   };
 
+  Object.assign(ja.ui, {
+    bookBtn: "📖 帳",
+    saveShortBtn: "💾 保存",
+    shareShortBtn: "📤 1枚画像（PNG）で送る",
+    bookModalTitle: "📖 わが家のレシピ帳",
+    saveCurrentNew: "💾 いまの内容をレシピ帳に保存",
+    saveCurrentOverwrite: "💾 上書き保存",
+    saveAsCopy: "＋別名で保存",
+    newBlankBtn: "📄 白紙から書く",
+    bookSearchPlaceholder: "🔍 料理名・食材で探す",
+    emptyBookMsg: "まだ保存されたレシピはありません。書いたレシピを「💾 保存」するとここに並びます。",
+    untitledFallbackSuffix: " のレシピ",
+    untitledEmpty: "無題のレシピ",
+    backupSectionTitle: "機種変更・万一の控え（スマホのドライブやKeepメモへ預けられます）",
+    exportBackupBtn: "📦 まるごと控えを共有・保存",
+    importBackupBtn: "📂 控えファイルを読み込む",
+    toastSaved: "✓ レシピ帳に保存しました",
+    toastDeleted: "レシピを削除しました",
+    toastEmptyDraft: "手順または料理名を書いてから保存してください",
+    confirmDelete: "このレシピをレシピ帳から削除しますか？",
+    importedMsgPrefix: "✓ 控えファイルから ",
+    importedMsgSuffix: " 件のレシピを復元しました",
+    importErrorMsg: "控えファイル（.json）の形式を読み取れませんでした"
+  });
+
+  Object.assign(en.ui, {
+    bookBtn: "📖 Book",
+    saveShortBtn: "💾 Save",
+    shareShortBtn: "📤 Share / Save PNG",
+    bookModalTitle: "📖 My Recipe Book",
+    saveCurrentNew: "💾 Save Current Recipe",
+    saveCurrentOverwrite: "💾 Save Changes",
+    saveAsCopy: "+ Save Copy",
+    newBlankBtn: "📄 New Blank",
+    bookSearchPlaceholder: "🔍 Search title or ingredient",
+    emptyBookMsg: "No saved recipes yet. Tap '💾 Save' to keep recipes on this device.",
+    untitledFallbackSuffix: " Recipe",
+    untitledEmpty: "Untitled Recipe",
+    backupSectionTitle: "Full Backup (Save 1 file to Drive / iCloud / Files for new phone)",
+    exportBackupBtn: "📦 Share / Export Backup",
+    importBackupBtn: "📂 Import Backup File",
+    toastSaved: "✓ Saved to Recipe Book",
+    toastDeleted: "Recipe removed",
+    toastEmptyDraft: "Write steps or a title before saving",
+    confirmDelete: "Delete this recipe from your Recipe Book?",
+    importedMsgPrefix: "✓ Restored ",
+    importedMsgSuffix: " recipes from backup",
+    importErrorMsg: "Could not read backup JSON file"
+  });
+
   return { ja: ja, en: en };
 })();
