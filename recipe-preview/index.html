@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>わが家の味レシピ帳 — 実機確認プレビュー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- 最上部：3段階切替 -->
+    <nav class="step-nav">
+      <button type="button" id="nav1" class="nav-btn active">① 一気に書く</button>
+      <button type="button" id="nav2" class="nav-btn">② 分ける・食器</button>
+      <button type="button" id="nav3" class="nav-btn">③ 完成・送る</button>
+    </nav>
+
+    <!-- ① 一気に書く -->
+    <section id="stage1" class="stage">
+      <div class="servings-bar">
+        <span id="lblBaseServings" class="servings-label">基準の人数</span>
+        <div id="baseServingsNums" class="servings-nums"></div>
+        <div class="lang-switch">
+          <button type="button" id="langJa" class="lang-btn active">JA</button>
+          <button type="button" id="langEn" class="lang-btn">EN</button>
+        </div>
+      </div>
+
+      <div class="editor-zone">
+        <div class="editor-top-strip">
+          <select id="presetSelect" class="preset-select" aria-label="見本レシピを選択"></select>
+          <button type="button" id="btnClear" class="mini-btn">クリア</button>
+        </div>
+        <textarea id="draftBox" class="draft-box"></textarea>
+      </div>
+
+      <!-- 中段：2段階バトンタッチバー（部位・別名展開 ➔ 次の動作展開、左右スライド式） -->
+      <div id="nextSuggestZone" class="next-suggest-zone">
+        <div id="nextLabel" class="next-label"></div>
+        <div class="h-slide-wrap">
+          <button type="button" class="h-slide-arrow" data-slide-target="nextChips" data-slide-dir="-1" aria-label="左へ">‹</button>
+          <div id="nextChips" class="h-slide-track"></div>
+          <button type="button" class="h-slide-arrow" data-slide-target="nextChips" data-slide-dir="1" aria-label="右へ">›</button>
+        </div>
+      </div>
+
+      <!-- 親指ゾーン：2連分量ドラム ＋ 戻す・改行 -->
+      <div class="thumb-assist-zone">
+        <div class="drum-bar">
+          <div class="drum-box">
+            <div id="unitDrumReel" class="drum-reel"></div>
+          </div>
+          <div class="drum-box">
+            <div id="valueDrumReel" class="drum-reel"></div>
+          </div>
+          <div class="drum-insert-col">
+            <button type="button" id="btnDrumInsert" class="drum-insert-btn">＋ 大さじ1</button>
+            <button type="button" id="btnQuickShoushou" class="drum-quick-sub">＋ 少々</button>
+          </div>
+        </div>
+
+        <div class="thumb-edit-row">
+          <button type="button" id="btnUndo" class="thumb-ctrl-btn">↶ 1語戻す</button>
+          <button type="button" id="btnNewLine" class="thumb-ctrl-btn primary-break">改行 ↵</button>
+          <button type="button" id="btnParaBreak" class="thumb-ctrl-btn primary-break">次の段落 ↵↵</button>
+        </div>
+      </div>
+
+      <!-- 下段：整理された6分類タブ ＋ 1画面に収まる厳選ボタン群 -->
+      <div class="pad-zone">
+        <div id="catTabGrid" class="cat-tab-grid"></div>
+        <div id="padWordsGrid" class="pad-grid"></div>
+      </div>
+    </section>
+
+    <!-- ② 段落に分ける ＆ あとから食器を入れていく -->
+    <section id="stage2" class="stage hidden">
+      <div class="total-utensil-strip">
+        <div id="lblTotalUtensils" class="strip-label">最初に出す食器の合計</div>
+        <div id="stripItems" class="strip-items"></div>
+      </div>
+
+      <div id="blocksScroll" class="blocks-scroll"></div>
+
+      <div class="stamp-dock">
+        <div class="dock-target-hint">
+          <span id="dockTargetText"></span>
+        </div>
+
+        <div class="h-slide-wrap">
+          <button type="button" class="h-slide-arrow" data-slide-target="dockUtensils" data-slide-dir="-1" aria-label="左へ">‹</button>
+          <div id="dockUtensils" class="h-slide-track"></div>
+          <button type="button" class="h-slide-arrow" data-slide-target="dockUtensils" data-slide-dir="1" aria-label="右へ">›</button>
+        </div>
+
+        <div class="h-slide-wrap">
+          <button type="button" class="h-slide-arrow" data-slide-target="dockHeatTime" data-slide-dir="-1" aria-label="左へ">‹</button>
+          <div id="dockHeatTime" class="h-slide-track"></div>
+          <button type="button" class="h-slide-arrow" data-slide-target="dockHeatTime" data-slide-dir="1" aria-label="右へ">›</button>
+        </div>
+
+        <div class="h-slide-wrap">
+          <button type="button" class="h-slide-arrow" data-slide-target="dockCleanup" data-slide-dir="-1" aria-label="左へ">‹</button>
+          <div id="dockCleanup" class="h-slide-track"></div>
+          <button type="button" class="h-slide-arrow" data-slide-target="dockCleanup" data-slide-dir="1" aria-label="右へ">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 完成カード確認 ＆ 1枚PNG送信 -->
+    <section id="stage3" class="stage hidden">
+      <div class="servings-bar">
+        <span id="lblTargetServings" class="servings-label">作る人数に換算</span>
+        <div id="targetServingsNums" class="servings-nums"></div>
+      </div>
+
+      <div class="card-scroll">
+        <input type="text" id="recipeTitleInput" class="title-inline-input">
+
+        <div class="photo-attach-row">
+          <button type="button" id="btnPickPhoto" class="photo-attach-btn">📷 完成写真を1枚そえる（撮る・選ぶ）</button>
+          <button type="button" id="btnRemovePhoto" class="photo-remove-btn hidden">外す</button>
+          <input type="file" id="dishPhotoInput" accept="image/*" class="hidden">
+        </div>
+
+        <div id="dishPhotoPreviewWrap" class="dish-photo-preview-wrap hidden">
+          <img id="dishPhotoPreviewImg" class="dish-photo-preview-img" alt="完成写真">
+        </div>
+
+        <div id="scaleNotice" class="scale-notice hidden"></div>
+
+        <div class="summary-box">
+          <div class="summary-head">
+            <span id="lblSummaryUtensils">最初に並べる食器・道具</span>
+            <span id="summaryTimeText"></span>
+          </div>
+          <div id="summaryChips" class="summary-chips"></div>
+        </div>
+
+        <div id="ingredientsSummaryBox" class="ingredients-summary-box">
+          <div class="ing-head-row">
+            <div id="lblSummaryIngredients" class="ingredients-summary-head" style="margin-bottom: 0;">食材・調味料</div>
+            <button type="button" id="btnResetIngredients" class="ing-reset-btn">↻ 本文から再取得</button>
+          </div>
+          <div id="ingredientsGrid" class="ingredients-edit-list"></div>
+          <div class="ing-add-bar">
+            <input type="text" id="ingAddName" class="ing-add-input" placeholder="足す食材">
+            <input type="text" id="ingAddQty" class="ing-add-input" placeholder="分量">
+            <button type="button" id="btnIngAdd" class="ing-add-btn">＋足す</button>
+          </div>
+        </div>
+
+        <div id="cardTimeline"></div>
+      </div>
+
+      <div class="share-bar">
+        <button type="button" id="btnSharePng" class="share-main-btn">📤 この人数の1枚画像（PNG）で送る・保存</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="vocab_curated.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
