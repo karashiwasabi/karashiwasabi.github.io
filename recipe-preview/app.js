@@ -65,7 +65,11 @@
     { id: "tongs", icon: "🥢", ja: "トング", en: "Tongs", perPerson: false },
     { id: "hera", icon: "🥄", ja: "木べら・ゴムべら", en: "Spatula", perPerson: false },
     { id: "otama", icon: "🥄", ja: "お玉", en: "Ladle", perPerson: false },
-    { id: "tenpan", icon: "🔲", ja: "天板・耐熱皿", en: "Roasting Pan", perPerson: false }
+    { id: "scissors", icon: "✂️", ja: "キッチンバサミ", en: "Kitchen Shears", perPerson: false },
+    { id: "peeler", icon: "🥕", ja: "ピーラー", en: "Peeler", perPerson: false },
+    { id: "tenpan", icon: "🔲", ja: "天板・耐熱皿", en: "Sheet Pan / Dish", perPerson: false },
+    { id: "toaster", icon: "🍞", ja: "トースター・オーブン", en: "Toaster / Oven", perPerson: false },
+    { id: "microwave", icon: "♨️", ja: "電子レンジ", en: "Microwave", perPerson: false }
   ];
 
   // --- 火力・時間スタンプ選択肢 ---
@@ -93,6 +97,7 @@
   const TimeChoicesSec = [
     { sec: 0, ja: "時間なし", en: "No time" },
     { sec: 15, ja: "15秒", en: "15s" },
+    { sec: 30, ja: "30秒", en: "30s" },
     { sec: 60, ja: "1分", en: "1m" },
     { sec: 120, ja: "2分", en: "2m" },
     { sec: 150, ja: "2.5分", en: "2.5m" },
@@ -100,6 +105,7 @@
     { sec: 240, ja: "4分", en: "4m" },
     { sec: 300, ja: "5分", en: "5m" },
     { sec: 420, ja: "7分", en: "7m" },
+    { sec: 480, ja: "8分", en: "8m" },
     { sec: 600, ja: "10分", en: "10m" },
     { sec: 900, ja: "15分", en: "15m" },
     { sec: 1200, ja: "20分", en: "20m" },
@@ -112,11 +118,13 @@
   // --- 見本メニュー定義（プルダウン用・左揃え表記） ---
   const PresetMenuItems = [
     { key: "chashu", lang: "ja", labelJa: "見本：チャーシューエッグ", labelEn: "JP: Braised Pork & Eggs" },
+    { key: "buri_teri", lang: "ja", labelJa: "見本：ぶりの照り焼き", labelEn: "JP: Teriyaki Yellowtail" },
     { key: "curry", lang: "ja", labelJa: "見本：まかないチキンカレー", labelEn: "JP: Home Chicken Curry" },
     { key: "oyakodon", lang: "ja", labelJa: "見本：わが家の親子丼", labelEn: "JP: Oyakodon Chicken Bowl" },
     { key: "shogayaki", lang: "ja", labelJa: "見本：豚の生姜焼き", labelEn: "JP: Ginger Pork" },
     { key: "nikujaga", lang: "ja", labelJa: "見本：王道・肉じゃが", labelEn: "JP: Nikujaga Beef & Potato" },
-    { key: "en_eggs", lang: "en", labelJa: "EN見本：Scrambled Eggs & Salmon", labelEn: "Sample: Scrambled Eggs & Salmon" }
+    { key: "en_eggs", lang: "en", labelJa: "EN見本：Scrambled Eggs & Salmon", labelEn: "Sample: Scrambled Eggs & Salmon" },
+    { key: "en_japchae", lang: "en", labelJa: "EN見本：Sheet-Pan Japchae", labelEn: "Sample: Sheet-Pan Japchae" }
   ];
 
   // --- 見本データ ---
@@ -126,18 +134,63 @@
       title: "Scrambled Eggs & Smoked Salmon",
       baseServings: 2,
       draft: [
-        "croissants  2 pcs  halve  skillet  medium heat  toast cut-side down  2 min  transfer to a plate",
+        "croissants  2 pcs  slice into rounds  skillet  medium heat  toast in a dry pan  2 min  transfer to a plate",
         "",
-        "cold saucepan  eggs  6 pcs  butter  1.5 tbsp",
+        "cold saucepan  eggs  6 pcs  butter  1 knob",
         "medium heat  stir constantly with rubber spatula  on and off heat  3 min",
         "Meanwhile  chives  1 tbsp  finely chop",
         "",
-        "remove from heat  crème fraîche  1 tbsp  kosher salt  a pinch  black pepper  a pinch",
+        "remove from heat  crème fraîche  1 tbsp  fold in  salt  a pinch  black pepper  a pinch",
         "smoked salmon  4 slice  garnish and serve"
       ].join("\n"),
       blocks: [
         { heat: "watch", durationSec: 120, utensils: { frypan: 1, tongs: 1 } },
         { heat: "watch", durationSec: 180, utensils: { pot: 1, hera: 1, kozara: 1 } },
+        { heat: "none", durationSec: 60, utensils: { sara: 2 } }
+      ]
+    },
+    en_japchae: {
+      lang: "en",
+      title: "30-Minute Sheet-Pan Japchae",
+      baseServings: 4,
+      draft: [
+        "preheat oven  425 °F  bell peppers  2 pcs  remove seeds and ribs  cut into strips",
+        "cremini mushrooms  8 oz  thinly slice  frozen spinach  1 pack  squeeze out excess water",
+        "sheet pan  arrange in a single layer  olive oil  3 tbsp  salt  1 tsp  black pepper  1/2 tsp  roast in oven  20 min",
+        "Meanwhile  large pot  bring to a boil  small bowl  garlic  2 clove  mince  soy sauce  2 tbsp  brown sugar  1 tbsp  maple syrup  1 tbsp  sesame oil  2 tbsp  toasted sesame seeds  1 tbsp  whisk together",
+        "Clean up  🔪Knife & Board",
+        "",
+        "sweet potato starch noodles  6 oz  boil until al dente  7 min",
+        "transfer directly to pan  cut with kitchen shears  toss to coat  taste and adjust seasoning"
+      ].join("\n"),
+      blocks: [
+        { heat: "simmer", durationSec: 1200, utensils: { tenpan: 1, toaster: 1, pot: 1, kobachi: 1 } },
+        { heat: "watch", durationSec: 420, utensils: { tongs: 1, scissors: 1, sara: 4 } }
+      ]
+    },
+    buri_teri: {
+      title: "ぶりの照り焼き（ししとう添え）",
+      baseServings: 2,
+      draft: [
+        "ししとう　4本　ヘタを取る　包丁で切れ目を入れる",
+        "ぶり　2切れ　キッチンペーパーで拭く　バット　薄力粉をまぶす　余分な粉をはたく",
+        "小鉢　料理酒　25cc　みりん　25cc　醤油　10cc　合わせておく",
+        "",
+        "フライパン　サラダ油　大さじ1/2　中火　ししとう　焼き色がつくまで焼く　2分　ボウル　一度取り出す",
+        "",
+        "ぶり　盛り付ける表側を下にして焼く　3分　裏返す　側面に立てかけて皮を焼く　2分",
+        "待ち時間　大根　100g　大根おろしにする　水気を切る",
+        "片付ける　🔪まな板・包丁　⬜バット・袋",
+        "",
+        "余分な脂をペーパーで拭き取る　小鉢　煮立たせる　フライパンをゆすりながら絡める　2分　とろみがつく寸前で火を止める",
+        "",
+        "ししとう　塩　少々　かつお節　2g　おかか和えにする　皿に盛る　上からかける　添える"
+      ].join("\n"),
+      blocks: [
+        { heat: "none", durationSec: 240, utensils: { bat: 1, kobachi: 1 } },
+        { heat: "watch", durationSec: 120, utensils: { frypan: 1, hashi: 1, bowl: 1 } },
+        { heat: "simmer", durationSec: 300, utensils: { lid: 1, oroshi: 1 } },
+        { heat: "watch", durationSec: 120, utensils: {} },
         { heat: "none", durationSec: 60, utensils: { sara: 2 } }
       ]
     },
@@ -404,9 +457,9 @@
       }
     );
 
-    // 温度（°C / °F）や時間（hr / min / sec / 分 / 秒）は人数倍率換算の対象から除外する
+    // 温度（°C / °F）・時間（hr / min / sec / 分 / 秒）・寸法（cm / inch / mm）は人数倍率換算の対象から除外する
     converted = converted.replace(
-      /([0-9]+(?:\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|個|本|枚|かけ|パック|袋|缶|丁|束|杯|tbsp|tsp|cup|oz|lb|clove|pcs|slice|can|pack)(?![a-zA-Z])/g,
+      /([0-9]+(?:\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)(?![a-zA-Z])/g,
       function (_match, numPart, unit) {
         const val = parseAmountNumber(numPart);
         if (isNaN(val)) return _match;
@@ -906,10 +959,18 @@
     const ui = dict().ui;
     sel.innerHTML = "";
 
-    const promptOpt = document.createElement("option");
-    promptOpt.value = "";
-    promptOpt.textContent = ui.samplePrompt || (currentLang === "en" ? "📄 Load Sample Recipe" : "📄 見本レシピを選ぶ");
-    sel.appendChild(promptOpt);
+    const newOpt = document.createElement("option");
+    newOpt.value = "__new__";
+    newOpt.textContent = ui.newRecipeOption || (currentLang === "en" ? "New Recipe" : "新規作成");
+    sel.appendChild(newOpt);
+
+    if (currentEditingRecipeId) {
+      const editOpt = document.createElement("option");
+      editOpt.value = "__editing__";
+      const curName = (recipeTitle || "").trim() || (ui.untitledEmpty || (currentLang === "en" ? "Untitled Recipe" : "無題のレシピ"));
+      editOpt.textContent = (ui.editingOptionPrefix || (currentLang === "en" ? "Editing: " : "編集中：")) + curName;
+      sel.appendChild(editOpt);
+    }
 
     PresetMenuItems.forEach(function (item) {
       const opt = document.createElement("option");
@@ -918,7 +979,13 @@
       sel.appendChild(opt);
     });
 
-    sel.value = activePresetKey || "";
+    if (activePresetKey) {
+      sel.value = activePresetKey;
+    } else if (currentEditingRecipeId) {
+      sel.value = "__editing__";
+    } else {
+      sel.value = "__new__";
+    }
   }
 
   function loadSamplePreset(key) {
@@ -1089,7 +1156,7 @@
     const candidates = [ui.knifeBoardToken];
     const seen = {};
     seen[ui.knifeBoardToken] = true;
-    const excludeIds = { frypan: true, pot: true, lid: true, donburi: true, sara: true };
+    const excludeIds = { frypan: true, pot: true, lid: true, donburi: true, sara: true, toaster: true, microwave: true };
 
     for (let i = 0; i <= upToIdx && i < paragraphs.length; i++) {
       const uMap = paragraphs[i].utensils || {};
@@ -1389,8 +1456,8 @@
     drawRoundBox(ctx, x, y, boxW, boxH, radius, null, "#d8d3ca");
   }
 
-  // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間は除外） ---
-  const QuantityTokenRegex = /^(?:(?:大さじ|小さじ)\s*[0-9./]+|[0-9./]+\s*(?:g|kg|ml|L|cc|個|本|枚|かけ|パック|袋|缶|丁|束|杯|振り|つまみ|tbsp|tsp|cup|oz|lb|clove|pcs|slice|can|pack)|少々|適量|ひとつまみ|ふたつまみ|a pinch)$/i;
+  // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間・寸法は除外） ---
+  const QuantityTokenRegex = /^(?:(?:大さじ|小さじ)\s*[0-9./]+|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|ひとつまみ|ふたつまみ|ふたつかみ|a pinch)$/i;
   const PartModifiers = { "青い部分": true, "白い部分": true };
   let cachedIngredientLookup = null;
   let cachedExcludeLookup = null;
@@ -1435,6 +1502,7 @@
     "おろす": { text: "すりおろし", keepWithQty: true },
     "大根おろしにする": { text: "すりおろし", keepWithQty: true },
     "みじん切り": { text: "みじん切り", keepWithQty: false },
+    "細かめのみじん切り": { text: "細みじん切り", keepWithQty: false },
     "粗みじん切り": { text: "粗みじん切り", keepWithQty: false },
     "薄切り": { text: "薄切り", keepWithQty: false },
     "斜め薄切り": { text: "斜め薄切り", keepWithQty: false },
@@ -1443,7 +1511,9 @@
     "小口切り": { text: "小口切り", keepWithQty: false },
     "輪切り": { text: "輪切り", keepWithQty: false },
     "くし切り": { text: "くし切り", keepWithQty: false },
+    "厚めのくし切り": { text: "厚めくし切り", keepWithQty: false },
     "乱切り": { text: "乱切り", keepWithQty: false },
+    "斜め乱切り": { text: "斜め乱切り", keepWithQty: false },
     "ざく切り": { text: "ざく切り", keepWithQty: false },
     "一口大に切る": { text: "一口大", keepWithQty: false },
     "削ぎ切り": { text: "削ぎ切り", keepWithQty: false },
@@ -1452,6 +1522,10 @@
     "mince": { text: "minced", keepWithQty: false },
     "finely chop": { text: "finely chopped", keepWithQty: false },
     "thinly slice": { text: "thinly sliced", keepWithQty: false },
+    "slice into rounds": { text: "sliced", keepWithQty: false },
+    "slice at an angle": { text: "sliced", keepWithQty: false },
+    "cut into strips": { text: "strips", keepWithQty: false },
+    "cut into chunks": { text: "chunks", keepWithQty: false },
     "roughly chop": { text: "roughly chopped", keepWithQty: false },
     "dice": { text: "diced", keepWithQty: false },
     "halve": { text: "halved", keepWithQty: false }
@@ -2674,10 +2748,14 @@
 
     const presetSelectEl = document.getElementById("presetSelect");
     presetSelectEl.addEventListener("change", function () {
-      if (presetSelectEl.value) {
+      const val = presetSelectEl.value;
+      if (val === "__new__") {
+        resetToBlankRecipe();
+        switchStage(1);
+      } else if (val && val !== "__editing__") {
         currentEditingRecipeId = "";
         refreshModalTopActionLabels();
-        loadSamplePreset(presetSelectEl.value);
+        loadSamplePreset(val);
       }
     });
 
@@ -2701,22 +2779,18 @@
 
     document.getElementById("recipeTitleInput").addEventListener("input", function (e) {
       recipeTitle = e.target.value;
+      if (currentEditingRecipeId) renderPresetSelect();
     });
     document.getElementById("btnSaveRecipe").addEventListener("click", function () {
       saveCurrentRecipeToBook(false);
     });
     document.getElementById("btnSharePng").addEventListener("click", exportPngCard);
 
-    // レシピ帳シート・バックアップのイベント（一覧シート内に編集保存ボタンは混ぜない）
+    // レシピ帳シート・バックアップのイベント（一覧シート内に編集保存・新規作成ボタンは混ぜない）
     document.getElementById("btnOpenBook").addEventListener("click", openRecipeBookModal);
     document.getElementById("btnCloseBook").addEventListener("click", closeRecipeBookModal);
     document.getElementById("recipeBookModal").addEventListener("click", function (ev) {
       if (ev.target.id === "recipeBookModal") closeRecipeBookModal();
-    });
-    document.getElementById("btnModalNewBlank").addEventListener("click", function () {
-      resetToBlankRecipe();
-      closeRecipeBookModal();
-      switchStage(1);
     });
     document.getElementById("bookSearchInput").addEventListener("input", renderRecipeBookList);
     document.getElementById("btnExportBackup").addEventListener("click", exportFullBackupJson);

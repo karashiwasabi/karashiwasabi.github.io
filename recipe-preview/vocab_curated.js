@@ -457,7 +457,7 @@ window.WagayaVocab = (function () {
     defaultStartWords: ["豚肉", "鶏肉", "玉ねぎ", "ねぎ", "キャベツ", "フライパン", "鍋"]
   };
 
-  // --- 実レシピ検証（リュウジ3品等）で判明した日本語の単位・食材・調理語の補完 ---
+  // --- 日英10本の料理動画観察メモ（ja_01〜05 / en_01〜05）に基づく単位・食材・器具・並行＆拭き取り動作の統合補完 ---
   ja.ui.samplePrompt = "📄 見本レシピを選ぶ";
 
   function insertJaUnitAfter(targetUnit, spec) {
@@ -470,32 +470,114 @@ window.WagayaVocab = (function () {
     ja.units.push(spec);
   }
 
+  // ml の実用値（20ml, 600ml, 800ml, 1600ml）を補完し、cc・カップ・切れ・束・片・振り・つまみ を追加
+  ja.units.forEach(function (u) {
+    if (u.unit === "ml") {
+      u.values = ["15", "20", "30", "50", "60", "80", "100", "120", "150", "200", "250", "300", "400", "500", "600", "800", "1000", "1600", "2000"];
+    }
+  });
   insertJaUnitAfter("g", { unit: "kg", isPrefix: false, defaultVal: "1", values: ["0.5", "1", "1.5", "2"] });
+  insertJaUnitAfter("ml", { unit: "cc", isPrefix: false, defaultVal: "200", values: ["15", "20", "30", "50", "80", "100", "150", "200", "300", "400", "500", "600", "800", "1600"] });
+  insertJaUnitAfter("cc", { unit: "カップ", isPrefix: false, defaultVal: "1", values: ["1/4", "1/3", "1/2", "1", "1.5", "2", "3", "4"] });
+  insertJaUnitAfter("枚", { unit: "切れ", isPrefix: false, defaultVal: "2", values: ["1", "2", "3", "4", "5", "6"] });
+  insertJaUnitAfter("かけ", { unit: "片", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2", "3", "4"] });
   insertJaUnitAfter("パック", { unit: "袋", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2", "3", "4"] });
   insertJaUnitAfter("袋", { unit: "缶", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2", "3"] });
+  insertJaUnitAfter("缶", { unit: "束", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2", "3", "4"] });
+  insertJaUnitAfter("杯", { unit: "振り", isPrefix: false, defaultVal: "2", values: ["1", "2", "3", "5", "8", "10"] });
+  insertJaUnitAfter("振り", { unit: "つまみ", isPrefix: false, defaultVal: "1", values: ["1", "2", "3"] });
 
-  ja.groups["海藻・乾物"].choices.push("お茶漬け海苔", "紅しょうが");
-  ja.groups["米・麺・粉"].choices.push("棒ラーメン");
+  // 切り身魚の規定単位を「切れ」へ適正化
+  ja.groups["鮭・魚"].unit = "切れ";
+  ja.groups["青魚・干物"].unit = "切れ";
+
+  // 食材・調味料グループ拡充（ja_01〜05）
+  ja.groups["豚肉"].choices.push("豚バラしゃぶしゃぶ用", "豚ロースしゃぶしゃぶ用");
+  ja.groups["葉物野菜"].choices.push("カット野菜");
+  ja.groups["実野菜"].choices.push("ししとう", "スイートコーン");
+  ja.groups["根菜・豆"].choices.push("メークイン", "男爵いも", "大根おろし");
+  ja.groups["きのこ"].choices.push("乾燥きくらげ");
+  ja.groups["豆腐・大豆"].choices.push("無調整豆乳");
+  ja.groups["海藻・乾物"].choices.push("お茶漬け海苔", "たらこ茶づけ", "梅干茶づけ", "紅しょうが", "削り節");
+  ja.groups["米・麺・粉"].choices.push("棒ラーメン", "細めのパスタ");
+  ja.groups["だし"].choices.push("丸鶏がらスープ");
   ja.groups["油・脂"].choices.push("ラード");
-  ja.groups["洋風ソース"].choices.push("トマトジュース");
-  ja.groups["スパイス・薬味"].choices.push("ガーリックパウダー");
-  ja.groups["茹でる動作"].choices.push("表示より1分長く茹でる", "流水で洗って締める");
+  ja.groups["洋風ソース"].choices.push("ミックスチーズ", "トマトジュース");
+  ja.groups["中華・韓国"].choices.push("付属の粉末スープ", "付属の調味油");
+  ja.groups["スパイス・薬味"].choices.push("テーブルコショウ", "ガーリックパウダー", "おろしにんにく", "おろししょうが");
+
+  // 切り方・下処理・加熱・拭き取り／洗い回し動作拡充（ja_01〜05）
+  ja.groups["切り方"].choices.push("斜め乱切り", "厚めのくし切り", "細かめのみじん切り");
+  ja.groups["下処理"].choices.push(
+    "観音開きにする", "厚い部分を開く", "叩いて薄く伸ばす", "包丁で切れ目を入れる",
+    "水気をよく絞る", "手でちぎる", "崩しながら混ぜる", "油ごと入れる", "汁ごと使う",
+    "砂糖が溶けるまで混ぜる", "2回に分けて入れる"
+  );
+  ja.groups["焼く動作"].choices.push(
+    "盛り付ける表側を下にして焼く", "箸で押さえながら焼く", "側面に立てかけて皮を焼く", "バーナーで炙る"
+  );
+  ja.groups["炒める動作"].choices.push("きつね色になるまで焦がす");
+  ja.groups["茹でる動作"].choices.push(
+    "別鍋でお湯を沸かす", "表示より1分長く茹でる", "氷水で締める", "水でさっと締める", "流水で洗って締める"
+  );
+  ja.groups["煮る動作"].choices.push(
+    "先に煮立たせる", "煮汁に浸す", "半量を入れる", "残りの半量を加える",
+    "フライパンをゆすりながら絡める", "鍋底に線が描けるまで煮詰める",
+    "とろみがつく寸前で火を止める", "火を強めて水分を飛ばす"
+  );
+  ja.groups["鍋類"].choices.push("小さいフライパン", "グラタン皿", "耐熱容器");
+  ja.groups["拭く・整える"] = {
+    unit: null,
+    followKey: null,
+    choices: [
+      "余分な脂をペーパーで拭き取る", "フライパンをさっと洗う", "落とし蓋を再利用する",
+      "キッチンバサミで切る", "おかか和えにする", "麺を整える"
+    ]
+  };
+  ja.groups["調理ツール"] = {
+    unit: null,
+    followKey: null,
+    choices: [
+      "キッチンバサミ", "ピーラー", "おろし器", "ゴムべら", "計量カップ",
+      "計量スプーン", "肉叩き", "キッチンタイマー", "ガスバーナー"
+    ]
+  };
 
   ja.categories.forEach(function (cat) {
-    if (cat.id === "tools_vessels") {
-      cat.items.push({ word: "ゴムべら" });
+    if (cat.id === "seasoning") {
+      cat.items.splice(1, 0, { word: "追い水" }, { word: "氷水" });
+    } else if (cat.id === "heat_cook") {
+      cat.items.splice(1, 0, { word: "弱めの中火", badge: "heat" });
+      cat.items.splice(3, 0, { word: "強めの中火", badge: "heat" });
+      cat.items.push(
+        { word: "火を少し弱める" },
+        { word: "火をつけ直す" },
+        { group: "拭く・整える", label: "脂拭き・洗い回し ▸" }
+      );
+    } else if (cat.id === "tools_vessels") {
+      cat.items.push(
+        { word: "中鉢" },
+        { word: "ココット" },
+        { word: "大きめのボウル" },
+        { word: "トースター" },
+        { group: "調理ツール", label: "ハサミ・おろし・道具 ▸" }
+      );
     }
   });
 
+  ja.followUps["_meat_prep"].unshift("観音開きにする", "叩いて薄く伸ばす");
+  ja.followUps["_fish_prep"].push("盛り付ける表側を下にして焼く", "余分な脂をペーパーで拭き取る", "フライパンをゆすりながら絡める");
+  ja.followUps["にんにく"].push("細かめのみじん切り", "きつね色になるまで焦がす");
+  ja.followUps["待ち時間"].push("別鍋でお湯を沸かす", "氷水を用意する", "調味料のボトルを片付ける");
+
   Object.assign(ja.wordUnits, {
-    "ツナ缶": "缶",
-    "さば水煮缶": "缶",
-    "カットトマト缶": "缶",
-    "ホールトマト缶": "缶",
-    "コーン缶": "缶",
-    "お茶漬け海苔": "袋",
-    "棒ラーメン": "袋",
-    "トマトジュース": "ml"
+    "生鮭": "切れ", "塩鮭": "切れ", "サーモン": "切れ", "ぶり": "切れ", "たら": "切れ", "さわら": "切れ", "さば": "切れ", "塩さば": "切れ",
+    "ししとう": "本", "メークイン": "個", "男爵いも": "個",
+    "ツナ缶": "缶", "さば水煮缶": "缶", "カットトマト缶": "缶", "ホールトマト缶": "缶", "コーン缶": "缶",
+    "お茶漬け海苔": "袋", "たらこ茶づけ": "袋", "梅干茶づけ": "袋", "棒ラーメン": "袋", "カット野菜": "袋",
+    "トマトジュース": "cc", "無調整豆乳": "cc", "追い水": "カップ",
+    "おろしにんにく": "g", "おろししょうが": "g", "乾燥きくらげ": "g", "ミックスチーズ": "g",
+    "ガーリックパウダー": "振り", "テーブルコショウ": "振り"
   });
 
   // --- 英語版厳選辞書（北米・英国シェフ実レシピ対応：オーブン温度・時間・個数単位・6分類） ---
@@ -540,6 +622,7 @@ window.WagayaVocab = (function () {
 
     units: [
       { unit: "tbsp", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "1.5", "2", "3", "4", "5"] },
+      { unit: "heaped tbsp", isPrefix: false, defaultVal: "1", values: ["1", "2", "3"] },
       { unit: "tsp", isPrefix: false, defaultVal: "1", values: ["1/4", "1/2", "1", "1.5", "2", "3"] },
       { unit: "cup", isPrefix: false, defaultVal: "1", values: ["1/4", "1/3", "1/2", "2/3", "3/4", "1", "1.5", "2", "3", "4"] },
       { unit: "oz", isPrefix: false, defaultVal: "8", values: ["2", "4", "6", "8", "12", "14", "16"] },
@@ -551,8 +634,13 @@ window.WagayaVocab = (function () {
       { unit: "pcs", isPrefix: false, defaultVal: "2", values: ["1/2", "1", "2", "3", "4", "6", "8"] },
       { unit: "slice", isPrefix: false, defaultVal: "2", values: ["1", "2", "4", "6", "8"] },
       { unit: "clove", isPrefix: false, defaultVal: "2", values: ["1", "2", "3", "4", "6"] },
+      { unit: "stalk", isPrefix: false, defaultVal: "2", values: ["1/2", "1", "2", "3", "4"] },
+      { unit: "knob", isPrefix: false, defaultVal: "1", values: ["1", "2"] },
+      { unit: "splash", isPrefix: false, defaultVal: "1", values: ["1", "2"] },
       { unit: "can", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2"] },
       { unit: "pack", isPrefix: false, defaultVal: "1", values: ["1", "2", "3"] },
+      { unit: "inch", isPrefix: false, defaultVal: "1/2", values: ["1/4", "1/2", "1", "2"] },
+      { unit: "cm", isPrefix: false, defaultVal: "0.5", values: ["0.5", "1", "2", "3"] },
       { unit: "min", isPrefix: false, defaultVal: "5", values: ["1", "2", "3", "4", "5", "7", "10", "15", "20", "25", "30", "45", "60", "75"] },
       { unit: "sec", isPrefix: false, defaultVal: "30", values: ["15", "20", "30", "45"] },
       { unit: "hr", isPrefix: false, defaultVal: "1", values: ["0.5", "1", "1.25", "1.5", "2"] },
@@ -572,7 +660,7 @@ window.WagayaVocab = (function () {
           { word: "sausage" },
           { group: "Fish", label: "Salmon & Fish ▸" },
           { group: "Shellfish", label: "Shrimp & Shellfish ▸" },
-          { word: "eggs" }
+          { group: "Eggs", label: "Eggs ▸" }
         ]
       },
       {
@@ -601,12 +689,16 @@ window.WagayaVocab = (function () {
           { word: "vegetable oil" },
           { word: "sesame oil" },
           { word: "butter" },
+          { word: "salt" },
           { word: "kosher salt" },
           { word: "black pepper" },
           { word: "sugar" },
+          { word: "brown sugar" },
           { word: "soy sauce" },
+          { word: "sake" },
+          { word: "mirin" },
           { group: "Sauces", label: "Sauces, Wine & Cream ▸" },
-          { group: "Spices", label: "Spices & Dry Herbs ▸" },
+          { group: "Spices", label: "Spices & Sesame ▸" },
           { word: "cornstarch slurry" }
         ]
       },
@@ -618,9 +710,12 @@ window.WagayaVocab = (function () {
           { word: "dice" },
           { word: "mince" },
           { word: "thinly slice" },
+          { word: "cut into strips" },
           { word: "cut into bite-sized pieces" },
           { word: "peel" },
+          { word: "thaw" },
           { word: "rinse and drain" },
+          { word: "squeeze out excess water" },
           { word: "pat dry with paper towels" },
           { word: "bring to room temperature" },
           { word: "season with salt and pepper" },
@@ -636,21 +731,30 @@ window.WagayaVocab = (function () {
           { word: "low heat", badge: "heat" },
           { word: "medium heat", badge: "heat" },
           { word: "medium-high heat", badge: "heat" },
+          { word: "high heat", badge: "heat" },
           { word: "remove from heat", badge: "stop" },
           { word: "Meanwhile", badge: "wait" },
           { word: "preheat oven" },
           { word: "heat oil" },
           { word: "on and off heat" },
-          { group: "SearSaute", label: "Sear & Sauté ▸" },
+          { group: "SearSaute", label: "Sear, Baste & Sauté ▸" },
+          { word: "arrange in a single layer" },
           { word: "roast in oven" },
           { word: "bring to a boil" },
           { group: "SimmerBoil", label: "Simmer, Boil & Steam ▸" },
+          { word: "baste with butter" },
+          { word: "fold in" },
+          { word: "scrape the bottom of the pan" },
+          { word: "wipe excess oil from pan" },
+          { word: "transfer directly to pan" },
+          { word: "cut with kitchen shears" },
+          { word: "reheat covered in microwave" },
+          { word: "taste and adjust seasoning" },
           { word: "strain through mesh sieve" },
           { word: "transfer to a plate" },
-          { word: "set aside" },
           { word: "let rest" },
           { word: "carve thinly" },
-          { word: "chill in fridge" },
+          { word: "slide onto rice" },
           { word: "garnish and serve" }
         ]
       },
@@ -659,6 +763,8 @@ window.WagayaVocab = (function () {
         label: "🍳 Pans & Bowls",
         items: [
           { word: "skillet" },
+          { word: "cast-iron skillet" },
+          { word: "sheet pan" },
           { word: "saucepan" },
           { word: "cold saucepan" },
           { word: "large pot" },
@@ -666,60 +772,71 @@ window.WagayaVocab = (function () {
           { word: "lid" },
           { word: "mixing bowl" },
           { word: "small bowl" },
+          { word: "rice bowl" },
+          { word: "serving plate" },
+          { word: "platter" },
           { word: "colander" },
+          { word: "coarse sieve" },
           { word: "fine-mesh strainer" },
-          { word: "baking sheet" },
-          { word: "zip-top bag" },
-          { word: "paper towels" },
-          { word: "foil" },
+          { word: "microwave" },
           { word: "tongs" },
-          { word: "spatula" },
+          { word: "chopsticks" },
+          { word: "kitchen shears" },
           { word: "rubber spatula" },
-          { word: "ladle" }
+          { word: "basting spoon" },
+          { word: "ladle" },
+          { word: "carving knife" },
+          { word: "paper towels" },
+          { word: "foil" }
         ]
       }
     ],
 
     groups: {
       "Pork": { unit: "lb", followKey: "_en_meat", choices: ["pork shoulder", "pork belly", "pork loin", "pork chops", "thinly sliced pork", "ground pork"] },
-      "Chicken": { unit: "lb", followKey: "_en_meat", choices: ["boneless skinless chicken thighs", "chicken breast", "chicken drumsticks", "chicken wings", "ground chicken"] },
-      "Beef": { unit: "lb", followKey: "_en_meat", choices: ["beef sirloin roast", "beef chuck roast", "ground beef", "sirloin steak", "flank steak", "thinly sliced beef"] },
-      "Fish": { unit: "oz", followKey: "_en_meat", choices: ["salmon fillets", "smoked salmon", "cod fillets", "tilapia", "canned tuna"] },
+      "Chicken": { unit: "lb", followKey: "_en_meat", choices: ["boneless skinless chicken thighs", "chicken thighs", "chicken breast", "chicken drumsticks", "chicken wings", "ground chicken"] },
+      "Beef": { unit: "lb", followKey: "_en_meat", choices: ["ribeye steak", "strip steak", "sirloin steak", "filet mignon", "flank steak", "topside of beef", "rib roast", "beef sirloin roast", "beef chuck roast", "ground beef", "thinly sliced beef"] },
+      "Fish": { unit: "oz", followKey: "_en_meat", choices: ["salmon fillets", "smoked salmon", "cod fillets", "yellowtail fillets", "tilapia", "canned tuna"] },
       "Shellfish": { unit: "oz", followKey: "_en_meat", choices: ["peeled and deveined shrimp", "scallops", "clams", "mussels", "squid"] },
-      "Onion": { unit: "pcs", followKey: "_en_veg", choices: ["yellow onion", "red onion", "green onion", "scallions", "spring onions", "shallots", "chives", "whole garlic bulb"] },
+      "Eggs": { unit: "pcs", followKey: "eggs", choices: ["eggs", "egg yolk", "egg white", "boiled eggs"] },
+      "Onion": { unit: "pcs", followKey: "_en_veg", choices: ["yellow onion", "red onion", "green onion", "scallions", "spring onions", "leek", "shallots", "chives", "whole garlic bulb"] },
       "PotatoRoot": { unit: "pcs", followKey: "_en_veg", choices: ["russet potato", "Yukon gold potato", "sweet potato", "carrot", "celery", "daikon radish"] },
-      "Greens": { unit: "cup", followKey: "_en_veg", choices: ["green cabbage", "napa cabbage", "baby spinach", "broccoli florets", "bok choy", "romaine lettuce", "asparagus"] },
-      "VegFruit": { unit: "cup", followKey: "_en_veg", choices: ["bell pepper", "cherry tomatoes", "roma tomato", "zucchini", "eggplant", "cucumber", "green beans", "avocado"] },
+      "Greens": { unit: "cup", followKey: "_en_veg", choices: ["green cabbage", "napa cabbage", "baby spinach", "frozen spinach", "broccoli florets", "bok choy", "romaine lettuce", "asparagus"] },
+      "VegFruit": { unit: "cup", followKey: "_en_veg", choices: ["bell peppers", "bell pepper", "cherry tomatoes", "roma tomato", "zucchini", "eggplant", "cucumber", "green beans", "avocado"] },
       "Mushrooms": { unit: "oz", followKey: "_en_veg", choices: ["cremini mushrooms", "button mushrooms", "shiitake mushrooms", "enoki mushrooms"] },
-      "Herbs": { unit: "tbsp", followKey: "_en_veg", choices: ["cilantro", "flat-leaf parsley", "fresh basil", "rosemary", "thyme", "lemon"] },
-      "GrainsPasta": { unit: "oz", followKey: null, choices: ["cooked rice", "white rice", "spaghetti", "penne", "udon noodles", "croissants", "all-purpose flour", "cornstarch", "panko breadcrumbs"] },
-      "Broth": { unit: "cup", followKey: null, choices: ["chicken broth", "beef stock", "beef broth", "vegetable broth", "dashi", "coconut milk"] },
-      "Sauces": { unit: "tbsp", followKey: null, choices: ["red wine", "white wine", "heavy cream", "crème fraîche", "oyster sauce", "fish sauce", "ketchup", "mayonnaise", "Dijon mustard", "Worcestershire sauce", "hot sauce", "rice vinegar", "apple cider vinegar", "honey"] },
-      "Spices": { unit: "tsp", followKey: null, choices: ["red pepper flakes", "paprika", "smoked paprika", "chili powder", "ground cumin", "curry powder", "garlic powder", "dried oregano", "bay leaves"] },
-      "CutStyles": { unit: null, followKey: null, choices: ["finely chop", "roughly chop", "mince", "dice", "thinly slice", "julienne", "cut into wedges", "halve", "grate"] },
-      "SearSaute": { unit: "min", followKey: null, choices: ["sear skin-side down", "sear all over", "toast cut-side down", "cook until golden brown", "sauté until translucent", "sauté until fragrant", "stir-fry", "flip halfway through"] },
-      "SimmerBoil": { unit: "min", followKey: null, choices: ["skim off foam", "reduce heat to low", "cover and simmer", "boil until al dente", "steam", "thicken sauce", "deglaze the pan"] }
+      "Herbs": { unit: "tbsp", followKey: "_en_veg", choices: ["cilantro", "flat-leaf parsley", "fresh basil", "rosemary", "thyme", "mitsuba", "lemon"] },
+      "GrainsPasta": { unit: "oz", followKey: null, choices: ["cooked rice", "precooked rice", "white rice", "sweet potato starch noodles", "glass noodles", "spaghetti", "penne", "udon noodles", "croissants", "day-old croissants", "Yorkshire puddings", "all-purpose flour", "cornstarch", "panko breadcrumbs"] },
+      "Broth": { unit: "cup", followKey: null, choices: ["chicken broth", "beef stock", "beef broth", "vegetable broth", "dashi", "dashi powder", "coconut milk"] },
+      "Sauces": { unit: "tbsp", followKey: null, choices: ["maple syrup", "honey", "red wine", "white wine", "heavy cream", "crème fraîche", "oyster sauce", "fish sauce", "ketchup", "mayonnaise", "Dijon mustard", "horseradish sauce", "Worcestershire sauce", "hot sauce", "jam", "rice vinegar", "apple cider vinegar"] },
+      "Spices": { unit: "tsp", followKey: null, choices: ["freshly ground black pepper", "toasted sesame seeds", "shichimi togarashi", "red pepper flakes", "paprika", "smoked paprika", "chili powder", "ground cumin", "curry powder", "garlic powder", "dried oregano", "bay leaves"] },
+      "CutStyles": { unit: null, followKey: null, choices: ["finely chop", "roughly chop", "mince", "dice", "thinly slice", "slice into rounds", "slice at an angle", "cut against the grain", "cut into strips", "cut into chunks", "julienne", "cut into wedges", "halve", "score the fat", "remove seeds and ribs", "trim excess fat", "grate"] },
+      "SearSaute": { unit: "min", followKey: null, choices: ["cook undisturbed until browned", "sear skin-side down", "sear fat-side down", "render the fat", "sear all over", "lay away from you", "toast in a dry pan", "toast cut-side down", "cook until golden brown", "baste with butter", "brown the butter", "add garlic and herbs", "sauté until translucent", "sauté until fragrant", "stir-fry", "flip halfway through"] },
+      "SimmerBoil": { unit: "min", followKey: null, choices: ["skim off foam", "skim off fat", "reduce heat to low", "cover and simmer", "cook until barely set", "boil until al dente", "steam", "mash in the pan", "pour resting juices into sauce", "thicken sauce", "deglaze the pan"] }
     },
 
     followUps: {
-      "_en_meat": ["pat dry", "bring to room temperature", "cut into bite-sized pieces", "season with salt and pepper", "sear skin-side down", "sear all over", "cook until golden brown", "transfer to a plate"],
-      "_en_veg": ["thinly slice", "roughly chop", "dice", "mince", "rinse and drain", "sauté until softened"],
+      "_en_meat": ["pat dry", "bring to room temperature", "trim excess fat", "slice at an angle", "cut against the grain", "season with salt and pepper", "lay away from you", "cook undisturbed until browned", "baste with butter", "let rest"],
+      "_en_veg": ["remove seeds and ribs", "cut into strips", "thinly slice", "roughly chop", "dice", "rinse and drain", "squeeze out excess water", "arrange in a single layer"],
       "garlic": ["mince", "thinly slice", "sauté until fragrant"],
-      "eggs": ["crack into cold saucepan", "lightly beat", "stir constantly with rubber spatula", "on and off heat", "until softly set"],
-      "preheat oven": ["375 °F", "400 °F", "190 °C", "200 °C"],
-      "Meanwhile": ["whisk sauce in small bowl", "deglaze roasting pan", "prep garnish", "drain in colander", "clean cutting board"]
+      "eggs": ["crack into cold saucepan", "lightly beat", "separate egg yolk", "stir constantly with rubber spatula", "on and off heat", "cook until barely set"],
+      "preheat oven": ["375 °F", "400 °F", "425 °F", "190 °C", "200 °C"],
+      "Meanwhile": ["boil water in large pot", "whisk sauce in small bowl", "reheat rice in microwave", "deglaze roasting pan", "put away seasoning bottles", "wash raw meat board & hands"]
     },
 
     wordUnits: {
-      "eggs": "pcs", "croissants": "pcs", "smoked salmon": "slice", "garlic": "clove",
+      "eggs": "pcs", "egg yolk": "pcs", "egg white": "pcs",
+      "croissants": "pcs", "day-old croissants": "pcs", "smoked salmon": "slice", "garlic": "clove", "celery": "stalk",
+      "sweet potato starch noodles": "oz", "glass noodles": "oz",
       "water": "cup", "beef stock": "L", "red wine": "cup",
-      "olive oil": "tbsp", "vegetable oil": "tbsp", "butter": "tbsp",
-      "heavy cream": "tbsp", "crème fraîche": "tbsp", "all-purpose flour": "tbsp",
-      "soy sauce": "tbsp", "sugar": "tbsp", "kosher salt": "tsp", "black pepper": "tsp",
+      "olive oil": "tbsp", "vegetable oil": "tbsp", "sesame oil": "tbsp", "butter": "knob",
+      "heavy cream": "tbsp", "crème fraîche": "tbsp", "all-purpose flour": "heaped tbsp",
+      "soy sauce": "tbsp", "sake": "tbsp", "mirin": "tbsp", "maple syrup": "tbsp",
+      "sugar": "tbsp", "brown sugar": "tbsp",
+      "salt": "tsp", "kosher salt": "tsp", "black pepper": "tsp", "dashi powder": "tsp", "toasted sesame seeds": "tbsp",
       "preheat oven": "°F"
     },
 
-    defaultStartWords: ["Pork", "Chicken", "Beef", "eggs", "Onion", "skillet", "cold saucepan"]
+    defaultStartWords: ["Pork", "Chicken", "Beef", "Eggs", "Onion", "skillet", "sheet pan"]
   };
 
   Object.assign(ja.ui, {
@@ -728,6 +845,8 @@ window.WagayaVocab = (function () {
     nav3: "③ 送る",
     bookBtn: "📖 開く",
     clear: "消す",
+    newRecipeOption: "新規作成",
+    editingOptionPrefix: "編集中：",
     samplePrompt: "📄 見本",
     undo: "↶ 戻す",
     newline: "改行 ↵",
@@ -747,7 +866,6 @@ window.WagayaVocab = (function () {
     shareShortBtn: "📤 送る",
     shareBtn: "📤 送る",
     bookModalTitle: "📖 わが家のレシピ帳",
-    newBlankBtn: "＋ 書く",
     bookSearchPlaceholder: "🔍 料理名・食材で探す",
     emptyBookMsg: "保存したレシピがここに並びます。",
     untitledFallbackSuffix: " のレシピ",
@@ -770,6 +888,8 @@ window.WagayaVocab = (function () {
     nav3: "3. Share",
     bookBtn: "📖 Open",
     clear: "Clear",
+    newRecipeOption: "New Recipe",
+    editingOptionPrefix: "Editing: ",
     samplePrompt: "📄 Sample",
     undo: "↶ Undo",
     newline: "Line ↵",
@@ -789,7 +909,6 @@ window.WagayaVocab = (function () {
     shareShortBtn: "📤 Share",
     shareBtn: "📤 Share",
     bookModalTitle: "📖 Recipe Book",
-    newBlankBtn: "+ Write",
     bookSearchPlaceholder: "🔍 Search recipes",
     emptyBookMsg: "Saved recipes appear here.",
     untitledFallbackSuffix: " Recipe",
