@@ -898,7 +898,7 @@
     targetHost.appendChild(tUnit);
   }
 
-  let activePresetKey = "chashu";
+  let activePresetKey = "";
 
   function renderPresetSelect() {
     const sel = document.getElementById("presetSelect");
@@ -2265,6 +2265,5 @@
     renderServingsBars();
     renderNextBar();
     renderCategoryTabsAndPad();
-    loadSamplePreset("chashu");
   });
 })();
