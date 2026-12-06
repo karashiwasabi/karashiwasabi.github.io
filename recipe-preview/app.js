@@ -1641,19 +1641,24 @@
     const ui = dict().ui;
     const srvUnit = ui.servingsUnit;
 
+    const photoLbl = document.getElementById("lblPhotoLabel");
     const photoBtn = document.getElementById("btnPickPhoto");
     const removeBtn = document.getElementById("btnRemovePhoto");
     const previewWrap = document.getElementById("dishPhotoPreviewWrap");
     const previewImg = document.getElementById("dishPhotoPreviewImg");
 
+    if (photoLbl) {
+      photoLbl.textContent = ui.photoLabel || (currentLang === "en" ? "📷 Photo" : "📷 完成写真");
+    }
+
     if (dishPhotoDataUrl) {
-      photoBtn.textContent = ui.changePhotoBtn || (currentLang === "en" ? "📷 Change Dish Photo" : "📷 写真を撮り直す・変える");
+      photoBtn.textContent = ui.changePhotoBtn || (currentLang === "en" ? "Change" : "変える");
       removeBtn.textContent = ui.removePhotoBtn || (currentLang === "en" ? "Remove" : "外す");
       removeBtn.classList.remove("hidden");
       previewWrap.classList.remove("hidden");
       previewImg.src = dishPhotoDataUrl;
     } else {
-      photoBtn.textContent = ui.addPhotoBtn || (currentLang === "en" ? "📷 Add Finished Dish Photo" : "📷 完成写真を1枚そえる（撮る・選ぶ）");
+      photoBtn.textContent = ui.addPhotoBtn || (currentLang === "en" ? "Choose" : "選ぶ");
       removeBtn.classList.add("hidden");
       previewWrap.classList.add("hidden");
       previewImg.removeAttribute("src");
@@ -1705,7 +1710,7 @@
     const ingListHost = document.getElementById("ingredientsGrid");
     ingHead.textContent = (ui.summaryIngredients || (currentLang === "en" ? "Ingredients" : "食材・調味料")) +
       "（" + targetServings + srvUnit + "）";
-    resetBtn.textContent = currentLang === "en" ? "↻ Reset from text" : "↻ 本文から再取得";
+    resetBtn.textContent = ui.resetIngBtn || (currentLang === "en" ? "↻ Reset" : "↻ 戻す");
     resetBtn.onclick = function () {
       rebuildEditableIngredientsFromText();
       renderStage3();
@@ -1776,9 +1781,9 @@
     const addNameIn = document.getElementById("ingAddName");
     const addQtyIn = document.getElementById("ingAddQty");
     const addBtn = document.getElementById("btnIngAdd");
-    addNameIn.placeholder = currentLang === "en" ? "Add item (e.g. Pickles)" : "足す食材（例：らっきょう）";
-    addQtyIn.placeholder = currentLang === "en" ? "Amount" : "分量（4個等）";
-    addBtn.textContent = currentLang === "en" ? "+ Add" : "＋足す";
+    addNameIn.placeholder = currentLang === "en" ? "Ingredient" : "食材";
+    addQtyIn.placeholder = currentLang === "en" ? "Amount" : "分量";
+    addBtn.textContent = ui.addIngBtn || (currentLang === "en" ? "Add" : "足す");
     addBtn.onclick = function () {
       const nVal = addNameIn.value.trim();
       const qVal = normalizeHalfWidthNumbers(addQtyIn.value.trim());
@@ -2702,17 +2707,11 @@
     });
     document.getElementById("btnSharePng").addEventListener("click", exportPngCard);
 
-    // レシピ帳モーダル・まるごと控え共有のイベント
+    // レシピ帳シート・バックアップのイベント（一覧シート内に編集保存ボタンは混ぜない）
     document.getElementById("btnOpenBook").addEventListener("click", openRecipeBookModal);
     document.getElementById("btnCloseBook").addEventListener("click", closeRecipeBookModal);
     document.getElementById("recipeBookModal").addEventListener("click", function (ev) {
       if (ev.target.id === "recipeBookModal") closeRecipeBookModal();
-    });
-    document.getElementById("btnModalSaveCurrent").addEventListener("click", function () {
-      saveCurrentRecipeToBook(false);
-    });
-    document.getElementById("btnModalSaveCopy").addEventListener("click", function () {
-      saveCurrentRecipeToBook(true);
     });
     document.getElementById("btnModalNewBlank").addEventListener("click", function () {
       resetToBlankRecipe();

@@ -1455,3 +1455,28 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
   pointer-events: none;
 }
+
+
+/* 「見出しラベル ＋ 動詞1語ボタン」レイアウト調整 */
+.photo-attach-row {
+  align-items: center;
+}
+
+.photo-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.book-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.book-search-row .book-search-input {
+  flex: 1;
+  min-width: 0;
+}
