@@ -1956,20 +1956,31 @@
     });
   }
 
+  // 英数字の単語塊は途中で分断せず、日本語文字は1字単位で折り返す
   function wrapTextLines(ctx, text, maxWidth) {
+    const tokens = String(text || "").match(/[A-Za-z0-9'./°+-]+|[\s\S]/gu) || [];
     const out = [];
     let cur = "";
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      const test = cur + ch;
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (cur === "" && /^[ \t]+$/.test(tok)) continue;
+      const test = cur + tok;
       if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
-        out.push(cur);
-        cur = ch;
+        out.push(cur.replace(/[ \t]+$/, ""));
+        cur = /^[ \t]+$/.test(tok) ? "" : tok;
+        while (cur.length > 1 && ctx.measureText(cur).width > maxWidth) {
+          let splitAt = 1;
+          while (splitAt < cur.length && ctx.measureText(cur.slice(0, splitAt + 1)).width <= maxWidth) {
+            splitAt += 1;
+          }
+          out.push(cur.slice(0, splitAt));
+          cur = cur.slice(splitAt);
+        }
       } else {
         cur = test;
       }
     }
-    if (cur) out.push(cur);
+    if (cur) out.push(cur.replace(/[ \t]+$/, ""));
     return out;
   }
 

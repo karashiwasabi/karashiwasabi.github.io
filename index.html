@@ -16,7 +16,7 @@
   <title>わさびとからし</title>
   <meta name="apple-mobile-web-app-title" content="わさびとからし">
   <meta name="application-name" content="わさびとからし">
-  <meta name="description" content="わさびとからし（wasabikarashi.com）：実用Webツール「Line-aligned（縦書き・横書き混在エディタ）」「Visual Guide Studio（図面・画面連動手順書スタジオ）」と、地図・映像で楽しむ古典・世界文学・短詩ライブラリーを公開しています。">
+  <meta name="description" content="わさびとからし（wasabikarashi.com）：実用Webツール「Line-aligned（縦書き・横書き混在エディタ）」「Visual Guide Studio（図面・画面連動手順書スタジオ）」「Family Recipe Note（早打ち＆1枚画像レシピ帳）」と、地図・映像で楽しむ古典・世界文学・短詩ライブラリーを公開しています。">
   <link rel="canonical" href="https://wasabikarashi.com/">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
@@ -34,6 +34,7 @@
       --border-soft: #dce1e7;
       --tool-la: #1d4ed8;
       --tool-vg: #0369a1;
+      --tool-fr: #26594a;
       --read-tk: #15803d;
       --read-ut: #b91c1c;
       --read-cr: #881337;
@@ -199,8 +200,8 @@
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
     }
 
     .tool-card {
@@ -208,7 +209,7 @@
       border: 1px solid var(--border-soft);
       border-top: 4px solid var(--tool-la);
       border-radius: 12px;
-      padding: 1.35rem 1.45rem;
+      padding: 1.3rem 1.35rem;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
@@ -217,6 +218,10 @@
 
     .tool-card.is-vg {
       border-top-color: var(--tool-vg);
+    }
+
+    .tool-card.is-fr {
+      border-top-color: var(--tool-fr);
     }
 
     .card-title {
@@ -276,6 +281,10 @@
 
     .tool-card.is-vg .btn-app {
       background: var(--tool-vg);
+    }
+
+    .tool-card.is-fr .btn-app {
+      background: var(--tool-fr);
     }
 
     .btn-app:hover {
@@ -486,6 +495,22 @@
             <a href="https://visualguide.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="vg-btn-app">🚀 アプリを開く</a>
           </div>
         </article>
+
+        <article class="tool-card is-fr">
+          <div>
+            <h3 class="card-title"><a href="/recipe/" id="fr-title">Family Recipe Note — 早打ち＆1枚画像レシピ帳</a></h3>
+            <p class="card-lead" id="fr-lead">調理中の撮影は不要。親指タップで手順を書いていくだけで、最初に並べる食器総数・人数換算つきの材料表・並行タイムライン入りの縦長1枚画像（PNG）を作成できます。</p>
+            <ul class="card-points">
+              <li id="fr-p1">6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応</li>
+              <li id="fr-p2">サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載</li>
+              <li id="fr-p3">日英バイリンガル対応・3品保存まで無料体験可 ／ 公開記念・先着50名 永久ライセンス無料（通常 $8）</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="/recipe/" class="btn-detail" id="fr-btn-detail">📖 詳しい説明・見本</a>
+            <a href="/recipe/app.html" class="btn-app" id="fr-btn-app">🚀 アプリを開く</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -590,6 +615,13 @@
         vgP3: 'Googleドキュメント直接読込・日英中韓4言語UI連動 ／ 録画・位置登録は無料体験可（製品版買い切り $9〜）',
         vgBtnDetail: '📖 詳しい説明・見本',
         vgBtnApp: '🚀 アプリを開く',
+        frTitle: 'Family Recipe Note — 早打ち＆1枚画像レシピ帳',
+        frLead: '調理中の撮影は不要。親指タップで手順を書いていくだけで、最初に並べる食器総数・人数換算つきの材料表・並行タイムライン入りの縦長1枚画像（PNG）を作成できます。',
+        frP1: '6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応',
+        frP2: 'サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載',
+        frP3: '日英バイリンガル対応・3品保存まで無料体験可 ／ 公開記念・先着50名 永久ライセンス無料（通常 $8）',
+        frBtnDetail: '📖 詳しい説明・見本',
+        frBtnApp: '🚀 アプリを開く',
         readingHeading: '📚 よみもの・短詩',
         readingSub: '歴史地図や縦書き映像と連動して読む古典・世界文学シリーズ（無料公開）',
         tkTitle: '地図と一緒によむ三国志',
@@ -640,6 +672,13 @@
         vgP3: 'Direct Google Docs import & 4-language UI (JA/EN/ZH/KO); free trial available, lifetime license from $9',
         vgBtnDetail: '📖 Overview & Samples',
         vgBtnApp: '🚀 Open App',
+        frTitle: 'Family Recipe Note — 1-Image Recipe Card Builder',
+        frLead: 'No mid-cooking photos needed. Tap words and amounts in cooking order to build a single vertical PNG recipe card with upfront dish counts, scaled ingredients, and parallel cues.',
+        frP1: 'Zero double-entry ingredient extraction & automatic 1–6 serving scaling from 6 organized word tabs',
+        frP2: 'Private on-device IndexedDB Recipe Book (.json backup ready) & instant single-PNG sharing',
+        frP3: 'Bilingual JA/EN support · Free up to 3 saved recipes / Launch Gift: First 50 Pro Licenses $0 (Reg. $8)',
+        frBtnDetail: '📖 Overview & Samples',
+        frBtnApp: '🚀 Open App',
         readingHeading: '📚 Classics & Poetry',
         readingSub: 'Free classical & world literature readers linked with historical maps and vertical calligraphy videos',
         tkTitle: 'Reading the Three Kingdoms with Maps',
@@ -690,6 +729,13 @@
         vgP3: '支持读取 Google 文档与中日英韩4语界面联动；录屏与定位可免费体验（正式版买断 $9 起）',
         vgBtnDetail: '📖 详细介绍与范例',
         vgBtnApp: '🚀 打开应用',
+        frTitle: 'Family Recipe Note — 速录与单图食谱笔记本',
+        frLead: '做菜途中无需拍照。只需按烹饪顺序点按词汇与分量滚轮，即可自动汇总餐具总数、按人数换算食材表，并导出含并行提示的竖长单张PNG食谱图。',
+        frP1: '免二次输入自动提取食材与调料，支持1～6人份分量与盛盘数量一键换算',
+        frP2: '数据仅保存在本地设备（支持 .json 备份），一键生成便于聊天分享的单张长图（PNG）',
+        frP3: '支持日英双语词库・免费保存3道食谱 ／ 公开纪念前50名永久授权免费（原价 $8）',
+        frBtnDetail: '📖 详细介绍与范例',
+        frBtnApp: '🚀 打开应用',
         readingHeading: '📚 经典阅读·短诗',
         readingSub: '结合历史地图与竖排书法影像的古典与世界名著系列（免费公开）',
         tkTitle: '配图共读三国志',
@@ -740,6 +786,13 @@
         vgP3: '支援讀取 Google 文件與繁中/日/英/韓4語介面連動；錄影與定位可免費體驗（正式版買斷 $9 起）',
         vgBtnDetail: '📖 詳細介紹與範例',
         vgBtnApp: '🚀 開啟應用',
+        frTitle: 'Family Recipe Note — 速錄與單圖食譜筆記本',
+        frLead: '料理途中無需拍照。只需依烹飪順序點選詞彙與分量滾輪，即可自動統計餐具總數、依人數換算食材表，並匯出含並行提示的直長單張PNG食譜圖。',
+        frP1: '免重複輸入自動擷取食材與調味料，支援1～6人份分量與餐盤數量即時換算',
+        frP2: '食譜與照片僅儲存於本機裝置（支援 .json 備份），一鍵產生適合通訊軟體傳送的單張PNG長圖',
+        frP3: '支援日英雙語詞庫・免費儲存3道食譜 ／ 公開紀念前50名永久授權免費（原價 $8）',
+        frBtnDetail: '📖 詳細介紹與範例',
+        frBtnApp: '🚀 開啟應用',
         readingHeading: '📚 經典閱讀・短詩',
         readingSub: '結合歷史地圖與直書書法影像的古典與世界名著系列（免費公開）',
         tkTitle: '配圖共讀三國志',
@@ -790,6 +843,13 @@
         vgP3: 'Google 문서 직접 불러오기 및 한·일·영·중 4개 국어 UI 연동 / 무료 체험 가능(정식판 일시불 $9~)',
         vgBtnDetail: '📖 상세 설명·샘플',
         vgBtnApp: '🚀 앱 열기',
+        frTitle: 'Family Recipe Note — 빠른 입력 & 한 장 이미지 레시피북',
+        frLead: '조리 중 촬영 불필요. 조리 순서대로 단어와 분량 드럼을 탭하기만 하면 필요한 식기 총수·인원별 재료표·동시 작업 타임라인이 담긴 세로형 한 장 이미지(PNG)가 완성됩니다.',
+        frP1: '두 번 입력할 필요 없는 재료 자동 추출 및 1~6인분 분량·접시 수 즉시 환산 지원',
+        frP2: '서버 전송 없는 기기 내 안전한 레시피북 저장(.json 백업 지원) 및 메신저 공유용 단일 PNG 출력',
+        frP3: '일·영 2개 국어 사전 탑재 · 3품목 저장까지 무료 체험 / 출시 기념 선착순 50명 영구 라이선스 무료(정가 $8)',
+        frBtnDetail: '📖 상세 설명·샘플',
+        frBtnApp: '🚀 앱 열기',
         readingHeading: '📚 읽을거리·단시',
         readingSub: '역사 지도 및 세로쓰기 영상과 함께 읽는 고전·세계문학 시리즈 (무료 공개)',
         tkTitle: '지도와 함께 읽는 삼국지',
@@ -842,6 +902,13 @@
       'vg-p3': 'vgP3',
       'vg-btn-detail': 'vgBtnDetail',
       'vg-btn-app': 'vgBtnApp',
+      'fr-title': 'frTitle',
+      'fr-lead': 'frLead',
+      'fr-p1': 'frP1',
+      'fr-p2': 'frP2',
+      'fr-p3': 'frP3',
+      'fr-btn-detail': 'frBtnDetail',
+      'fr-btn-app': 'frBtnApp',
       'reading-heading': 'readingHeading',
       'reading-sub': 'readingSub',
       'tk-title': 'tkTitle',
@@ -886,6 +953,11 @@
       const vgSuffix = target === 'ja' ? '' : ('?lang=' + (target.indexOf('zh') === 0 ? 'zh' : target));
       document.getElementById('vg-btn-app').href = 'https://visualguide.wasabikarashi.com/' + vgSuffix;
       document.getElementById('vg-btn-detail').href = '/visual-guide-studio.html' + vgSuffix;
+
+      const frSuffix = target === 'ja' ? '' : '?lang=en';
+      document.getElementById('fr-title').href = '/recipe/' + frSuffix;
+      document.getElementById('fr-btn-detail').href = '/recipe/' + frSuffix;
+      document.getElementById('fr-btn-app').href = '/recipe/app.html' + frSuffix;
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.lang === target);
