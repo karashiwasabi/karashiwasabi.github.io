@@ -298,14 +298,19 @@ function syncTextToParagraphs(forceRebuild) {
   if (!forceRebuild && raw === lastSyncedRawText && paragraphs.length > 0) return;
 
   if (!raw.trim()) {
-    paragraphs = [{ lines: ["—"], heat: "none", durationSec: 0, utensils: {} }];
+    paragraphs = [{ kind: "step", lines: ["—"], heat: "none", durationSec: 0, utensils: {} }];
     selectedParaIndex = 0;
     lastSyncedRawText = raw;
     return;
   }
 
-  // 自由文（貼り付けレシピ文・メモ文）の場合は、タイトル・人数・【材料】セクション・手順分割を実行する
-  if (!activePresetKey && !isPadTokenizedText(raw)) {
+  const hasExplicitSectionTag = raw.split("\n").some(function (ln) {
+    const t = ln.trim();
+    return IngredientHeadingRegex.test(t) || StepHeadingRegex.test(t);
+  });
+
+  // 自由文（貼り付けレシピ文・見出しタグ付きレシピ文）の解析（【材料】を切り取って消さず kind:"ingredients" ブロックとして保持する）
+  if (!activePresetKey && (hasExplicitSectionTag || !isPadTokenizedText(raw))) {
     const rawLines = raw.split("\n");
     const headerIngLines = [];
     const stepRawLines = [];
@@ -316,7 +321,9 @@ function syncTextToParagraphs(forceRebuild) {
     for (let i = 0; i < rawLines.length; i++) {
       const trimmed = rawLines[i].trim();
       if (!trimmed) {
-        if (mode !== "ing" && stepRawLines.length > 0 && stepRawLines[stepRawLines.length - 1] !== "__PARA_BREAK__") {
+        if (mode === "ing") {
+          // 材料ブロック内の空行はそのまま維持せず次の見出し判定へ備える
+        } else if (stepRawLines.length > 0 && stepRawLines[stepRawLines.length - 1] !== "__PARA_BREAK__") {
           stepRawLines.push("__PARA_BREAK__");
         }
         continue;
@@ -335,7 +342,7 @@ function syncTextToParagraphs(forceRebuild) {
         continue;
       }
 
-      // 先頭行が短い料理名見出し（例：「肉じゃが（2人前）」）の場合はタイトルに自動設定する
+      // 先頭行が短い料理名見出し（例：「肉じゃが（4人分）」）の場合はタイトル欄へ反映する
       if (
         nonEmptySeen === 1 &&
         trimmed.length <= MaxCandidateTitleLength &&
@@ -361,7 +368,7 @@ function syncTextToParagraphs(forceRebuild) {
 
       if (mode === "ing") {
         // 【作り方】見出しが省略されて急に「1. 玉ねぎを切る。」が始まった場合は手順へ切り替える
-        if (StepNumberPrefixRegex.test(trimmed) || (trimmed.length > 22 && /[。]$/.test(trimmed))) {
+        if (StepNumberPrefixRegex.test(trimmed) || (trimmed.length > 24 && /[。]$/.test(trimmed))) {
           mode = "step";
           stepRawLines.push(trimmed);
         } else {
@@ -374,41 +381,47 @@ function syncTextToParagraphs(forceRebuild) {
       }
     }
 
-    if (detectedSrv >= 1 && detectedSrv <= 6) {
+    if (detectedSrv >= 1 && detectedSrv <= 6 && forceRebuild) {
       baseServings = detectedSrv;
       targetServings = detectedSrv;
       renderServingsBars();
     }
 
-    // もし材料リストだけしか貼られておらず手順が0行だった場合は、本文としてそのまま残す
-    const effectiveStepLines = stepRawLines.filter(function (l) { return l !== "__PARA_BREAK__"; }).length > 0
-      ? stepRawLines
-      : headerIngLines;
+    importedHeaderIngredients = [];
+    const nextParagraphs = [];
 
-    if (headerIngLines.length > 0 && effectiveStepLines !== headerIngLines) {
-      importedHeaderIngredients = parseHeaderIngredientLines(headerIngLines);
+    if (headerIngLines.length > 0) {
+      nextParagraphs.push({
+        kind: "ingredients",
+        lines: headerIngLines,
+        heat: "none",
+        durationSec: 0,
+        utensils: {}
+      });
     }
 
-    const freeBlocks = splitFreeformStepsIntoBlocks(effectiveStepLines);
-    if (freeBlocks.length > 0) {
-      const seenSingle = {};
-      paragraphs = freeBlocks.map(function (lines, idx) {
-        const prev = (!forceRebuild && paragraphs[idx]) ? paragraphs[idx] : null;
-        const inferred = inferBlockMetadataFromLines(lines, seenSingle);
-        const hasPrevUtensils = prev && Object.keys(prev.utensils || {}).some(function (k) { return prev.utensils[k] > 0; });
-        return {
-          lines: lines,
-          heat: (prev && prev.heat !== "none") ? prev.heat : inferred.heat,
-          durationSec: (prev && prev.durationSec > 0) ? prev.durationSec : inferred.durationSec,
-          utensils: hasPrevUtensils ? prev.utensils : inferred.utensils
-        };
+    const prevStepParas = paragraphs.filter(function (p) { return p.kind !== "ingredients"; });
+    const freeBlocks = splitFreeformStepsIntoBlocks(stepRawLines);
+    const seenSingle = {};
+    freeBlocks.forEach(function (lines, idx) {
+      const prev = (!forceRebuild && prevStepParas[idx]) ? prevStepParas[idx] : null;
+      const inferred = inferBlockMetadataFromLines(lines, seenSingle);
+      const hasPrevUtensils = prev && Object.keys(prev.utensils || {}).some(function (k) { return prev.utensils[k] > 0; });
+      nextParagraphs.push({
+        kind: "step",
+        lines: lines,
+        heat: (prev && prev.heat !== "none") ? prev.heat : inferred.heat,
+        durationSec: (prev && prev.durationSec > 0) ? prev.durationSec : inferred.durationSec,
+        utensils: hasPrevUtensils ? prev.utensils : inferred.utensils
       });
+    });
+
+    if (nextParagraphs.length > 0) {
+      paragraphs = nextParagraphs;
       selectedParaIndex = Math.min(selectedParaIndex, paragraphs.length - 1);
-      const normalizedStepsText = serializeParagraphsToRawText();
-      if (headerIngLines.length > 0 && effectiveStepLines !== headerIngLines) {
-        box.value = normalizedStepsText;
-      }
-      lastSyncedRawText = box.value;
+      const formattedText = serializeParagraphsToRawText();
+      box.value = formattedText;
+      lastSyncedRawText = formattedText;
       lastIngSourceSignature = "";
       return;
     }
@@ -422,7 +435,7 @@ function syncTextToParagraphs(forceRebuild) {
     .filter(function (lines) { return lines.length > 0; });
 
   if (chunks.length === 0) {
-    paragraphs = [{ lines: ["—"], heat: "none", durationSec: 0, utensils: {} }];
+    paragraphs = [{ kind: "step", lines: ["—"], heat: "none", durationSec: 0, utensils: {} }];
     selectedParaIndex = 0;
     lastSyncedRawText = raw;
     return;
@@ -434,6 +447,7 @@ function syncTextToParagraphs(forceRebuild) {
     const inferred = inferBlockMetadataFromLines(lines, seenSinglePad);
     const hasPrevUtensils = prev && Object.keys(prev.utensils || {}).some(function (k) { return prev.utensils[k] > 0; });
     return {
+      kind: (prev && prev.kind) ? prev.kind : "step",
       lines: lines,
       heat: (prev && prev.heat !== "none") ? prev.heat : inferred.heat,
       durationSec: (prev && prev.durationSec > 0) ? prev.durationSec : inferred.durationSec,
@@ -445,7 +459,26 @@ function syncTextToParagraphs(forceRebuild) {
 }
 
 function serializeParagraphsToRawText() {
-  return paragraphs.map(function (p) { return p.lines.join("\n"); }).join("\n\n");
+  const hasIng = paragraphs.some(function (p) { return p.kind === "ingredients"; });
+  const ingHeading = currentLang === "en" ? "[Ingredients]" : "【材料】";
+  const stepHeading = currentLang === "en" ? "[Instructions]" : "【作り方】";
+  const blocksOut = [];
+  let prevKind = "";
+
+  paragraphs.forEach(function (p) {
+    const k = p.kind === "ingredients" ? "ingredients" : "step";
+    const body = p.lines.join("\n");
+    if (hasIng && k === "ingredients" && prevKind !== "ingredients") {
+      blocksOut.push(ingHeading + "\n" + body);
+    } else if (hasIng && k === "step" && prevKind === "ingredients") {
+      blocksOut.push(stepHeading + "\n" + body);
+    } else {
+      blocksOut.push(body);
+    }
+    prevKind = k;
+  });
+
+  return blocksOut.join("\n\n");
 }
 
 function writeBackParagraphsToText() {
@@ -454,9 +487,42 @@ function writeBackParagraphsToText() {
   lastSyncedRawText = text;
 }
 
+function toggleParagraphKind(paraIdx) {
+  const target = paragraphs[paraIdx];
+  if (!target) return;
+  if (target.kind === "ingredients") {
+    const inferred = inferBlockMetadataFromLines(target.lines, {});
+    target.kind = "step";
+    target.heat = inferred.heat;
+    target.durationSec = inferred.durationSec;
+    target.utensils = inferred.utensils;
+  } else {
+    target.kind = "ingredients";
+    target.heat = "none";
+    target.durationSec = 0;
+    target.utensils = {};
+  }
+  writeBackParagraphsToText();
+  rebuildEditableIngredientsFromText();
+  renderStage2();
+}
+
+function refreshSingleParagraphMetadata(paraObj) {
+  if (!paraObj || paraObj.kind === "ingredients") return;
+  const inferred = inferBlockMetadataFromLines(paraObj.lines, {});
+  paraObj.durationSec = inferred.durationSec;
+  paraObj.heat = inferred.heat;
+  Object.keys(inferred.utensils).forEach(function (uid) {
+    if (!paraObj.utensils[uid]) {
+      paraObj.utensils[uid] = inferred.utensils[uid];
+    }
+  });
+}
+
 function computeTotalUtensils(applyTargetScale) {
   const totals = {};
   paragraphs.forEach(function (p) {
+    if (p.kind === "ingredients") return;
     Object.keys(p.utensils).forEach(function (uid) {
       const count = p.utensils[uid] || 0;
       if (count > 0) totals[uid] = (totals[uid] || 0) + count;
@@ -476,6 +542,7 @@ function computeTotalTimes() {
   let totalSec = 0;
   let watchSec = 0;
   paragraphs.forEach(function (p) {
+    if (p.kind === "ingredients") return;
     const d = Number(p.durationSec) || 0;
     totalSec += d;
     if (p.heat === "watch") watchSec += d;
@@ -509,15 +576,21 @@ function splitParagraphAt(paraIdx, lineIdxAfter) {
   const firstLines = target.lines.slice(0, lineIdxAfter + 1);
   const secondLines = target.lines.slice(lineIdxAfter + 1);
   target.lines = firstLines;
+  refreshSingleParagraphMetadata(target);
 
-  paragraphs.splice(paraIdx + 1, 0, {
+  const newPara = {
+    kind: target.kind || "step",
     lines: secondLines,
     heat: "none",
     durationSec: 0,
     utensils: {}
-  });
+  };
+  refreshSingleParagraphMetadata(newPara);
+
+  paragraphs.splice(paraIdx + 1, 0, newPara);
   selectedParaIndex = paraIdx + 1;
   writeBackParagraphsToText();
+  rebuildEditableIngredientsFromText();
   renderStage2();
 }
 
@@ -527,15 +600,18 @@ function mergeWithPrevious(paraIdx) {
   const cur = paragraphs[paraIdx];
   prev.lines = prev.lines.concat(cur.lines);
 
-  Object.keys(cur.utensils).forEach(function (uid) {
-    prev.utensils[uid] = (prev.utensils[uid] || 0) + (cur.utensils[uid] || 0);
-  });
-  if (prev.heat === "none" && cur.heat !== "none") prev.heat = cur.heat;
-  prev.durationSec = (Number(prev.durationSec) || 0) + (Number(cur.durationSec) || 0);
+  if (prev.kind !== "ingredients") {
+    Object.keys(cur.utensils).forEach(function (uid) {
+      prev.utensils[uid] = (prev.utensils[uid] || 0) + (cur.utensils[uid] || 0);
+    });
+    if (prev.heat === "none" && cur.heat !== "none") prev.heat = cur.heat;
+    prev.durationSec = (Number(prev.durationSec) || 0) + (Number(cur.durationSec) || 0);
+  }
 
   paragraphs.splice(paraIdx, 1);
   selectedParaIndex = paraIdx - 1;
   writeBackParagraphsToText();
+  rebuildEditableIngredientsFromText();
   renderStage2();
 }
 

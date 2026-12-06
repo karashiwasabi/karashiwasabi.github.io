@@ -1554,3 +1554,100 @@ body {
   background: var(--accent);
   color: #ffffff;
 }
+
+/* ===== 【材料】・【作り方】大分類カード ＆ 3色枠ハイライト・インライン行編集 ===== */
+.section-tag-btn {
+  background: #edf5f1;
+  border-color: #9fc2b5;
+  color: #1f5c48;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.section-tag-btn:active {
+  background: #d6ebe2;
+}
+
+.para-card.ingredients-card {
+  background: #f6faf7;
+  border-color: #9fc2b5;
+  border-left: 5px solid #2b6e59;
+}
+
+.kind-switch-btn {
+  border: 1px solid #cfc9be;
+  background: #ffffff;
+  color: #57524a;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kind-switch-btn:hover {
+  background: #f2efe9;
+}
+
+.tag-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.qty-inline-tag {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1.5px solid #4a7fb0;
+  border-radius: 4px;
+  background: #eaf3fb;
+  color: #184a78;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.qty-inline-tag.active-tag {
+  background: #23649e;
+  border-color: #184a78;
+  color: #ffffff;
+}
+
+.meta-inline-tag {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1.5px solid #cc8429;
+  border-radius: 4px;
+  background: #fff4e3;
+  color: #874d06;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.meta-inline-tag.active-tag {
+  background: #c97714;
+  border-color: #874d06;
+  color: #ffffff;
+}
+
+.inline-line-editor {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 5px 0 6px;
+  padding: 6px;
+  background: #fffdf8;
+  border: 1px solid #c9c2b5;
+  border-radius: 7px;
+}
+.inline-line-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #b5ae9f;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 13.5px;
+  color: #22201d;
+  background: #ffffff;
+}

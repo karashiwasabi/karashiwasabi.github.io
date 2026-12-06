@@ -236,8 +236,10 @@ function renderStage3() {
   const tlHost = document.getElementById("cardTimeline");
   tlHost.innerHTML = "";
   let elapsed = 0;
+  const stepParasForView = paragraphs.filter(function (p) { return p.kind !== "ingredients"; });
+  const effectiveParasForView = stepParasForView.length > 0 ? stepParasForView : paragraphs;
 
-  paragraphs.forEach(function (p, idx) {
+  effectiveParasForView.forEach(function (p, idx) {
     const hm = getHeatMeta(p.heat);
     const row = document.createElement("div");
     row.className = "tl-row";
@@ -402,7 +404,8 @@ function exportPngCard() {
     yCalc += ingBoxH + ExportSectionGapPx;
   }
 
-  const cardLayouts = paragraphs.map(function (p) {
+  const exportStepParas = paragraphs.filter(function (p) { return p.kind !== "ingredients"; });
+  const cardLayouts = (exportStepParas.length > 0 ? exportStepParas : paragraphs).map(function (p) {
     const hm = getHeatMeta(p.heat);
     const lineItems = p.lines.map(function (ln) {
       const scaled = scaleLineByServings(ln, baseServings, targetServings);

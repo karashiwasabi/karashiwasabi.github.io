@@ -1,6 +1,55 @@
 /* Family Recipe Note — 食材・ひらがな調味料辞書・分量抽出・合算モデル */
 "use strict";
 
+const CanonicalIngGroups = [
+  ["醤油", "しょうゆ", "濃口しょうゆ", "こいくちしょうゆ"],
+  ["薄口醤油", "薄口しょうゆ", "うすくちしょうゆ"],
+  ["味噌", "みそ", "合わせ味噌", "合わせみそ", "あわせみそ"],
+  ["砂糖", "さとう", "上白糖"],
+  ["料理酒", "酒", "さけ", "お酒"],
+  ["塩", "しお"],
+  ["酢", "お酢"],
+  ["片栗粉", "かたくり粉"],
+  ["小麦粉", "こむぎ粉", "薄力粉", "はくりき粉"],
+  ["こしょう", "コショウ", "胡椒"],
+  ["塩こしょう", "塩・こしょう", "塩コショウ"],
+  ["ポン酢", "ぽん酢", "ポン酢しょうゆ"],
+  ["かつお節", "かつおぶし", "鰹節"],
+  ["玉ねぎ", "たまねぎ", "玉葱"],
+  ["にんじん", "人参"],
+  ["大根", "だいこん"],
+  ["白菜", "はくさい"],
+  ["豆腐", "とうふ"],
+  ["卵", "たまご", "玉子"],
+  ["しょうが", "生姜"],
+  ["にんにく", "ニンニク"],
+  ["鶏肉", "とり肉"],
+  ["鶏むね肉", "鶏胸肉", "むね肉", "胸肉", "鶏むね"],
+  ["鶏もも肉", "もも肉", "鶏もも"],
+  ["豚肉", "ぶた肉"],
+  ["牛肉", "ぎゅう肉"]
+];
+let canonicalGroupByWord = null;
+
+function ensureCanonicalMap() {
+  if (canonicalGroupByWord) return;
+  canonicalGroupByWord = {};
+  CanonicalIngGroups.forEach(function (grp, idx) {
+    grp.forEach(function (w) {
+      canonicalGroupByWord[w] = idx;
+    });
+  });
+}
+
+function getCanonicalKey(word) {
+  ensureCanonicalMap();
+  const trimmed = String(word || "").trim();
+  if (Object.prototype.hasOwnProperty.call(canonicalGroupByWord, trimmed)) {
+    return "cg_" + canonicalGroupByWord[trimmed];
+  }
+  return "raw_" + trimmed.toLowerCase();
+}
+
 // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間・寸法は除外） ---
 const QuantityTokenRegex = /^(?:(?:大さじ|小さじ)\s*[0-9./]+(?:杯)?|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|回し|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|a pinch)$/i;
 const PartModifiers = { "青い部分": true, "白い部分": true };
@@ -417,10 +466,23 @@ function applyManualOverridesToIngredients(rawItems) {
 function rebuildEditableIngredientsFromText() {
   ensureIngredientLookups();
   const items = [];
-  const headerNamesMap = importedHeaderIngredients.length > 0 ? {} : null;
+  const matLines = [];
 
-  if (importedHeaderIngredients.length > 0) {
-    importedHeaderIngredients.forEach(function (hi) {
+  paragraphs.forEach(function (p) {
+    if (p.kind === "ingredients") {
+      p.lines.forEach(function (ln) {
+        if (ln && ln !== "—") matLines.push(ln);
+      });
+    }
+  });
+
+  const parsedHeaderList = matLines.length > 0
+    ? parseHeaderIngredientLines(matLines)
+    : (importedHeaderIngredients.length > 0 ? importedHeaderIngredients : []);
+  const headerNamesMap = parsedHeaderList.length > 0 ? {} : null;
+
+  if (parsedHeaderList.length > 0) {
+    parsedHeaderList.forEach(function (hi) {
       headerNamesMap[hi.baseName] = true;
       headerNamesMap[hi.baseName.toLowerCase()] = true;
       headerNamesMap[getCanonicalKey(hi.baseName)] = true;
@@ -437,8 +499,11 @@ function rebuildEditableIngredientsFromText() {
     });
   }
 
-  paragraphs.forEach(function (p, pIdx) {
-    const stepNum = pIdx + 1;
+  let stepCounter = 0;
+  paragraphs.forEach(function (p) {
+    if (p.kind === "ingredients") return;
+    stepCounter += 1;
+    const stepNum = stepCounter;
     p.lines.forEach(function (rawLine) {
       if (!rawLine || rawLine === "—" || isCleanupLine(rawLine)) return;
       const normLine = normalizeHalfWidthNumbers(rawLine).replace(/^(待ち時間|Meanwhile)\s*/i, "");

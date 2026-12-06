@@ -1,8 +1,7 @@
-/* Family Recipe Note — Stage 2 段落分割・食材枠ハイライト＆1タップ範囲調整・ドック */
+/* Family Recipe Note — Stage 2 大分類カード（材料・手順）＆ 3色枠ハイライト・手動調整・ドック */
 "use strict";
 
-// ===== Stage 2 インライン食材枠ハイライト ＆ 1タップ範囲調整 =====
-const MaxInlineSelectChars = 18;
+const MaxInlineSelectChars = 22;
 const MaxExtractedJaNameChars = 18;
 const MaxExtractedEnWords = 5;
 const FreePrefixLookbackChars = 24;
@@ -14,6 +13,7 @@ let manualRenamedIngMap = {};
 let manualAddedIngList = [];
 let activeTagEdit = null;
 let pendingSelectAdd = null;
+let editingLineTarget = null;
 
 function resetInlineTagAdjustments() {
   manualExcludedIngNames = {};
@@ -21,6 +21,7 @@ function resetInlineTagAdjustments() {
   manualAddedIngList = [];
   activeTagEdit = null;
   pendingSelectAdd = null;
+  editingLineTarget = null;
 }
 
 function resolveManualRenamedName(name) {
@@ -31,55 +32,6 @@ function resolveManualRenamedName(name) {
     guard += 1;
   }
   return cur;
-}
-
-const CanonicalIngGroups = [
-  ["醤油", "しょうゆ", "濃口しょうゆ", "こいくちしょうゆ"],
-  ["薄口醤油", "薄口しょうゆ", "うすくちしょうゆ"],
-  ["味噌", "みそ", "合わせ味噌", "合わせみそ", "あわせみそ"],
-  ["砂糖", "さとう", "上白糖"],
-  ["料理酒", "酒", "さけ", "お酒"],
-  ["塩", "しお"],
-  ["酢", "お酢"],
-  ["片栗粉", "かたくり粉"],
-  ["小麦粉", "こむぎ粉", "薄力粉", "はくりき粉"],
-  ["こしょう", "コショウ", "胡椒"],
-  ["塩こしょう", "塩・こしょう", "塩コショウ"],
-  ["ポン酢", "ぽん酢", "ポン酢しょうゆ"],
-  ["かつお節", "かつおぶし", "鰹節"],
-  ["玉ねぎ", "たまねぎ", "玉葱"],
-  ["にんじん", "人参"],
-  ["大根", "だいこん"],
-  ["白菜", "はくさい"],
-  ["豆腐", "とうふ"],
-  ["卵", "たまご", "玉子"],
-  ["しょうが", "生姜"],
-  ["にんにく", "ニンニク"],
-  ["鶏肉", "とり肉"],
-  ["鶏むね肉", "鶏胸肉", "むね肉", "胸肉", "鶏むね"],
-  ["鶏もも肉", "もも肉", "鶏もも"],
-  ["豚肉", "ぶた肉"],
-  ["牛肉", "ぎゅう肉"]
-];
-let canonicalGroupByWord = null;
-
-function ensureCanonicalMap() {
-  if (canonicalGroupByWord) return;
-  canonicalGroupByWord = {};
-  CanonicalIngGroups.forEach(function (grp, idx) {
-    grp.forEach(function (w) {
-      canonicalGroupByWord[w] = idx;
-    });
-  });
-}
-
-function getCanonicalKey(word) {
-  ensureCanonicalMap();
-  const trimmed = String(word || "").trim();
-  if (Object.prototype.hasOwnProperty.call(canonicalGroupByWord, trimmed)) {
-    return "cg_" + canonicalGroupByWord[trimmed];
-  }
-  return "raw_" + trimmed.toLowerCase();
 }
 
 function collectHighlightMatchersForStage2() {
@@ -100,6 +52,16 @@ function collectHighlightMatchersForStage2() {
           mapBySurface[syn] = base;
         }
       });
+    }
+    // 例：「牛切り落とし肉」が材料にあるとき、手順文の「牛肉」も同系統として緑枠で囲む
+    if (base.indexOf("牛") === 0 && base.indexOf("肉") !== -1 && !mapBySurface["牛肉"] && !manualExcludedIngNames["牛肉"]) {
+      mapBySurface["牛肉"] = base;
+    }
+    if (base.indexOf("豚") === 0 && base.indexOf("肉") !== -1 && !mapBySurface["豚肉"] && !manualExcludedIngNames["豚肉"]) {
+      mapBySurface["豚肉"] = base;
+    }
+    if (base.indexOf("鶏") === 0 && base.indexOf("肉") !== -1 && !mapBySurface["鶏肉"] && !manualExcludedIngNames["鶏肉"]) {
+      mapBySurface["鶏肉"] = base;
     }
   });
 
@@ -123,12 +85,56 @@ function isFalsePositiveSingleCharMatch(lineText, startIdx, surface) {
   return false;
 }
 
-function findIngredientSpansInLine(lineText, matchers) {
-  if (!lineText || matchers.length === 0) return [];
+// 1行から「青枠＝分量」「橙枠＝時間・火加減」「緑枠＝食材・調味料」の3種スパンを重複なく抽出する
+function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
+  if (!lineText) return [];
   const occupied = new Array(lineText.length).fill(false);
   const spans = [];
 
-  matchers.forEach(function (m) {
+  function tryClaim(startIdx, endIdx, spanType, targetBaseName) {
+    if (startIdx < 0 || endIdx <= startIdx || endIdx > lineText.length) return false;
+    for (let k = startIdx; k < endIdx; k++) {
+      if (occupied[k]) return false;
+    }
+    for (let k = startIdx; k < endIdx; k++) occupied[k] = true;
+    spans.push({
+      startIdx: startIdx,
+      endIdx: endIdx,
+      spanType: spanType,
+      surfaceWord: lineText.slice(startIdx, endIdx),
+      targetBaseName: targetBaseName || ""
+    });
+    return true;
+  }
+
+  // 1) 青枠：分量（各大さじ3、大さじ1・1/2、300g、300ml、2 tbsp 等）
+  const jaQtyGlobalRe = new RegExp("(?:各\\s*)?(?:約\\s*)?(?:" + FreeQtyPatternSrc + ")", "gi");
+  let qm;
+  while ((qm = jaQtyGlobalRe.exec(lineText)) !== null) {
+    tryClaim(qm.index, qm.index + qm[0].length, "qty", "");
+  }
+  const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|g|kg|ml|L|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch)\b/gi;
+  while ((qm = enQtyGlobalRe.exec(lineText)) !== null) {
+    tryClaim(qm.index, qm.index + qm[0].length, "qty", "");
+  }
+
+  // 2) 橙枠：時間・火加減（手順ブロックのみ：3分、12分、中火、弱火、600W 等）
+  if (!isIngBlock) {
+    const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*[〜~\-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?![a-zA-Z])/gi;
+    let tm;
+    while ((tm = timeGlobalRe.exec(lineText)) !== null) {
+      const prevCh = tm.index > 0 ? lineText.charAt(tm.index - 1) : "";
+      if (prevCh === "等" || prevCh === "人" || prevCh === "半") continue;
+      tryClaim(tm.index, tm.index + tm[0].length, "meta", "");
+    }
+    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|電子レンジ|レンジ\s*[0-9]+\s*W|[56]00\s*W|オーブン|トースター|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
+    while ((tm = heatGlobalRe.exec(lineText)) !== null) {
+      tryClaim(tm.index, tm.index + tm[0].length, "meta", "");
+    }
+  }
+
+  // 3) 緑枠：食材・調味料
+  ingMatchers.forEach(function (m) {
     const w = m.surface;
     if (!w) return;
     const isAsciiWord = /^[a-zA-Z]/.test(w);
@@ -148,28 +154,11 @@ function findIngredientSpansInLine(lineText, matchers) {
           continue;
         }
       }
-
       if (isFalsePositiveSingleCharMatch(lineText, idx, w)) {
         searchFrom = idx + 1;
         continue;
       }
-
-      let overlap = false;
-      for (let k = idx; k < end; k++) {
-        if (occupied[k]) {
-          overlap = true;
-          break;
-        }
-      }
-      if (!overlap) {
-        for (let k = idx; k < end; k++) occupied[k] = true;
-        spans.push({
-          startIdx: idx,
-          endIdx: end,
-          surfaceWord: lineText.slice(idx, end),
-          targetBaseName: m.targetBaseName
-        });
-      }
+      tryClaim(idx, end, "ing", m.targetBaseName);
       searchFrom = end;
     }
   });
@@ -214,6 +203,28 @@ function detectFollowingQtyInLine(lineText, afterIdx) {
   return m ? m[1].trim() : "";
 }
 
+function commitInlineLineEdit(pIdx, lIdx, newRawText) {
+  const targetPara = paragraphs[pIdx];
+  if (!targetPara) return;
+  const trimmed = normalizeHalfWidthNumbers(String(newRawText || "").trim());
+  if (!trimmed) {
+    if (targetPara.lines.length > 1) {
+      targetPara.lines.splice(lIdx, 1);
+    } else {
+      targetPara.lines[0] = "—";
+    }
+  } else {
+    targetPara.lines[lIdx] = trimmed;
+  }
+  refreshSingleParagraphMetadata(targetPara);
+  editingLineTarget = null;
+  activeTagEdit = null;
+  pendingSelectAdd = null;
+  writeBackParagraphsToText();
+  rebuildEditableIngredientsFromText();
+  renderStage2();
+}
+
 function renderStage2() {
   ensureEditableIngredientsSynced();
   const ui = dict().ui;
@@ -240,16 +251,43 @@ function renderStage2() {
   const blocksHost = document.getElementById("blocksScroll");
   blocksHost.innerHTML = "";
 
+  // 3色枠の凡例 ＋ 操作ガイド
   const guideBar = document.createElement("div");
   guideBar.className = "stage2-tag-guide";
-  guideBar.textContent = currentLang === "en"
-    ? "Tap a [boxed word] to widen or remove it, or select text to add as an ingredient."
-    : "本文の［□枠の語］を押すと前後の字へ広げる／外す、文字を選択すると食材に足せます。";
+  const legendRow = document.createElement("div");
+  legendRow.className = "tag-legend-row";
+
+  const gChip = document.createElement("span");
+  gChip.className = "ing-inline-tag";
+  gChip.textContent = currentLang === "en" ? "Ingredient" : "食材・調味料";
+  legendRow.appendChild(gChip);
+
+  const bChip = document.createElement("span");
+  bChip.className = "qty-inline-tag";
+  bChip.textContent = currentLang === "en" ? "Amount" : "分量";
+  legendRow.appendChild(bChip);
+
+  const oChip = document.createElement("span");
+  oChip.className = "meta-inline-tag";
+  oChip.textContent = currentLang === "en" ? "Time / Heat" : "時間・火加減";
+  legendRow.appendChild(oChip);
+
+  guideBar.appendChild(legendRow);
+  const guideNote = document.createElement("div");
+  guideNote.textContent = currentLang === "en"
+    ? "Tap any box to adjust or edit the line. Select unboxed text to add as an ingredient."
+    : "色枠を押すと範囲調整・行の手直し、囲まれていない文字を選択すると食材に足せます。";
+  guideBar.appendChild(guideNote);
   blocksHost.appendChild(guideBar);
 
   const matchers = collectHighlightMatchersForStage2();
+  let stepSeq = 0;
 
   paragraphs.forEach(function (p, pIdx) {
+    const isIngBlock = p.kind === "ingredients";
+    if (!isIngBlock) stepSeq += 1;
+    const displayStepNum = stepSeq;
+
     if (pIdx > 0) {
       const mergeDiv = document.createElement("div");
       mergeDiv.className = "merge-divider";
@@ -264,8 +302,8 @@ function renderStage2() {
 
     const card = document.createElement("div");
     const selClass = pIdx === selectedParaIndex ? " selected" : "";
-    const heatClass = p.heat !== "none" ? " heat-" + p.heat : "";
-    card.className = "para-card" + selClass + heatClass;
+    const kindClass = isIngBlock ? " ingredients-card" : (p.heat !== "none" ? " heat-" + p.heat : "");
+    card.className = "para-card" + selClass + kindClass;
     card.addEventListener("click", function () {
       const selObj = window.getSelection ? window.getSelection() : null;
       if (selObj && String(selObj.toString() || "").trim().length > 0) {
@@ -282,51 +320,75 @@ function renderStage2() {
     topRow.className = "para-top-row";
     const idxSpan = document.createElement("span");
     idxSpan.className = "para-index";
-    idxSpan.textContent = ui.paraPrefix + (pIdx + 1) + (pIdx === selectedParaIndex ? ui.selectedSuffix : "");
+    if (isIngBlock) {
+      idxSpan.textContent = (currentLang === "en" ? "📋 [Ingredients]" : "📋 【材料】") +
+        (pIdx === selectedParaIndex ? ui.selectedSuffix : "");
+    } else {
+      idxSpan.textContent = (currentLang === "en" ? "🍳 Step #" : "🍳 【作り方】 #") +
+        displayStepNum + (pIdx === selectedParaIndex ? ui.selectedSuffix : "");
+    }
     topRow.appendChild(idxSpan);
 
-    const hm = getHeatMeta(p.heat);
     const badges = document.createElement("div");
     badges.className = "para-meta-badges";
-    if (p.heat !== "none") {
-      const ht = document.createElement("span");
-      ht.className = "mini-tag " + p.heat;
-      ht.textContent = currentLang === "en" ? hm.en : hm.ja;
-      badges.appendChild(ht);
+
+    if (!isIngBlock) {
+      const hm = getHeatMeta(p.heat);
+      if (p.heat !== "none") {
+        const ht = document.createElement("span");
+        ht.className = "mini-tag " + p.heat;
+        ht.textContent = currentLang === "en" ? hm.en : hm.ja;
+        badges.appendChild(ht);
+      }
+      if (p.durationSec > 0) {
+        const tt = document.createElement("span");
+        tt.className = "mini-tag time";
+        tt.textContent = formatDuration(p.durationSec);
+        badges.appendChild(tt);
+      }
     }
-    if (p.durationSec > 0) {
-      const tt = document.createElement("span");
-      tt.className = "mini-tag time";
-      tt.textContent = formatDuration(p.durationSec);
-      badges.appendChild(tt);
-    }
+
+    const kindBtn = document.createElement("button");
+    kindBtn.type = "button";
+    kindBtn.className = "kind-switch-btn";
+    kindBtn.textContent = isIngBlock
+      ? (currentLang === "en" ? "→ Step" : "手順へ")
+      : (currentLang === "en" ? "→ Ingredients" : "材料へ");
+    kindBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      toggleParagraphKind(pIdx);
+    });
+    badges.appendChild(kindBtn);
+
     topRow.appendChild(badges);
     card.appendChild(topRow);
 
-    const uKeys = UtensilCatalog.filter(function (u) { return (p.utensils[u.id] || 0) > 0; });
-    if (uKeys.length > 0) {
-      const uRow = document.createElement("div");
-      uRow.className = "para-utensils-row";
-      uKeys.forEach(function (u) {
-        const count = p.utensils[u.id];
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "attached-chip";
-        chip.textContent = u.icon + utensilName(u) + (count > 1 ? "×" + count : "") + " ×";
-        chip.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          p.utensils[u.id] = Math.max(0, count - 1);
-          renderStage2();
+    if (!isIngBlock) {
+      const uKeys = UtensilCatalog.filter(function (u) { return (p.utensils[u.id] || 0) > 0; });
+      if (uKeys.length > 0) {
+        const uRow = document.createElement("div");
+        uRow.className = "para-utensils-row";
+        uKeys.forEach(function (u) {
+          const count = p.utensils[u.id];
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "attached-chip";
+          chip.textContent = u.icon + utensilName(u) + (count > 1 ? "×" + count : "") + " ×";
+          chip.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            p.utensils[u.id] = Math.max(0, count - 1);
+            renderStage2();
+          });
+          uRow.appendChild(chip);
         });
-        uRow.appendChild(chip);
-      });
-      card.appendChild(uRow);
+        card.appendChild(uRow);
+      }
     }
 
     p.lines.forEach(function (lineText, lIdx) {
       const lineDiv = document.createElement("div");
-      const wait = isWaitLine(lineText);
-      const clean = isCleanupLine(lineText);
+      const wait = !isIngBlock && isWaitLine(lineText);
+      const clean = !isIngBlock && isCleanupLine(lineText);
       const cls = clean ? " cleanup-line" : wait ? " wait-line" : "";
       lineDiv.className = "para-line" + cls;
 
@@ -336,7 +398,7 @@ function renderStage2() {
         if (wait) {
           lineDiv.appendChild(document.createTextNode("💡 "));
         }
-        const spans = findIngredientSpansInLine(lineText, matchers);
+        const spans = findAllAnnotationSpansInLine(lineText, matchers, isIngBlock);
         let cursor = 0;
         spans.forEach(function (sp) {
           if (sp.startIdx > cursor) {
@@ -350,12 +412,18 @@ function renderStage2() {
             activeTagEdit.startIdx === sp.startIdx &&
             activeTagEdit.endIdx === sp.endIdx
           );
-          tagSpan.className = "ing-inline-tag" + (isCurrentActive ? " active-tag" : "");
+          const baseClass = sp.spanType === "qty"
+            ? "qty-inline-tag"
+            : sp.spanType === "meta"
+              ? "meta-inline-tag"
+              : "ing-inline-tag";
+          tagSpan.className = baseClass + (isCurrentActive ? " active-tag" : "");
           tagSpan.textContent = sp.surfaceWord;
           tagSpan.addEventListener("click", function (ev) {
             ev.stopPropagation();
             selectedParaIndex = pIdx;
             pendingSelectAdd = null;
+            editingLineTarget = null;
             if (isCurrentActive) {
               activeTagEdit = null;
             } else {
@@ -364,6 +432,7 @@ function renderStage2() {
                 lIdx: lIdx,
                 startIdx: sp.startIdx,
                 endIdx: sp.endIdx,
+                spanType: sp.spanType,
                 surfaceWord: sp.surfaceWord,
                 targetBaseName: sp.targetBaseName
               };
@@ -387,12 +456,9 @@ function renderStage2() {
             if (!rawSel || rawSel.length > MaxInlineSelectChars) return;
             const pos = lineText.indexOf(rawSel);
             if (pos === -1) return;
-            const alreadyExists = editableIngredients.some(function (it) {
-              return it.baseName === rawSel;
-            });
-            if (alreadyExists) return;
             selectedParaIndex = pIdx;
             activeTagEdit = null;
+            editingLineTarget = null;
             pendingSelectAdd = {
               pIdx: pIdx,
               lIdx: lIdx,
@@ -409,7 +475,49 @@ function renderStage2() {
 
       card.appendChild(lineDiv);
 
-      // アクティブなタグ調整バー（◀ 広げる / 広げる ▶ / 外す）
+      // 行の直接手直しエディタ（「直す」押下時）
+      if (editingLineTarget && editingLineTarget.pIdx === pIdx && editingLineTarget.lIdx === lIdx) {
+        const edWrap = document.createElement("div");
+        edWrap.className = "inline-line-editor";
+        edWrap.addEventListener("click", function (ev) { ev.stopPropagation(); });
+
+        const edInput = document.createElement("input");
+        edInput.type = "text";
+        edInput.className = "inline-line-input";
+        edInput.value = lineText;
+        edInput.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            commitInlineLineEdit(pIdx, lIdx, edInput.value);
+          }
+        });
+        edWrap.appendChild(edInput);
+
+        const btnSaveLine = document.createElement("button");
+        btnSaveLine.type = "button";
+        btnSaveLine.className = "tag-adj-btn primary";
+        btnSaveLine.textContent = currentLang === "en" ? "Save" : "保存";
+        btnSaveLine.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          commitInlineLineEdit(pIdx, lIdx, edInput.value);
+        });
+        edWrap.appendChild(btnSaveLine);
+
+        const btnCancelLine = document.createElement("button");
+        btnCancelLine.type = "button";
+        btnCancelLine.className = "tag-adj-btn";
+        btnCancelLine.textContent = "×";
+        btnCancelLine.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          editingLineTarget = null;
+          renderStage2();
+        });
+        edWrap.appendChild(btnCancelLine);
+
+        card.appendChild(edWrap);
+      }
+
+      // アクティブな色枠の調整バー
       if (activeTagEdit && activeTagEdit.pIdx === pIdx && activeTagEdit.lIdx === lIdx) {
         const adjBar = document.createElement("div");
         adjBar.className = "tag-adjust-bar";
@@ -417,73 +525,94 @@ function renderStage2() {
 
         const lbl = document.createElement("span");
         lbl.style.fontWeight = "700";
-        lbl.textContent = currentLang === "en"
-          ? "\"" + activeTagEdit.surfaceWord + "\":"
-          : "「" + activeTagEdit.surfaceWord + "」：";
+        const kindPrefix = activeTagEdit.spanType === "qty"
+          ? (currentLang === "en" ? "Amount " : "分量")
+          : activeTagEdit.spanType === "meta"
+            ? (currentLang === "en" ? "Time/Heat " : "時間・火")
+            : (currentLang === "en" ? "Ingredient " : "食材");
+        lbl.textContent = kindPrefix + "「" + activeTagEdit.surfaceWord + "」：";
         adjBar.appendChild(lbl);
 
-        const canExpandLeft = activeTagEdit.startIdx > 0 &&
-          !TagBoundaryCharRegex.test(lineText.charAt(activeTagEdit.startIdx - 1));
-        const canExpandRight = activeTagEdit.endIdx < lineText.length &&
-          !TagBoundaryCharRegex.test(lineText.charAt(activeTagEdit.endIdx));
+        if (activeTagEdit.spanType === "ing") {
+          const canExpandLeft = activeTagEdit.startIdx > 0 &&
+            !TagBoundaryCharRegex.test(lineText.charAt(activeTagEdit.startIdx - 1));
+          const canExpandRight = activeTagEdit.endIdx < lineText.length &&
+            !TagBoundaryCharRegex.test(lineText.charAt(activeTagEdit.endIdx));
 
-        const btnLeft = document.createElement("button");
-        btnLeft.type = "button";
-        btnLeft.className = "tag-adj-btn";
-        btnLeft.disabled = !canExpandLeft;
-        btnLeft.textContent = currentLang === "en" ? "◀ Widen" : "◀ 広げる";
-        btnLeft.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          if (!canExpandLeft) return;
-          const newStart = activeTagEdit.startIdx - 1;
-          const newWord = lineText.slice(newStart, activeTagEdit.endIdx);
-          applyRenameIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord, newWord);
-          activeTagEdit = {
-            pIdx: pIdx,
-            lIdx: lIdx,
-            startIdx: newStart,
-            endIdx: activeTagEdit.endIdx,
-            surfaceWord: newWord,
-            targetBaseName: newWord
-          };
-          renderStage2();
-        });
-        adjBar.appendChild(btnLeft);
+          const btnLeft = document.createElement("button");
+          btnLeft.type = "button";
+          btnLeft.className = "tag-adj-btn";
+          btnLeft.disabled = !canExpandLeft;
+          btnLeft.textContent = currentLang === "en" ? "◀ Widen" : "◀ 広げる";
+          btnLeft.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (!canExpandLeft) return;
+            const newStart = activeTagEdit.startIdx - 1;
+            const newWord = lineText.slice(newStart, activeTagEdit.endIdx);
+            applyRenameIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord, newWord);
+            activeTagEdit = {
+              pIdx: pIdx,
+              lIdx: lIdx,
+              startIdx: newStart,
+              endIdx: activeTagEdit.endIdx,
+              spanType: "ing",
+              surfaceWord: newWord,
+              targetBaseName: newWord
+            };
+            renderStage2();
+          });
+          adjBar.appendChild(btnLeft);
 
-        const btnRight = document.createElement("button");
-        btnRight.type = "button";
-        btnRight.className = "tag-adj-btn";
-        btnRight.disabled = !canExpandRight;
-        btnRight.textContent = currentLang === "en" ? "Widen ▶" : "広げる ▶";
-        btnRight.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          if (!canExpandRight) return;
-          const newEnd = activeTagEdit.endIdx + 1;
-          const newWord = lineText.slice(activeTagEdit.startIdx, newEnd);
-          applyRenameIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord, newWord);
-          activeTagEdit = {
-            pIdx: pIdx,
-            lIdx: lIdx,
-            startIdx: activeTagEdit.startIdx,
-            endIdx: newEnd,
-            surfaceWord: newWord,
-            targetBaseName: newWord
-          };
-          renderStage2();
-        });
-        adjBar.appendChild(btnRight);
+          const btnRight = document.createElement("button");
+          btnRight.type = "button";
+          btnRight.className = "tag-adj-btn";
+          btnRight.disabled = !canExpandRight;
+          btnRight.textContent = currentLang === "en" ? "Widen ▶" : "広げる ▶";
+          btnRight.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (!canExpandRight) return;
+            const newEnd = activeTagEdit.endIdx + 1;
+            const newWord = lineText.slice(activeTagEdit.startIdx, newEnd);
+            applyRenameIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord, newWord);
+            activeTagEdit = {
+              pIdx: pIdx,
+              lIdx: lIdx,
+              startIdx: activeTagEdit.startIdx,
+              endIdx: newEnd,
+              spanType: "ing",
+              surfaceWord: newWord,
+              targetBaseName: newWord
+            };
+            renderStage2();
+          });
+          adjBar.appendChild(btnRight);
+        }
 
-        const btnRemove = document.createElement("button");
-        btnRemove.type = "button";
-        btnRemove.className = "tag-adj-btn danger";
-        btnRemove.textContent = currentLang === "en" ? "Remove" : "外す";
-        btnRemove.addEventListener("click", function (ev) {
+        const btnEditLine = document.createElement("button");
+        btnEditLine.type = "button";
+        btnEditLine.className = "tag-adj-btn primary";
+        btnEditLine.textContent = currentLang === "en" ? "Edit" : "直す";
+        btnEditLine.addEventListener("click", function (ev) {
           ev.stopPropagation();
-          applyExcludeIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord);
+          editingLineTarget = { pIdx: pIdx, lIdx: lIdx };
           activeTagEdit = null;
           renderStage2();
         });
-        adjBar.appendChild(btnRemove);
+        adjBar.appendChild(btnEditLine);
+
+        if (activeTagEdit.spanType === "ing") {
+          const btnRemove = document.createElement("button");
+          btnRemove.type = "button";
+          btnRemove.className = "tag-adj-btn danger";
+          btnRemove.textContent = currentLang === "en" ? "Remove" : "外す";
+          btnRemove.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            applyExcludeIngredientTarget(activeTagEdit.targetBaseName, activeTagEdit.surfaceWord);
+            activeTagEdit = null;
+            renderStage2();
+          });
+          adjBar.appendChild(btnRemove);
+        }
 
         const btnClose = document.createElement("button");
         btnClose.type = "button";
@@ -499,7 +628,7 @@ function renderStage2() {
         card.appendChild(adjBar);
       }
 
-      // 文字選択時の食材追加バー（「〇〇」を食材に：［足す］）
+      // 文字選択時の追加・行編集バー
       if (pendingSelectAdd && pendingSelectAdd.pIdx === pIdx && pendingSelectAdd.lIdx === lIdx) {
         const addBar = document.createElement("div");
         addBar.className = "tag-adjust-bar";
@@ -507,29 +636,44 @@ function renderStage2() {
 
         const addLbl = document.createElement("span");
         addLbl.style.fontWeight = "700";
-        addLbl.textContent = currentLang === "en"
-          ? "Ingredient \"" + pendingSelectAdd.word + "\":"
-          : "食材に「" + pendingSelectAdd.word + "」：";
+        addLbl.textContent = "「" + pendingSelectAdd.word + "」：";
         addBar.appendChild(addLbl);
 
-        const btnAddWord = document.createElement("button");
-        btnAddWord.type = "button";
-        btnAddWord.className = "tag-adj-btn primary";
-        btnAddWord.textContent = currentLang === "en" ? "Add" : "足す";
-        btnAddWord.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          const w = pendingSelectAdd.word;
-          const q = pendingSelectAdd.qty || "";
-          delete manualExcludedIngNames[w];
-          manualAddedIngList.push({ baseName: w, baseQty: q, stepNum: pIdx + 1 });
-          insertIngredientGrouped(editableIngredients, {
-            baseName: w,
-            parts: [{ stepNum: pIdx + 1, partStr: "", baseQty: q, prepText: "", keepPrepWithQty: false }]
+        const alreadyExists = editableIngredients.some(function (it) {
+          return it.baseName === pendingSelectAdd.word;
+        });
+        if (!alreadyExists) {
+          const btnAddWord = document.createElement("button");
+          btnAddWord.type = "button";
+          btnAddWord.className = "tag-adj-btn primary";
+          btnAddWord.textContent = currentLang === "en" ? "Add Ingredient" : "足す";
+          btnAddWord.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            const w = pendingSelectAdd.word;
+            const q = pendingSelectAdd.qty || "";
+            delete manualExcludedIngNames[w];
+            manualAddedIngList.push({ baseName: w, baseQty: q, stepNum: isIngBlock ? 0 : displayStepNum });
+            insertIngredientGrouped(editableIngredients, {
+              baseName: w,
+              parts: [{ stepNum: isIngBlock ? 0 : displayStepNum, partStr: "", baseQty: q, prepText: "", keepPrepWithQty: false }]
+            });
+            pendingSelectAdd = null;
+            renderStage2();
           });
+          addBar.appendChild(btnAddWord);
+        }
+
+        const btnEditFromSel = document.createElement("button");
+        btnEditFromSel.type = "button";
+        btnEditFromSel.className = "tag-adj-btn";
+        btnEditFromSel.textContent = currentLang === "en" ? "Edit" : "直す";
+        btnEditFromSel.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          editingLineTarget = { pIdx: pIdx, lIdx: lIdx };
           pendingSelectAdd = null;
           renderStage2();
         });
-        addBar.appendChild(btnAddWord);
+        addBar.appendChild(btnEditFromSel);
 
         const btnCancelAdd = document.createElement("button");
         btnCancelAdd.type = "button";
@@ -567,8 +711,13 @@ function renderStage2() {
 function renderStampDock() {
   const ui = dict().ui;
   const sel = paragraphs[selectedParaIndex] || paragraphs[0];
-  document.getElementById("dockTargetText").textContent =
-    ui.dockHintPrefix + (selectedParaIndex + 1) + ui.dockHintSuffix;
+  const isIngSelected = Boolean(sel && sel.kind === "ingredients");
+
+  document.getElementById("dockTargetText").textContent = isIngSelected
+    ? (currentLang === "en"
+      ? "📋 [Ingredients] selected (tap a Step card below to stamp dishes/time)"
+      : "📋 【材料】を選択中（器・火加減・時間を入れるには下の【作り方】カードを押してください）")
+    : ui.dockHintPrefix + (selectedParaIndex + 1) + ui.dockHintSuffix;
 
   const uHost = document.getElementById("dockUtensils");
   uHost.innerHTML = "";
@@ -576,9 +725,10 @@ function renderStampDock() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "stamp-btn";
+    btn.disabled = isIngSelected;
     btn.textContent = "＋" + u.icon + utensilName(u);
     btn.addEventListener("click", function () {
-      if (!sel) return;
+      if (!sel || isIngSelected) return;
       sel.utensils[u.id] = (sel.utensils[u.id] || 0) + 1;
       renderStage2();
     });
@@ -590,10 +740,11 @@ function renderStampDock() {
   HeatChoices.forEach(function (hc) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "stamp-btn" + (sel && sel.heat === hc.key ? " active" : "");
+    btn.disabled = isIngSelected;
+    btn.className = "stamp-btn" + (!isIngSelected && sel && sel.heat === hc.key ? " active" : "");
     btn.textContent = currentLang === "en" ? hc.en : hc.ja;
     btn.addEventListener("click", function () {
-      if (!sel) return;
+      if (!sel || isIngSelected) return;
       sel.heat = hc.key;
       renderStage2();
     });
@@ -603,10 +754,11 @@ function renderStampDock() {
   TimeChoicesSec.forEach(function (tc) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "stamp-btn" + (sel && sel.durationSec === tc.sec ? " active" : "");
+    btn.disabled = isIngSelected;
+    btn.className = "stamp-btn" + (!isIngSelected && sel && sel.durationSec === tc.sec ? " active" : "");
     btn.textContent = currentLang === "en" ? tc.en : tc.ja;
     btn.addEventListener("click", function () {
-      if (!sel) return;
+      if (!sel || isIngSelected) return;
       sel.durationSec = tc.sec;
       renderStage2();
     });
@@ -615,19 +767,105 @@ function renderStampDock() {
 
   const clHost = document.getElementById("dockCleanup");
   clHost.innerHTML = "";
-  const currentCleanLine = sel
-    ? (sel.lines.filter(function (l) { return isCleanupLine(l); })[0] || "")
-    : "";
-  const candidates = collectCleanupCandidates(selectedParaIndex);
-  candidates.forEach(function (token) {
-    const active = currentCleanLine.indexOf(token) !== -1;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "stamp-btn" + (active ? " active" : "");
-    btn.textContent = ui.cleanupBtnPrefix + token;
-    btn.addEventListener("click", function () {
-      toggleCleanupItemInParagraph(sel, token);
+  if (!isIngSelected) {
+    const currentCleanLine = sel
+      ? (sel.lines.filter(function (l) { return isCleanupLine(l); })[0] || "")
+      : "";
+    const candidates = collectCleanupCandidates(selectedParaIndex);
+    candidates.forEach(function (token) {
+      const active = currentCleanLine.indexOf(token) !== -1;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stamp-btn" + (active ? " active" : "");
+      btn.textContent = ui.cleanupBtnPrefix + token;
+      btn.addEventListener("click", function () {
+        toggleCleanupItemInParagraph(sel, token);
+      });
+      clHost.appendChild(btn);
     });
-    clHost.appendChild(btn);
-  });
+  }
 }
+
+function insertSectionHeadingAtCursor(isIngredients) {
+  const box = document.getElementById("draftBox");
+  if (!box) return;
+  pushHistory(box.value);
+  const tag = isIngredients
+    ? (currentLang === "en" ? "[Ingredients]\n- " : "【材料】\n・")
+    : (currentLang === "en" ? "[Instructions]\n" : "【作り方】\n");
+  const cur = box.value;
+  let pos = typeof lastDraftCaret.start === "number" ? lastDraftCaret.start : cur.length;
+  pos = Math.max(0, Math.min(pos, cur.length));
+  const before = cur.slice(0, pos);
+  const after = cur.slice(pos);
+  const prefixBreak = before.length === 0 ? "" : (before.endsWith("\n\n") ? "" : (before.endsWith("\n") ? "\n" : "\n\n"));
+  const nextVal = before + prefixBreak + tag + after;
+  const nextPos = before.length + prefixBreak.length + tag.length;
+  box.value = nextVal;
+  lastDraftCaret = { start: nextPos, end: nextPos };
+  box.focus();
+  if (typeof box.setSelectionRange === "function") {
+    box.setSelectionRange(nextPos, nextPos);
+  }
+}
+
+function syncSectionTagButtonLabels() {
+  const mBtn = document.getElementById("btnInsertMaterialsTag");
+  const sBtn = document.getElementById("btnInsertStepsTag");
+  if (mBtn) mBtn.textContent = currentLang === "en" ? "+ [Ingredients]" : "＋【材料】";
+  if (sBtn) sBtn.textContent = currentLang === "en" ? "+ [Steps]" : "＋【作り方】";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const box = document.getElementById("draftBox");
+  if (box && typeof saveDraftCaretFromBox === "function") {
+    ["keyup", "mouseup", "touchend", "select", "input", "click"].forEach(function (evName) {
+      box.addEventListener(evName, saveDraftCaretFromBox);
+    });
+    box.addEventListener("paste", function () {
+      resetInlineTagAdjustments();
+    });
+  }
+
+  const mTagBtn = document.getElementById("btnInsertMaterialsTag");
+  if (mTagBtn) {
+    mTagBtn.addEventListener("click", function () { insertSectionHeadingAtCursor(true); });
+  }
+  const sTagBtn = document.getElementById("btnInsertStepsTag");
+  if (sTagBtn) {
+    sTagBtn.addEventListener("click", function () { insertSectionHeadingAtCursor(false); });
+  }
+
+  const langJaBtn = document.getElementById("langJa");
+  const langEnBtn = document.getElementById("langEn");
+  if (langJaBtn) langJaBtn.addEventListener("click", syncSectionTagButtonLabels);
+  if (langEnBtn) langEnBtn.addEventListener("click", syncSectionTagButtonLabels);
+  syncSectionTagButtonLabels();
+
+  const clearBtn = document.getElementById("btnClear");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      lastDraftCaret = { start: null, end: null };
+      resetInlineTagAdjustments();
+    }, true);
+  }
+  const presetSel = document.getElementById("presetSelect");
+  if (presetSel) {
+    presetSel.addEventListener("change", function () {
+      lastDraftCaret = { start: null, end: null };
+      resetInlineTagAdjustments();
+    }, true);
+  }
+  const undoBtn = document.getElementById("btnUndo");
+  if (undoBtn) {
+    undoBtn.addEventListener("click", function () {
+      lastDraftCaret = { start: null, end: null };
+    });
+  }
+  const resetIngBtn = document.getElementById("btnResetIngredients");
+  if (resetIngBtn) {
+    resetIngBtn.addEventListener("click", function () {
+      resetInlineTagAdjustments();
+    }, true);
+  }
+});
