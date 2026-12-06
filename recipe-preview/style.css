@@ -1112,3 +1112,46 @@ body {
   text-align: left;
   cursor: pointer;
 }
+
+
+/* 食材一覧：同食材の隣り合わせグルーピング ＆ 手順バッジ ＆ ［＋］［－］ボタン */
+.ing-edit-row.grouped-child {
+  padding-left: 16px;
+  background: #faf8f3;
+  border-left: 3px solid var(--border-next);
+}
+
+.ing-step-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ing-plus-btn,
+.ing-minus-btn {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ing-plus-btn {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ing-minus-btn {
+  border: 1px solid #d5cfc4;
+  background: #f5f3ef;
+  color: #6e685f;
+}

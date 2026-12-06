@@ -1430,20 +1430,62 @@
   }
 
   const PrepNoteTokens = {
-    "すりおろし": "すりおろし", "すりおろす": "すりおろし", "おろす": "すりおろし",
-    "みじん切り": "みじん切り", "薄切り": "薄切り", "千切り": "千切り", "小口切り": "小口切り",
-    "grate": "grated", "mince": "minced"
+    "すりおろし": { text: "すりおろし", keepWithQty: true },
+    "すりおろす": { text: "すりおろし", keepWithQty: true },
+    "おろす": { text: "すりおろし", keepWithQty: true },
+    "大根おろしにする": { text: "すりおろし", keepWithQty: true },
+    "みじん切り": { text: "みじん切り", keepWithQty: false },
+    "粗みじん切り": { text: "粗みじん切り", keepWithQty: false },
+    "薄切り": { text: "薄切り", keepWithQty: false },
+    "斜め薄切り": { text: "斜め薄切り", keepWithQty: false },
+    "千切り": { text: "千切り", keepWithQty: false },
+    "細切り": { text: "細切り", keepWithQty: false },
+    "小口切り": { text: "小口切り", keepWithQty: false },
+    "輪切り": { text: "輪切り", keepWithQty: false },
+    "くし切り": { text: "くし切り", keepWithQty: false },
+    "乱切り": { text: "乱切り", keepWithQty: false },
+    "ざく切り": { text: "ざく切り", keepWithQty: false },
+    "一口大に切る": { text: "一口大", keepWithQty: false },
+    "削ぎ切り": { text: "削ぎ切り", keepWithQty: false },
+    "grate": { text: "grated", keepWithQty: true },
+    "grated": { text: "grated", keepWithQty: true },
+    "mince": { text: "minced", keepWithQty: false },
+    "finely chop": { text: "finely chopped", keepWithQty: false },
+    "thinly slice": { text: "thinly sliced", keepWithQty: false },
+    "roughly chop": { text: "roughly chopped", keepWithQty: false },
+    "dice": { text: "diced", keepWithQty: false },
+    "halve": { text: "halved", keepWithQty: false }
   };
 
   let editableIngredients = [];
   let lastIngSourceSignature = "";
 
+  function stepLabelForNumber(stepNum) {
+    if (!stepNum) return "";
+    return currentLang === "en" ? "Step " + stepNum : "手順" + stepNum;
+  }
+
+  // 同じ食材名（例：玉ねぎ）が複数の手順で出てきたら、離さずその食材の直下へ隣り合わせに挿入する
+  function insertIngredientGrouped(list, newEntry) {
+    let lastSameIdx = -1;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].baseName === newEntry.baseName) {
+        lastSameIdx = i;
+      }
+    }
+    if (lastSameIdx >= 0) {
+      list.splice(lastSameIdx + 1, 0, newEntry);
+    } else {
+      list.push(newEntry);
+    }
+  }
+
   function rebuildEditableIngredientsFromText() {
     ensureIngredientLookups();
     const items = [];
-    const seenAnyByName = {};
 
-    paragraphs.forEach(function (p) {
+    paragraphs.forEach(function (p, pIdx) {
+      const stepNum = pIdx + 1;
       p.lines.forEach(function (rawLine) {
         if (isCleanupLine(rawLine)) return;
         const normLine = normalizeHalfWidthNumbers(rawLine).replace(/^(待ち時間|Meanwhile)\s*/i, "");
@@ -1457,10 +1499,11 @@
           const isHandTypedWithQty = !cachedExcludeLookup[tok] && !QuantityTokenRegex.test(tok) && QuantityTokenRegex.test(next1);
 
           if (isKnownIng || isHandTypedWithQty) {
-            let ingName = tok;
+            const ingName = tok;
             let cursor = i + 1;
+            let partStr = "";
             if (PartModifiers[tokens[cursor]]) {
-              ingName = tok + "（" + tokens[cursor] + "）";
+              partStr = tokens[cursor];
               cursor += 1;
             }
             let baseQty = "";
@@ -1468,25 +1511,23 @@
               baseQty = tokens[cursor];
               cursor += 1;
             }
-            let prepNote = "";
+            let prepText = "";
+            let keepPrepWithQty = false;
             if (tokens[cursor] && PrepNoteTokens[tokens[cursor]]) {
-              prepNote = PrepNoteTokens[tokens[cursor]];
+              prepText = PrepNoteTokens[tokens[cursor]].text;
+              keepPrepWithQty = PrepNoteTokens[tokens[cursor]].keepWithQty;
+              cursor += 1;
             }
 
-            // 分量なしでの再登場（例：「焼いた鶏肉を戻す」）は単なる調理参照なのでスキップ
-            if (seenAnyByName[ingName] && !baseQty) {
-              i = cursor;
-              continue;
-            }
-
-            // 分量つきでの再登場（例：手順1「玉ねぎ 1個」／手順2「玉ねぎ 30g すりおろし」）は別行として並べ、消すか合算を選べるようにする
-            const isRepeatWithQty = Boolean(seenAnyByName[ingName] && baseQty);
-            seenAnyByName[ingName] = true;
-            items.push({
+            insertIngredientGrouped(items, {
               baseName: ingName,
-              baseQty: baseQty,
-              note: isRepeatWithQty ? prepNote : "",
-              canMergeUp: isRepeatWithQty
+              parts: [{
+                stepNum: stepNum,
+                partStr: partStr,
+                baseQty: baseQty,
+                prepText: prepText,
+                keepPrepWithQty: keepPrepWithQty
+              }]
             });
             i = cursor;
           } else {
@@ -1507,33 +1548,84 @@
     }
   }
 
+  function countSameIngredientRows(baseName) {
+    let c = 0;
+    for (let i = 0; i < editableIngredients.length; i++) {
+      if (editableIngredients[i].baseName === baseName) c += 1;
+    }
+    return c;
+  }
+
+  function formatSinglePartAmount(pt, showCutHint) {
+    const scaledQty = pt.baseQty
+      ? scaleLineByServings(pt.baseQty, baseServings, targetServings)
+      : "";
+    const pieces = [];
+    if (pt.partStr) pieces.push(pt.partStr);
+    if (scaledQty) pieces.push(scaledQty);
+    if (pt.prepText) {
+      if (!scaledQty || pt.keepPrepWithQty || showCutHint) {
+        pieces.push(pt.prepText);
+      }
+    }
+    return pieces.join(" ");
+  }
+
+  // 合算済み（partsが複数）の場合は「手順1 1個 ＋ 手順4 すりおろし」の形式で返す
+  function formatEntryDisplayQty(entry, hasUnresolvedSibling) {
+    const parts = entry.parts || [];
+    if (parts.length === 0) return "";
+    if (parts.length === 1) {
+      return formatSinglePartAmount(parts[0], hasUnresolvedSibling);
+    }
+
+    const joiner = currentLang === "en" ? " + " : " ＋ ";
+    let allSameStep = true;
+    for (let i = 1; i < parts.length; i++) {
+      if (parts[i].stepNum !== parts[0].stepNum) {
+        allSameStep = false;
+        break;
+      }
+    }
+
+    return parts.map(function (pt) {
+      const amt = formatSinglePartAmount(pt, false);
+      const sLbl = (!allSameStep && pt.stepNum) ? stepLabelForNumber(pt.stepNum) : "";
+      if (sLbl && amt) return sLbl + " " + amt;
+      return sLbl || amt;
+    }).filter(Boolean).join(joiner);
+  }
+
   // Stage 3 画面と PNG 書き出しの両方で使う換算済み食材配列を返す
   function extractIngredientsSummary() {
     ensureEditableIngredientsSynced();
-    return editableIngredients.map(function (it) {
-      const scaledQty = it.baseQty
-        ? scaleLineByServings(it.baseQty, baseServings, targetServings)
-        : "";
-      const qtyWithNote = scaledQty + (it.note ? "（" + it.note + "）" : "");
+    return editableIngredients.map(function (entry) {
+      const sibCount = countSameIngredientRows(entry.baseName);
+      const hasSibling = sibCount > 1;
+      const qtyText = formatEntryDisplayQty(entry, hasSibling);
+      let stepPrefix = "";
+      if (hasSibling && entry.parts.length === 1 && entry.parts[0].stepNum) {
+        stepPrefix = stepLabelForNumber(entry.parts[0].stepNum);
+      }
+      const fullQty = stepPrefix && qtyText
+        ? stepPrefix + " " + qtyText
+        : (stepPrefix || qtyText);
       return {
-        name: it.baseName,
-        qty: qtyWithNote
+        name: entry.baseName,
+        stepBadge: stepPrefix,
+        bodyQty: qtyText,
+        qty: fullQty
       };
     });
   }
 
-  // 2回目以降の同食材を1回目の行へ「1個＋30g（すりおろし）」として合算する
+  // 2行目以降の同食材で［＋］を押したとき、上の同食材行へ「手順1 1個 ＋ 手順4 すりおろし」として合算する
   function mergeIngredientIntoFirst(targetIdx) {
     const cur = editableIngredients[targetIdx];
     if (!cur) return;
     for (let i = 0; i < targetIdx; i++) {
       if (editableIngredients[i].baseName === cur.baseName) {
-        const addPart = (cur.baseQty || "") + (cur.note ? "（" + cur.note + "）" : "");
-        if (addPart) {
-          editableIngredients[i].baseQty = editableIngredients[i].baseQty
-            ? editableIngredients[i].baseQty + "＋" + addPart
-            : addPart;
-        }
+        editableIngredients[i].parts = (editableIngredients[i].parts || []).concat(cur.parts || []);
         editableIngredients.splice(targetIdx, 1);
         renderStage3();
         return;
@@ -1607,7 +1699,7 @@
       uHost.appendChild(sp);
     }
 
-    // 食材・調味料一覧（消す・合算・足す対応）の描画
+    // 食材・調味料一覧（同食材は隣り合わせで並べ、［＋］合算 ／ ［－］削除）の描画
     const ingHead = document.getElementById("lblSummaryIngredients");
     const resetBtn = document.getElementById("btnResetIngredients");
     const ingListHost = document.getElementById("ingredientsGrid");
@@ -1620,49 +1712,61 @@
     };
 
     ingListHost.innerHTML = "";
+    const seenFirstOfName = {};
     ingredients.forEach(function (scaledItem, idx) {
-      const rawItem = editableIngredients[idx];
+      const isSecondOrLater = Boolean(seenFirstOfName[scaledItem.name]);
+      seenFirstOfName[scaledItem.name] = true;
+
       const row = document.createElement("div");
-      row.className = "ing-edit-row";
+      row.className = "ing-edit-row" + (isSecondOrLater ? " grouped-child" : "");
 
       const main = document.createElement("div");
       main.className = "ing-edit-main";
 
       const nSpan = document.createElement("span");
       nSpan.className = "ing-name";
-      nSpan.textContent = scaledItem.name;
+      nSpan.textContent = (isSecondOrLater ? "↳ " : "") + scaledItem.name;
       main.appendChild(nSpan);
 
-      if (scaledItem.qty) {
+      if (scaledItem.stepBadge) {
+        const sBadge = document.createElement("span");
+        sBadge.className = "ing-step-badge";
+        sBadge.textContent = scaledItem.stepBadge;
+        main.appendChild(sBadge);
+      }
+
+      if (scaledItem.bodyQty) {
         const qSpan = document.createElement("span");
         qSpan.className = "ing-qty";
-        qSpan.textContent = scaledItem.qty;
+        qSpan.textContent = scaledItem.bodyQty;
         main.appendChild(qSpan);
       }
 
       const actions = document.createElement("div");
       actions.className = "ing-edit-actions";
 
-      if (rawItem && rawItem.canMergeUp) {
-        const mBtn = document.createElement("button");
-        mBtn.type = "button";
-        mBtn.className = "ing-merge-btn";
-        mBtn.textContent = currentLang === "en" ? "+ Merge" : "＋合算";
-        mBtn.addEventListener("click", function () {
+      if (isSecondOrLater) {
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "ing-plus-btn";
+        plusBtn.title = currentLang === "en" ? "Add to above" : "上の行に合算する";
+        plusBtn.textContent = "＋";
+        plusBtn.addEventListener("click", function () {
           mergeIngredientIntoFirst(idx);
         });
-        actions.appendChild(mBtn);
+        actions.appendChild(plusBtn);
       }
 
-      const dBtn = document.createElement("button");
-      dBtn.type = "button";
-      dBtn.className = "ing-del-btn";
-      dBtn.textContent = "×";
-      dBtn.addEventListener("click", function () {
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "ing-minus-btn";
+      minusBtn.title = currentLang === "en" ? "Remove" : "この行を消す";
+      minusBtn.textContent = "－";
+      minusBtn.addEventListener("click", function () {
         editableIngredients.splice(idx, 1);
         renderStage3();
       });
-      actions.appendChild(dBtn);
+      actions.appendChild(minusBtn);
 
       row.appendChild(main);
       row.appendChild(actions);
@@ -1679,12 +1783,15 @@
       const nVal = addNameIn.value.trim();
       const qVal = normalizeHalfWidthNumbers(addQtyIn.value.trim());
       if (!nVal) return;
-      const existsSame = editableIngredients.some(function (it) { return it.baseName === nVal; });
-      editableIngredients.push({
+      insertIngredientGrouped(editableIngredients, {
         baseName: nVal,
-        baseQty: qVal,
-        note: "",
-        canMergeUp: Boolean(existsSame && qVal)
+        parts: [{
+          stepNum: 0,
+          partStr: "",
+          baseQty: qVal,
+          prepText: "",
+          keepPrepWithQty: false
+        }]
       });
       addNameIn.value = "";
       addQtyIn.value = "";
@@ -1964,12 +2071,14 @@
         ctx.fillStyle = "#22201d";
         ctx.font = "600 " + ExportSubFontPx + "px " + fontFamily;
         ctx.fillText(it.name, ix, iyRow);
+        const nameW = ctx.measureText(it.name).width;
 
         if (it.qty) {
           ctx.fillStyle = "#26594a";
           ctx.font = "700 " + ExportSubFontPx + "px " + fontFamily;
-          const qw = ctx.measureText(it.qty).width;
-          ctx.fillText(it.qty, ix + colW - qw, iyRow);
+          const maxQtyW = Math.max(ExportRailWidthPx, colW - nameW - ExportChipPadXPx);
+          const qw = Math.min(ctx.measureText(it.qty).width, maxQtyW);
+          ctx.fillText(it.qty, ix + colW - qw, iyRow, maxQtyW);
         }
 
         ctx.strokeStyle = "#eae5dc";
