@@ -178,6 +178,9 @@ function applyUiLanguageStrings() {
 
   document.getElementById("langJa").classList.toggle("active", currentLang === "ja");
   document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+  if (typeof syncSectionTagButtonLabels === "function") {
+    syncSectionTagButtonLabels();
+  }
   renderPresetSelect();
 }
 

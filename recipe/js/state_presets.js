@@ -2,7 +2,7 @@
 "use strict";
 
 // --- 定数定義 ---
-const AppBuildVersion = "v1206.11";
+const AppBuildVersion = "v1206.12";
 const MaxHistoryCount = 120;
 const SecondsPerMinute = 60;
 const DefaultServingsCount = 2;
@@ -492,7 +492,7 @@ function scaleLineByServings(rawLine, baseSrv, targetSrv) {
 
   // スマホ略記「大1」「酒大1」「小1/2」の人数換算（「大1個」等のサイズ表現や「最大1」は除外）
   converted = converted.replace(
-    /(?<![最拡縮極A-Za-z0-9])(大|小)\s*([0-9]+(?:\s*(?:[・と]|\s)\s*[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+|半)?)(強|弱)?(?![0-9A-Za-z個コこ本枚玉株袋缶パック切れ尾節房粒丁束杯膳合cm㎝mm㎜分秒度℃倍])/g,
+    /(?<![最拡縮極A-Za-z0-9])(大|小)\s*([0-9]+(?:\s*(?:[・と]|\s)\s*[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+|半)?)(強|弱)?(?![0-9A-Za-z個コこ本枚玉株袋缶パック切れ尾節房粒丁束杯膳合センチcm㎝mm㎜分秒度℃倍])/g,
     function (_match, shortU, numPart, mod) {
       const val = parseAmountNumber(numPart);
       if (isNaN(val)) return _match;
@@ -507,7 +507,7 @@ function scaleLineByServings(rawLine, baseSrv, targetSrv) {
 
   // 温度（°C / °F）・時間（hr / min / sec / 分 / 秒）・倍率（3倍）は人数倍率換算の対象から除外する
   converted = converted.replace(
-    /([0-9]+(?:\s+[0-9]+\/[0-9]+|[・と][0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|株|玉|合(?!の目盛り)|尾|節|房|粒|柵|滴|cm|heaped tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?)(?![a-zA-Z])/gi,
+    /([0-9]+(?:\s+[0-9]+\/[0-9]+|[・と][0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|株|玉|合(?!の目盛り)|尾|節|房|粒|柵|滴|(?:cm|㎝|センチ)(?!\s*(?:角|幅|大|厚|長|四方|間隔|ほどに切|くらいに切|位に切|に切))|inch(?:es)?(?!\s*(?:thick|cubes?|pieces?|strips?|slices?|chunks?))|heaped tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?)(?![a-zA-Z])/gi,
     function (_match, numPart, unit) {
       const val = parseAmountNumber(numPart);
       if (isNaN(val)) return _match;

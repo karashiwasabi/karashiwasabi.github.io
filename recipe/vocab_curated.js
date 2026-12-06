@@ -486,6 +486,7 @@ window.WagayaVocab = (function () {
   insertJaUnitAfter("缶", { unit: "束", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2", "3", "4"] });
   insertJaUnitAfter("杯", { unit: "振り", isPrefix: false, defaultVal: "2", values: ["1", "2", "3", "5", "8", "10"] });
   insertJaUnitAfter("振り", { unit: "つまみ", isPrefix: false, defaultVal: "1", values: ["1", "2", "3"] });
+  insertJaUnitAfter("つまみ", { unit: "cm", isPrefix: false, defaultVal: "2", values: ["0.5", "1", "1.5", "2", "3", "4", "5", "7", "10"] });
 
   // 切り身魚の規定単位を「切れ」へ適正化
   ja.groups["鮭・魚"].unit = "切れ";
@@ -577,7 +578,8 @@ window.WagayaVocab = (function () {
     "お茶漬け海苔": "袋", "たらこ茶づけ": "袋", "梅干茶づけ": "袋", "棒ラーメン": "袋", "カット野菜": "袋",
     "トマトジュース": "cc", "無調整豆乳": "cc", "追い水": "カップ",
     "おろしにんにく": "g", "おろししょうが": "g", "乾燥きくらげ": "g", "ミックスチーズ": "g",
-    "ガーリックパウダー": "振り", "テーブルコショウ": "振り"
+    "ガーリックパウダー": "振り", "テーブルコショウ": "振り",
+    "にんにくチューブ": "cm", "しょうがチューブ": "cm", "練りからし": "cm", "わさび": "cm", "昆布": "cm"
   });
 
   // --- 英語版厳選辞書（北米・英国シェフ実レシピ対応：オーブン温度・時間・個数単位・6分類） ---
@@ -640,7 +642,7 @@ window.WagayaVocab = (function () {
       { unit: "can", isPrefix: false, defaultVal: "1", values: ["1/2", "1", "2"] },
       { unit: "pack", isPrefix: false, defaultVal: "1", values: ["1", "2", "3"] },
       { unit: "inch", isPrefix: false, defaultVal: "1/2", values: ["1/4", "1/2", "1", "2"] },
-      { unit: "cm", isPrefix: false, defaultVal: "0.5", values: ["0.5", "1", "2", "3"] },
+      { unit: "cm", isPrefix: false, defaultVal: "2", values: ["0.5", "1", "1.5", "2", "3", "4", "5", "7", "10"] },
       { unit: "min", isPrefix: false, defaultVal: "5", values: ["1", "2", "3", "4", "5", "7", "10", "15", "20", "25", "30", "45", "60", "75"] },
       { unit: "sec", isPrefix: false, defaultVal: "30", values: ["15", "20", "30", "45"] },
       { unit: "hr", isPrefix: false, defaultVal: "1", values: ["0.5", "1", "1.25", "1.5", "2"] },

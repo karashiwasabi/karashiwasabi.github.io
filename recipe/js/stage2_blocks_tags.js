@@ -166,7 +166,7 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
   while ((qm = jaQtyGlobalRe.exec(lineText)) !== null) {
     tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
-  const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*\([^)]+\)\s*(?:cans?|pkgs?|packages?|jars?|boxes?|bags?)|[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|g|kg|ml|L|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch|a\s+dash|to\s+taste)\b/gi;
+  const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*\([^)]+\)\s*(?:cans?|pkgs?|packages?|jars?|boxes?|bags?)|[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|g|kg|ml|L|inch(?:es)?(?!\s*(?:thick|cubes?|pieces?|strips?|slices?|chunks?))|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch|a\s+dash|to\s+taste)\b/gi;
   while ((qm = enQtyGlobalRe.exec(lineText)) !== null) {
     tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }

@@ -326,17 +326,18 @@ function insertIngredientGrouped(list, newEntry) {
 
 // --- 自由文・【材料】リスト行からの食材・分量抽出ヘルパー ---
 const SpoonFullPatternSrc = "(?:大さじ|小さじ|大匙|小匙)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+|半)?(?:\\s*[〜~\\-]\\s*(?:[0-9./]+|お好みで))?(?:強|弱|杯)?";
-const SpoonAbbrevPatternSrc = "(?<![最拡縮極A-Za-z0-9])(?:大|小)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+|半)?(?:強|弱)?(?![0-9A-Za-z個コこ本枚玉株袋缶パック切れ尾節房粒丁束杯膳合cm㎝mm㎜分秒度℃倍])";
+const SpoonAbbrevPatternSrc = "(?<![最拡縮極A-Za-z0-9])(?:大|小)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+|半)?(?:強|弱)?(?![0-9A-Za-z個コこ本枚玉株袋缶パック切れ尾節房粒丁束杯膳合センチcm㎝mm㎜分秒度℃倍])";
 const MetricCountPatternSrc = "(?:(?:お玉|茶碗)\\s*)?[0-9]+(?:\\s+[0-9]+\\/[0-9]+|[・と][0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?(?:\\s*[〜~\\-]\\s*(?:[0-9./]+|お好みで))?\\s*(?:g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|合|尾|玉|株|節|房|粒|柵|滴|振り|ふり|つまみ|回し)(?![a-zA-Z])";
 const CookerMarkQtyPatternSrc = "[0-9]+(?:\\.[0-9]+)?\\s*合の目盛り(?:まで|より少し上|より少なめ)?";
 const VagueQtyPatternSrc = "分量外[・\\s]*(?:適量|少々)|分量外|ごく少量|少量|数滴|少々|適量|適宜|お好みで|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|ひとふり|たっぷり|ちょい";
 
-const FreeQtyPatternSrc = "(?:" + SpoonFullPatternSrc + "|" + SpoonAbbrevPatternSrc + "|" + CookerMarkQtyPatternSrc + "|" + MetricCountPatternSrc + "|" + VagueQtyPatternSrc + ")";
-const HeaderCmQtyPatternSrc = "[0-9]+(?:\\.[0-9]+)?(?:\\s*[〜~\\-]\\s*[0-9.]+)?\\s*cm(?![a-zA-Z])";
+const CmQtySafePatternSrc = "[0-9]+(?:\\.[0-9]+)?(?:\\s*[〜~\\-]\\s*[0-9.]+)?\\s*(?:cm|㎝|センチ)(?![a-zA-Z]|\\s*(?:角|幅|大|厚|長|四方|間隔|ほどに切|くらいに切|位に切|に切))";
+const FreeQtyPatternSrc = "(?:" + SpoonFullPatternSrc + "|" + SpoonAbbrevPatternSrc + "|" + CookerMarkQtyPatternSrc + "|" + MetricCountPatternSrc + "|" + CmQtySafePatternSrc + "|" + VagueQtyPatternSrc + ")";
+const HeaderCmQtyPatternSrc = "[0-9]+(?:\\.[0-9]+)?(?:\\s*[〜~\\-]\\s*[0-9.]+)?\\s*(?:cm|㎝|センチ)(?![a-zA-Z])";
 const HeaderFullQtyPatternSrc = "(?:" + FreeQtyPatternSrc + "|" + HeaderCmQtyPatternSrc + ")";
 
 const EnPackagedCanRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*\([^)]+\)\s*(?:cans?|pkgs?|packages?|jars?|boxes?|bags?))\s+(?:of\s+)?(.+)$/i;
-const EnLeadingQtyRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|heaping\s+tbsp|scant\s+cup|tablespoons?|tbsp\.?|teaspoons?|tsp\.?|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?\.?|pints?|pt|quarts?|qt|g|kg|ml|L|cloves?|stalks?|ribs?|bunches?|bunch|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?|jars?)|(?:a\s+)?(?:generous\s+)?pinch|a\s+dash|a\s+handful)\s+(?:of\s+)?(.+)$/i;
+const EnLeadingQtyRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|heaping\s+tbsp|scant\s+cup|tablespoons?|tbsp\.?|teaspoons?|tsp\.?|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?\.?|pints?|pt|quarts?|qt|g|kg|ml|L|cm|inch(?:es)?|cloves?|stalks?|ribs?|bunches?|bunch|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?|jars?)|(?:a\s+)?(?:generous\s+)?pinch|a\s+dash|a\s+handful)\s+(?:of\s+)?(.+)$/i;
 const EnBareCountItemRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\/[0-9]+)?(?:\s+(?:small|medium|large|extra-large))?)\s+([a-zA-Z\u00C0-\u024F][a-zA-Z\u00C0-\u024F\s,'-]{1,48})$/i;
 const GroupHeaderOnlyLineRegex = /^(?:[【［\[<＜〈《(（]\s*(?:[A-DＡ-Ｄ]|たれ|タレ|合わせ調味料|合わせだれ|下味|衣|ソース|仕上げ|仕上げ用|トッピング|ボトム生地|ボトム|生地|フィリング|シロップ|下準備|準備)[^0-9\n]{0,8}[】］\]>＞〉》)）:：]*|[●○◎☆★◆◇■]\s*(?:たれ|タレ|合わせ調味料|合わせだれ|下味|鶏肉と下味|つくねのタネ|タネ|たね|ソース|ヤンニョムだれ|仕上げ|仕上げ用|トッピング)\s*[:：]?|(?:For\s+[a-z\s&]+|Dry\s+ingredients|Wet\s+ingredients|Sauce|Marinade|Dressing|Topping)\s*:)$/i;
 
