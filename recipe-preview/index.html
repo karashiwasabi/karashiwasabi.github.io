@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>わが家の味レシピ帳 | Family Recipe Note</title>
+  <title>Family Recipe Note</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <div class="shell">
@@ -170,7 +171,7 @@
   <div id="recipeBookModal" class="book-modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="book-modal-sheet">
       <div class="book-modal-head">
-        <span id="lblBookModalTitle" class="book-modal-title">📖 わが家のレシピ帳</span>
+        <span id="lblBookModalTitle" class="book-modal-title">📖 Family Recipe Note</span>
         <button type="button" id="btnCloseBook" class="book-close-btn" aria-label="閉じる">×</button>
       </div>
 
@@ -194,6 +195,7 @@
   <div id="appToast" class="app-toast hidden"></div>
 
   <script src="vocab_curated.js"></script>
+  <script src="auth_gate.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

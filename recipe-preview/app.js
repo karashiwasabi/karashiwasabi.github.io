@@ -709,6 +709,9 @@
     renderCategoryTabsAndPad();
     if (currentStage === 2) renderStage2();
     if (currentStage === 3) renderStage3();
+    if (window.FamilyRecipeAuth && typeof window.FamilyRecipeAuth.syncLanguage === "function") {
+      window.FamilyRecipeAuth.syncLanguage(currentLang);
+    }
   }
 
   // ===== Stage 1: 2段階バトンタッチ入力 =====
@@ -1021,6 +1024,9 @@
     renderCategoryTabsAndPad();
     if (currentStage === 2) renderStage2();
     if (currentStage === 3) renderStage3();
+    if (window.FamilyRecipeAuth && typeof window.FamilyRecipeAuth.syncLanguage === "function") {
+      window.FamilyRecipeAuth.syncLanguage(currentLang);
+    }
   }
 
   function syncTextToParagraphs(forceRebuild) {
@@ -2433,6 +2439,19 @@
       return Promise.resolve(false);
     }
 
+    const isUpdatingExisting = Boolean(
+      !forceNewCopy &&
+      currentEditingRecipeId &&
+      savedRecipesCache.some(function (r) { return r.id === currentEditingRecipeId; })
+    );
+    if (
+      window.FamilyRecipeAuth &&
+      typeof window.FamilyRecipeAuth.checkSaveRecipeAllowed === "function" &&
+      !window.FamilyRecipeAuth.checkSaveRecipeAllowed(savedRecipesCache.length, isUpdatingExisting)
+    ) {
+      return Promise.resolve(false);
+    }
+
     const id = (!forceNewCopy && currentEditingRecipeId)
       ? currentEditingRecipeId
       : ("rcp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
@@ -2637,6 +2656,13 @@
   }
 
   function exportFullBackupJson() {
+    if (
+      window.FamilyRecipeAuth &&
+      typeof window.FamilyRecipeAuth.checkBackupAllowed === "function" &&
+      !window.FamilyRecipeAuth.checkBackupAllowed()
+    ) {
+      return;
+    }
     dbLoadAllRecipes().then(function (list) {
       const payload = {
         app: "wagaya_recipe_book",
@@ -2797,6 +2823,13 @@
 
     const backupInput = document.getElementById("backupFileInput");
     document.getElementById("btnImportBackup").addEventListener("click", function () {
+      if (
+        window.FamilyRecipeAuth &&
+        typeof window.FamilyRecipeAuth.checkBackupAllowed === "function" &&
+        !window.FamilyRecipeAuth.checkBackupAllowed()
+      ) {
+        return;
+      }
       backupInput.click();
     });
     backupInput.addEventListener("change", function () {
