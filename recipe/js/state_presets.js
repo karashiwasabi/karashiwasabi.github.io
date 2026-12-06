@@ -2,7 +2,7 @@
 "use strict";
 
 // --- 定数定義 ---
-const AppBuildVersion = "v1206.10";
+const AppBuildVersion = "v1206.11";
 const MaxHistoryCount = 120;
 const SecondsPerMinute = 60;
 const DefaultServingsCount = 2;
@@ -69,7 +69,10 @@ const UtensilCatalog = [
   { id: "peeler", icon: "🥕", ja: "ピーラー", en: "Peeler", perPerson: false },
   { id: "tenpan", icon: "🔲", ja: "天板・耐熱皿", en: "Sheet Pan / Dish", perPerson: false },
   { id: "toaster", icon: "🍞", ja: "トースター・オーブン", en: "Toaster / Oven", perPerson: false },
-  { id: "microwave", icon: "♨️", ja: "電子レンジ", en: "Microwave", perPerson: false }
+  { id: "microwave", icon: "♨️", ja: "電子レンジ", en: "Microwave", perPerson: false },
+  { id: "cooker", icon: "🍚", ja: "炊飯器・電気圧力鍋", en: "Rice / Pressure Cooker", perPerson: false },
+  { id: "whisk", icon: "🫧", ja: "泡立て器・ミキサー", en: "Whisk / Mixer", perPerson: false },
+  { id: "container", icon: "🥡", ja: "保存容器・製氷皿", en: "Storage Container / Tray", perPerson: false }
 ];
 
 // --- 火力・時間スタンプ選択肢 ---
@@ -504,7 +507,7 @@ function scaleLineByServings(rawLine, baseSrv, targetSrv) {
 
   // 温度（°C / °F）・時間（hr / min / sec / 分 / 秒）・倍率（3倍）は人数倍率換算の対象から除外する
   converted = converted.replace(
-    /([0-9]+(?:\s+[0-9]+\/[0-9]+|[・と][0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|株|玉|合|尾|節|房|粒|柵|cm|heaped tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?)(?![a-zA-Z])/gi,
+    /([0-9]+(?:\s+[0-9]+\/[0-9]+|[・と][0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|株|玉|合(?!の目盛り)|尾|節|房|粒|柵|滴|cm|heaped tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?)(?![a-zA-Z])/gi,
     function (_match, numPart, unit) {
       const val = parseAmountNumber(numPart);
       if (isNaN(val)) return _match;

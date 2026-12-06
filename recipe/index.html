@@ -426,7 +426,7 @@
       color: #46423b;
     }
 
-    /* 収録食材・鍋・器具カタログ */
+    /* 収録食材・鍋・器具カタログ（ハンバーガー開閉扉つき） */
     .vocab-stats-bar {
       display: flex;
       flex-wrap: wrap;
@@ -437,10 +437,95 @@
       border: 1px solid var(--brand-border);
       border-radius: 10px;
       padding: 9px 13px;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.75rem;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--brand);
+    }
+
+    .vocab-drawer {
+      border: 1.5px solid var(--brand-border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .vocab-drawer + .vocab-drawer {
+      margin-top: 10px;
+    }
+
+    .vocab-drawer-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      background: #f6faf8;
+      color: var(--brand);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .vocab-drawer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .vocab-drawer-summary:hover {
+      background: #eaf3ef;
+    }
+
+    .vocab-drawer-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .vocab-hamburger-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .vocab-drawer-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .vocab-drawer[open] > .vocab-drawer-summary {
+      border-bottom: 1px solid #dfe8e4;
+    }
+
+    .vocab-drawer:not([open]) .drawer-state-close {
+      display: none;
+    }
+
+    .vocab-drawer[open] .drawer-state-open {
+      display: none;
+    }
+
+    .vocab-drawer-body {
+      padding: 14px;
+      background: #ffffff;
     }
 
     .vocab-catalog-grid {
@@ -710,7 +795,7 @@
           </div>
           <div class="mock-part">
             <strong><span class="lang-content ja">3. 食材・調味料一覧</span><span class="lang-content en">3. Auto-Extracted Ingredients</span></strong>
-            <span class="lang-content ja">手順から自動抽出（複数回出る食材も「手順1＋手順4」で分かりやすく整理）</span><span class="lang-content en">Extracted from steps with automatic scaling (oven temps &amp; times excluded)</span>
+            <span class="lang-content ja">作り方から自動抽出（複数回出る食材も「作り方#1＋作り方#4」で分かりやすく整理）</span><span class="lang-content en">Extracted from steps with automatic scaling (oven temps &amp; times excluded)</span>
           </div>
           <div class="mock-part">
             <strong><span class="lang-content ja">4. 縦タイムライン手順</span><span class="lang-content en">4. Color-Coded Timeline</span></strong>
@@ -754,7 +839,7 @@
       <div class="feature-list">
         <div class="feature-item">
           <h3>📝 <span class="lang-content ja">1. 材料の二度打ちゼロ ＋ 分割投入の合算整理</span><span class="lang-content en">1. Zero Double-Entry &amp; Split-Step Grouping</span></h3>
-          <p><span class="lang-content ja">手順に書いた食材と分量を自動で拾い上げます。同じ食材を前半と仕上げに分けて使う場合も隣り合わせに並び、`［＋］` 1タップで「手順1 1個 ＋ 手順4 すりおろし」のように合算できます。</span><span class="lang-content en">Ingredients are gathered automatically from your steps. Divided ingredients group together so you can merge or tidy them in one tap.</span></p>
+          <p><span class="lang-content ja">作り方に書いた食材と分量を自動で拾い上げます。同じ食材を前半と仕上げに分けて使う場合も隣り合わせに並び、`［＋］` 1タップで「作り方#1 1個 ＋ 作り方#4 すりおろし」のように合算できます。</span><span class="lang-content en">Ingredients are gathered automatically from your steps. Divided ingredients group together so you can merge or tidy them in one tap.</span></p>
         </div>
 
         <div class="feature-item">
@@ -789,10 +874,50 @@
 
       <div class="vocab-stats-bar">
         <span id="vocabStatsText">収録語彙を読み込み中…</span>
-        <span><span class="lang-content ja">※右上の「日本語 / English」切替で英語版の収録一覧も確認できます</span><span class="lang-content en">* Toggle 日本語 / English at top right to inspect both dictionaries</span></span>
+        <span><span class="lang-content ja">※右上の「日本語 / English」切替で日英それぞれの収録一覧を確認できます</span><span class="lang-content en">* Toggle 日本語 / English at top right to inspect both dictionaries</span></span>
       </div>
 
-      <div id="vocabCatalogMount" class="vocab-catalog-grid"></div>
+      <details id="vocabMainDrawer" class="vocab-drawer">
+        <summary class="vocab-drawer-summary">
+          <span class="vocab-drawer-left">
+            <span class="vocab-hamburger-icon" aria-hidden="true">☰</span>
+            <span>
+              <span class="lang-content ja">早打ちパッド収録の食材・調味料・鍋・道具・調理動作一覧</span>
+              <span class="lang-content en">Tap-Pad Catalog: Ingredients, Cookware, Tools &amp; Actions</span>
+            </span>
+          </span>
+          <span class="vocab-drawer-pill">
+            <span class="drawer-state-open"><span class="lang-content ja">一覧を開く ▼</span><span class="lang-content en">Open ▼</span></span>
+            <span class="drawer-state-close"><span class="lang-content ja">閉じる ▲</span><span class="lang-content en">Close ▲</span></span>
+          </span>
+        </summary>
+        <div class="vocab-drawer-body">
+          <div id="vocabCatalogMount" class="vocab-catalog-grid"></div>
+        </div>
+      </details>
+
+      <details id="vocabExtDrawer" class="vocab-drawer">
+        <summary class="vocab-drawer-summary">
+          <span class="vocab-drawer-left">
+            <span class="vocab-hamburger-icon" aria-hidden="true">☰</span>
+            <span id="vocabExtDrawerTitle">
+              <span class="lang-content ja">自動認識専用の拡張食材・調味料大辞書（文科省18群・USDA・製菓・各国料理）</span>
+              <span class="lang-content en">Extended Auto-Recognition Dictionary (2,401 Ingredients &amp; Seasonings)</span>
+            </span>
+          </span>
+          <span class="vocab-drawer-pill">
+            <span class="drawer-state-open"><span class="lang-content ja">一覧を開く ▼</span><span class="lang-content en">Open ▼</span></span>
+            <span class="drawer-state-close"><span class="lang-content ja">閉じる ▲</span><span class="lang-content en">Close ▲</span></span>
+          </span>
+        </summary>
+        <div class="vocab-drawer-body">
+          <p style="font-size:0.84rem;color:#4f4940;margin:0 0 10px;line-height:1.55;">
+            <span class="lang-content ja">外部レシピの貼り付けや自由入力時に自動で緑枠（食材・調味料）として認識される拡張辞書です。ここになくても一度「足す」を押した家庭独自の呼び名は自動で記憶されます。</span>
+            <span class="lang-content en">Automatically recognized when pasting recipes or typing freely. Any custom family ingredient you add once is also learned on your device.</span>
+          </p>
+          <div id="vocabExtMount" class="vocab-chip-wrap"></div>
+        </div>
+      </details>
     </section>
 
     <!-- 4. 無料お試しと買い切りライセンス -->
@@ -868,7 +993,8 @@
     <p>&copy; 2026 Wasabi &amp; Karashi (wasabikarashi.com). All rights reserved.</p>
   </footer>
 
-  <script src="vocab_curated.js?v=1206.10"></script>
+  <script src="vocab_curated.js?v=1206.11"></script>
+  <script src="js/ingredient_dict.js?v=1206.11"></script>
   <script>
     (function () {
       "use strict";
@@ -878,8 +1004,8 @@
 
       // Stage 2 スタンプ器具（vocab_curated.js 外の集計専用ラベルも一覧に含める）
       const StampUtensilsExtra = {
-        ja: ["フライパン", "鍋", "蓋・落し蓋", "ボウル", "ザル", "バット・袋", "おろし器", "小鉢", "小皿", "中皿", "丼", "盛皿", "計量カップ", "生肉箸", "菜箸", "トング", "木べら・ゴムべら", "お玉", "キッチンバサミ", "ピーラー", "天板・耐熱皿", "トースター・オーブン", "電子レンジ"],
-        en: ["Skillet", "Pot", "Lid", "Bowl", "Colander", "Tray / Bag", "Grater", "Small Bowl", "Small Dish", "Medium Plate", "Rice Bowl", "Serving Plate", "Measuring Cup", "Raw Meat Tongs", "Chopsticks", "Tongs", "Spatula", "Ladle", "Kitchen Shears", "Peeler", "Sheet Pan / Dish", "Toaster / Oven", "Microwave"]
+        ja: ["フライパン", "鍋", "炊飯器・電気圧力鍋", "蓋・落し蓋", "ボウル", "ザル", "バット・袋", "保存容器・製氷皿", "おろし器", "小鉢", "小皿", "中皿", "丼", "盛皿", "計量カップ", "生肉箸", "菜箸", "トング", "木べら・ゴムべら", "泡立て器・ミキサー", "お玉", "キッチンバサミ", "ピーラー", "天板・耐熱皿", "トースター・オーブン", "電子レンジ"],
+        en: ["Skillet", "Pot", "Rice / Pressure Cooker", "Lid", "Bowl", "Colander", "Tray / Bag", "Storage Container / Tray", "Grater", "Small Bowl", "Small Dish", "Medium Plate", "Rice Bowl", "Serving Plate", "Measuring Cup", "Raw Meat Tongs", "Chopsticks", "Tongs", "Spatula", "Whisk / Mixer", "Ladle", "Kitchen Shears", "Peeler", "Sheet Pan / Dish", "Toaster / Oven", "Microwave"]
       };
 
       function uniquePush(arr, seen, word) {
@@ -1024,12 +1150,58 @@
         unitCard.appendChild(uWrap);
         mount.appendChild(unitCard);
 
+        const extDict = window.WagayaIngredientDict || { ja: [], en: [] };
+        const extLangList = Array.isArray(extDict[lang]) ? extDict[lang] : [];
+        const extTotalAll = (Array.isArray(extDict.ja) ? extDict.ja.length : 0) + (Array.isArray(extDict.en) ? extDict.en.length : 0);
+
         if (statsEl) {
           statsEl.textContent = lang === "en"
-            ? ("📚 Pre-loaded dictionary: " + grandTotal + " ingredients, cookware & cooking phrases + " + d.units.length + " units")
-            : ("📚 現在の収録数：食材・調味料・器具・調理フレーズ 計 " + grandTotal + " 語 ＋ 分量・時間単位 " + d.units.length + " 種");
+            ? ("📚 Tap-Pad: " + grandTotal + " items + Auto-Recognition Dict: " + extLangList.length.toLocaleString() + " EN (" + extTotalAll.toLocaleString() + " JA+EN total) + " + d.units.length + " units")
+            : ("📚 早打ち厳選：" + grandTotal + " 語 ＋ 自動認識辞書：" + extLangList.length.toLocaleString() + " 語（日英計 " + extTotalAll.toLocaleString() + " 語）＋ 単位 " + d.units.length + " 種");
+        }
+
+        const extDrawer = document.getElementById("vocabExtDrawer");
+        const extMount = document.getElementById("vocabExtMount");
+        if (extMount) {
+          extMount.dataset.renderedLang = "";
+          if (extDrawer && extDrawer.open) {
+            renderExtendedDictChips(lang);
+          } else {
+            extMount.innerHTML = "";
+          }
         }
       }
+
+      function renderExtendedDictChips(lang) {
+        const extMount = document.getElementById("vocabExtMount");
+        if (!extMount || !window.WagayaIngredientDict) return;
+        if (extMount.dataset.renderedLang === lang) return;
+        const list = Array.isArray(window.WagayaIngredientDict[lang]) ? window.WagayaIngredientDict[lang] : [];
+        const frag = document.createDocumentFragment();
+        list.slice().sort(function (a, b) { return a.localeCompare(b, lang === "en" ? "en" : "ja"); }).forEach(function (w) {
+          const sp = document.createElement("span");
+          sp.className = "vocab-chip";
+          sp.textContent = w;
+          frag.appendChild(sp);
+        });
+        extMount.innerHTML = "";
+        extMount.appendChild(frag);
+        extMount.dataset.renderedLang = lang;
+      }
+
+      const extDrawerEl = document.getElementById("vocabExtDrawer");
+      if (extDrawerEl) {
+        extDrawerEl.addEventListener("toggle", function () {
+          if (extDrawerEl.open) renderExtendedDictChips(activeLang);
+        });
+      }
+
+      document.querySelectorAll('a[href="#catalog"]').forEach(function (jumpLink) {
+        jumpLink.addEventListener("click", function () {
+          const mainDr = document.getElementById("vocabMainDrawer");
+          if (mainDr) mainDr.open = true;
+        });
+      });
 
       function setLang(lang) {
         activeLang = lang === "en" ? "en" : "ja";

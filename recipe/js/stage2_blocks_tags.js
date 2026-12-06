@@ -10,29 +10,32 @@ const TagBoundaryCharRegex = /[\s　、。，．・：:；;（）()「」『』�
 
 // 手順本文中の「食器・道具」表現と UtensilCatalog ID の対応定義（複合語・限定表現を先に評価）
 const UtensilInlinePatternDefs = [
-  { id: "frypan", re: /フライパン|\bskillet\b|\bfrying pan\b/gi },
-  { id: "pot", re: /(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|鍋(?!底|肌))|\b(?:saucepan|dutch oven|pot)\b/gi },
+  { id: "frypan", re: /(?:フライパン|卵焼き器|玉子焼き器|中華鍋)|\b(?:skillet|frying pan|wok|griddle)\b/gi },
+  { id: "cooker", re: /(?:電気圧力鍋|炊飯器|内釜|内鍋|ホットクック)|\b(?:instant pot|slow cooker|rice cooker)\b/gi },
+  { id: "pot", re: /(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:saucepan|dutch oven|bamboo steamer|pot)\b/gi },
   { id: "lid", re: /(?:落とし蓋|落し蓋|ふた|フタ|蓋)|\b(?:lid|cover)\b/gi },
-  { id: "zaru", re: /(?:ザル|ざる)|\b(?:colander|strainer|sieve)\b/gi },
-  { id: "oroshi", re: /(?:すりおろし器|すりおろして|すりおろし|すりおろす|おろし金|おろし器)|\b(?:grater|grate)\b/gi },
+  { id: "zaru", re: /(?:ザル|ざる|粉ふるい|裏ごし器|茶こし)|\b(?:colander|strainer|sieve)\b/gi },
+  { id: "oroshi", re: /(?:すりおろし器|すりおろして|すりおろし|すりおろす|おろし金|おろし器|すり鉢)|\b(?:grater|grate|mortar)\b/gi },
   { id: "peeler", re: /(?:皮をむいて|皮をむき|皮をむく|皮をむ|ピーラー)|\b(?:peeler|peel)\b/gi },
   { id: "scissors", re: /(?:キッチンバサミ|キッチンばさみ|ハサミ)|\b(?:kitchen shears|shears|scissors)\b/gi },
-  { id: "tenpan", re: /(?:天板|耐熱皿|耐熱容器|グラタン皿)|\b(?:sheet pan|baking sheet|roasting pan|baking dish)\b/gi },
-  { id: "toaster", re: /(?:オーブントースター|トースター|オーブン|魚焼きグリル|グリル)|\b(?:toaster|oven|roast|bake|broil)\b/gi },
-  { id: "microwave", re: /(?:電子レンジ|レンジ)|\bmicrowave\b/gi },
+  { id: "tenpan", re: /(?:天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|マフィン型|タルト型|シフォン型|セルクル)|\b(?:sheet pan|baking sheet|roasting pan|baking dish|springform(?: pan| tin)?|muffin tin|loaf pan)\b/gi },
+  { id: "toaster", re: /(?:オーブントースター|トースター|オーブン|魚焼きグリル|グリル|ホームベーカリー)|\b(?:toaster|oven|roast|bake|broil)\b/gi },
+  { id: "microwave", re: /(?:電子レンジ|レンジ|レンチン)|\bmicrowave\b/gi },
   { id: "otama", re: /(?:お玉|おたま|レードル)|\bladle\b/gi },
-  { id: "hera", re: /(?:木べら|ゴムべら|スパチュラ|ヘラ)|\bspatula\b/gi },
+  { id: "whisk", re: /(?:泡立て器|ハンドミキサー|ハンドブレンダー|ブレンダー|ミキサー|フードプロセッサー)|\b(?:whisk|stand mixer|hand mixer|immersion blender|blender|food processor)\b/gi },
+  { id: "hera", re: /(?:木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|ヘラ|めん棒|スケッパー|刷毛)|\b(?:spatula|wooden spoon|rolling pin)\b/gi },
   { id: "tongs", re: /トング|\btongs\b/gi },
   { id: "hashi_raw", re: /生肉箸|\braw meat tongs\b/gi },
   { id: "hashi", re: /菜箸|\bchopsticks\b/gi },
   { id: "kobachi", re: /小鉢|\bsmall bowl\b/gi },
   { id: "donburi", re: /丼|\brice bowl\b/gi },
   { id: "bowl", re: /ボウル|\bbowl\b/gi },
-  { id: "bat", re: /(?:バット|ポリ袋|アイラップ|ジッパー袋|保存袋)|\b(?:zip-top bag|zip-top|tray)\b/gi },
+  { id: "container", re: /(?:保存容器|ホーロー容器|タッパー|製氷皿|フリージングトレー|おかずカップ|アルミカップ)|\b(?:airtight container|meal prep containers?|ice cube tray)\b/gi },
+  { id: "bat", re: /(?:バット|ポリ袋|アイラップ|ジッパー付き保存袋|ジッパー袋|フリーザーバッグ|保存袋)|\b(?:zip-top bag|zip-top|ziploc|tray)\b/gi },
   { id: "kozara", re: /(?:小皿|ココット)|\bsmall dish\b/gi },
   { id: "chuzara", re: /中皿|\bmedium plate\b/gi },
   { id: "measure", re: /計量カップ|\bmeasuring cup\b/gi },
-  { id: "sara", re: /(?:皿に盛る|皿に盛り|器に盛る|器に盛り|盛り付ける|盛り付け|皿に敷く|皿に敷き|盛皿)|\b(?:serving plate|transfer to a plate|garnish and serve|serve)\b/gi }
+  { id: "sara", re: /(?:皿に盛る|皿に盛り|器に盛る|器に盛り|お皿へ|盛り付ける|盛り付け|皿に敷く|皿に敷き|盛皿)|\b(?:serving plate|transfer to a plate|garnish and serve|serve)\b/gi }
 ];
 
 function findUtensilCatalogItem(utensilId) {
@@ -421,7 +424,7 @@ function renderStage2() {
     kindBtn.type = "button";
     kindBtn.className = "kind-switch-btn";
     kindBtn.textContent = isIngBlock
-      ? (currentLang === "en" ? "→ Step" : "手順へ")
+      ? (currentLang === "en" ? "→ Step" : "作り方へ")
       : (currentLang === "en" ? "→ Ingredients" : "材料へ");
     kindBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -842,11 +845,21 @@ function renderStampDock() {
   const sel = paragraphs[selectedParaIndex] || paragraphs[0];
   const isIngSelected = Boolean(sel && sel.kind === "ingredients");
 
+  let selStepNum = 1;
+  if (!isIngSelected) {
+    let seq = 0;
+    for (let i = 0; i <= selectedParaIndex && i < paragraphs.length; i++) {
+      if (paragraphs[i] && paragraphs[i].kind !== "ingredients") seq += 1;
+    }
+    selStepNum = Math.max(1, seq);
+  }
   document.getElementById("dockTargetText").textContent = isIngSelected
     ? (currentLang === "en"
-      ? "📋 [Ingredients] selected (tap a Step card below to stamp dishes/time)"
-      : "📋 【材料】を選択中（器・火加減・時間を入れるには下の【作り方】カードを押してください）")
-    : ui.dockHintPrefix + (selectedParaIndex + 1) + ui.dockHintSuffix;
+      ? "📋 [Ingredients] selected (tap a Step card below to stamp tools/time)"
+      : "📋 【材料】を選択中（道具・火加減・時間を入れるには下の【作り方】カードを押してください）")
+    : (currentLang === "en"
+      ? ("🍳 Stamp Step #" + selStepNum)
+      : ("🍳 【作り方】 #" + selStepNum + " に貼る"));
 
   const uHost = document.getElementById("dockUtensils");
   uHost.innerHTML = "";
@@ -942,7 +955,7 @@ function syncSectionTagButtonLabels() {
   const mBtn = document.getElementById("btnInsertMaterialsTag");
   const sBtn = document.getElementById("btnInsertStepsTag");
   if (mBtn) mBtn.textContent = currentLang === "en" ? "+ [Ingredients]" : "＋【材料】";
-  if (sBtn) sBtn.textContent = currentLang === "en" ? "+ [Steps]" : "＋【作り方】";
+  if (sBtn) sBtn.textContent = currentLang === "en" ? "+ [Instructions]" : "＋【作り方】";
 }
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -165,7 +165,7 @@ function saveCurrentRecipeToBook(forceNewCopy) {
   const cleanTitle = (recipeTitle || "").trim();
 
   if ((!draftStr || draftStr === "—") && !cleanTitle) {
-    showAppToast(ui.toastEmptyDraft || "手順を書いてから保存してください");
+    showAppToast(ui.toastEmptyDraft || "作り方または料理名を書いてから保存してください");
     return Promise.resolve(false);
   }
 
@@ -531,8 +531,8 @@ document.addEventListener("DOMContentLoaded", function () {
       rebuildEditableIngredientsFromText();
       showAppToast(
         currentLang === "en"
-          ? "✓ Auto-parsed ingredients, dishes & steps"
-          : "✓ レシピ文から材料・器・手順を自動分解しました"
+          ? "✓ Auto-parsed ingredients, tools & instructions"
+          : "✓ レシピ文から材料・道具・作り方を自動分解しました"
       );
     }, 30);
   });

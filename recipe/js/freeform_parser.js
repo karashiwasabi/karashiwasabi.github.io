@@ -14,8 +14,19 @@ function renderServingsBars() {
     bBtn.className = "srv-num-btn" + (baseServings === n ? " active" : "");
     bBtn.textContent = String(n);
     bBtn.addEventListener("click", function () {
+      const prevBase = baseServings;
       baseServings = n;
       targetServings = n;
+      if (prevBase !== n && Array.isArray(paragraphs)) {
+        paragraphs.forEach(function (p) {
+          if (!p || p.kind === "ingredients" || !p.utensils) return;
+          UtensilCatalog.forEach(function (u) {
+            if (u.perPerson && p.utensils[u.id] === prevBase) {
+              p.utensils[u.id] = n;
+            }
+          });
+        });
+      }
       renderServingsBars();
     });
     baseHost.appendChild(bBtn);
@@ -124,39 +135,58 @@ function loadSamplePreset(key) {
 
 // ===== 貼り付け・自由文レシピのスマート自動分解エンジン =====
 const MaxCandidateTitleLength = 42;
-const MaxImplicitIngLineLength = 38;
+const MaxImplicitIngLineLength = 52;
+const MaxImplicitEnIngLineLength = 96;
 const HalfMinuteFraction = 0.5;
 const HoursToSeconds = 3600;
-const IngredientHeadingRegex = /^(?:[【［\[<＜■◆●★*#\-=＝\s]*)(?:材料|食材|用意するもの|ingredients?)(?:[\s（(].*?)?[】］\]>＞:：=\s]*$/i;
-const StepHeadingRegex = /^(?:[【［\[<＜■◆●★*#\-=＝\s]*)(?:作り方|つくり方|手順|調理手順|下準備|準備|レシピ|directions?|instructions?|method|steps?|preparation|prep)(?:[\s（(].*?)?[】］\]>＞:：=\s]*$/i;
+const IngredientHeadingRegex = /^(?:[【［\[<＜〈《■◆●★*#\-=＝\s]*)(?:材料|食材|用意するもの|ingredients?)(?:[\s（(].*?)?[】］\]>＞〉》:：=\s]*$/i;
+const StepHeadingRegex = /^(?:[【［\[<＜〈《■◆●★*#\-=＝※\s]*)(?:(?:[^\n]{1,12}の)?(?:作り方|つくり方|手順|調理手順)(?:ポイント)?|下準備|準備|レシピ|directions?|instructions?|method|steps?|preparation|prep)(?:[\s（(].*?)?[】］\]>＞〉》:：=\s]*$/i;
 const StepNumberPrefixRegex = /^(?:step\s*[0-9]{1,2}[:.)．\s]+|[0-9]{1,2}\s*[.)．、]\s*|[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]\s*|[（(][0-9]{1,2}[)）]\s*)/i;
-const StepVerbSentenceRegex = /(?:[。！？]$|(?:切って|混ぜて|炒めて|焼いて|煮て|茹でて|ゆでて|熱し|沸かし|入れて|加えて|もみ込|チン|冷やし|盛り付)|を(?:切る|混ぜる|炒める|焼く|煮る|入れる|加える))/;
+const StepVerbSentenceRegex = /(?:[。！？]$|(?:切って|混ぜて|炒めて|焼いて|煮て|茹でて|ゆでて|熱し|沸かし|入れて|加えて|もみ込|チン|冷やし|盛り付|回し入れ)|を(?:切る|混ぜる|炒める|焼く|煮る|入れる|加える))/;
 
-function isLikelyStandaloneMaterialLine(line) {
+function isLikelyStandaloneMaterialLine(line, alreadyInImplicitIngList) {
   const t = String(line || "").trim();
-  if (!t || t.length > MaxImplicitIngLineLength) return false;
+  if (!t) return false;
+  const isAscii = /^[a-zA-Z*\-\s0-9]/.test(t) && /[a-zA-Z]{3,}/.test(t);
+  const maxLen = isAscii ? MaxImplicitEnIngLineLength : MaxImplicitIngLineLength;
+  if (t.length > maxLen) return false;
   if (StepNumberPrefixRegex.test(t) || StepVerbSentenceRegex.test(t)) return false;
   if (typeof GroupHeaderOnlyLineRegex !== "undefined" && GroupHeaderOnlyLineRegex.test(t)) return true;
-  const noParen = t.replace(/[（(][^）)]*[）)]/g, " ").trim();
+
+  const stripped = typeof stripLeadingItemMarkers === "function" ? stripLeadingItemMarkers(t) : t;
+  const noParen = stripped.replace(/[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " ").trim();
   const qtyTailRe = new RegExp("[:：…・\\s　](?:各\\s*)?(?:約\\s*)?(?:" + HeaderFullQtyPatternSrc + ")\\s*$", "i");
   if (qtyTailRe.test(noParen)) return true;
-  if (EnLeadingQtyRegex.test(noParen) || EnPackagedCanRegex.test(t) || EnBareCountItemRegex.test(noParen)) return true;
+  if (EnLeadingQtyRegex.test(noParen) || EnPackagedCanRegex.test(stripped) || EnBareCountItemRegex.test(noParen)) return true;
+  if (/^[a-zA-Z\u00C0-\u024F][a-zA-Z\u00C0-\u024F\s,'-]+?[,\s]+(?:to\s+taste|as\s+needed|for\s+serving|for\s+garnish|for\s+the\s+[a-z]+)\s*$/i.test(noParen)) {
+    return true;
+  }
+  // 既に材料箇条書きが連続している最中の「・水溶き片栗粉（片栗粉 大さじ1＋水 大さじ2）」や「［下味］料理酒 大さじ1、...」を保持
+  if (alreadyInImplicitIngList && (new RegExp(HeaderFullQtyPatternSrc).test(t) || /^[・●\-*]/.test(t))) {
+    return true;
+  }
   return false;
 }
 
 function detectServingsFromText(line) {
-  const jaMatch = line.match(/(?:約)?\s*([1-6])\s*(?:[〜~\-][1-6]\s*)?(?:人前|人分)/);
+  const jaMatch = line.match(/(?:約)?\s*([1-6])\s*(?:[〜~\-][1-6]\s*)?(?:人前|人分|食分)/);
   if (jaMatch) return Number(jaMatch[1]);
   const jaShortParen = line.match(/[（(]\s*(?:約)?\s*([1-6])\s*人\s*[)）]/);
   if (jaShortParen) return Number(jaShortParen[1]);
-  const enMatch = line.match(/(?:serves|servings?\s*:?|yield\s*:?)\s*([1-6])\b|\b([1-6])\s*(?:servings?|srv)\b/i);
+  const enMatch = line.match(/(?:serves|servings?\s*:?|yield\s*:?|makes\s*(?:about\s*)?)\s*([1-6])\b|\b([1-6])\s*(?:servings?|srv|meal\s+prep|lunchboxes?)\b/i);
   if (enMatch) return Number(enMatch[1] || enMatch[2]);
   return 0;
 }
 
 function isPadTokenizedText(raw) {
   const lines = raw.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
-  if (lines.some(function (l) { return IngredientHeadingRegex.test(l) || StepHeadingRegex.test(l) || StepNumberPrefixRegex.test(l); })) {
+  if (lines.some(function (l) {
+    return IngredientHeadingRegex.test(l) ||
+      StepHeadingRegex.test(l) ||
+      StepNumberPrefixRegex.test(l) ||
+      /^[■◆●★*#【［\[<＜〈《]/.test(l) ||
+      /[（(][^）)]*(?:人分|人前|食分|serves)/i.test(l);
+  })) {
     return false;
   }
   const fullSpaceLines = lines.filter(function (l) { return l.indexOf("　") !== -1 || /[A-Za-z0-9]\s{2,}[A-Za-z0-9]/.test(l); }).length;
@@ -251,23 +281,27 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
     }
   }
 
-  if (/フライパン|\bskillet\b|\bfrying pan\b|\bwok\b|\bgriddle\b/i.test(joined)) markSingle("frypan");
-  if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven)\b/i.test(joined)) markSingle("pot");
+  if (/フライパン|卵焼き器|玉子焼き器|中華鍋|\bskillet\b|\bfrying pan\b|\bwok\b|\bgriddle\b/i.test(joined)) markSingle("frypan");
+  if (/電気圧力鍋|炊飯器|内釜|内鍋|ホットクック|\b(?:instant pot|slow cooker|rice cooker)\b/i.test(joined)) markSingle("cooker");
+  const joinedWithoutElecPot = joined.replace(/電気圧力鍋/g, "");
+  if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven|bamboo steamer)\b/i.test(joinedWithoutElecPot)) markSingle("pot");
   if (/蓋|ふた|フタ|\blid\b|\bcover\b/i.test(joined)) markSingle("lid");
-  if (/ザル|ざる|\bcolander\b|\bstrainer\b|\bsieve\b/i.test(joined)) markSingle("zaru");
-  if (/すりおろ|おろし金|おろし器|大根おろし|\bgrate|\bgrater\b/i.test(joined)) markSingle("oroshi");
+  if (/ザル|ざる|粉ふるい|裏ごし器|茶こし|\bcolander\b|\bstrainer\b|\bsieve\b/i.test(joined)) markSingle("zaru");
+  if (/すりおろ|おろし金|おろし器|大根おろし|すり鉢|\bgrate|\bgrater\b|\bmortar\b/i.test(joined)) markSingle("oroshi");
   if (/皮をむ|ピーラー|\bpeel|\bpeeler\b/i.test(joined)) markSingle("peeler");
   if (/キッチンバサミ|ハサミ|\bshears\b|\bscissors\b/i.test(joined)) markSingle("scissors");
-  if (/天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b/i.test(joined)) markSingle("tenpan");
-  if (/トースター|オーブン|グリル|\boven\b|\btoaster\b|\broast\b|\bbake\b|\bbroil\b/i.test(joined)) markSingle("toaster");
+  if (/天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|マフィン型|タルト型|シフォン型|セルクル|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b|\bspringform\b|\bmuffin tin\b|\bloaf pan\b/i.test(joined)) markSingle("tenpan");
+  if (/トースター|オーブン|グリル|ホームベーカリー|\boven\b|\btoaster\b|\broast\b|\bbake\b|\bbroil\b/i.test(joined)) markSingle("toaster");
   if (/電子レンジ|レンジ|レンチン|[567]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
   if (/お玉|レードル|\bladle\b/i.test(joined)) markSingle("otama");
-  if (/木べら|木ベラ|ゴムべら|ゴムベラ|ヘラ|\bspatula\b|\bwooden spoon\b/i.test(joined)) markSingle("hera");
+  if (/木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|ヘラ|めん棒|スケッパー|刷毛|\b(?:spatula|wooden spoon|rolling pin)\b/i.test(joined)) markSingle("hera");
+  if (/泡立て器|ハンドミキサー|ハンドブレンダー|ブレンダー|ミキサー|フードプロセッサー|\b(?:whisk|stand mixer|hand mixer|immersion blender|blender|food processor)\b/i.test(joined)) markSingle("whisk");
   if (/トング|\btongs\b/i.test(joined)) markSingle("tongs");
   if (/菜箸|\bchopsticks\b/i.test(joined)) markSingle("hashi");
 
   if (/ボウル|\bbowl\b/i.test(joined) && !/\brice bowl\b|\bsmall bowl\b/i.test(joined)) utensils.bowl = 1;
-  if (/バット|ポリ袋|アイラップ|保存袋|\bzip-top\b|\bziploc\b|\btray\b/i.test(joined)) utensils.bat = 1;
+  if (/バット|ポリ袋|アイラップ|保存袋|ジッパー付き保存袋|ジッパー袋|フリーザーバッグ|\b(?:zip-top|ziploc|tray)\b/i.test(joined)) utensils.bat = 1;
+  if (/保存容器|ホーロー容器|タッパー|製氷皿|フリージングトレー|おかずカップ|アルミカップ|\b(?:airtight|meal prep container|ice cube tray)/i.test(joined)) utensils.container = 1;
   if (/小鉢|\bsmall bowl\b/i.test(joined)) utensils.kobachi = 1;
   if (/小皿|ココット/i.test(joined)) utensils.kozara = 1;
 
@@ -342,11 +376,8 @@ function syncTextToParagraphs(forceRebuild) {
     for (let i = 0; i < rawLines.length; i++) {
       const trimmed = rawLines[i].trim();
       if (!trimmed) {
-        if (mode === "ing") {
-          // 材料ブロック内の空行は維持せず次の見出し判定へ備える
-        } else if (mode === "auto" && headerIngLines.length > 0 && stepRawLines.length === 0) {
-          // 見出し無しメモで材料リストの直後に空行が来たら手順モードへ移行する
-          mode = "step";
+        if (mode === "ing" || (mode === "auto" && stepRawLines.length === 0)) {
+          // 材料ブロック内のグループ間空行は維持せず次の行で継続判定する
         } else if (stepRawLines.length > 0 && stepRawLines[stepRawLines.length - 1] !== "__PARA_BREAK__") {
           stepRawLines.push("__PARA_BREAK__");
         }
@@ -366,8 +397,12 @@ function syncTextToParagraphs(forceRebuild) {
         continue;
       }
 
-      // 英語の "Servings: 4" / "Makes 4 servings" / "Yield: 4 servings" 単体メタ行はタイトルでも材料でもないのでスキップ
-      if (nonEmptySeen <= 2 && /^(?:servings?|serves|yield|makes)\b/i.test(trimmed) && trimmed.length <= MaxCandidateTitleLength) {
+      // 英語の "Servings: 4" / "Makes 4 servings" 単体メタ行、または明示的な【材料】見出しより前に置かれた1行紹介リード文は手順に混ぜずスキップ
+      if (nonEmptySeen <= 2 && /^(?:servings?|serves|yield|makes)\b/i.test(trimmed) && trimmed.length <= MaxImplicitEnIngLineLength) {
+        continue;
+      }
+      const hasExplicitIngTag = rawLines.some(function (ln) { return IngredientHeadingRegex.test(ln.trim()); });
+      if (hasExplicitIngTag && mode === "auto" && nonEmptySeen === 1 && /[。.]$/.test(trimmed)) {
         continue;
       }
 
@@ -377,14 +412,14 @@ function syncTextToParagraphs(forceRebuild) {
         trimmed.length <= MaxCandidateTitleLength &&
         !/[。.!?]$/.test(trimmed) &&
         !StepNumberPrefixRegex.test(trimmed) &&
-        !isLikelyStandaloneMaterialLine(trimmed) &&
+        !isLikelyStandaloneMaterialLine(trimmed, false) &&
         rawLines.length >= 3
       ) {
         const cleanedTitle = trimmed
-          .replace(/^[【［\[<＜■◆●★*#\-\s]+|[】］\]>＞\s]+$/g, "")
-          .replace(/[（(][^）)]*(?:人前|人分|[1-6]\s*人|serves|servings?|srv)[^）)]*[）)]/gi, "")
-          .replace(/\s*(?:[1-6]\s*(?:人前|人分)|serves\s*[1-6]).*$/i, "")
-          .replace(/[\s（(]+$/, "")
+          .replace(/^[【［\[<＜〈《■◆●★*#\-\s]+|[】］\]>＞〉》\s]+$/g, "")
+          .replace(/[（(][^）)]*(?:人前|人分|食分|[1-6]\s*人|serves|servings?|srv)[^）)]*[）)]/gi, "")
+          .replace(/\s*(?:[1-6]\s*(?:人前|人分|食分)|serves\s*[1-6]).*$/i, "")
+          .replace(/[・:：\-－\s（(]+$/, "")
           .trim();
         if (cleanedTitle && !recipeTitle.trim()) {
           recipeTitle = cleanedTitle;
@@ -395,14 +430,14 @@ function syncTextToParagraphs(forceRebuild) {
       }
 
       if (mode === "ing") {
-        // 【作り方】見出しが省略されて急に「1. 玉ねぎを切る。」が始まった場合は手順へ切り替える
-        if (StepNumberPrefixRegex.test(trimmed) || (trimmed.length > 24 && /[。]$/.test(trimmed))) {
+        // 【作り方】見出しが省略されて急に「1. 玉ねぎを切る。」や「①ちくわは…」が始まった場合は手順へ切り替える
+        if (StepNumberPrefixRegex.test(trimmed) || /^※/.test(trimmed) || (trimmed.length > 24 && /[。]$/.test(trimmed))) {
           mode = "step";
           stepRawLines.push(trimmed);
         } else {
           headerIngLines.push(trimmed);
         }
-      } else if (mode === "auto" && stepRawLines.length === 0 && isLikelyStandaloneMaterialLine(trimmed)) {
+      } else if (mode === "auto" && stepRawLines.length === 0 && isLikelyStandaloneMaterialLine(trimmed, headerIngLines.length > 0)) {
         headerIngLines.push(trimmed);
       } else {
         mode = "step";
@@ -649,7 +684,7 @@ function collectCleanupCandidates(upToIdx) {
   const candidates = [ui.knifeBoardToken];
   const seen = {};
   seen[ui.knifeBoardToken] = true;
-  const excludeIds = { frypan: true, pot: true, lid: true, donburi: true, sara: true, toaster: true, microwave: true };
+  const excludeIds = { frypan: true, pot: true, cooker: true, lid: true, donburi: true, sara: true, container: true, toaster: true, microwave: true };
 
   for (let i = 0; i <= upToIdx && i < paragraphs.length; i++) {
     const uMap = paragraphs[i].utensils || {};
