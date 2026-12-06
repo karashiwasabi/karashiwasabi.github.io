@@ -218,6 +218,9 @@ function renderStage3() {
     const nVal = addNameIn.value.trim();
     const qVal = normalizeHalfWidthNumbers(addQtyIn.value.trim());
     if (!nVal) return;
+    if (typeof rememberUserIngredientWord === "function") {
+      rememberUserIngredientWord(nVal);
+    }
     insertIngredientGrouped(editableIngredients, {
       baseName: nVal,
       parts: [{

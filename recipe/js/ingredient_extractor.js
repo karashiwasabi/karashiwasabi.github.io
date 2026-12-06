@@ -1,31 +1,70 @@
 /* Family Recipe Note — 食材・ひらがな調味料辞書・分量抽出・合算モデル */
 "use strict";
 
+const CustomLearnedIngredientsStorageKey = "wagaya_learned_ingredients_v1";
+
 const CanonicalIngGroups = [
-  ["醤油", "しょうゆ", "濃口しょうゆ", "こいくちしょうゆ"],
+  ["醤油", "しょうゆ", "濃口醤油", "濃口しょうゆ", "こいくちしょうゆ"],
   ["薄口醤油", "薄口しょうゆ", "うすくちしょうゆ"],
   ["味噌", "みそ", "合わせ味噌", "合わせみそ", "あわせみそ"],
   ["砂糖", "さとう", "上白糖"],
   ["料理酒", "酒", "さけ", "お酒"],
-  ["塩", "しお"],
-  ["酢", "お酢"],
+  ["塩", "しお", "食塩"],
+  ["酢", "お酢", "穀物酢"],
   ["片栗粉", "かたくり粉"],
   ["小麦粉", "こむぎ粉", "薄力粉", "はくりき粉"],
   ["こしょう", "コショウ", "胡椒"],
   ["塩こしょう", "塩・こしょう", "塩コショウ"],
-  ["ポン酢", "ぽん酢", "ポン酢しょうゆ"],
+  ["ポン酢", "ぽん酢", "味ぽん", "ポン酢しょうゆ"],
   ["かつお節", "かつおぶし", "鰹節"],
-  ["玉ねぎ", "たまねぎ", "玉葱"],
-  ["にんじん", "人参"],
-  ["大根", "だいこん"],
+  ["玉ねぎ", "たまねぎ", "玉葱", "タマネギ"],
+  ["にんじん", "ニンジン", "人参"],
+  ["大根", "だいこん", "ダイコン"],
+  ["きゅうり", "キュウリ", "胡瓜"],
+  ["なす", "ナス", "茄子"],
+  ["かぼちゃ", "カボチャ", "南瓜"],
+  ["ごぼう", "ゴボウ", "牛蒡"],
+  ["れんこん", "レンコン", "蓮根"],
+  ["たけのこ", "タケノコ", "筍"],
   ["白菜", "はくさい"],
+  ["ほうれん草", "ほうれんそう", "法蓮草"],
+  ["小松菜", "こまつな"],
+  ["もやし", "モヤシ"],
+  ["じゃがいも", "ジャガイモ", "馬鈴薯"],
+  ["さつまいも", "サツマイモ", "さつま芋"],
+  ["里芋", "さといも", "里いも"],
+  ["長芋", "ながいも", "長いも"],
   ["豆腐", "とうふ"],
-  ["卵", "たまご", "玉子"],
-  ["しょうが", "生姜"],
-  ["にんにく", "ニンニク"],
+  ["油揚げ", "あぶらあげ"],
+  ["厚揚げ", "あつあげ", "生揚げ"],
+  ["納豆", "なっとう"],
+  ["春雨", "はるさめ", "緑豆春雨"],
+  ["ライスペーパー", "生春巻きの皮", "なまはるまきの皮"],
+  ["生春巻き", "なまはるまき"],
+  ["春巻きの皮", "はるまきの皮"],
+  ["餃子の皮", "ぎょうざの皮"],
+  ["えび", "エビ", "海老"],
+  ["むきえび", "むき海老", "冷凍むきえび"],
+  ["いか", "イカ", "烏賊"],
+  ["たこ", "タコ", "蛸"],
+  ["ほたて", "ホタテ", "帆立"],
+  ["あさり", "アサリ", "浅利"],
+  ["しいたけ", "シイタケ", "椎茸"],
+  ["まいたけ", "マイタケ", "舞茸"],
+  ["えのき", "エノキ", "えのきだけ"],
+  ["わかめ", "ワカメ", "若布"],
+  ["昆布", "こんぶ"],
+  ["のり", "海苔", "焼きのり", "焼き海苔"],
+  ["パクチー", "香菜", "シャンツァイ"],
+  ["大葉", "青じそ", "青しそ"],
+  ["ごま", "ゴマ", "胡麻"],
+  ["卵", "たまご", "玉子", "鶏卵"],
+  ["しょうが", "ショウガ", "生姜"],
+  ["にんにく", "ニンニク", "大蒜"],
   ["鶏肉", "とり肉"],
   ["鶏むね肉", "鶏胸肉", "むね肉", "胸肉", "鶏むね"],
   ["鶏もも肉", "もも肉", "鶏もも"],
+  ["ささみ", "鶏ささみ", "ササミ"],
   ["豚肉", "ぶた肉"],
   ["牛肉", "ぎゅう肉"]
 ];
@@ -50,6 +89,42 @@ function getCanonicalKey(word) {
   return "raw_" + trimmed.toLowerCase();
 }
 
+function loadCustomLearnedIngredients() {
+  try {
+    const raw = localStorage.getItem(CustomLearnedIngredientsStorageKey);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_e) {
+    return [];
+  }
+}
+
+function rememberUserIngredientWord(rawWord) {
+  const w = String(rawWord || "").trim();
+  if (!w || w.length > 24) return;
+  try {
+    const list = loadCustomLearnedIngredients();
+    if (list.indexOf(w) === -1) {
+      list.push(w);
+      localStorage.setItem(CustomLearnedIngredientsStorageKey, JSON.stringify(list));
+    }
+    cachedIngredientLookup = null;
+    ensureIngredientLookups();
+  } catch (_e) {
+    // ストレージ制限時はメモリ辞書のみ更新
+    if (cachedIngredientLookup) {
+      cachedIngredientLookup[w] = true;
+      if (/^[a-zA-Z]/.test(w)) {
+        cachedSortedEnIngredients.push(w);
+        cachedSortedEnIngredients.sort(function (a, b) { return b.length - a.length; });
+      } else {
+        cachedSortedJaIngredients.push(w);
+        cachedSortedJaIngredients.sort(function (a, b) { return b.length - a.length; });
+      }
+    }
+  }
+}
+
 // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間・寸法は除外） ---
 const QuantityTokenRegex = /^(?:(?:大さじ|小さじ)\s*[0-9./]+(?:杯)?|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|回し|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|a pinch)$/i;
 const PartModifiers = { "青い部分": true, "白い部分": true };
@@ -66,7 +141,7 @@ function ensureIngredientLookups() {
     "お玉": true, "茹で汁": true, "煮汁": true, "水気": true, "水分": true,
     "厚さ": true, "幅": true, "長さ": true, "大きさ": true, "全体": true, "表面": true, "片面": true, "両面": true,
     "鍋": true, "フライパン": true, "ボウル": true, "耐熱容器": true, "耐熱皿": true, "皿": true, "器": true,
-    "鍋肌": true, "火加減": true, "一口大": true
+    "鍋肌": true, "火加減": true, "一口大": true, "千切り": true, "薄切り": true, "みじん切り": true, "輪切り": true, "乱切り": true
   };
   UtensilCatalog.forEach(function (u) {
     cachedExcludeLookup[u.ja] = true;
@@ -107,36 +182,33 @@ function ensureIngredientLookups() {
     });
   });
 
-  // ひらがな調味料・部位別肉名・一般的な表記ゆれを網羅的に登録
-  const extraJaAliases = [
-    "しょうゆ", "醤油", "濃口しょうゆ", "薄口しょうゆ", "うすくちしょうゆ", "薄口醤油", "たまり醤油",
-    "めんつゆ", "ぽん酢", "ポン酢", "ポン酢しょうゆ", "白だし", "だしの素", "和風だし", "顆粒だし",
-    "みりん", "本みりん", "料理酒", "酒", "さけ", "お酒",
-    "みそ", "味噌", "合わせみそ", "合わせ味噌", "あわせみそ", "白みそ", "赤みそ",
-    "さとう", "砂糖", "きび砂糖", "上白糖", "三温糖", "はちみつ", "ハチミツ",
-    "しお", "塩", "粗塩", "お酢", "酢", "米酢", "穀物酢", "黒酢",
-    "こしょう", "コショウ", "胡椒", "塩こしょう", "塩・こしょう", "塩コショウ", "黒こしょう", "粗びき黒こしょう",
-    "かたくり粉", "片栗粉", "こむぎ粉", "小麦粉", "薄力粉", "はくりき粉", "強力粉", "パン粉",
-    "ごま油", "サラダ油", "サラダオイル", "オリーブオイル", "揚げ油", "バター", "有塩バター", "無塩バター",
-    "オイスターソース", "ウスターソース", "中濃ソース", "とんかつソース", "ケチャップ", "トマトケチャップ", "マヨネーズ",
-    "鶏ガラスープの素", "鶏がらスープの素", "中華だし", "コンソメ", "豆板醤", "甜麺醤", "コチュジャン",
-    "おろしにんにく", "おろししょうが", "おろし生姜", "にんにくチューブ", "しょうがチューブ",
-    "ごま", "白ごま", "いりごま", "すりごま", "かつおぶし", "かつお節", "刻みのり", "青のり",
-    "たまねぎ", "玉ねぎ", "玉葱", "長ねぎ", "白ねぎ", "青ねぎ", "小ねぎ", "万能ねぎ",
-    "にんじん", "人参", "だいこん", "大根", "じゃがいも", "さつまいも", "里芋", "さといも",
-    "はくさい", "白菜", "キャベツ", "きゅうり", "なす", "ナス", "ピーマン", "パプリカ", "もやし",
-    "ほうれん草", "小松菜", "ブロッコリー", "トマト", "ミニトマト", "アボカド",
-    "しめじ", "えのき", "エリンギ", "しいたけ", "椎茸", "まいたけ", "舞茸",
-    "とうふ", "豆腐", "木綿豆腐", "絹ごし豆腐", "油揚げ", "厚揚げ",
-    "たまご", "卵", "玉子", "溶き卵", "ゆで卵", "牛乳", "豆乳", "生クリーム", "ピザ用チーズ", "粉チーズ",
-    "とり肉", "鶏肉", "鶏もも肉", "鶏もも", "もも肉", "鶏むね肉", "鶏胸肉", "鶏むね", "むね肉", "胸肉", "ささみ", "鶏ひき肉", "手羽元", "手羽先",
-    "ぶた肉", "豚肉", "豚バラ肉", "豚バラ", "バラ肉", "豚ロース", "豚こま肉", "豚こま切れ肉", "豚切り落とし肉", "豚ひき肉",
-    "ぎゅう肉", "牛肉", "牛こま肉", "牛切り落とし肉", "牛バラ肉", "牛ひき肉", "合いびき肉", "合挽き肉",
-    "ベーコン", "ハーフベーコン", "ウインナー", "ソーセージ", "ハム", "ツナ缶", "サバ缶", "水", "お湯"
-  ];
-  extraJaAliases.forEach(function (alias) {
-    cachedIngredientLookup[alias] = true;
-    jaList.push(alias);
+  // 文部科学省「日本食品標準成分表」18群＋USDA準拠の認識専用大辞書（約2,200語）を統合
+  if (window.WagayaIngredientDict) {
+    (window.WagayaIngredientDict.ja || []).forEach(function (w) {
+      if (!cachedExcludeLookup[w]) {
+        cachedIngredientLookup[w] = true;
+        jaList.push(w);
+      }
+    });
+    (window.WagayaIngredientDict.en || []).forEach(function (w) {
+      if (!cachedExcludeLookup[w]) {
+        cachedIngredientLookup[w] = true;
+        cachedIngredientLookup[w.toLowerCase()] = true;
+        enList.push(w);
+      }
+    });
+  }
+
+  // ユーザーが「足す」「広げる」で登録した家庭固有の食材語彙も合流
+  loadCustomLearnedIngredients().forEach(function (cw) {
+    if (!cw || cachedExcludeLookup[cw]) return;
+    cachedIngredientLookup[cw] = true;
+    if (/^[a-zA-Z]/.test(cw)) {
+      cachedIngredientLookup[cw.toLowerCase()] = true;
+      enList.push(cw);
+    } else {
+      jaList.push(cw);
+    }
   });
 
   cachedSortedJaIngredients = Array.from(new Set(jaList)).sort(function (a, b) { return b.length - a.length; });
@@ -320,6 +392,18 @@ function parseHeaderIngredientLines(lines) {
         const nm2 = cleanExtractedJaName(spMatch[1], true);
         if (nm2) {
           out.push({ baseName: nm2, baseQty: spMatch[2].trim(), prepText: prepMemo });
+          return;
+        }
+      }
+
+      // 分量なしで書かれた材料行（「・きゅうり」「・ライスペーパー」「cucumber, avocado」等）も漏れなく拾う
+      if (/^[a-zA-Z]/.test(noParen)) {
+        const enBare = cleanExtractedEnName(noParen);
+        if (enBare) out.push({ baseName: enBare, baseQty: "", prepText: prepMemo });
+      } else {
+        const jaBare = cleanExtractedJaName(noParen, true);
+        if (jaBare && jaBare.length <= 22) {
+          out.push({ baseName: jaBare, baseQty: "", prepText: prepMemo });
         }
       }
     });
@@ -406,35 +490,50 @@ function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, exi
     });
   }
 
-  // 4) 分量なしで手順文に登場した定番調味料（「しょうゆを回しかける」「塩こしょうを振る」等）も未登録なら漏れなく補完する
-  const unquantifiedCondiments = [
-    "薄口しょうゆ", "うすくちしょうゆ", "濃口しょうゆ", "ポン酢しょうゆ", "しょうゆ", "醤油",
-    "本みりん", "みりん", "料理酒", "お酒",
-    "合わせみそ", "合わせ味噌", "あわせみそ", "みそ", "味噌",
-    "きび砂糖", "さとう", "砂糖",
-    "塩・こしょう", "塩こしょう", "塩コショウ", "粗びき黒こしょう", "黒こしょう", "こしょう", "コショウ",
-    "かたくり粉", "片栗粉", "こむぎ粉", "小麦粉", "薄力粉",
-    "ごま油", "サラダ油", "オリーブオイル", "バター",
-    "めんつゆ", "ポン酢", "ぽん酢", "白だし", "オイスターソース", "ウスターソース", "中濃ソース",
-    "ケチャップ", "マヨネーズ", "豆板醤", "コチュジャン", "鶏ガラスープの素", "鶏がらスープの素", "コンソメ",
-    "おろしにんにく", "おろししょうが", "おろし生姜",
-    "七味唐辛子", "一味唐辛子", "からし", "わさび", "白ごま", "いりごま", "すりごま", "刻みのり", "かつお節", "かつおぶし"
-  ];
-  let scanTarget = working.replace(/(?:味噌汁|みそ汁|醤油ラーメン|しょうゆラーメン|砂糖菓子)/g, " ");
-  unquantifiedCondiments.forEach(function (condiment) {
-    const idx = scanTarget.indexOf(condiment);
-    if (idx === -1) return;
-    // 長い語（「薄口しょうゆ」等）を拾った後に部分文字列（「しょうゆ」）を重ねて拾わないようマスクする
-    scanTarget = scanTarget.split(condiment).join(" ");
-    const cKey = getCanonicalKey(condiment);
-    if (pickedKeysInLine[cKey]) return;
-    if (hasIngredientAlreadyRegistered(outItems, existingNamesMap, condiment)) return;
+  // 4) 分量なしで手順文に登場した辞書登録食材・調味料（「きゅうりを千切りにする」「ライスペーパーで巻く」等）も最長一致で補完する
+  ensureIngredientLookups();
+  let scanTarget = working.replace(
+    /(?:味噌汁|みそ汁|豚汁|けんちん汁|醤油ラーメン|しょうゆラーメン|塩ラーメン|みそラーメン|砂糖菓子|親子丼|牛丼|豚丼|海鮮丼|中華丼|天丼|かつ丼|麻婆豆腐|麻婆茄子|回鍋肉|青椒肉絲|酢豚|生姜焼き|しょうが焼き|野菜炒め|卵焼き|玉子焼き|目玉焼き|茶碗蒸し|お好み焼き|たこ焼き|焼きそば|焼きうどん|茶漬け|炊き込みご飯|チャーハン|オムライス|カレーライス|ポテトサラダ|春雨サラダ|ふろふき|水気|水分|水洗い|塩ゆで|塩茹で|塩もみ|塩水|塩気|酒蒸し|素揚げ|から揚げ|唐揚げ|竜田揚げ|照り焼き|ホイル焼き|箸休め)/g,
+    " "
+  );
+
+  // 日本語：文字数降順（2文字以上、最長一致マスクで部分重複を防止）
+  for (let idxJa = 0; idxJa < cachedSortedJaIngredients.length; idxJa++) {
+    const kw = cachedSortedJaIngredients[idxJa];
+    if (kw.length < 2) continue;
+    if (scanTarget.indexOf(kw) === -1) continue;
+    scanTarget = scanTarget.split(kw).join(" ");
+    const cKey = getCanonicalKey(kw);
+    if (pickedKeysInLine[cKey]) continue;
+    if (hasIngredientAlreadyRegistered(outItems, existingNamesMap, kw)) continue;
     pickedKeysInLine[cKey] = true;
     insertIngredientGrouped(outItems, {
-      baseName: condiment,
+      baseName: kw,
       parts: [{ stepNum: stepNum, partStr: "", baseQty: "", prepText: "", keepPrepWithQty: false }]
     });
-  });
+  }
+
+  // 英語：文字数降順（単語境界一致で最長一致マスク）
+  if (/[a-zA-Z]{3,}/.test(scanTarget)) {
+    let enScan = scanTarget;
+    for (let idxEn = 0; idxEn < cachedSortedEnIngredients.length; idxEn++) {
+      const ekw = cachedSortedEnIngredients[idxEn];
+      if (ekw.length < 3) continue;
+      const escaped = ekw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const ere = new RegExp("\\b" + escaped + "\\b", "i");
+      const m = enScan.match(ere);
+      if (!m) continue;
+      enScan = enScan.replace(new RegExp("\\b" + escaped + "\\b", "gi"), " ");
+      const cKey = getCanonicalKey(ekw);
+      if (pickedKeysInLine[cKey]) continue;
+      if (hasIngredientAlreadyRegistered(outItems, existingNamesMap, ekw)) continue;
+      pickedKeysInLine[cKey] = true;
+      insertIngredientGrouped(outItems, {
+        baseName: m[0],
+        parts: [{ stepNum: stepNum, partStr: "", baseQty: "", prepText: "", keepPrepWithQty: false }]
+      });
+    }
+  }
 }
 
 function applyManualOverridesToIngredients(rawItems) {

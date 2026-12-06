@@ -170,6 +170,9 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock) {
 function applyRenameIngredientTarget(oldTargetBase, oldSurface, newWord) {
   const trimmed = String(newWord || "").trim();
   if (!trimmed) return;
+  if (typeof rememberUserIngredientWord === "function") {
+    rememberUserIngredientWord(trimmed);
+  }
   manualRenamedIngMap[oldTargetBase] = trimmed;
   manualRenamedIngMap[oldSurface] = trimmed;
   delete manualExcludedIngNames[trimmed];
@@ -651,6 +654,9 @@ function renderStage2() {
             ev.stopPropagation();
             const w = pendingSelectAdd.word;
             const q = pendingSelectAdd.qty || "";
+            if (typeof rememberUserIngredientWord === "function") {
+              rememberUserIngredientWord(w);
+            }
             delete manualExcludedIngNames[w];
             manualAddedIngList.push({ baseName: w, baseQty: q, stepNum: isIngBlock ? 0 : displayStepNum });
             insertIngredientGrouped(editableIngredients, {
