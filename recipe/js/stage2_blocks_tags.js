@@ -156,18 +156,19 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
     return true;
   }
 
-  // 1) 青枠：分量（各大さじ3、大さじ1・1/2、300g、300ml、2 tbsp 等）
-  const jaQtyGlobalRe = new RegExp("(?:各\\s*)?(?:約\\s*)?(?:" + FreeQtyPatternSrc + ")", "gi");
+  // 1) 青枠：分量（各大さじ3、大1、小1/2、300g、2cm、1 (14 oz) can、2 tbsp、to taste 等）
+  const stage2JaQtySrc = isIngBlock ? HeaderFullQtyPatternSrc : FreeQtyPatternSrc;
+  const jaQtyGlobalRe = new RegExp("(?:各\\s*)?(?:約\\s*)?(?:" + stage2JaQtySrc + ")", "gi");
   let qm;
   while ((qm = jaQtyGlobalRe.exec(lineText)) !== null) {
     tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
-  const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|g|kg|ml|L|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch)\b/gi;
+  const enQtyGlobalRe = /\b(?:[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*\([^)]+\)\s*(?:cans?|pkgs?|packages?|jars?|boxes?|bags?)|[0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?|pints?|pt|quarts?|qt|g|kg|ml|L|cloves?|stalks?|ribs?|bunches?|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch|a\s+dash|to\s+taste)\b/gi;
   while ((qm = enQtyGlobalRe.exec(lineText)) !== null) {
     tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
 
-  // 2) 紫枠：食器・道具 ＆ 3) 橙枠：時間・火加減（手順ブロックのみ）
+  // 2) 紫枠：食器・道具 ＆ 3) 橙枠：時間・温度・火加減（手順ブロックのみ）
   if (!isIngBlock) {
     if (activeUtensilMap) {
       UtensilInlinePatternDefs.forEach(function (def) {
@@ -180,14 +181,14 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
       });
     }
 
-    const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*[〜~\-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?![a-zA-Z])/gi;
+    const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*(?:[〜~\-–]|to)\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前|短)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?:半)?(?![a-zA-Z])/gi;
     let tm;
     while ((tm = timeGlobalRe.exec(lineText)) !== null) {
       const prevCh = tm.index > 0 ? lineText.charAt(tm.index - 1) : "";
       if (prevCh === "等" || prevCh === "人" || prevCh === "半") continue;
       tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }
-    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|[0-9]{3,4}\s*W|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
+    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|[0-9]{3,4}\s*[Ww]|[0-9]{2,3}\s*(?:℃|°C|°F|degrees\s*[FC])|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
     while ((tm = heatGlobalRe.exec(lineText)) !== null) {
       tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }

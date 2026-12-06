@@ -1671,3 +1671,15 @@ body {
   border-color: #532c6d;
   color: #ffffff;
 }
+
+
+/* 更新確認用の版数・辞書語数バッジ */
+.app-build-badge {
+  margin-left: auto;
+  margin-right: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7d766b;
+  white-space: nowrap;
+  user-select: none;
+}

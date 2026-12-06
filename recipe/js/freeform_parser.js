@@ -124,23 +124,43 @@ function loadSamplePreset(key) {
 
 // ===== 貼り付け・自由文レシピのスマート自動分解エンジン =====
 const MaxCandidateTitleLength = 42;
-const IngredientHeadingRegex = /^(?:[【［<＜■◆●★*#\-=＝\s]*)(?:材料|食材|用意するもの|ingredients?)(?:[\s（(].*?)?[】］>＞:：=\s]*$/i;
-const StepHeadingRegex = /^(?:[【［<＜■◆●★*#\-=＝\s]*)(?:作り方|つくり方|手順|調理手順|レシピ|directions?|instructions?|method|steps?|preparation)(?:[\s（(].*?)?[】］>＞:：=\s]*$/i;
+const MaxImplicitIngLineLength = 38;
+const HalfMinuteFraction = 0.5;
+const HoursToSeconds = 3600;
+const IngredientHeadingRegex = /^(?:[【［\[<＜■◆●★*#\-=＝\s]*)(?:材料|食材|用意するもの|ingredients?)(?:[\s（(].*?)?[】］\]>＞:：=\s]*$/i;
+const StepHeadingRegex = /^(?:[【［\[<＜■◆●★*#\-=＝\s]*)(?:作り方|つくり方|手順|調理手順|下準備|準備|レシピ|directions?|instructions?|method|steps?|preparation|prep)(?:[\s（(].*?)?[】］\]>＞:：=\s]*$/i;
 const StepNumberPrefixRegex = /^(?:step\s*[0-9]{1,2}[:.)．\s]+|[0-9]{1,2}\s*[.)．、]\s*|[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]\s*|[（(][0-9]{1,2}[)）]\s*)/i;
-const MaterialBulletLineRegex = /^(?:[・●▪▫\-*☆◎]|[A-CＡ-Ｃ][)）:：\s])\s*.+(?:(?:大さじ|小さじ)\s*[0-9]|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|tbsp|tsp|cup|oz|lb|clove|pcs|slice|can|pack)|少々|適量|ひとつまみ)/i;
+const StepVerbSentenceRegex = /(?:[。！？]$|(?:切って|混ぜて|炒めて|焼いて|煮て|茹でて|ゆでて|熱し|沸かし|入れて|加えて|もみ込|チン|冷やし|盛り付)|を(?:切る|混ぜる|炒める|焼く|煮る|入れる|加える))/;
+
+function isLikelyStandaloneMaterialLine(line) {
+  const t = String(line || "").trim();
+  if (!t || t.length > MaxImplicitIngLineLength) return false;
+  if (StepNumberPrefixRegex.test(t) || StepVerbSentenceRegex.test(t)) return false;
+  if (typeof GroupHeaderOnlyLineRegex !== "undefined" && GroupHeaderOnlyLineRegex.test(t)) return true;
+  const noParen = t.replace(/[（(][^）)]*[）)]/g, " ").trim();
+  const qtyTailRe = new RegExp("[:：…・\\s　](?:各\\s*)?(?:約\\s*)?(?:" + HeaderFullQtyPatternSrc + ")\\s*$", "i");
+  if (qtyTailRe.test(noParen)) return true;
+  if (EnLeadingQtyRegex.test(noParen) || EnPackagedCanRegex.test(t) || EnBareCountItemRegex.test(noParen)) return true;
+  return false;
+}
 
 function detectServingsFromText(line) {
-  const jaMatch = line.match(/(?:約)?\s*([1-6])\s*(?:〜[1-6]\s*)?(?:人前|人分)/);
+  const jaMatch = line.match(/(?:約)?\s*([1-6])\s*(?:[〜~\-][1-6]\s*)?(?:人前|人分)/);
   if (jaMatch) return Number(jaMatch[1]);
-  const enMatch = line.match(/(?:serves|servings?\s*:?)\s*([1-6])\b|\b([1-6])\s*(?:servings?|srv)\b/i);
+  const jaShortParen = line.match(/[（(]\s*(?:約)?\s*([1-6])\s*人\s*[)）]/);
+  if (jaShortParen) return Number(jaShortParen[1]);
+  const enMatch = line.match(/(?:serves|servings?\s*:?|yield\s*:?)\s*([1-6])\b|\b([1-6])\s*(?:servings?|srv)\b/i);
   if (enMatch) return Number(enMatch[1] || enMatch[2]);
   return 0;
 }
 
 function isPadTokenizedText(raw) {
-  return (raw.indexOf("　") !== -1 || /[A-Za-z0-9]\s{2,}[A-Za-z0-9]/.test(raw)) &&
-    !IngredientHeadingRegex.test((raw.split("\n")[0] || "").trim()) &&
-    !/\n\s*[【［■]?(?:材料|作り方|Ingredients|Instructions)/i.test(raw);
+  const lines = raw.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+  if (lines.some(function (l) { return IngredientHeadingRegex.test(l) || StepHeadingRegex.test(l) || StepNumberPrefixRegex.test(l); })) {
+    return false;
+  }
+  const fullSpaceLines = lines.filter(function (l) { return l.indexOf("　") !== -1 || /[A-Za-z0-9]\s{2,}[A-Za-z0-9]/.test(l); }).length;
+  return fullSpaceLines >= 2 && !lines.some(function (l) { return /[。]$/.test(l); });
 }
 
 // 空行も番号もないベタ書き手順文を、調理工程の切れ目（句点・フェーズ転換）で段落配列に分割する
@@ -231,23 +251,23 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
     }
   }
 
-  if (/フライパン|\bskillet\b|\bfrying pan\b/i.test(joined)) markSingle("frypan");
+  if (/フライパン|\bskillet\b|\bfrying pan\b|\bwok\b|\bgriddle\b/i.test(joined)) markSingle("frypan");
   if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven)\b/i.test(joined)) markSingle("pot");
   if (/蓋|ふた|フタ|\blid\b|\bcover\b/i.test(joined)) markSingle("lid");
   if (/ザル|ざる|\bcolander\b|\bstrainer\b|\bsieve\b/i.test(joined)) markSingle("zaru");
   if (/すりおろ|おろし金|おろし器|大根おろし|\bgrate|\bgrater\b/i.test(joined)) markSingle("oroshi");
   if (/皮をむ|ピーラー|\bpeel|\bpeeler\b/i.test(joined)) markSingle("peeler");
   if (/キッチンバサミ|ハサミ|\bshears\b|\bscissors\b/i.test(joined)) markSingle("scissors");
-  if (/天板|耐熱皿|耐熱容器|グラタン皿|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b/i.test(joined)) markSingle("tenpan");
+  if (/天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b/i.test(joined)) markSingle("tenpan");
   if (/トースター|オーブン|グリル|\boven\b|\btoaster\b|\broast\b|\bbake\b|\bbroil\b/i.test(joined)) markSingle("toaster");
-  if (/電子レンジ|レンジ|[56]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
+  if (/電子レンジ|レンジ|レンチン|[567]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
   if (/お玉|レードル|\bladle\b/i.test(joined)) markSingle("otama");
-  if (/木べら|ゴムべら|ヘラ|\bspatula\b/i.test(joined)) markSingle("hera");
+  if (/木べら|木ベラ|ゴムべら|ゴムベラ|ヘラ|\bspatula\b|\bwooden spoon\b/i.test(joined)) markSingle("hera");
   if (/トング|\btongs\b/i.test(joined)) markSingle("tongs");
   if (/菜箸|\bchopsticks\b/i.test(joined)) markSingle("hashi");
 
   if (/ボウル|\bbowl\b/i.test(joined) && !/\brice bowl\b|\bsmall bowl\b/i.test(joined)) utensils.bowl = 1;
-  if (/バット|ポリ袋|アイラップ|保存袋|\bzip-top\b|\btray\b/i.test(joined)) utensils.bat = 1;
+  if (/バット|ポリ袋|アイラップ|保存袋|\bzip-top\b|\bziploc\b|\btray\b/i.test(joined)) utensils.bat = 1;
   if (/小鉢|\bsmall bowl\b/i.test(joined)) utensils.kobachi = 1;
   if (/小皿|ココット/i.test(joined)) utensils.kozara = 1;
 
@@ -256,16 +276,16 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
       seenSingleUtensils.donburi = true;
       utensils.donburi = baseServings;
     }
-  } else if (/皿に盛|器に盛|盛り付け|皿に敷|\bserving plate\b|\btransfer to a plate\b|\bgarnish and serve\b|\bserve\b/i.test(joined)) {
+  } else if (/皿に盛|器に盛|お皿へ|盛り付け|皿に敷|\bserving plate\b|\btransfer to a plate\b|\bgarnish and serve\b|\bserve\b/i.test(joined)) {
     if (!seenSingleUtensils.sara) {
       seenSingleUtensils.sara = true;
       utensils.sara = baseServings;
     }
   }
 
-  // 時間抽出（「4等分」「2人分」「半分」を除外）
+  // 時間抽出（「4等分」「2人分」「半分」「1分短く」を除外し、「1分半」「2分半」「4 to 5 minutes」に対応）
   let durationSec = 0;
-  const timeRe = /(?:約|about\s*)?([0-9]+(?:\.[0-9]+)?)(?:\s*[〜~\-–]\s*([0-9]+(?:\.[0-9]+)?))?\s*(時間|分(?!前)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?![a-zA-Z])/gi;
+  const timeRe = /(?:約|about\s*)?([0-9]+(?:\.[0-9]+)?)(?:\s*(?:[〜~\-–]|to)\s*([0-9]+(?:\.[0-9]+)?))?\s*(時間|分(?!前|短)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(半)?(?![a-zA-Z])/gi;
   let tm;
   while ((tm = timeRe.exec(joined)) !== null) {
     const idx = tm.index;
@@ -273,10 +293,11 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
     if (prevChar === "等" || prevChar === "人" || prevChar === "半") continue;
     const n1 = parseFloat(tm[1]);
     const n2 = tm[2] ? parseFloat(tm[2]) : n1;
-    const avg = (n1 + n2) / 2;
+    let avg = (n1 + n2) / 2;
+    if (tm[4] === "半") avg += HalfMinuteFraction;
     const unit = tm[3].toLowerCase();
-    if (unit === "時間" || /^h/.test(unit)) durationSec += Math.round(avg * 3600);
-    else if (unit === "分" || /^m/.test(unit)) durationSec += Math.round(avg * 60);
+    if (unit === "時間" || /^h/.test(unit)) durationSec += Math.round(avg * HoursToSeconds);
+    else if (unit === "分" || /^m/.test(unit)) durationSec += Math.round(avg * SecondsPerMinute);
     else durationSec += Math.round(avg);
   }
 
@@ -284,7 +305,7 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
   let heat = "none";
   if (/強火|炒め|焼き色|こんがり|焦が|とろみ|絡め|からめ|半熟|揚げ|\bhigh heat\b|\bmedium-high\b|\bsear\b|\bstir-fry\b|\bsaut[eé]\b|\bbaste\b|\bgolden brown\b/i.test(joined)) {
     heat = "watch";
-  } else if (/弱火|中火|煮込|煮る|煮立|茹で|ゆで|蒸し|沸か|オーブン|トースター|レンジ|[56]00\s*W|\bsimmer\b|\bboil\b|\broast\b|\bbake\b|\bsteam\b|\bmicrowave\b|\boven\b|\bmedium heat\b|\blow heat\b/i.test(joined)) {
+  } else if (/弱火|中火|とろ火|煮込|煮る|煮立|茹で|ゆで|蒸し|沸か|オーブン|トースター|レンジ|レンチン|[567]00\s*W|\bsimmer\b|\bboil\b|\broast\b|\bbake\b|\bsteam\b|\bmicrowave\b|\boven\b|\bmedium heat\b|\blow heat\b/i.test(joined)) {
     heat = "simmer";
   }
 
@@ -322,7 +343,10 @@ function syncTextToParagraphs(forceRebuild) {
       const trimmed = rawLines[i].trim();
       if (!trimmed) {
         if (mode === "ing") {
-          // 材料ブロック内の空行はそのまま維持せず次の見出し判定へ備える
+          // 材料ブロック内の空行は維持せず次の見出し判定へ備える
+        } else if (mode === "auto" && headerIngLines.length > 0 && stepRawLines.length === 0) {
+          // 見出し無しメモで材料リストの直後に空行が来たら手順モードへ移行する
+          mode = "step";
         } else if (stepRawLines.length > 0 && stepRawLines[stepRawLines.length - 1] !== "__PARA_BREAK__") {
           stepRawLines.push("__PARA_BREAK__");
         }
@@ -342,19 +366,23 @@ function syncTextToParagraphs(forceRebuild) {
         continue;
       }
 
-      // 先頭行が短い料理名見出し（例：「肉じゃが（4人分）」）の場合はタイトル欄へ反映する
+      // 英語の "Servings: 4" / "Makes 4 servings" / "Yield: 4 servings" 単体メタ行はタイトルでも材料でもないのでスキップ
+      if (nonEmptySeen <= 2 && /^(?:servings?|serves|yield|makes)\b/i.test(trimmed) && trimmed.length <= MaxCandidateTitleLength) {
+        continue;
+      }
+
+      // 先頭行が短い料理名見出し（例：「肉じゃが（4人分）」「豚キムチチャーハン(2人)」）の場合はタイトル欄へ反映する
       if (
         nonEmptySeen === 1 &&
         trimmed.length <= MaxCandidateTitleLength &&
         !/[。.!?]$/.test(trimmed) &&
         !StepNumberPrefixRegex.test(trimmed) &&
-        !MaterialBulletLineRegex.test(trimmed) &&
-        !/(?:大さじ|小さじ|[0-9]+\s*(?:g|ml|cc|個|本|枚|tbsp|tsp|cup|oz|lb))/i.test(trimmed) &&
+        !isLikelyStandaloneMaterialLine(trimmed) &&
         rawLines.length >= 3
       ) {
         const cleanedTitle = trimmed
-          .replace(/^[【［<＜■◆●★*#\-\s]+|[】］>＞\s]+$/g, "")
-          .replace(/[（(][^）)]*(?:人前|人分|serves|servings?|srv)[^）)]*[）)]/gi, "")
+          .replace(/^[【［\[<＜■◆●★*#\-\s]+|[】］\]>＞\s]+$/g, "")
+          .replace(/[（(][^）)]*(?:人前|人分|[1-6]\s*人|serves|servings?|srv)[^）)]*[）)]/gi, "")
           .replace(/\s*(?:[1-6]\s*(?:人前|人分)|serves\s*[1-6]).*$/i, "")
           .replace(/[\s（(]+$/, "")
           .trim();
@@ -374,9 +402,10 @@ function syncTextToParagraphs(forceRebuild) {
         } else {
           headerIngLines.push(trimmed);
         }
-      } else if (mode === "auto" && stepRawLines.length === 0 && MaterialBulletLineRegex.test(trimmed) && !/[。]$/.test(trimmed)) {
+      } else if (mode === "auto" && stepRawLines.length === 0 && isLikelyStandaloneMaterialLine(trimmed)) {
         headerIngLines.push(trimmed);
       } else {
+        mode = "step";
         stepRawLines.push(trimmed);
       }
     }

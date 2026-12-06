@@ -2,22 +2,33 @@
 "use strict";
 
 const CustomLearnedIngredientsStorageKey = "wagaya_learned_ingredients_v1";
+const MaxCustomLearnedWordChars = 24;
+const MinFreeScanJaWordChars = 2;
+const MinFreeScanEnWordChars = 3;
+const MaxBareHeaderJaChars = 22;
 
 const CanonicalIngGroups = [
   ["醤油", "しょうゆ", "濃口醤油", "濃口しょうゆ", "こいくちしょうゆ"],
   ["薄口醤油", "薄口しょうゆ", "うすくちしょうゆ"],
   ["味噌", "みそ", "合わせ味噌", "合わせみそ", "あわせみそ"],
-  ["砂糖", "さとう", "上白糖"],
-  ["料理酒", "酒", "さけ", "お酒"],
-  ["塩", "しお", "食塩"],
-  ["酢", "お酢", "穀物酢"],
+  ["砂糖", "さとう", "上白糖", "三温糖", "きび砂糖"],
+  ["料理酒", "酒", "さけ", "お酒", "清酒"],
+  ["塩", "しお", "食塩", "粗塩", "自然塩"],
+  ["酢", "お酢", "穀物酢", "米酢"],
   ["片栗粉", "かたくり粉"],
   ["小麦粉", "こむぎ粉", "薄力粉", "はくりき粉"],
-  ["こしょう", "コショウ", "胡椒"],
+  ["こしょう", "コショウ", "胡椒", "黒こしょう", "ブラックペッパー"],
   ["塩こしょう", "塩・こしょう", "塩コショウ"],
   ["ポン酢", "ぽん酢", "味ぽん", "ポン酢しょうゆ"],
+  ["めんつゆ", "麺つゆ", "ストレートめんつゆ", "めんつゆ2倍濃縮", "めんつゆ3倍濃縮"],
+  ["鶏がらスープの素", "鶏ガラスープの素", "鶏ガラ", "鶏がら", "鶏ガラスープ", "鶏がらスープ"],
+  ["顆粒コンソメ", "コンソメ顆粒", "固形コンソメ", "コンソメ", "コンソメキューブ"],
+  ["だし汁", "だし", "出汁", "和風だし"],
+  ["無塩バター", "有塩バター", "食塩不使用バター", "溶かしバター", "バター"],
   ["かつお節", "かつおぶし", "鰹節"],
-  ["玉ねぎ", "たまねぎ", "玉葱", "タマネギ"],
+  ["玉ねぎ", "たまねぎ", "玉葱", "タマネギ", "玉ネギ"],
+  ["長ねぎ", "長ネギ", "白ねぎ", "白ネギ"],
+  ["小ねぎ", "細ねぎ", "万能ねぎ", "青ねぎ", "刻みねぎ", "小ネギ", "細ネギ", "万能ネギ", "青ネギ", "ねぎ", "ネギ"],
   ["にんじん", "ニンジン", "人参"],
   ["大根", "だいこん", "ダイコン"],
   ["きゅうり", "キュウリ", "胡瓜"],
@@ -27,6 +38,7 @@ const CanonicalIngGroups = [
   ["れんこん", "レンコン", "蓮根"],
   ["たけのこ", "タケノコ", "筍"],
   ["白菜", "はくさい"],
+  ["白菜キムチ", "キムチ"],
   ["ほうれん草", "ほうれんそう", "法蓮草"],
   ["小松菜", "こまつな"],
   ["もやし", "モヤシ"],
@@ -34,7 +46,8 @@ const CanonicalIngGroups = [
   ["さつまいも", "サツマイモ", "さつま芋"],
   ["里芋", "さといも", "里いも"],
   ["長芋", "ながいも", "長いも"],
-  ["豆腐", "とうふ"],
+  ["完熟バナナ", "バナナ"],
+  ["豆腐", "とうふ", "絹ごし豆腐", "木綿豆腐"],
   ["油揚げ", "あぶらあげ"],
   ["厚揚げ", "あつあげ", "生揚げ"],
   ["納豆", "なっとう"],
@@ -54,19 +67,37 @@ const CanonicalIngGroups = [
   ["えのき", "エノキ", "えのきだけ"],
   ["わかめ", "ワカメ", "若布"],
   ["昆布", "こんぶ"],
-  ["のり", "海苔", "焼きのり", "焼き海苔"],
+  ["のり", "海苔", "焼きのり", "焼き海苔", "刻みのり", "刻み海苔", "きざみのり"],
   ["パクチー", "香菜", "シャンツァイ"],
   ["大葉", "青じそ", "青しそ"],
-  ["ごま", "ゴマ", "胡麻"],
-  ["卵", "たまご", "玉子", "鶏卵"],
-  ["しょうが", "ショウガ", "生姜"],
-  ["にんにく", "ニンニク", "大蒜"],
+  ["ごま", "ゴマ", "胡麻", "いりごま", "すりごま", "白ごま", "黒ごま"],
+  ["卵", "たまご", "玉子", "鶏卵", "溶き卵"],
+  ["温かいご飯", "ご飯", "ごはん", "白ご飯", "白米"],
+  ["しょうが", "ショウガ", "生姜", "おろししょうが", "おろし生姜", "しょうがチューブ", "生姜チューブ", "生おろししょうがチューブ"],
+  ["にんにく", "ニンニク", "大蒜", "おろしにんにく", "おろし大蒜", "にんにくチューブ", "生おろしにんにくチューブ"],
   ["鶏肉", "とり肉"],
   ["鶏むね肉", "鶏胸肉", "むね肉", "胸肉", "鶏むね"],
   ["鶏もも肉", "もも肉", "鶏もも"],
   ["ささみ", "鶏ささみ", "ササミ"],
   ["豚肉", "ぶた肉"],
-  ["牛肉", "ぎゅう肉"]
+  ["豚こま切れ肉", "豚こま切れ", "豚こま肉", "豚こま"],
+  ["豚バラ薄切り", "豚バラ薄切り肉", "豚バラ肉", "豚バラ"],
+  ["豚ロース薄切り肉", "豚ロース薄切り", "豚ロースしょうが焼き用"],
+  ["牛肉", "ぎゅう肉"],
+  ["garlic", "minced garlic", "sliced garlic", "garlic cloves"],
+  ["yellow onion", "white onion", "red onion", "onion", "onions"],
+  ["baby potatoes", "russet potatoes", "potatoes", "potato"],
+  ["old-fashioned rolled oats", "rolled oats", "quick oats", "oats"],
+  ["unsalted butter", "salted butter", "butter"],
+  ["extra-virgin olive oil", "olive oil"],
+  ["fresh basil leaves", "fresh basil", "basil"],
+  ["crushed red pepper flakes", "red pepper flakes", "crushed red pepper"],
+  ["ground cumin", "cumin"],
+  ["ground cinnamon", "cinnamon"],
+  ["dried thyme", "thyme"],
+  ["dried rosemary", "rosemary"],
+  ["fine sea salt", "kosher salt", "sea salt", "table salt", "salt"],
+  ["freshly ground black pepper", "black pepper"]
 ];
 let canonicalGroupByWord = null;
 
@@ -76,6 +107,7 @@ function ensureCanonicalMap() {
   CanonicalIngGroups.forEach(function (grp, idx) {
     grp.forEach(function (w) {
       canonicalGroupByWord[w] = idx;
+      canonicalGroupByWord[w.toLowerCase()] = idx;
     });
   });
 }
@@ -83,10 +115,14 @@ function ensureCanonicalMap() {
 function getCanonicalKey(word) {
   ensureCanonicalMap();
   const trimmed = String(word || "").trim();
+  const low = trimmed.toLowerCase();
   if (Object.prototype.hasOwnProperty.call(canonicalGroupByWord, trimmed)) {
     return "cg_" + canonicalGroupByWord[trimmed];
   }
-  return "raw_" + trimmed.toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(canonicalGroupByWord, low)) {
+    return "cg_" + canonicalGroupByWord[low];
+  }
+  return "raw_" + low;
 }
 
 function loadCustomLearnedIngredients() {
@@ -101,7 +137,7 @@ function loadCustomLearnedIngredients() {
 
 function rememberUserIngredientWord(rawWord) {
   const w = String(rawWord || "").trim();
-  if (!w || w.length > 24) return;
+  if (!w || w.length > MaxCustomLearnedWordChars) return;
   try {
     const list = loadCustomLearnedIngredients();
     if (list.indexOf(w) === -1) {
@@ -125,8 +161,17 @@ function rememberUserIngredientWord(rawWord) {
   }
 }
 
+// 手順文の「分量なしスキャン」で助動詞・副詞・器具名と衝突しやすい短語ガード集合（材料行や数量付き手順ではそのまま認識可）
+const AmbiguousShortJaScanSet = new Set([
+  "たら", "タラ", "パン", "くり", "なし", "ふき", "フキ", "かぶ", "カブ",
+  "かに", "カニ", "うど", "ウド", "いか", "イカ", "かき", "カキ", "たい", "タイ",
+  "もち", "もも", "ぶり", "ブリ", "せり", "セリ", "あじ", "アジ", "さけ", "のり",
+  "たこ", "タコ", "はも", "ふぐ", "うめ", "まめ", "お湯", "熱湯", "氷水", "お水", "水", "湯"
+]);
+const AmbiguousShortEnScanSet = new Set(["water", "ice", "oil", "fat", "pan", "pot"]);
+
 // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間・寸法は除外） ---
-const QuantityTokenRegex = /^(?:(?:大さじ|小さじ)\s*[0-9./]+(?:杯)?|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|回し|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|a pinch)$/i;
+const QuantityTokenRegex = /^(?:(?:大さじ|小さじ|大匙|小匙)\s*[0-9./]+(?:強|弱|半|杯)?|(?<![一-龠々ぁ-んァ-ヶA-Za-z0-9])(?:大|小)\s*[0-9./]+(?:強|弱|半)?|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|回し|合|尾|玉|株|節|房|粒|柵|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|適宜|お好みで|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|ひとふり|a pinch|to taste)$/i;
 const PartModifiers = { "青い部分": true, "白い部分": true };
 let cachedIngredientLookup = null;
 let cachedExcludeLookup = null;
@@ -138,14 +183,19 @@ function ensureIngredientLookups() {
   cachedIngredientLookup = {};
   cachedExcludeLookup = {
     "待ち時間": true, "Meanwhile": true, "片付ける": true, "Clean up": true,
-    "お玉": true, "茹で汁": true, "煮汁": true, "水気": true, "水分": true,
+    "お玉": true, "茹で汁": true, "ゆで汁": true, "煮汁": true, "水気": true, "水分": true,
     "厚さ": true, "幅": true, "長さ": true, "大きさ": true, "全体": true, "表面": true, "片面": true, "両面": true,
-    "鍋": true, "フライパン": true, "ボウル": true, "耐熱容器": true, "耐熱皿": true, "皿": true, "器": true,
-    "鍋肌": true, "火加減": true, "一口大": true, "千切り": true, "薄切り": true, "みじん切り": true, "輪切り": true, "乱切り": true
+    "鍋": true, "フライパン": true, "ボウル": true, "耐熱容器": true, "耐熱皿": true, "耐熱ボウル": true, "皿": true, "器": true,
+    "鍋肌": true, "火加減": true, "一口大": true, "千切り": true, "薄切り": true, "みじん切り": true, "輪切り": true, "乱切り": true,
+    "tablespoon": true, "tablespoons": true, "tbsp": true, "teaspoon": true, "teaspoons": true, "tsp": true,
+    "cup": true, "cups": true, "ounce": true, "ounces": true, "oz": true, "pound": true, "pounds": true, "lb": true, "lbs": true,
+    "package": true, "packages": true, "pkg": true, "splash": true, "pinch": true, "dash": true, "handful": true, "drizzle": true,
+    "can": true, "cans": true, "jar": true, "jars": true, "bag": true, "box": true, "slice": true, "slices": true, "piece": true, "pieces": true
   };
   UtensilCatalog.forEach(function (u) {
     cachedExcludeLookup[u.ja] = true;
     cachedExcludeLookup[u.en] = true;
+    cachedExcludeLookup[u.en.toLowerCase()] = true;
   });
 
   const jaList = [];
@@ -182,7 +232,7 @@ function ensureIngredientLookups() {
     });
   });
 
-  // 文部科学省「日本食品標準成分表」18群＋USDA準拠の認識専用大辞書（約2,200語）を統合
+  // 文部科学省「日本食品標準成分表」18群＋USDA準拠の認識専用大辞書を統合
   if (window.WagayaIngredientDict) {
     (window.WagayaIngredientDict.ja || []).forEach(function (w) {
       if (!cachedExcludeLookup[w]) {
@@ -191,7 +241,7 @@ function ensureIngredientLookups() {
       }
     });
     (window.WagayaIngredientDict.en || []).forEach(function (w) {
-      if (!cachedExcludeLookup[w]) {
+      if (!cachedExcludeLookup[w] && !cachedExcludeLookup[w.toLowerCase()]) {
         cachedIngredientLookup[w] = true;
         cachedIngredientLookup[w.toLowerCase()] = true;
         enList.push(w);
@@ -236,6 +286,7 @@ const PrepNoteTokens = {
   "ざく切り": { text: "ざく切り", keepWithQty: false },
   "一口大に切る": { text: "一口大", keepWithQty: false },
   "削ぎ切り": { text: "削ぎ切り", keepWithQty: false },
+  "そぎ切り": { text: "削ぎ切り", keepWithQty: false },
   "grate": { text: "grated", keepWithQty: true },
   "grated": { text: "grated", keepWithQty: true },
   "mince": { text: "minced", keepWithQty: false },
@@ -274,12 +325,23 @@ function insertIngredientGrouped(list, newEntry) {
 }
 
 // --- 自由文・【材料】リスト行からの食材・分量抽出ヘルパー ---
-const FreeQtyPatternSrc = "(?:(?:大さじ|小さじ)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?(?:杯)?|[0-9]+(?:\\s+[0-9]+\\/[0-9]+|[・と][0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?\\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|回し|株|玉|合)(?![a-zA-Z])|少々|適量|お好みで|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し)";
-const EnLeadingQtyRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|g|kg|ml|L|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch)\s+(?:of\s+)?(.+)$/i;
+const SpoonFullPatternSrc = "(?:大さじ|小さじ|大匙|小匙)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+|半)?(?:\\s*[〜~\\-]\\s*(?:[0-9./]+|お好みで))?(?:強|弱|杯)?";
+const SpoonAbbrevPatternSrc = "(?<![最拡縮極A-Za-z0-9])(?:大|小)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+|半)?(?:強|弱)?(?![0-9A-Za-z個コこ本枚玉株袋缶パック切れ尾節房粒丁束杯膳合cm㎝mm㎜分秒度℃倍])";
+const MetricCountPatternSrc = "(?:お玉\\s*)?[0-9]+(?:\\s+[0-9]+\\/[0-9]+|[・と][0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?(?:\\s*[〜~\\-]\\s*(?:[0-9./]+|お好みで))?\\s*(?:g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|合|尾|玉|株|節|房|粒|柵|振り|ふり|つまみ|回し)(?![a-zA-Z])";
+const VagueQtyPatternSrc = "分量外[・\\s]*(?:適量|少々)|分量外|少々|適量|適宜|お好みで|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|ひとふり|たっぷり|ちょい";
 
-// カッコ内が分量のとき（例：「しょうゆ（大さじ2）」「水(200ml)」）はカッコごと消さずスペースへ展開する
+const FreeQtyPatternSrc = "(?:" + SpoonFullPatternSrc + "|" + SpoonAbbrevPatternSrc + "|" + MetricCountPatternSrc + "|" + VagueQtyPatternSrc + ")";
+const HeaderCmQtyPatternSrc = "[0-9]+(?:\\.[0-9]+)?(?:\\s*[〜~\\-]\\s*[0-9.]+)?\\s*cm(?![a-zA-Z])";
+const HeaderFullQtyPatternSrc = "(?:" + FreeQtyPatternSrc + "|" + HeaderCmQtyPatternSrc + ")";
+
+const EnPackagedCanRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*\([^)]+\)\s*(?:cans?|pkgs?|packages?|jars?|boxes?|bags?))\s+(?:of\s+)?(.+)$/i;
+const EnLeadingQtyRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|heaping\s+tbsp|scant\s+cup|tablespoons?|tbsp\.?|teaspoons?|tsp\.?|cups?|fl\s+oz|ounces?|oz|pounds?|lbs?\.?|pints?|pt|quarts?|qt|g|kg|ml|L|cloves?|stalks?|ribs?|bunches?|bunch|sprigs?|heads?|ears?|sticks?|fillets?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?|pkgs?|jars?)|(?:a\s+)?(?:generous\s+)?pinch|a\s+dash|a\s+handful)\s+(?:of\s+)?(.+)$/i;
+const EnBareCountItemRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\/[0-9]+)?(?:\s+(?:small|medium|large|extra-large))?)\s+([a-zA-Z][a-zA-Z\s,'-]{1,42})$/i;
+const GroupHeaderOnlyLineRegex = /^(?:[【［\[<＜(（]\s*(?:[A-DＡ-Ｄ]|たれ|タレ|合わせ調味料|合わせだれ|下味|衣|ソース|仕上げ|トッピング|下準備|準備)\s*[】］\]>＞)）:：]*|[●○◎☆★◆◇■]\s*(?:たれ|タレ|合わせ調味料|合わせだれ|下味|つくねのタネ|タネ|たね|ソース|仕上げ|トッピング)\s*[:：]?|(?:For\s+the\s+[a-z\s]+|For\s+(?:serving|garnish)|Dry\s+ingredients|Wet\s+ingredients|Sauce|Marinade|Dressing|Topping)\s*:)$/i;
+
+// カッコ内が純粋な分量のとき（例：「しょうゆ（大さじ2）」）のみ展開するヘルパー
 function unwrapQuantityParens(text) {
-  const qtyTestRe = new RegExp("^(?:約\\s*)?(?:各\\s*)?(?:" + FreeQtyPatternSrc + "|[0-9./]+\\s*[^\s）)]+)$", "i");
+  const qtyTestRe = new RegExp("^(?:約\\s*)?(?:各\\s*)?(?:" + HeaderFullQtyPatternSrc + ")$", "i");
   return String(text || "").replace(/[（(]([^）)]+)[）)]/g, function (full, inner) {
     const trimmed = inner.trim();
     if (qtyTestRe.test(trimmed)) {
@@ -289,17 +351,25 @@ function unwrapQuantityParens(text) {
   });
 }
 
+function stripLeadingItemMarkers(line) {
+  return String(line || "")
+    .replace(/^[・●○◎▪▫\-*☆★◆◇▲△]+\s*/, "")
+    .replace(/^(?:[【［\[（(][A-DＡ-Ｄ][】］\]）)]|[A-DＡ-Ｄ](?=[)）:：\s　]))[)）:：\s　]*/, "")
+    .trim();
+}
+
 function cleanExtractedJaName(rawPrefix, isFromMaterialList) {
   ensureIngredientLookups();
   let s = String(rawPrefix || "")
     .replace(/[（(][^）)]*[）)]/g, " ")
-    .replace(/^[\s　・●▪▫\-*☆◎A-CＡ-Ｃ)）:：、。/／]+/, "")
+    .replace(/^[\s　・●○◎▪▫\-*☆★◆◇A-DＡ-Ｄ)）:：、。…/／]+/, "")
     .replace(/[:：…・\s　約〜~（(]+$/, "")
     .trim();
   if (!s) return "";
 
   // 材料リスト行の左辺はすでに食材名単体のため、複合語（「牛切り落とし肉」等）を壊さずそのまま返す
   if (isFromMaterialList) {
+    if (GroupHeaderOnlyLineRegex.test(s)) return "";
     return cachedExcludeLookup[s] ? "" : s;
   }
 
@@ -315,22 +385,61 @@ function cleanExtractedJaName(rawPrefix, isFromMaterialList) {
   }
 
   // 2) 未知の食材名は、複合名詞（「切り落とし肉」「こま切れ肉」等）を壊さないよう「動詞連用形＋て/、」または1文字助詞で切る
-  const parts = s.split(/(?:[、。（）「」『』【】・\s　/／]|フライパンに|小鍋に|大鍋に|鍋肌から|鍋に|ボウルに|耐熱容器に|小鉢に|小鉢で|器に|皿に|中に|上に|後に|(?:入れ|加え|混ぜ|切っ|炒め|焼い|煮て|茹で|ゆで|熱し|ひい|引い|敷い|溶い|溶かし|振っ|まぶし|漬け|添え|のせ|かけ|和え|回し入れ)て?|[でにをとがはへやもから])/);
+  const parts = s.split(/(?:[、。（）「」『』【】・\s　/／]|フライパンに|小鍋に|大鍋に|鍋肌から|鍋に|ボウルに|耐熱ボウルに|耐熱容器に|耐熱皿に|ポリ袋に|小鉢に|小鉢で|器に|皿に|中に|上に|後に|(?:入れ|加え|混ぜ|切っ|炒め|焼い|煮て|茹で|ゆで|熱し|ひい|引い|敷い|溶い|溶かし|振っ|ふり|まぶし|もみ|揉み|漬け|添え|のせ|かけ|和え|回し入れ)て?|[でにをとがはへやもから])/);
   const tail = (parts[parts.length - 1] || "").replace(/^[の]+/, "").trim();
   if (!tail || tail.length > MaxExtractedJaNameChars || cachedExcludeLookup[tail]) return "";
-  if (/^(?:中火|弱火|強火|火|水気|時間|半分|[0-9]+)$/.test(tail)) return "";
+  if (/^(?:中火|弱火|強火|火|水気|時間|半分|両面|片面|[0-9]+)$/.test(tail)) return "";
   return tail;
 }
 
 function cleanExtractedEnName(rawRest) {
   let s = String(rawRest || "")
     .replace(/\(.*?\)/g, "")
-    .split(/,|\b(?:and|in|into|to|for|until|over|with|on|at|then)\b/i)[0]
-    .replace(/\b(?:finely|roughly|thinly|freshly|chopped|minced|diced|sliced|grated|peeled|melted|softened|divided|to taste|optional)\b/gi, "")
+    .replace(/\bboneless,\s*skinless\b/gi, "boneless skinless")
+    .split(/,|\b(?:and\s+cook|in\s+a|into|for\s+serving|for\s+garnish|for\s+the|plus\s+more|until|over|with|on\s+high|at\s+room)\b/i)[0]
+    .replace(/\b(?:finely|roughly|thinly|freshly|lightly|chopped|minced|diced(?!\s+tomatoes)|sliced|grated|peeled|melted|softened|divided|undrained|drained|rinsed|mashed|halved|torn|beaten|to\s+taste|as\s+needed|optional)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (!s || s.split(" ").length > MaxExtractedEnWords || cachedExcludeLookup[s]) return "";
+  if (!s || s.split(" ").length > MaxExtractedEnWords || cachedExcludeLookup[s] || cachedExcludeLookup[s.toLowerCase()]) return "";
   return s;
+}
+
+function extractTrailingPrepFromJaName(nameStr) {
+  const keys = Object.keys(PrepNoteTokens);
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    if (/^[a-zA-Z]/.test(k)) continue;
+    const suffixRe = new RegExp("[\\s　]+" + k + "$");
+    if (suffixRe.test(nameStr)) {
+      return {
+        cleanName: nameStr.replace(suffixRe, "").trim(),
+        prep: PrepNoteTokens[k].text
+      };
+    }
+  }
+  return { cleanName: nameStr, prep: "" };
+}
+
+function tryMatchSingleJaMaterialSegment(segText, fallbackPrepMemo) {
+  let prepMemo = fallbackPrepMemo || "";
+  const jaQtyRe = new RegExp("^(.*?)[:：…・\\s　]*((?:各\\s*)?(?:約\\s*)?(?:" + HeaderFullQtyPatternSrc + "))\\s*$", "i");
+  const m = segText.match(jaQtyRe);
+  if (m) {
+    const splitPrep = extractTrailingPrepFromJaName(cleanExtractedJaName(m[1], true));
+    if (splitPrep.prep && !prepMemo) prepMemo = splitPrep.prep;
+    if (splitPrep.cleanName) {
+      return { baseName: splitPrep.cleanName, baseQty: m[2].replace(/^約\s*/, "").trim(), prepText: prepMemo };
+    }
+  }
+  const spMatch = segText.match(/^(.+?)[\s　:：…]+([0-9./]+[^\s　]*|適量|適宜|少々|お好みで|ちょい|たっぷり|分量外[・\s]*適量|to taste)$/i);
+  if (spMatch) {
+    const splitPrep2 = extractTrailingPrepFromJaName(cleanExtractedJaName(spMatch[1], true));
+    if (splitPrep2.prep && !prepMemo) prepMemo = splitPrep2.prep;
+    if (splitPrep2.cleanName) {
+      return { baseName: splitPrep2.cleanName, baseQty: spMatch[2].trim(), prepText: prepMemo };
+    }
+  }
+  return null;
 }
 
 function parseHeaderIngredientLines(lines) {
@@ -338,14 +447,18 @@ function parseHeaderIngredientLines(lines) {
   const out = [];
 
   lines.forEach(function (rawLine) {
-    const cleanedLine = unwrapQuantityParens(normalizeHalfWidthNumbers(rawLine))
-      .replace(/^[・●▪▫\-*☆◎]+\s*/, "")
-      .replace(/^[A-CＡ-Ｃ][)）:：\s]+/, "")
-      .trim();
-    if (!cleanedLine) return;
+    const normRaw = normalizeHalfWidthNumbers(rawLine).trim();
+    if (!normRaw || GroupHeaderOnlyLineRegex.test(normRaw)) return;
 
-    // 「醤油・みりん・酒 各大さじ2」パターン
-    const eachMatch = cleanedLine.match(new RegExp("^(.+?)\\s*各\\s*(" + FreeQtyPatternSrc + ")", "i"));
+    const markerStripped = stripLeadingItemMarkers(normRaw);
+    if (!markerStripped || GroupHeaderOnlyLineRegex.test(markerStripped)) return;
+
+    // 括弧外に主分量がある行（「鶏もも肉：1枚（約250g）」「麺つゆ（3倍）大2」等）を壊さないよう、まず括弧除去文字列を作る
+    const outsideParensLine = stripLeadingItemMarkers(markerStripped.replace(/[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " "));
+
+    // 1) 「醤油・みりん・酒 各大さじ2」「塩・こしょう 各少々」パターン
+    const eachRe = new RegExp("^(.+?)[:：…\\s　]*各\\s*(" + HeaderFullQtyPatternSrc + ")\\s*$", "i");
+    const eachMatch = outsideParensLine.match(eachRe) || stripLeadingItemMarkers(unwrapQuantityParens(markerStripped)).match(eachRe);
     if (eachMatch) {
       const names = eachMatch[1].split(/[・、,／/＆&]|(?<=[^\s])と(?=[^\s])/).map(function (x) {
         return cleanExtractedJaName(x, true);
@@ -356,8 +469,18 @@ function parseHeaderIngredientLines(lines) {
       return;
     }
 
-    // 英語の材料行「2 tbsp olive oil, minced」または「1 1/2 lbs chicken thighs」
-    const enMatch = cleanedLine.match(EnLeadingQtyRegex);
+    // 2) 英語パッケージ缶・袋表記「1 (14 oz) can diced tomatoes, undrained」
+    const pkgMatch = markerStripped.match(EnPackagedCanRegex);
+    if (pkgMatch) {
+      const pkgName = cleanExtractedEnName(pkgMatch[2]);
+      if (pkgName) {
+        out.push({ baseName: pkgName, baseQty: pkgMatch[1].trim(), prepText: "" });
+        return;
+      }
+    }
+
+    // 3) 英語の標準単位付き材料行「2 tbsp olive oil」「1 1/2 lbs boneless, skinless chicken breasts」
+    const enMatch = outsideParensLine.match(EnLeadingQtyRegex);
     if (enMatch) {
       const enName = cleanExtractedEnName(enMatch[2]);
       if (enName) {
@@ -366,43 +489,70 @@ function parseHeaderIngredientLines(lines) {
       }
     }
 
-    // 1行に「醤油 大さじ2、砂糖 大さじ1」のようにカンマ区切りで複数ある場合に対応
-    const segments = cleanedLine.split(/[、，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    // 4) 英語の「to taste / for the griddle / for serving」末尾行（「Kosher salt and black pepper to taste」等）
+    const enTasteMatch = outsideParensLine.match(/^([a-zA-Z][a-zA-Z\s,'-]+?)[,\s]+(to\s+taste|as\s+needed|for\s+the\s+[a-z]+|for\s+garnish|for\s+serving)\s*$/i);
+    if (enTasteMatch) {
+      const leftPart = enTasteMatch[1].trim();
+      const tasteQty = enTasteMatch[2].trim();
+      if (/\bsalt\b/i.test(leftPart) && /\bpepper\b/i.test(leftPart) && /\band\b/i.test(leftPart)) {
+        const pair = leftPart.split(/\s+and\s+/i).map(cleanExtractedEnName).filter(Boolean);
+        if (pair.length === 2) {
+          pair.forEach(function (pn) {
+            out.push({ baseName: pn, baseQty: tasteQty, prepText: "" });
+          });
+          return;
+        }
+      }
+      const singleTasteName = leftPart.replace(/\s+/g, " ").trim();
+      if (singleTasteName) {
+        out.push({ baseName: singleTasteName, baseQty: tasteQty, prepText: "" });
+        return;
+      }
+    }
+
+    // 5) 英語の単位なし個数行「2 ripe bananas, mashed」「2 large eggs」「1 medium yellow onion, diced」
+    const enBareCount = outsideParensLine.match(EnBareCountItemRegex);
+    if (enBareCount) {
+      const bareEnName = cleanExtractedEnName(enBareCount[2]);
+      if (bareEnName) {
+        out.push({ baseName: bareEnName, baseQty: enBareCount[1].trim(), prepText: "" });
+        return;
+      }
+    }
+
+    // 6) 日本語の材料行（1行複数カンマ区切りにも対応）
+    const segments = markerStripped.split(/[、，]/).map(function (s) { return s.trim(); }).filter(Boolean);
     segments.forEach(function (seg) {
       let prepMemo = "";
       const parenMatch = seg.match(/[（(]([^）)]+)[）)]/);
       if (parenMatch && PrepNoteTokens[parenMatch[1].trim()]) {
         prepMemo = PrepNoteTokens[parenMatch[1].trim()].text;
       }
-      const noParen = seg.replace(/[（(][^）)]*[）)]/g, " ").trim();
 
-      const jaQtyRe = new RegExp("^(.*?)[:：…・\\s　]*(" + FreeQtyPatternSrc + ")\\s*$", "i");
-      const m = noParen.match(jaQtyRe);
-      if (m) {
-        const nm = cleanExtractedJaName(m[1], true);
-        if (nm) {
-          out.push({ baseName: nm, baseQty: m[2].trim(), prepText: prepMemo });
-          return;
-        }
+      // まず括弧外のみで主分量を抽出（「鶏もも肉：1枚（約250g）」「麺つゆ（3倍）大2」を保護）
+      const noParenSeg = stripLeadingItemMarkers(seg.replace(/[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " "));
+      const matchedOutside = tryMatchSingleJaMaterialSegment(noParenSeg, prepMemo);
+      if (matchedOutside) {
+        out.push(matchedOutside);
+        return;
       }
 
-      // 「卵 2個」以外の単位や「塩・こしょう 少々」「黒こしょう（適量）」などのフォールバック
-      const spMatch = noParen.match(/^([^\s:：…]+?)[\s:：…]+([0-9./]+[^\s]*|適量|少々|お好みで|to taste)$/i);
-      if (spMatch) {
-        const nm2 = cleanExtractedJaName(spMatch[1], true);
-        if (nm2) {
-          out.push({ baseName: nm2, baseQty: spMatch[2].trim(), prepText: prepMemo });
-          return;
-        }
+      // 括弧外に分量が無い場合のみ、括弧内分量（「しょうゆ（大さじ2）」等）を展開して再試行
+      const unwrappedSeg = stripLeadingItemMarkers(unwrapQuantityParens(seg).replace(/[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " "));
+      const matchedInside = tryMatchSingleJaMaterialSegment(unwrappedSeg, prepMemo);
+      if (matchedInside) {
+        out.push(matchedInside);
+        return;
       }
 
-      // 分量なしで書かれた材料行（「・きゅうり」「・ライスペーパー」「cucumber, avocado」等）も漏れなく拾う
-      if (/^[a-zA-Z]/.test(noParen)) {
-        const enBare = cleanExtractedEnName(noParen);
+      // 分量なしで書かれた材料行（「・きゅうり」「・ライスペーパー」等）
+      if (/^[a-zA-Z]/.test(noParenSeg)) {
+        const enBare = cleanExtractedEnName(noParenSeg);
         if (enBare) out.push({ baseName: enBare, baseQty: "", prepText: prepMemo });
       } else {
-        const jaBare = cleanExtractedJaName(noParen, true);
-        if (jaBare && jaBare.length <= 22) {
+        if (/[。！？]$/.test(noParenSeg)) return;
+        const jaBare = cleanExtractedJaName(noParenSeg, true);
+        if (jaBare && jaBare.length <= MaxBareHeaderJaChars) {
           out.push({ baseName: jaBare, baseQty: "", prepText: prepMemo });
         }
       }
@@ -414,15 +564,31 @@ function parseHeaderIngredientLines(lines) {
 
 function hasIngredientAlreadyRegistered(outItems, existingNamesMap, candidateName) {
   const candKey = getCanonicalKey(candidateName);
-  if (existingNamesMap && (existingNamesMap[candidateName] || existingNamesMap[candKey])) {
+  if (existingNamesMap && (existingNamesMap[candidateName] || existingNamesMap[candidateName.toLowerCase()] || existingNamesMap[candKey])) {
     return true;
   }
+  const genericMeatPrefix = (candidateName === "鶏肉" || candidateName === "豚肉" || candidateName === "牛肉")
+    ? candidateName.charAt(0)
+    : "";
   for (let i = 0; i < outItems.length; i++) {
-    if (getCanonicalKey(outItems[i].baseName) === candKey) {
+    const existingBase = outItems[i].baseName || "";
+    if (getCanonicalKey(existingBase) === candKey) {
+      return true;
+    }
+    // すでに「鶏むね肉」「豚こま切れ肉」等の部位肉が登録済みなら、後続手順の総称「鶏肉」「豚肉」重複追加を防ぐ
+    if (genericMeatPrefix && existingBase.charAt(0) === genericMeatPrefix) {
       return true;
     }
   }
   return false;
+}
+
+function hasSafeKatakanaBoundary(text, idx, kw) {
+  const isStartKata = /^[ァ-ヴー]/.test(kw);
+  const isEndKata = /[ァ-ヴー]$/.test(kw);
+  if (isStartKata && idx > 0 && /[ァ-ヴー]/.test(text.charAt(idx - 1))) return false;
+  if (isEndKata && idx + kw.length < text.length && /[ァ-ヴー]/.test(text.charAt(idx + kw.length))) return false;
+  return true;
 }
 
 function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, existingNamesMap) {
@@ -448,13 +614,15 @@ function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, exi
   });
 
   // 2) 英語の自然文「2 tbsp olive oil」「3 cloves garlic」を抽出
-  const enInlineRe = /\b([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?)|a\s+pinch\s+of)\s+(?:of\s+)?([a-zA-Z][a-zA-Z\s-]{1,26})/gi;
+  const enInlineRe = /\b([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|cloves?|stalks?|ribs?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?)|a\s+pinch\s+of)\s+(?:of\s+)?([a-zA-Z][a-zA-Z\s-]{1,26})/gi;
   let em;
   while ((em = enInlineRe.exec(working)) !== null) {
     const qtyStr = em[1].replace(/\s+of$/i, "").trim();
     const enName = cleanExtractedEnName(em[2]);
-    if (enName && !(existingNamesMap && existingNamesMap[enName.toLowerCase()])) {
-      pickedKeysInLine[getCanonicalKey(enName)] = true;
+    if (!enName || /\b(?:pasta\s+water|batter|dough|mixture|liquid)\b/i.test(enName)) continue;
+    const cKey = getCanonicalKey(enName);
+    if (!(existingNamesMap && (existingNamesMap[enName.toLowerCase()] || existingNamesMap[cKey]))) {
+      pickedKeysInLine[cKey] = true;
       insertIngredientGrouped(outItems, {
         baseName: enName,
         parts: [{ stepNum: stepNum, partStr: "", baseQty: qtyStr, prepText: "", keepPrepWithQty: false }]
@@ -462,8 +630,9 @@ function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, exi
     }
   }
 
-  // 3) 日本語の自然文「豚こま肉250gと玉ねぎ1/2個を薄切りにし、しょうゆ大さじ2を加える」を抽出
-  const jaInlineRe = new RegExp("(" + FreeQtyPatternSrc + ")", "gi");
+  // 3) 日本語の自然文「豚こま切れ肉200g」「酒大1、砂糖小1/2」「にんにくチューブ2cm」を抽出
+  const inlineStepQtySrc = "(?:" + FreeQtyPatternSrc + "|(?<=チューブ|しょうが|生姜|にんにく|大蒜|わさび|からし|昆布|長ねぎ)\\s*" + HeaderCmQtyPatternSrc + ")";
+  const jaInlineRe = new RegExp("(" + inlineStepQtySrc + ")", "gi");
   let lastEnd = 0;
   let jm;
   while ((jm = jaInlineRe.exec(working)) !== null) {
@@ -490,18 +659,19 @@ function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, exi
     });
   }
 
-  // 4) 分量なしで手順文に登場した辞書登録食材・調味料（「きゅうりを千切りにする」「ライスペーパーで巻く」等）も最長一致で補完する
+  // 4) 分量なしで手順文に登場した辞書登録食材の補完（短語誤爆・カタカナ語中一致を厳密除外）
   ensureIngredientLookups();
   let scanTarget = working.replace(
-    /(?:味噌汁|みそ汁|豚汁|けんちん汁|醤油ラーメン|しょうゆラーメン|塩ラーメン|みそラーメン|砂糖菓子|親子丼|牛丼|豚丼|海鮮丼|中華丼|天丼|かつ丼|麻婆豆腐|麻婆茄子|回鍋肉|青椒肉絲|酢豚|生姜焼き|しょうが焼き|野菜炒め|卵焼き|玉子焼き|目玉焼き|茶碗蒸し|お好み焼き|たこ焼き|焼きそば|焼きうどん|茶漬け|炊き込みご飯|チャーハン|オムライス|カレーライス|ポテトサラダ|春雨サラダ|ふろふき|水気|水分|水洗い|塩ゆで|塩茹で|塩もみ|塩水|塩気|酒蒸し|素揚げ|から揚げ|唐揚げ|竜田揚げ|照り焼き|ホイル焼き|箸休め)/g,
+    /(?:味噌汁|みそ汁|豚汁|けんちん汁|醤油ラーメン|しょうゆラーメン|塩ラーメン|みそラーメン|砂糖菓子|親子丼|牛丼|豚丼|海鮮丼|中華丼|天丼|かつ丼|麻婆豆腐|麻婆茄子|麻婆なす|回鍋肉|青椒肉絲|酢豚|生姜焼き|しょうが焼き|野菜炒め|卵焼き|玉子焼き|目玉焼き|茶碗蒸し|お好み焼き|たこ焼き|焼きそば|焼きうどん|茶漬け|炊き込みご飯|チャーハン|オムライス|カレーライス|ポテトサラダ|春雨サラダ|パングラタン|パウンドケーキ|フライパン|フォーク|クッキングシート|オーブンシート|キッチンペーパー|ふろふき|水気|水分|水洗い|塩ゆで|塩茹で|塩もみ|塩水|塩気|酒蒸し|素揚げ|から揚げ|唐揚げ|竜田揚げ|照り焼き|ホイル焼き|箸休め)/g,
     " "
   );
 
-  // 日本語：文字数降順（2文字以上、最長一致マスクで部分重複を防止）
   for (let idxJa = 0; idxJa < cachedSortedJaIngredients.length; idxJa++) {
     const kw = cachedSortedJaIngredients[idxJa];
-    if (kw.length < 2) continue;
-    if (scanTarget.indexOf(kw) === -1) continue;
+    if (kw.length < MinFreeScanJaWordChars || AmbiguousShortJaScanSet.has(kw)) continue;
+    const pos = scanTarget.indexOf(kw);
+    if (pos === -1) continue;
+    if (!hasSafeKatakanaBoundary(scanTarget, pos, kw)) continue;
     scanTarget = scanTarget.split(kw).join(" ");
     const cKey = getCanonicalKey(kw);
     if (pickedKeysInLine[cKey]) continue;
@@ -513,12 +683,11 @@ function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, exi
     });
   }
 
-  // 英語：文字数降順（単語境界一致で最長一致マスク）
   if (/[a-zA-Z]{3,}/.test(scanTarget)) {
     let enScan = scanTarget;
     for (let idxEn = 0; idxEn < cachedSortedEnIngredients.length; idxEn++) {
       const ekw = cachedSortedEnIngredients[idxEn];
-      if (ekw.length < 3) continue;
+      if (ekw.length < MinFreeScanEnWordChars || AmbiguousShortEnScanSet.has(ekw.toLowerCase())) continue;
       const escaped = ekw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const ere = new RegExp("\\b" + escaped + "\\b", "i");
       const m = enScan.match(ere);
@@ -607,10 +776,12 @@ function rebuildEditableIngredientsFromText() {
       if (!rawLine || rawLine === "—" || isCleanupLine(rawLine)) return;
       const normLine = normalizeHalfWidthNumbers(rawLine).replace(/^(待ち時間|Meanwhile)\s*/i, "");
 
-      // スペース区切りが無い自然文（貼り付けレシピ・手打ち文）は自然文パーサーで抽出する
+      // 【材料】リストが明示されているレシピでは材料リストをマスターとし、自然文手順からの重複・中間物追加を抑止する
       const hasPadDelimiters = normLine.indexOf("　") !== -1 || /\s{2,}/.test(normLine);
       if (!hasPadDelimiters) {
-        extractIngredientsFromFreeformStepLine(normLine, stepNum, items, headerNamesMap);
+        if (!headerNamesMap) {
+          extractIngredientsFromFreeformStepLine(normLine, stepNum, items, null);
+        }
         return;
       }
 

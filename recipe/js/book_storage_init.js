@@ -595,8 +595,32 @@ document.addEventListener("DOMContentLoaded", function () {
     currentCategoryId = dict().categories[0].id;
   }
 
+  function updateAppBuildBadge() {
+    const badgeEl = document.getElementById("appBuildBadge");
+    if (!badgeEl) return;
+    const ver = typeof AppBuildVersion === "string" ? AppBuildVersion : "";
+    let dictCount = 0;
+    const wDict = typeof window !== "undefined" && window.WagayaIngredientDict;
+    if (wDict && typeof wDict === "object") {
+      dictCount += Array.isArray(wDict.ja) ? wDict.ja.length : 0;
+      dictCount += Array.isArray(wDict.en) ? wDict.en.length : 0;
+    }
+    if (dictCount > 0) {
+      const formatted = dictCount.toLocaleString();
+      badgeEl.textContent = currentLang === "en"
+        ? (ver + " · " + formatted + "w")
+        : (ver + "・" + formatted + "語");
+    } else {
+      badgeEl.textContent = ver;
+    }
+  }
+
+  document.getElementById("langJa").addEventListener("click", updateAppBuildBadge);
+  document.getElementById("langEn").addEventListener("click", updateAppBuildBadge);
+
   applyUiLanguageStrings();
   applyBookUiStrings();
+  updateAppBuildBadge();
   buildUnitDrum();
   bindDrumScrollEventsOnce();
   selectDrumUnitByIndex(0, false);
