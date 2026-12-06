@@ -1683,3 +1683,33 @@ body {
   white-space: nowrap;
   user-select: none;
 }
+
+
+/* 手順カード内の「道具」見出しとレシピ本文との区切り線 */
+.para-utensils-row {
+  align-items: center;
+  padding: 5px 0 7px;
+  margin-top: 2px;
+  margin-bottom: 8px;
+  border-top: 1px solid #eee9df;
+  border-bottom: 1px solid #d4cdc0;
+}
+
+.para-utensils-label {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 2px;
+  border-radius: 4px;
+  background: #ede7dc;
+  color: #4f4940;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tl-card-top {
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #eae4d9;
+}

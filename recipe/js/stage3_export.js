@@ -269,17 +269,6 @@ function renderStage3() {
     hTag.className = "mini-tag " + (hm.key === "none" ? "time" : hm.key);
     hTag.textContent = currentLang === "en" ? hm.viewEn : hm.viewJa;
     leftBadges.appendChild(hTag);
-
-    UtensilCatalog.forEach(function (u) {
-      const rawC = p.utensils[u.id] || 0;
-      const c = getScaledUtensilCount(u, rawC, baseServings, targetServings);
-      if (c > 0) {
-        const uSpan = document.createElement("span");
-        uSpan.className = "mini-tag time";
-        uSpan.textContent = u.icon + utensilName(u) + (c > 1 ? "×" + c : "");
-        leftBadges.appendChild(uSpan);
-      }
-    });
     top.appendChild(leftBadges);
 
     if (p.durationSec > 0) {
@@ -291,6 +280,32 @@ function renderStage3() {
       top.appendChild(dur);
     }
     card.appendChild(top);
+
+    const stepUtensilChips = [];
+    UtensilCatalog.forEach(function (u) {
+      const rawC = p.utensils[u.id] || 0;
+      const c = getScaledUtensilCount(u, rawC, baseServings, targetServings);
+      if (c > 0) {
+        stepUtensilChips.push(u.icon + utensilName(u) + (c > 1 ? "×" + c : ""));
+      }
+    });
+    if (stepUtensilChips.length > 0) {
+      const uRow = document.createElement("div");
+      uRow.className = "para-utensils-row";
+      uRow.style.borderTop = "none";
+      uRow.style.paddingTop = "0";
+      const uLbl = document.createElement("span");
+      uLbl.className = "para-utensils-label";
+      uLbl.textContent = currentLang === "en" ? "Tools" : "道具";
+      uRow.appendChild(uLbl);
+      stepUtensilChips.forEach(function (txt) {
+        const uSpan = document.createElement("span");
+        uSpan.className = "mini-tag time";
+        uSpan.textContent = txt;
+        uRow.appendChild(uSpan);
+      });
+      card.appendChild(uRow);
+    }
 
     p.lines.forEach(function (ln) {
       const scaledText = scaleLineByServings(ln, baseServings, targetServings);
@@ -430,7 +445,7 @@ function exportPngCard() {
     });
 
     let ch = ExportCardPadPx * 2 + ExportTagHeightPx + 10;
-    if (localUtensils.length > 0) ch += ExportSubLineHeightPx + 4;
+    if (localUtensils.length > 0) ch += ExportSubLineHeightPx + 12;
     lineItems.forEach(function (item) {
       if (item.isWait || item.isClean) {
         ch += item.wrapped.length * ExportSubLineHeightPx + 16;
@@ -581,9 +596,16 @@ function exportPngCard() {
     if (cl.localUtensils.length > 0) {
       ctx.fillStyle = "#26594a";
       ctx.font = "700 " + ExportSubFontPx + "px " + fontFamily;
-      const uPrefix = currentLang === "en" ? "Use: " : "出す器：";
+      const uPrefix = currentLang === "en" ? "Tools: " : "道具：";
       ctx.fillText(uPrefix + cl.localUtensils.join("  "), cardX + ExportCardPadPx, iy);
       iy += ExportSubLineHeightPx + 4;
+      ctx.strokeStyle = "#d4cdc0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cardX + ExportCardPadPx, iy);
+      ctx.lineTo(cardX + cardW - ExportCardPadPx, iy);
+      ctx.stroke();
+      iy += 8;
     }
 
     cl.lineItems.forEach(function (item) {

@@ -162,7 +162,8 @@ function applyUiLanguageStrings() {
   document.getElementById("nav1").textContent = ui.nav1;
   document.getElementById("nav2").textContent = ui.nav2;
   document.getElementById("nav3").textContent = ui.nav3;
-  document.getElementById("lblBaseServings").textContent = ui.baseServings;
+  const baseSrvLbl = document.getElementById("lblBaseServings");
+  if (baseSrvLbl) baseSrvLbl.textContent = ui.baseServings;
   document.getElementById("lblTargetServings").textContent = ui.targetServings;
   document.getElementById("btnClear").textContent = ui.clear;
   document.getElementById("draftBox").placeholder = ui.placeholderDraft;

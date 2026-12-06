@@ -2,7 +2,7 @@
 "use strict";
 
 // --- 定数定義 ---
-const AppBuildVersion = "v1206.9";
+const AppBuildVersion = "v1206.10";
 const MaxHistoryCount = 120;
 const SecondsPerMinute = 60;
 const DefaultServingsCount = 2;

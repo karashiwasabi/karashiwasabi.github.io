@@ -437,6 +437,10 @@ function renderStage2() {
       if (uKeys.length > 0) {
         const uRow = document.createElement("div");
         uRow.className = "para-utensils-row";
+        const uLbl = document.createElement("span");
+        uLbl.className = "para-utensils-label";
+        uLbl.textContent = currentLang === "en" ? "Tools" : "道具";
+        uRow.appendChild(uLbl);
         uKeys.forEach(function (u) {
           const count = p.utensils[u.id];
           const chip = document.createElement("button");
