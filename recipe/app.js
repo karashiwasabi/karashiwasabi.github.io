@@ -395,34 +395,53 @@
     return head.concat(rest);
   }
 
-  // --- 数値正規化・人数換算 ---
+  // --- 数値正規化・人数換算（Unicode分数・帯分数・複数形単位にも対応） ---
+  const UnicodeFractionMap = {
+    "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅛": "1/8"
+  };
+
   function normalizeHalfWidthNumbers(str) {
     if (!str) return "";
     let out = "";
     for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
       const code = str.charCodeAt(i);
-      if (code >= FullWidthZeroCode && code <= FullWidthNineCode) {
+      if (UnicodeFractionMap[ch]) {
+        const prev = out[out.length - 1] || "";
+        out += /[0-9]$/.test(prev) ? (" " + UnicodeFractionMap[ch]) : UnicodeFractionMap[ch];
+      } else if (code >= FullWidthZeroCode && code <= FullWidthNineCode) {
         out += String.fromCharCode(code - HalfWidthDigitShift);
-      } else if (str[i] === "．") {
+      } else if (ch === "．") {
         out += ".";
-      } else if (str[i] === "／") {
+      } else if (ch === "／") {
         out += "/";
       } else {
-        out += str[i];
+        out += ch;
       }
     }
     return out;
   }
 
   function parseAmountNumber(numStr) {
-    if (numStr.indexOf("/") !== -1) {
-      const parts = numStr.split("/");
+    if (!numStr) return NaN;
+    const cleaned = String(numStr).trim();
+    // 「1・1/2」「1と1/2」「1 1/2」のような帯分数に対応
+    const mixedMatch = cleaned.match(/^([0-9]+)\s*(?:[・と+]|\s)\s*([0-9]+)\/([0-9]+)$/);
+    if (mixedMatch) {
+      const whole = parseFloat(mixedMatch[1]);
+      const num = parseFloat(mixedMatch[2]);
+      const den = parseFloat(mixedMatch[3]);
+      if (!den) return NaN;
+      return whole + num / den;
+    }
+    if (cleaned.indexOf("/") !== -1) {
+      const parts = cleaned.split("/");
       const num = parseFloat(parts[0]);
       const den = parseFloat(parts[1]);
       if (!den) return NaN;
       return num / den;
     }
-    return parseFloat(numStr);
+    return parseFloat(cleaned);
   }
 
   function formatCookingNumber(val) {
@@ -445,7 +464,7 @@
     const ratio = targetSrv / baseSrv;
 
     let converted = norm.replace(
-      /(大さじ|小さじ)\s*([0-9]+(?:\.[0-9]+|\/[0-9]+)?)/g,
+      /(大さじ|小さじ)\s*([0-9]+(?:\s*(?:[・と]|\s)\s*[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)/g,
       function (_match, unit, numPart) {
         const val = parseAmountNumber(numPart);
         if (isNaN(val)) return _match;
@@ -459,7 +478,7 @@
 
     // 温度（°C / °F）・時間（hr / min / sec / 分 / 秒）・寸法（cm / inch / mm）は人数倍率換算の対象から除外する
     converted = converted.replace(
-      /([0-9]+(?:\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)(?![a-zA-Z])/g,
+      /([0-9]+(?:\s+[0-9]+\/[0-9]+|[・と][0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?)\s*(g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|株|玉|合|heaped tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?)(?![a-zA-Z])/gi,
       function (_match, numPart, unit) {
         const val = parseAmountNumber(numPart);
         if (isNaN(val)) return _match;
@@ -991,11 +1010,14 @@
     }
   }
 
+  let importedHeaderIngredients = [];
+
   function loadSamplePreset(key) {
     const preset = SamplePresets[key];
     if (!preset) return;
     const targetLang = preset.lang || "ja";
     activePresetKey = key;
+    importedHeaderIngredients = [];
     if (currentLang !== targetLang) {
       switchLanguage(targetLang);
     }
@@ -1029,11 +1051,297 @@
     }
   }
 
+  // ===== 貼り付け・自由文レシピのスマート自動分解エンジン =====
+  const MaxCandidateTitleLength = 42;
+  const IngredientHeadingRegex = /^(?:[【［<＜■◆●★*#\-=＝\s]*)(?:材料|食材|用意するもの|ingredients?)(?:[\s（(].*?)?[】］>＞:：=\s]*$/i;
+  const StepHeadingRegex = /^(?:[【［<＜■◆●★*#\-=＝\s]*)(?:作り方|つくり方|手順|調理手順|レシピ|directions?|instructions?|method|steps?|preparation)(?:[\s（(].*?)?[】］>＞:：=\s]*$/i;
+  const StepNumberPrefixRegex = /^(?:step\s*[0-9]{1,2}[:.)．\s]+|[0-9]{1,2}\s*[.)．、]\s*|[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]\s*|[（(][0-9]{1,2}[)）]\s*)/i;
+  const MaterialBulletLineRegex = /^(?:[・●▪▫\-*☆◎]|[A-CＡ-Ｃ][)）:：\s])\s*.+(?:(?:大さじ|小さじ)\s*[0-9]|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|tbsp|tsp|cup|oz|lb|clove|pcs|slice|can|pack)|少々|適量|ひとつまみ)/i;
+
+  function detectServingsFromText(line) {
+    const jaMatch = line.match(/(?:約)?\s*([1-6])\s*(?:〜[1-6]\s*)?(?:人前|人分)/);
+    if (jaMatch) return Number(jaMatch[1]);
+    const enMatch = line.match(/(?:serves|servings?\s*:?)\s*([1-6])\b|\b([1-6])\s*(?:servings?|srv)\b/i);
+    if (enMatch) return Number(enMatch[1] || enMatch[2]);
+    return 0;
+  }
+
+  function isPadTokenizedText(raw) {
+    return (raw.indexOf("　") !== -1 || /[A-Za-z0-9]\s{2,}[A-Za-z0-9]/.test(raw)) &&
+      !IngredientHeadingRegex.test((raw.split("\n")[0] || "").trim()) &&
+      !/\n\s*[【［■]?(?:材料|作り方|Ingredients|Instructions)/i.test(raw);
+  }
+
+  // 空行も番号もないベタ書き手順文を、調理工程の切れ目（句点・フェーズ転換）で段落配列に分割する
+  function splitFreeformStepsIntoBlocks(stepLines) {
+    const blocks = [];
+    let currentLines = [];
+
+    function flushCurrent() {
+      if (currentLines.length > 0) {
+        blocks.push(currentLines);
+        currentLines = [];
+      }
+    }
+
+    const hasExplicitNumbers = stepLines.some(function (l) { return StepNumberPrefixRegex.test(l); });
+
+    stepLines.forEach(function (rawLine) {
+      if (rawLine === "__PARA_BREAK__") {
+        flushCurrent();
+        return;
+      }
+      const line = rawLine.replace(StepNumberPrefixRegex, "").trim();
+      if (!line) return;
+
+      if (hasExplicitNumbers && StepNumberPrefixRegex.test(rawLine)) {
+        flushCurrent();
+        currentLines.push(line);
+        return;
+      }
+
+      // 1行の中に複数の文（「〜する。〜する。」）が詰まっている場合は文単位に分解してフェーズ分けする
+      const jaSentences = line.indexOf("。") !== -1
+        ? line.split(/(?<=。)\s*/).map(function (s) { return s.trim(); }).filter(Boolean)
+        : null;
+
+      if (jaSentences && jaSentences.length >= 2) {
+        jaSentences.forEach(function (sent) {
+          const normalizedSent = sent.replace(/^(?:その間に|煮ている間に|焼いている間に|茹でている間に|待ち時間に)[、\s]*/, "待ち時間　");
+          if (/^待ち時間　/.test(normalizedSent) && currentLines.length > 0) {
+            currentLines.push(normalizedSent);
+            return;
+          }
+          const isNewPhase = /^(?:次に|続いて|別の|フライパン|鍋|小鍋|ボウル|耐熱|オーブン|トースター|火を止め|器に|皿に|丼に|盛り付)/.test(normalizedSent);
+          if (currentLines.length > 0 && (isNewPhase || currentLines.length >= 2)) {
+            flushCurrent();
+          }
+          currentLines.push(normalizedSent);
+        });
+        return;
+      }
+
+      const enSentences = (!jaSentences && /\.\s+[A-Z]/.test(line))
+        ? line.split(/(?<=[.!?])\s+(?=[A-Z])/).map(function (s) { return s.trim(); }).filter(Boolean)
+        : null;
+
+      if (enSentences && enSentences.length >= 2) {
+        enSentences.forEach(function (sent) {
+          const normalizedSent = sent.replace(/^Meanwhile[,:\s]+/i, "Meanwhile  ");
+          if (/^Meanwhile\s{2}/i.test(normalizedSent) && currentLines.length > 0) {
+            currentLines.push(normalizedSent);
+            return;
+          }
+          const isNewPhase = /^(?:Next|Then|In a |Heat |Preheat |Bring |Remove from heat|Transfer |Plate |Serve |Garnish )/i.test(normalizedSent);
+          if (currentLines.length > 0 && (isNewPhase || currentLines.length >= 2)) {
+            flushCurrent();
+          }
+          currentLines.push(normalizedSent);
+        });
+        return;
+      }
+
+      currentLines.push(line);
+    });
+
+    flushCurrent();
+    return blocks;
+  }
+
+  // 段落テキストから「使う食器・器具」「加熱時間（秒）」「火の監視度合い」を自動推定する
+  function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
+    const joined = lines.join(" ");
+    const utensils = {};
+
+    function markSingle(id) {
+      if (!seenSingleUtensils[id]) {
+        seenSingleUtensils[id] = true;
+        utensils[id] = 1;
+      }
+    }
+
+    if (/フライパン|\bskillet\b|\bfrying pan\b/i.test(joined)) markSingle("frypan");
+    if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven)\b/i.test(joined)) markSingle("pot");
+    if (/蓋|ふた|フタ|\blid\b|\bcover\b/i.test(joined)) markSingle("lid");
+    if (/ザル|ざる|\bcolander\b|\bstrainer\b|\bsieve\b/i.test(joined)) markSingle("zaru");
+    if (/すりおろ|おろし金|おろし器|大根おろし|\bgrate|\bgrater\b/i.test(joined)) markSingle("oroshi");
+    if (/皮をむ|ピーラー|\bpeel|\bpeeler\b/i.test(joined)) markSingle("peeler");
+    if (/キッチンバサミ|ハサミ|\bshears\b|\bscissors\b/i.test(joined)) markSingle("scissors");
+    if (/天板|耐熱皿|耐熱容器|グラタン皿|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b/i.test(joined)) markSingle("tenpan");
+    if (/トースター|オーブン|グリル|\boven\b|\btoaster\b|\broast\b|\bbake\b|\bbroil\b/i.test(joined)) markSingle("toaster");
+    if (/電子レンジ|レンジ|[56]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
+    if (/お玉|レードル|\bladle\b/i.test(joined)) markSingle("otama");
+    if (/木べら|ゴムべら|ヘラ|\bspatula\b/i.test(joined)) markSingle("hera");
+    if (/トング|\btongs\b/i.test(joined)) markSingle("tongs");
+    if (/菜箸|\bchopsticks\b/i.test(joined)) markSingle("hashi");
+
+    if (/ボウル|\bbowl\b/i.test(joined) && !/\brice bowl\b|\bsmall bowl\b/i.test(joined)) utensils.bowl = 1;
+    if (/バット|ポリ袋|アイラップ|保存袋|\bzip-top\b|\btray\b/i.test(joined)) utensils.bat = 1;
+    if (/小鉢|\bsmall bowl\b/i.test(joined)) utensils.kobachi = 1;
+    if (/小皿|ココット/i.test(joined)) utensils.kozara = 1;
+
+    if (/丼|\brice bowl\b/i.test(joined)) {
+      if (!seenSingleUtensils.donburi) {
+        seenSingleUtensils.donburi = true;
+        utensils.donburi = baseServings;
+      }
+    } else if (/皿に盛|器に盛|盛り付け|皿に敷|\bserving plate\b|\btransfer to a plate\b|\bgarnish and serve\b|\bserve\b/i.test(joined)) {
+      if (!seenSingleUtensils.sara) {
+        seenSingleUtensils.sara = true;
+        utensils.sara = baseServings;
+      }
+    }
+
+    // 時間抽出（「4等分」「2人分」「半分」を除外）
+    let durationSec = 0;
+    const timeRe = /(?:約|about\s*)?([0-9]+(?:\.[0-9]+)?)(?:\s*[〜~\-–]\s*([0-9]+(?:\.[0-9]+)?))?\s*(時間|分(?!前)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?![a-zA-Z])/gi;
+    let tm;
+    while ((tm = timeRe.exec(joined)) !== null) {
+      const idx = tm.index;
+      const prevChar = idx > 0 ? joined[idx - 1] : "";
+      if (prevChar === "等" || prevChar === "人" || prevChar === "半") continue;
+      const n1 = parseFloat(tm[1]);
+      const n2 = tm[2] ? parseFloat(tm[2]) : n1;
+      const avg = (n1 + n2) / 2;
+      const unit = tm[3].toLowerCase();
+      if (unit === "時間" || /^h/.test(unit)) durationSec += Math.round(avg * 3600);
+      else if (unit === "分" || /^m/.test(unit)) durationSec += Math.round(avg * 60);
+      else durationSec += Math.round(avg);
+    }
+
+    // 火の監視度合い推定
+    let heat = "none";
+    if (/強火|炒め|焼き色|こんがり|焦が|とろみ|絡め|からめ|半熟|揚げ|\bhigh heat\b|\bmedium-high\b|\bsear\b|\bstir-fry\b|\bsaut[eé]\b|\bbaste\b|\bgolden brown\b/i.test(joined)) {
+      heat = "watch";
+    } else if (/弱火|中火|煮込|煮る|煮立|茹で|ゆで|蒸し|沸か|オーブン|トースター|レンジ|[56]00\s*W|\bsimmer\b|\bboil\b|\broast\b|\bbake\b|\bsteam\b|\bmicrowave\b|\boven\b|\bmedium heat\b|\blow heat\b/i.test(joined)) {
+      heat = "simmer";
+    }
+
+    return { heat: heat, durationSec: durationSec, utensils: utensils };
+  }
+
   function syncTextToParagraphs(forceRebuild) {
     const box = document.getElementById("draftBox");
     const raw = normalizeHalfWidthNumbers(box.value.replace(/\r\n/g, "\n"));
     box.value = raw;
     if (!forceRebuild && raw === lastSyncedRawText && paragraphs.length > 0) return;
+
+    if (!raw.trim()) {
+      paragraphs = [{ lines: ["—"], heat: "none", durationSec: 0, utensils: {} }];
+      selectedParaIndex = 0;
+      lastSyncedRawText = raw;
+      return;
+    }
+
+    // 自由文（貼り付けレシピ文・メモ文）の場合は、タイトル・人数・【材料】セクション・手順分割を実行する
+    if (!activePresetKey && !isPadTokenizedText(raw)) {
+      const rawLines = raw.split("\n");
+      const headerIngLines = [];
+      const stepRawLines = [];
+      let mode = "auto";
+      let detectedSrv = 0;
+      let nonEmptySeen = 0;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const trimmed = rawLines[i].trim();
+        if (!trimmed) {
+          if (mode !== "ing" && stepRawLines.length > 0 && stepRawLines[stepRawLines.length - 1] !== "__PARA_BREAK__") {
+            stepRawLines.push("__PARA_BREAK__");
+          }
+          continue;
+        }
+        nonEmptySeen += 1;
+
+        const srvInLine = detectServingsFromText(trimmed);
+        if (srvInLine > 0 && !detectedSrv) detectedSrv = srvInLine;
+
+        if (IngredientHeadingRegex.test(trimmed)) {
+          mode = "ing";
+          continue;
+        }
+        if (StepHeadingRegex.test(trimmed)) {
+          mode = "step";
+          continue;
+        }
+
+        // 先頭行が短い料理名見出し（例：「肉じゃが（2人前）」）の場合はタイトルに自動設定する
+        if (
+          nonEmptySeen === 1 &&
+          trimmed.length <= MaxCandidateTitleLength &&
+          !/[。.!?]$/.test(trimmed) &&
+          !StepNumberPrefixRegex.test(trimmed) &&
+          !MaterialBulletLineRegex.test(trimmed) &&
+          !/(?:大さじ|小さじ|[0-9]+\s*(?:g|ml|cc|個|本|枚|tbsp|tsp|cup|oz|lb))/i.test(trimmed) &&
+          rawLines.length >= 3
+        ) {
+          const cleanedTitle = trimmed
+            .replace(/^[【［<＜■◆●★*#\-\s]+|[】］>＞\s]+$/g, "")
+            .replace(/[（(][^）)]*(?:人前|人分|serves|servings?|srv)[^）)]*[）)]/gi, "")
+            .replace(/\s*(?:[1-6]\s*(?:人前|人分)|serves\s*[1-6]).*$/i, "")
+            .replace(/[\s（(]+$/, "")
+            .trim();
+          if (cleanedTitle && !recipeTitle.trim()) {
+            recipeTitle = cleanedTitle;
+            const titleIn = document.getElementById("recipeTitleInput");
+            if (titleIn) titleIn.value = recipeTitle;
+          }
+          continue;
+        }
+
+        if (mode === "ing") {
+          // 【作り方】見出しが省略されて急に「1. 玉ねぎを切る。」が始まった場合は手順へ切り替える
+          if (StepNumberPrefixRegex.test(trimmed) || (trimmed.length > 22 && /[。]$/.test(trimmed))) {
+            mode = "step";
+            stepRawLines.push(trimmed);
+          } else {
+            headerIngLines.push(trimmed);
+          }
+        } else if (mode === "auto" && stepRawLines.length === 0 && MaterialBulletLineRegex.test(trimmed) && !/[。]$/.test(trimmed)) {
+          headerIngLines.push(trimmed);
+        } else {
+          stepRawLines.push(trimmed);
+        }
+      }
+
+      if (detectedSrv >= 1 && detectedSrv <= 6) {
+        baseServings = detectedSrv;
+        targetServings = detectedSrv;
+        renderServingsBars();
+      }
+
+      // もし材料リストだけしか貼られておらず手順が0行だった場合は、本文としてそのまま残す
+      const effectiveStepLines = stepRawLines.filter(function (l) { return l !== "__PARA_BREAK__"; }).length > 0
+        ? stepRawLines
+        : headerIngLines;
+
+      if (headerIngLines.length > 0 && effectiveStepLines !== headerIngLines) {
+        importedHeaderIngredients = parseHeaderIngredientLines(headerIngLines);
+      }
+
+      const freeBlocks = splitFreeformStepsIntoBlocks(effectiveStepLines);
+      if (freeBlocks.length > 0) {
+        const seenSingle = {};
+        paragraphs = freeBlocks.map(function (lines, idx) {
+          const prev = (!forceRebuild && paragraphs[idx]) ? paragraphs[idx] : null;
+          const inferred = inferBlockMetadataFromLines(lines, seenSingle);
+          const hasPrevUtensils = prev && Object.keys(prev.utensils || {}).some(function (k) { return prev.utensils[k] > 0; });
+          return {
+            lines: lines,
+            heat: (prev && prev.heat !== "none") ? prev.heat : inferred.heat,
+            durationSec: (prev && prev.durationSec > 0) ? prev.durationSec : inferred.durationSec,
+            utensils: hasPrevUtensils ? prev.utensils : inferred.utensils
+          };
+        });
+        selectedParaIndex = Math.min(selectedParaIndex, paragraphs.length - 1);
+        const normalizedStepsText = serializeParagraphsToRawText();
+        if (headerIngLines.length > 0 && effectiveStepLines !== headerIngLines) {
+          box.value = normalizedStepsText;
+        }
+        lastSyncedRawText = box.value;
+        lastIngSourceSignature = "";
+        return;
+      }
+    }
 
     const chunks = raw
       .split(/\n\s*\n+/)
@@ -1049,13 +1357,16 @@
       return;
     }
 
+    const seenSinglePad = {};
     paragraphs = chunks.map(function (lines, idx) {
       const prev = paragraphs[idx];
+      const inferred = inferBlockMetadataFromLines(lines, seenSinglePad);
+      const hasPrevUtensils = prev && Object.keys(prev.utensils || {}).some(function (k) { return prev.utensils[k] > 0; });
       return {
         lines: lines,
-        heat: prev ? prev.heat : "none",
-        durationSec: prev ? prev.durationSec : 0,
-        utensils: prev ? prev.utensils : {}
+        heat: (prev && prev.heat !== "none") ? prev.heat : inferred.heat,
+        durationSec: (prev && prev.durationSec > 0) ? prev.durationSec : inferred.durationSec,
+        utensils: hasPrevUtensils ? prev.utensils : inferred.utensils
       };
     });
     selectedParaIndex = Math.min(selectedParaIndex, paragraphs.length - 1);
@@ -1102,7 +1413,7 @@
   }
 
   function switchStage(stageNum) {
-    if (currentStage === 1 && stageNum !== 1) syncTextToParagraphs(false);
+    if (stageNum !== 1) syncTextToParagraphs(false);
     currentStage = stageNum;
 
     document.getElementById("nav1").classList.toggle("active", stageNum === 1);
@@ -1467,18 +1778,25 @@
   const PartModifiers = { "青い部分": true, "白い部分": true };
   let cachedIngredientLookup = null;
   let cachedExcludeLookup = null;
+  let cachedSortedJaIngredients = [];
+  let cachedSortedEnIngredients = [];
 
   function ensureIngredientLookups() {
     if (cachedIngredientLookup) return;
     cachedIngredientLookup = {};
     cachedExcludeLookup = {
       "待ち時間": true, "Meanwhile": true, "片付ける": true, "Clean up": true,
-      "お玉": true, "茹で汁": true, "煮汁": true
+      "お玉": true, "茹で汁": true, "煮汁": true, "水気": true, "水分": true,
+      "厚さ": true, "幅": true, "長さ": true, "大きさ": true, "全体": true, "表面": true, "片面": true, "両面": true,
+      "鍋": true, "フライパン": true, "ボウル": true, "耐熱容器": true, "耐熱皿": true, "皿": true, "器": true
     };
     UtensilCatalog.forEach(function (u) {
       cachedExcludeLookup[u.ja] = true;
       cachedExcludeLookup[u.en] = true;
     });
+
+    const jaList = [];
+    const enList = [];
 
     ["ja", "en"].forEach(function (lk) {
       const vd = window.WagayaVocab[lk];
@@ -1488,18 +1806,37 @@
         const isIngCat = Boolean(ingCatIds[cat.id]);
         cat.items.forEach(function (it) {
           if (it.word) {
-            if (isIngCat) cachedIngredientLookup[it.word] = true;
-            else cachedExcludeLookup[it.word] = true;
+            if (isIngCat) {
+              cachedIngredientLookup[it.word] = true;
+              if (lk === "ja") jaList.push(it.word);
+              else enList.push(it.word);
+            } else {
+              cachedExcludeLookup[it.word] = true;
+            }
           }
           if (it.group && vd.groups[it.group]) {
             vd.groups[it.group].choices.forEach(function (ch) {
-              if (isIngCat) cachedIngredientLookup[ch] = true;
-              else cachedExcludeLookup[ch] = true;
+              if (isIngCat) {
+                cachedIngredientLookup[ch] = true;
+                if (lk === "ja") jaList.push(ch);
+                else enList.push(ch);
+              } else {
+                cachedExcludeLookup[ch] = true;
+              }
             });
           }
         });
       });
     });
+
+    // 一般的な別名・表記ゆれも辞書に追加
+    ["しょうゆ", "酒", "こしょう", "塩・こしょう", "サラダオイル", "オリーブオイル", "ごま", "片栗粉", "小麦粉", "豚こま肉", "鶏もも", "鶏むね", "牛こま肉"].forEach(function (alias) {
+      cachedIngredientLookup[alias] = true;
+      jaList.push(alias);
+    });
+
+    cachedSortedJaIngredients = Array.from(new Set(jaList)).sort(function (a, b) { return b.length - a.length; });
+    cachedSortedEnIngredients = Array.from(new Set(enList)).sort(function (a, b) { return b.length - a.length; });
   }
 
   const PrepNoteTokens = {
@@ -1560,15 +1897,228 @@
     }
   }
 
+  // --- 自由文・【材料】リスト行からの食材・分量抽出ヘルパー ---
+  const FreeQtyPatternSrc = "(?:(?:大さじ|小さじ)\\s*[0-9]+(?:\\s*(?:[・と]|\\s)\\s*[0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?|[0-9]+(?:\\s+[0-9]+\\/[0-9]+|[・と][0-9]+\\/[0-9]+|\\.[0-9]+|\\/[0-9]+)?\\s*(?:g|kg|ml|L|cc|カップ|個|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|振り|つまみ|株|玉|合)(?![a-zA-Z])|少々|適量|ひとつまみ|ふたつまみ|ふたつかみ)";
+  const EnLeadingQtyRegex = /^([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|g|kg|ml|L|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?|packages?)|a\s+pinch)\s+(?:of\s+)?(.+)$/i;
+
+  function cleanExtractedJaName(rawPrefix, isFromMaterialList) {
+    ensureIngredientLookups();
+    let s = String(rawPrefix || "")
+      .replace(/^[\s　・●▪▫\-*☆◎A-CＡ-Ｃ)）:：、。/／]+/, "")
+      .replace(/[:：…・\s　約〜~（(]+$/, "")
+      .trim();
+    if (!s) return "";
+
+    // 材料リスト行の左辺はすでに食材名単体のため、複合語（「牛切り落とし肉」等）を壊さずそのまま返す
+    if (isFromMaterialList) {
+      return cachedExcludeLookup[s] ? "" : s;
+    }
+
+    // 1) 末尾が既知の食材名（または「〜肉」）と一致すれば最長一致で採用する
+    for (let i = 0; i < cachedSortedJaIngredients.length; i++) {
+      const kw = cachedSortedJaIngredients[i];
+      if (s === kw || s.endsWith(kw)) {
+        return kw;
+      }
+      if (s === kw + "肉" || s.endsWith(kw + "肉")) {
+        return kw + "肉";
+      }
+    }
+
+    // 2) 未知の食材名は、複合名詞（「切り落とし肉」「こま切れ肉」等）を壊さないよう「動詞連用形＋て/、」または1文字助詞で切る
+    const parts = s.split(/(?:[、。（）「」『』【】・\s　/／]|フライパンに|小鍋に|大鍋に|鍋に|ボウルに|耐熱容器に|小鉢に|小鉢で|器に|皿に|中に|上に|後に|(?:入れ|加え|混ぜ|切っ|炒め|焼い|煮て|茹で|ゆで|熱し|ひい|引い|敷い|溶い|溶かし|振っ|まぶし|漬け|添え|のせ|かけ|和え)て?|[でにをとがはへやも])/);
+    const tail = (parts[parts.length - 1] || "").replace(/^[の]+/, "").trim();
+    if (!tail || tail.length > 18 || cachedExcludeLookup[tail]) return "";
+    if (/^(?:中火|弱火|強火|火|水気|時間|半分|[0-9]+)$/.test(tail)) return "";
+    return tail;
+  }
+
+  function cleanExtractedEnName(rawRest) {
+    let s = String(rawRest || "")
+      .replace(/\(.*?\)/g, "")
+      .split(/,|\b(?:and|in|into|to|for|until|over|with|on|at|then)\b/i)[0]
+      .replace(/\b(?:finely|roughly|thinly|freshly|chopped|minced|diced|sliced|grated|peeled|melted|softened|divided|to taste|optional)\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!s || s.split(" ").length > 5 || cachedExcludeLookup[s]) return "";
+    return s;
+  }
+
+  function parseHeaderIngredientLines(lines) {
+    ensureIngredientLookups();
+    const out = [];
+
+    lines.forEach(function (rawLine) {
+      const cleanedLine = normalizeHalfWidthNumbers(rawLine)
+        .replace(/^[・●▪▫\-*☆◎]+\s*/, "")
+        .replace(/^[A-CＡ-Ｃ][)）:：\s]+/, "")
+        .trim();
+      if (!cleanedLine) return;
+
+      // 「醤油・みりん・酒 各大さじ2」パターン
+      const eachMatch = cleanedLine.match(new RegExp("^(.+?)\\s*各\\s*(" + FreeQtyPatternSrc + ")", "i"));
+      if (eachMatch) {
+        const names = eachMatch[1].split(/[・、,／/＆&]|(?<=[^\s])と(?=[^\s])/).map(function (x) {
+          return cleanExtractedJaName(x, true);
+        }).filter(Boolean);
+        names.forEach(function (nm) {
+          out.push({ baseName: nm, baseQty: eachMatch[2].trim(), prepText: "" });
+        });
+        return;
+      }
+
+      // 英語の材料行「2 tbsp olive oil, minced」または「1 1/2 lbs chicken thighs」
+      const enMatch = cleanedLine.match(EnLeadingQtyRegex);
+      if (enMatch) {
+        const enName = cleanExtractedEnName(enMatch[2]);
+        if (enName) {
+          out.push({ baseName: enName, baseQty: enMatch[1].trim(), prepText: "" });
+          return;
+        }
+      }
+
+      // 1行に「醤油 大さじ2、砂糖 大さじ1」のようにカンマ区切りで複数ある場合に対応
+      const segments = cleanedLine.split(/[、，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      segments.forEach(function (seg) {
+        let prepMemo = "";
+        const parenMatch = seg.match(/[（(]([^）)]+)[）)]/);
+        if (parenMatch && PrepNoteTokens[parenMatch[1].trim()]) {
+          prepMemo = PrepNoteTokens[parenMatch[1].trim()].text;
+        }
+        const noParen = seg.replace(/[（(][^）)]*[）)]/g, " ").trim();
+
+        const jaQtyRe = new RegExp("^(.*?)[:：…・\\s　]*(" + FreeQtyPatternSrc + ")\\s*$", "i");
+        const m = noParen.match(jaQtyRe);
+        if (m) {
+          const nm = cleanExtractedJaName(m[1], true);
+          if (nm) {
+            out.push({ baseName: nm, baseQty: m[2].trim(), prepText: prepMemo });
+            return;
+          }
+        }
+
+        // 「卵 2個」以外の単位や「塩・こしょう 少々」「黒こしょう（適量）」などのフォールバック
+        const spMatch = noParen.match(/^([^\s:：…]+?)[\s:：…]+([0-9./]+[^\s]*|適量|少々|お好みで|to taste)$/i);
+        if (spMatch) {
+          const nm2 = cleanExtractedJaName(spMatch[1], true);
+          if (nm2) {
+            out.push({ baseName: nm2, baseQty: spMatch[2].trim(), prepText: prepMemo });
+          }
+        }
+      });
+    });
+
+    return out;
+  }
+
+  function extractIngredientsFromFreeformStepLine(normLine, stepNum, outItems, existingNamesMap) {
+    let working = normLine;
+
+    // 1) 文中の「醤油・みりん 各大さじ2」パターンを先に抽出してマスクする
+    const inlineEachRe = new RegExp("([^。！？\\n]{2,28}?)\\s*各\\s*(" + FreeQtyPatternSrc + ")", "gi");
+    working = working.replace(inlineEachRe, function (_full, leftPart, qtyPart) {
+      const names = leftPart.split(/[・、,／/＆&]|と/).map(function (x) {
+        return cleanExtractedJaName(x, false);
+      }).filter(Boolean);
+      names.forEach(function (nm) {
+        if (existingNamesMap && existingNamesMap[nm]) return;
+        insertIngredientGrouped(outItems, {
+          baseName: nm,
+          parts: [{ stepNum: stepNum, partStr: "", baseQty: qtyPart.trim(), prepText: "", keepPrepWithQty: false }]
+        });
+      });
+      return " ";
+    });
+
+    // 2) 英語の自然文「2 tbsp olive oil」「3 cloves garlic」を抽出
+    const enInlineRe = /\b([0-9]+(?:\s+[0-9]+\/[0-9]+|\.[0-9]+|\/[0-9]+)?\s*(?:heaped\s+tbsp|tablespoons?|tbsp|teaspoons?|tsp|cups?|ounces?|oz|pounds?|lbs?|cloves?|stalks?|knobs?|splashes?|pcs|pieces?|slices?|cans?|packs?)|a\s+pinch\s+of)\s+(?:of\s+)?([a-zA-Z][a-zA-Z\s-]{1,26})/gi;
+    let em;
+    while ((em = enInlineRe.exec(working)) !== null) {
+      const qtyStr = em[1].replace(/\s+of$/i, "").trim();
+      const enName = cleanExtractedEnName(em[2]);
+      if (enName && !(existingNamesMap && existingNamesMap[enName.toLowerCase()])) {
+        insertIngredientGrouped(outItems, {
+          baseName: enName,
+          parts: [{ stepNum: stepNum, partStr: "", baseQty: qtyStr, prepText: "", keepPrepWithQty: false }]
+        });
+      }
+    }
+
+    // 3) 日本語の自然文「豚こま肉250gと玉ねぎ1/2個を薄切りにし、醤油大さじ2を加える」を抽出
+    const jaInlineRe = new RegExp("(" + FreeQtyPatternSrc + ")", "gi");
+    let lastEnd = 0;
+    let jm;
+    const pickedInLine = {};
+    while ((jm = jaInlineRe.exec(working)) !== null) {
+      const qtyStr = jm[1].trim();
+      const prefixSlice = working.slice(Math.max(lastEnd, jm.index - 22), jm.index);
+      const afterSlice = working.slice(jm.index + jm[0].length, jm.index + jm[0].length + 12);
+      lastEnd = jm.index + jm[0].length;
+
+      const jaName = cleanExtractedJaName(prefixSlice, false);
+      if (!jaName || (existingNamesMap && existingNamesMap[jaName])) continue;
+
+      let prepText = "";
+      let keepPrep = false;
+      if (/^(?:を?\s*すりおろ)/.test(afterSlice)) {
+        prepText = "すりおろし";
+        keepPrep = true;
+      }
+      pickedInLine[jaName] = true;
+      insertIngredientGrouped(outItems, {
+        baseName: jaName,
+        parts: [{ stepNum: stepNum, partStr: "", baseQty: qtyStr, prepText: prepText, keepPrepWithQty: keepPrep }]
+      });
+    }
+
+    // 4) 【材料】欄が無い場合のみ、分量なしで登場した定番調味料（塩こしょう・マヨネーズ等）を補完する
+    if (!existingNamesMap) {
+      ["塩こしょう", "黒こしょう", "粗びき黒こしょう", "七味唐辛子", "一味唐辛子", "マヨネーズ", "からし", "わさび", "白ごま", "刻みのり", "かつお節"].forEach(function (condiment) {
+        if (!pickedInLine[condiment] && working.indexOf(condiment) !== -1) {
+          insertIngredientGrouped(outItems, {
+            baseName: condiment,
+            parts: [{ stepNum: stepNum, partStr: "", baseQty: "", prepText: "", keepPrepWithQty: false }]
+          });
+        }
+      });
+    }
+  }
+
   function rebuildEditableIngredientsFromText() {
     ensureIngredientLookups();
     const items = [];
+    const headerNamesMap = importedHeaderIngredients.length > 0 ? {} : null;
+
+    if (importedHeaderIngredients.length > 0) {
+      importedHeaderIngredients.forEach(function (hi) {
+        headerNamesMap[hi.baseName] = true;
+        headerNamesMap[hi.baseName.toLowerCase()] = true;
+        insertIngredientGrouped(items, {
+          baseName: hi.baseName,
+          parts: [{
+            stepNum: 0,
+            partStr: "",
+            baseQty: hi.baseQty || "",
+            prepText: hi.prepText || "",
+            keepPrepWithQty: Boolean(hi.prepText)
+          }]
+        });
+      });
+    }
 
     paragraphs.forEach(function (p, pIdx) {
       const stepNum = pIdx + 1;
       p.lines.forEach(function (rawLine) {
-        if (isCleanupLine(rawLine)) return;
+        if (!rawLine || rawLine === "—" || isCleanupLine(rawLine)) return;
         const normLine = normalizeHalfWidthNumbers(rawLine).replace(/^(待ち時間|Meanwhile)\s*/i, "");
+
+        // スペース区切りが無い自然文（貼り付けレシピ・手打ち文）は自然文パーサーで抽出する
+        const hasPadDelimiters = normLine.indexOf("　") !== -1 || /\s{2,}/.test(normLine);
+        if (!hasPadDelimiters) {
+          extractIngredientsFromFreeformStepLine(normLine, stepNum, items, headerNamesMap);
+          return;
+        }
+
         const tokens = normLine.split(/\s{2,}|　/).map(function (t) { return t.trim(); }).filter(Boolean);
 
         let i = 0;
@@ -1599,16 +2149,18 @@
               cursor += 1;
             }
 
-            insertIngredientGrouped(items, {
-              baseName: ingName,
-              parts: [{
-                stepNum: stepNum,
-                partStr: partStr,
-                baseQty: baseQty,
-                prepText: prepText,
-                keepPrepWithQty: keepPrepWithQty
-              }]
-            });
+            if (!(headerNamesMap && headerNamesMap[ingName])) {
+              insertIngredientGrouped(items, {
+                baseName: ingName,
+                parts: [{
+                  stepNum: stepNum,
+                  partStr: partStr,
+                  baseQty: baseQty,
+                  prepText: prepText,
+                  keepPrepWithQty: keepPrepWithQty
+                }]
+              });
+            }
             i = cursor;
           } else {
             i += 1;
@@ -2551,6 +3103,7 @@
     recipeTitle = "";
     currentEditingRecipeId = "";
     activePresetKey = "";
+    importedHeaderIngredients = [];
     dishPhotoImg = null;
     dishPhotoDataUrl = "";
     document.getElementById("recipeTitleInput").value = "";
@@ -2797,6 +3350,25 @@
     });
 
     document.getElementById("btnClear").addEventListener("click", resetToBlankRecipe);
+
+    // レシピ文を貼り付けた瞬間にタイトル・人数・材料リスト・手順段落を自動分解する
+    const draftBoxEl = document.getElementById("draftBox");
+    draftBoxEl.addEventListener("paste", function () {
+      pushHistory(draftBoxEl.value);
+      setTimeout(function () {
+        const pastedVal = draftBoxEl.value || "";
+        if (!pastedVal.trim() || isPadTokenizedText(pastedVal)) return;
+        activePresetKey = "";
+        renderPresetSelect();
+        syncTextToParagraphs(true);
+        rebuildEditableIngredientsFromText();
+        showAppToast(
+          currentLang === "en"
+            ? "✓ Auto-parsed ingredients, dishes & steps"
+            : "✓ レシピ文から材料・器・手順を自動分解しました"
+        );
+      }, 30);
+    });
 
     const photoInput = document.getElementById("dishPhotoInput");
     document.getElementById("btnPickPhoto").addEventListener("click", function () {
