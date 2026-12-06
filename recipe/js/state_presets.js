@@ -120,21 +120,20 @@ const TimeChoicesSec = [
 
 // --- 見本メニュー定義（プルダウン用・左揃え表記） ---
 const PresetMenuItems = [
-  { key: "chashu", lang: "ja", labelJa: "見本：チャーシューエッグ", labelEn: "JP: Braised Pork & Eggs" },
   { key: "buri_teri", lang: "ja", labelJa: "見本：ぶりの照り焼き", labelEn: "JP: Teriyaki Yellowtail" },
-  { key: "curry", lang: "ja", labelJa: "見本：まかないチキンカレー", labelEn: "JP: Home Chicken Curry" },
-  { key: "oyakodon", lang: "ja", labelJa: "見本：わが家の親子丼", labelEn: "JP: Oyakodon Chicken Bowl" },
+  { key: "curry", lang: "ja", labelJa: "見本：チキンカレー", labelEn: "JP: Chicken Curry" },
+  { key: "oyakodon", lang: "ja", labelJa: "見本：親子丼", labelEn: "JP: Oyakodon" },
   { key: "shogayaki", lang: "ja", labelJa: "見本：豚の生姜焼き", labelEn: "JP: Ginger Pork" },
-  { key: "nikujaga", lang: "ja", labelJa: "見本：王道・肉じゃが", labelEn: "JP: Nikujaga Beef & Potato" },
-  { key: "en_eggs", lang: "en", labelJa: "EN見本：Scrambled Eggs & Salmon", labelEn: "Sample: Scrambled Eggs & Salmon" },
-  { key: "en_japchae", lang: "en", labelJa: "EN見本：Sheet-Pan Japchae", labelEn: "Sample: Sheet-Pan Japchae" }
+  { key: "nikujaga", lang: "ja", labelJa: "見本：肉じゃが", labelEn: "JP: Nikujaga" },
+  { key: "en_eggs", lang: "en", labelJa: "EN見本：Scrambled Eggs", labelEn: "Sample: Scrambled Eggs" },
+  { key: "en_japchae", lang: "en", labelJa: "EN見本：Japchae", labelEn: "Sample: Japchae" }
 ];
 
 // --- 見本データ ---
 const SamplePresets = {
   en_eggs: {
     lang: "en",
-    title: "Scrambled Eggs & Smoked Salmon",
+    title: "Scrambled Eggs",
     baseServings: 2,
     draft: [
       "croissants  2 pcs  slice into rounds  skillet  medium heat  toast in a dry pan  2 min  transfer to a plate",
@@ -154,7 +153,7 @@ const SamplePresets = {
   },
   en_japchae: {
     lang: "en",
-    title: "30-Minute Sheet-Pan Japchae",
+    title: "Japchae",
     baseServings: 4,
     draft: [
       "preheat oven  425 °F  bell peppers  2 pcs  remove seeds and ribs  cut into strips",
@@ -172,7 +171,7 @@ const SamplePresets = {
     ]
   },
   buri_teri: {
-    title: "ぶりの照り焼き（ししとう添え）",
+    title: "ぶりの照り焼き",
     baseServings: 2,
     draft: [
       "ししとう　4本　ヘタを取る　包丁で切れ目を入れる",
@@ -197,35 +196,8 @@ const SamplePresets = {
       { heat: "none", durationSec: 60, utensils: { sara: 2 } }
     ]
   },
-  chashu: {
-    title: "チャーシューエッグ",
-    baseServings: 2,
-    draft: [
-      "鍋　水　400ml　料理酒　80ml　醤油　大さじ5　砂糖　大さじ3　長ねぎ　青い部分　豚肩ロースブロック　400g",
-      "煮立たせる　アクを取る　蓋をして弱火で煮込む　30分　途中上下を返す",
-      "待ち時間　キャベツ　1/4個　千切り　長ねぎ　白い部分　1/2本　斜め薄切り　ボウル　水にさらす　ザル　水気を切る　冷蔵庫で冷やす",
-      "片付ける　🔪まな板・包丁　🧺ザル",
-      "",
-      "火を止める　汁ごと冷ます　味を含ませる　20分",
-      "",
-      "豚肩ロースブロック　一度取り出す　食べやすい厚さに切る",
-      "フライパン　サラダ油　少々　中火　両面焼く",
-      "",
-      "鍋　お玉　1杯　フライパン　あいた所に　卵　4個　割り入れる",
-      "蓋をして蒸し焼きにする　3分　半熟手前で火を止める",
-      "",
-      "キャベツ　皿に敷く　盛り付ける　黒こしょう　マヨネーズ　からし"
-    ].join("\n"),
-    blocks: [
-      { heat: "simmer", durationSec: 1800, utensils: { pot: 1, lid: 1, measure: 1, tongs: 1, bowl: 1, zaru: 1 } },
-      { heat: "none", durationSec: 1200, utensils: {} },
-      { heat: "watch", durationSec: 180, utensils: { frypan: 1, hashi: 1 } },
-      { heat: "simmer", durationSec: 180, utensils: { otama: 1, lid: 1 } },
-      { heat: "none", durationSec: 60, utensils: { sara: 2 } }
-    ]
-  },
   curry: {
-    title: "まかないチキンカレー",
+    title: "チキンカレー",
     baseServings: 2,
     draft: [
       "玉ねぎ　1個　薄切り",
@@ -256,7 +228,7 @@ const SamplePresets = {
     ]
   },
   oyakodon: {
-    title: "わが家の親子丼（小鍋で1人分ずつ仕上げ）",
+    title: "親子丼",
     baseServings: 2,
     draft: [
       "長ねぎ　1/2本　斜め薄切り　小皿",
@@ -306,7 +278,7 @@ const SamplePresets = {
     ]
   },
   nikujaga: {
-    title: "王道・肉じゃが",
+    title: "肉じゃが",
     baseServings: 2,
     draft: [
       "じゃがいも　4個　皮をむく　一口大に切る　ボウル　水にさらす　ザル　水気を切る",

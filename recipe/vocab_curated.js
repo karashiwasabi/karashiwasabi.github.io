@@ -35,7 +35,7 @@ window.WagayaVocab = (function () {
       cleanupPrefix: "片付ける",
       cleanupBtnPrefix: "🚰片付：",
       waitPrefix: "待ち時間",
-      titlePlaceholder: "料理名（例：チャーシューエッグ）",
+      titlePlaceholder: "料理名（例：親子丼）",
       addPhotoBtn: "📷 完成写真を1枚そえる（撮る・選ぶ）",
       changePhotoBtn: "📷 写真を撮り直す・変える",
       removePhotoBtn: "外す",
