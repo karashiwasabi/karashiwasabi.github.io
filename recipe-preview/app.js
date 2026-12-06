@@ -2806,6 +2806,12 @@
       }
     });
 
+    const qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (qLang === "en") {
+      currentLang = "en";
+      currentCategoryId = dict().categories[0].id;
+    }
+
     applyUiLanguageStrings();
     applyBookUiStrings();
     buildUnitDrum();
