@@ -2,7 +2,7 @@
 "use strict";
 
 // --- 定数定義 ---
-const AppBuildVersion = "v1206.12";
+const AppBuildVersion = "v1207.02";
 const MaxHistoryCount = 120;
 const SecondsPerMinute = 60;
 const DefaultServingsCount = 2;
@@ -45,21 +45,23 @@ const ExportBarSimmerWidthPx = 10;
 const ExportBarWatchWidthPx = 16;
 const ExportWaitBorderWidthPx = 6;
 
-// --- 食器・調理器具マスタ（日英ラベル対応） ---
+// --- 食器・調理器具マスタ（日英ラベル対応・全28種） ---
 const UtensilCatalog = [
+  { id: "knife", icon: "🔪", ja: "まな板・包丁", en: "Knife & Board", perPerson: false },
   { id: "frypan", icon: "🍳", ja: "フライパン", en: "Skillet", perPerson: false },
   { id: "pot", icon: "🍲", ja: "鍋", en: "Pot", perPerson: false },
   { id: "lid", icon: "🍳", ja: "蓋・落し蓋", en: "Lid", perPerson: false },
   { id: "bowl", icon: "🥣", ja: "ボウル", en: "Bowl", perPerson: false },
   { id: "zaru", icon: "🧺", ja: "ザル", en: "Colander", perPerson: false },
   { id: "bat", icon: "⬜", ja: "バット・袋", en: "Tray / Bag", perPerson: false },
+  { id: "sheet", icon: "🧻", ja: "ペーパー・ラップ類", en: "Paper / Wrap / Foil", perPerson: false },
   { id: "oroshi", icon: "🧄", ja: "おろし器", en: "Grater", perPerson: false },
   { id: "kobachi", icon: "🥣", ja: "小鉢", en: "Small Bowl", perPerson: false },
   { id: "kozara", icon: "🍽", ja: "小皿", en: "Small Dish", perPerson: false },
   { id: "chuzara", icon: "🍽", ja: "中皿", en: "Medium Plate", perPerson: false },
   { id: "donburi", icon: "🍚", ja: "丼", en: "Rice Bowl", perPerson: true },
   { id: "sara", icon: "🍛", ja: "盛皿", en: "Serving Plate", perPerson: true },
-  { id: "measure", icon: "🥛", ja: "計量カップ", en: "Measuring Cup", perPerson: false },
+  { id: "measure", icon: "🥛", ja: "計量カップ・スプーン", en: "Measuring Cup / Spoon", perPerson: false },
   { id: "hashi_raw", icon: "🥢", ja: "生肉箸", en: "Raw Meat Tongs", perPerson: false },
   { id: "hashi", icon: "🥢", ja: "菜箸", en: "Chopsticks", perPerson: false },
   { id: "tongs", icon: "🥢", ja: "トング", en: "Tongs", perPerson: false },

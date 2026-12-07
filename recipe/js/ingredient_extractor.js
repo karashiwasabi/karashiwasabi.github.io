@@ -173,6 +173,14 @@ const AmbiguousShortEnScanSet = new Set(["water", "ice", "oil", "fat", "pan", "p
 // --- 本文から二度打ち不要で「食材・調味料＋換算済み分量」を自動抽出する（温度・時間・寸法は除外） ---
 const QuantityTokenRegex = /^(?:(?:大さじ|小さじ|大匙|小匙)\s*[0-9./]+(?:強|弱|半|杯)?|(?<![一-龠々ぁ-んァ-ヶA-Za-z0-9])(?:大|小)\s*[0-9./]+(?:強|弱|半)?|[0-9./]+\s*(?:g|kg|ml|L|cc|カップ|C|個分|本分|枚分|杯分|個|コ|こ|本|枚|切れ|かけ|片|パック|袋|缶|丁|束|杯|膳|振り|ふり|つまみ|回し|合|尾|玉|株|節|房|粒|柵|heaped tbsp|tbsp|tsp|cup|oz|lb|clove|stalk|knob|splash|pcs|slice|can|pack)|少々|適量|適宜|お好みで|ひとつまみ|ふたつまみ|ふたつかみ|ひと回し|ふた回し|ひとふり|a pinch|to taste)$/i;
 const PartModifiers = { "青い部分": true, "白い部分": true };
+const PadCompoundIngredientMap = {
+  "薄力粉をまぶす": "薄力粉",
+  "片栗粉をまぶす": "片栗粉",
+  "パン粉をつける": "パン粉",
+  "溶き卵にくぐらせる": "溶き卵",
+  "塩を振る": "塩",
+  "酒を振る": "料理酒"
+};
 let cachedIngredientLookup = null;
 let cachedExcludeLookup = null;
 let cachedSortedJaIngredients = [];
@@ -183,14 +191,29 @@ function ensureIngredientLookups() {
   cachedIngredientLookup = {};
   cachedExcludeLookup = {
     "待ち時間": true, "Meanwhile": true, "片付ける": true, "Clean up": true,
-    "お玉": true, "茹で汁": true, "ゆで汁": true, "煮汁": true, "水気": true, "水分": true,
+    "お玉": true, "おたま": true, "茹で汁": true, "ゆで汁": true, "煮汁": true, "水気": true, "水分": true,
     "厚さ": true, "幅": true, "長さ": true, "大きさ": true, "全体": true, "表面": true, "片面": true, "両面": true,
-    "鍋": true, "フライパン": true, "ボウル": true, "耐熱容器": true, "耐熱皿": true, "耐熱ボウル": true, "皿": true, "器": true,
-    "鍋肌": true, "火加減": true, "一口大": true, "千切り": true, "薄切り": true, "みじん切り": true, "輪切り": true, "乱切り": true,
+    "まな板": true, "包丁": true, "鍋": true, "小鍋": true, "大鍋": true, "深鍋": true, "土鍋": true, "圧力鍋": true, "別鍋": true,
+    "フライパン": true, "深型フライパン": true, "小さいフライパン": true, "卵焼き器": true, "玉子焼き器": true, "中華鍋": true,
+    "ボウル": true, "大きめのボウル": true, "耐熱容器": true, "耐熱皿": true, "耐熱ボウル": true, "グラタン皿": true,
+    "皿": true, "お皿": true, "小皿": true, "中皿": true, "大皿": true, "盛皿": true, "小鉢": true, "中鉢": true, "ココット": true, "丼": true, "器": true,
+    "バット": true, "ポリ袋": true, "アイラップ": true, "ジッパー付き保存袋": true, "ジッパー袋": true, "フリーザーバッグ": true, "保存袋": true,
+    "キッチンペーパー": true, "ペーパー": true, "ラップ": true, "アルミホイル": true, "ホイル": true, "クッキングシート": true, "オーブンシート": true, "だしパック": true,
+    "蓋": true, "ふた": true, "フタ": true, "落とし蓋": true, "落し蓋": true, "ザル": true, "ざる": true,
+    "菜箸": true, "生肉箸": true, "箸": true, "トング": true, "木べら": true, "木ベラ": true, "ゴムべら": true, "ゴムベラ": true, "ヘラ": true, "スパチュラ": true,
+    "キッチンバサミ": true, "キッチンばさみ": true, "ハサミ": true, "ピーラー": true, "おろし器": true, "おろし金": true, "すり鉢": true,
+    "計量カップ": true, "計量スプーン": true, "肉叩き": true, "竹串": true, "フォーク": true, "キッチンタイマー": true, "ガスバーナー": true, "バーナー": true,
+    "電子レンジ": true, "レンジ": true, "トースター": true, "オーブン": true, "グリル": true, "炊飯器": true, "電気圧力鍋": true, "冷蔵庫": true,
+    "鍋肌": true, "鍋底": true, "火加減": true, "弱火": true, "中火": true, "強火": true, "弱めの中火": true, "強めの中火": true, "とろ火": true, "余熱": true,
+    "一口大": true, "千切り": true, "薄切り": true, "みじん切り": true, "粗みじん切り": true, "細みじん切り": true,
+    "輪切り": true, "乱切り": true, "斜め乱切り": true, "くし切り": true, "いちょう切り": true, "半月切り": true, "小口切り": true, "細切り": true, "ざく切り": true, "削ぎ切り": true, "そぎ切り": true, "角切り": true, "短冊切り": true, "ささがき": true, "さいの目切り": true,
+    "ヘタを取る": true, "ヘタをとる": true, "種を取る": true, "種をとる": true, "芯を取る": true, "芯をとる": true, "筋を取る": true, "筋をとる": true, "石づきを取る": true, "石づきをとる": true, "背ワタを取る": true, "背ワタをとる": true, "アクを取る": true, "アクをとる": true,
+    "切れ目を入れる": true, "切れ目をいれる": true, "穴を開ける": true, "拭く": true, "拭き取る": true, "水切り": true, "まぶす": true, "はたく": true, "つける": true, "くぐらせる": true, "振る": true,
     "tablespoon": true, "tablespoons": true, "tbsp": true, "teaspoon": true, "teaspoons": true, "tsp": true,
     "cup": true, "cups": true, "ounce": true, "ounces": true, "oz": true, "pound": true, "pounds": true, "lb": true, "lbs": true,
     "package": true, "packages": true, "pkg": true, "splash": true, "pinch": true, "dash": true, "handful": true, "drizzle": true,
-    "can": true, "cans": true, "jar": true, "jars": true, "bag": true, "box": true, "slice": true, "slices": true, "piece": true, "pieces": true
+    "can": true, "cans": true, "jar": true, "jars": true, "bag": true, "box": true, "slice": true, "slices": true, "piece": true, "pieces": true,
+    "paper towels": true, "paper towel": true, "foil": true, "plastic wrap": true, "parchment paper": true, "carving knife": true, "knife": true
   };
   UtensilCatalog.forEach(function (u) {
     cachedExcludeLookup[u.ja] = true;
@@ -215,6 +238,7 @@ function ensureIngredientLookups() {
             else enList.push(it.word);
           } else {
             cachedExcludeLookup[it.word] = true;
+            cachedExcludeLookup[it.word.toLowerCase()] = true;
           }
         }
         if (it.group && vd.groups[it.group]) {
@@ -225,11 +249,22 @@ function ensureIngredientLookups() {
               else enList.push(ch);
             } else {
               cachedExcludeLookup[ch] = true;
+              cachedExcludeLookup[ch.toLowerCase()] = true;
             }
           });
         }
       });
     });
+    if (vd.followUps) {
+      Object.keys(vd.followUps).forEach(function (fk) {
+        (vd.followUps[fk] || []).forEach(function (fw) {
+          if (!cachedIngredientLookup[fw]) {
+            cachedExcludeLookup[fw] = true;
+            cachedExcludeLookup[fw.toLowerCase()] = true;
+          }
+        });
+      });
+    }
   });
 
   // 文部科学省「日本食品標準成分表」18群＋USDA準拠の認識専用大辞書を統合
@@ -854,6 +889,17 @@ function rebuildEditableIngredientsFromText() {
             });
           }
           i = cursor;
+        } else if (PadCompoundIngredientMap[tok]) {
+          const mappedIng = PadCompoundIngredientMap[tok];
+          const mappedKey = getCanonicalKey(mappedIng);
+          if (!(headerNamesMap && (headerNamesMap[mappedIng] || headerNamesMap[mappedKey])) &&
+              !hasIngredientAlreadyRegistered(items, null, mappedIng)) {
+            insertIngredientGrouped(items, {
+              baseName: mappedIng,
+              parts: [{ stepNum: stepNum, partStr: "", baseQty: "", prepText: "", keepPrepWithQty: false }]
+            });
+          }
+          i += 1;
         } else {
           i += 1;
         }

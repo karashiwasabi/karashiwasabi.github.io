@@ -281,20 +281,23 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
     }
   }
 
+  if (/まな板|包丁|一口大に切る|薄切り|みじん切り|千切り|小口切り|くし切り|乱切り|いちょう切り|半月切り|輪切り|ざく切り|削ぎ切り|そぎ切り|角切り|短冊切り|ささがき|さいの目切り|\b(?:carving knife|cutting board|chopping board|knife|chop|dice|mince|thinly slice|slice into|julienne)\b/i.test(joined)) markSingle("knife");
   if (/フライパン|卵焼き器|玉子焼き器|中華鍋|\bskillet\b|\bfrying pan\b|\bwok\b|\bgriddle\b/i.test(joined)) markSingle("frypan");
   if (/電気圧力鍋|炊飯器|内釜|内鍋|ホットクック|\b(?:instant pot|slow cooker|rice cooker)\b/i.test(joined)) markSingle("cooker");
   const joinedWithoutElecPot = joined.replace(/電気圧力鍋/g, "");
-  if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven|bamboo steamer)\b/i.test(joinedWithoutElecPot)) markSingle("pot");
+  if (/(?:^|[^a-zA-Z])(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|別鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:saucepan|pot|dutch oven|bamboo steamer)\b/i.test(joinedWithoutElecPot)) markSingle("pot");
   if (/蓋|ふた|フタ|\blid\b|\bcover\b/i.test(joined)) markSingle("lid");
   if (/ザル|ざる|粉ふるい|裏ごし器|茶こし|\bcolander\b|\bstrainer\b|\bsieve\b/i.test(joined)) markSingle("zaru");
+  if (/キッチンペーパー|クッキングシート|オーブンシート|アルミホイル|だしパック|ペーパーで|ラップ|ホイル|\b(?:paper towels?|plastic wrap|parchment paper|aluminum foil|foil)\b/i.test(joined)) markSingle("sheet");
   if (/すりおろ|おろし金|おろし器|大根おろし|すり鉢|\bgrate|\bgrater\b|\bmortar\b/i.test(joined)) markSingle("oroshi");
   if (/皮をむ|ピーラー|\bpeel|\bpeeler\b/i.test(joined)) markSingle("peeler");
-  if (/キッチンバサミ|ハサミ|\bshears\b|\bscissors\b/i.test(joined)) markSingle("scissors");
+  if (/キッチンバサミ|キッチンばさみ|ハサミ|\bshears\b|\bscissors\b/i.test(joined)) markSingle("scissors");
   if (/天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|マフィン型|タルト型|シフォン型|セルクル|\bsheet pan\b|\bbaking sheet\b|\broasting pan\b|\bbaking dish\b|\bspringform\b|\bmuffin tin\b|\bloaf pan\b/i.test(joined)) markSingle("tenpan");
   if (/トースター|オーブン|グリル|ホームベーカリー|\boven\b|\btoaster\b|\broast\b|\bbake\b|\bbroil\b/i.test(joined)) markSingle("toaster");
-  if (/電子レンジ|レンジ|レンチン|[567]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
-  if (/お玉|レードル|\bladle\b/i.test(joined)) markSingle("otama");
-  if (/木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|ヘラ|めん棒|スケッパー|刷毛|\b(?:spatula|wooden spoon|rolling pin)\b/i.test(joined)) markSingle("hera");
+  if (/電子レンジ|(?<!オ)レンジ|レンチン|[567]00\s*W|\bmicrowave\b/i.test(joined)) markSingle("microwave");
+  if (/計量カップ|計量スプーン|\bmeasuring (?:cups?|spoons?)\b/i.test(joined)) markSingle("measure");
+  if (/お玉|おたま|レードル|\b(?:ladle|basting spoon)\b/i.test(joined)) markSingle("otama");
+  if (/木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|(?<![ァ-ヴー])ヘラ(?![ァ-ヴー])|めん棒|スケッパー|刷毛|\b(?:spatula|wooden spoon|rolling pin)\b/i.test(joined)) markSingle("hera");
   if (/泡立て器|ハンドミキサー|ハンドブレンダー|ブレンダー|ミキサー|フードプロセッサー|\b(?:whisk|stand mixer|hand mixer|immersion blender|blender|food processor)\b/i.test(joined)) markSingle("whisk");
   if (/トング|\btongs\b/i.test(joined)) markSingle("tongs");
   if (/菜箸|\bchopsticks\b/i.test(joined)) markSingle("hashi");
@@ -302,15 +305,16 @@ function inferBlockMetadataFromLines(lines, seenSingleUtensils) {
   if (/ボウル|\bbowl\b/i.test(joined) && !/\brice bowl\b|\bsmall bowl\b/i.test(joined)) utensils.bowl = 1;
   if (/バット|ポリ袋|アイラップ|保存袋|ジッパー付き保存袋|ジッパー袋|フリーザーバッグ|\b(?:zip-top|ziploc|tray)\b/i.test(joined)) utensils.bat = 1;
   if (/保存容器|ホーロー容器|タッパー|製氷皿|フリージングトレー|おかずカップ|アルミカップ|\b(?:airtight|meal prep container|ice cube tray)/i.test(joined)) utensils.container = 1;
-  if (/小鉢|\bsmall bowl\b/i.test(joined)) utensils.kobachi = 1;
+  if (/小鉢|中鉢|\bsmall bowl\b/i.test(joined)) utensils.kobachi = 1;
   if (/小皿|ココット/i.test(joined)) utensils.kozara = 1;
+  if (/中皿|\bmedium plate\b/i.test(joined)) utensils.chuzara = 1;
 
   if (/丼|\brice bowl\b/i.test(joined)) {
     if (!seenSingleUtensils.donburi) {
       seenSingleUtensils.donburi = true;
       utensils.donburi = baseServings;
     }
-  } else if (/皿に盛|器に盛|お皿へ|盛り付け|皿に敷|\bserving plate\b|\btransfer to a plate\b|\bgarnish and serve\b|\bserve\b/i.test(joined)) {
+  } else if (/大皿|盛皿|皿に盛|器に盛|お皿へ|盛り付け|皿に敷|\b(?:serving plate|platter|transfer to a plate|garnish and serve|serve)\b/i.test(joined)) {
     if (!seenSingleUtensils.sara) {
       seenSingleUtensils.sara = true;
       utensils.sara = baseServings;

@@ -769,8 +769,8 @@
 
         <div class="step-box">
           <span class="step-num">STEP 2</span>
-          <h3><span class="lang-content ja">② 分ける（4色ハイライト＆道具・片付け確認）</span><span class="lang-content en">2. Split &amp; Review 4-Color Tags</span></h3>
-          <p><span class="lang-content ja">食材（緑）・分量（青）・食器と道具（紫）・時間と火加減（橙）の4色枠と使う道具が自動で見やすく色分けされます。枠をタップして手直ししたり、待ち時間の並行作業・まな板や生肉箸を洗うタイミングを1タップで足せます。</span><span class="lang-content en">Ingredients (green), amounts (blue), dishes/tools (purple), and time/heat (orange) highlight automatically. Tap any box to fine-tune, or stamp heat level, parallel prep, and cleanup timing.</span></p>
+          <h3><span class="lang-content ja">② 分ける（5色ハイライト＆道具・片付け確認）</span><span class="lang-content en">2. Split &amp; Review 5-Color Tags</span></h3>
+          <p><span class="lang-content ja">食材（緑）・分量（青）・食器と道具（紫）・時間と火加減（橙）・切る動き（茶）の5色枠と使う道具が自動で見やすく色分けされます。枠をタップして手直ししたり、待ち時間の並行作業・まな板や生肉箸を洗うタイミングを1タップで足せます。</span><span class="lang-content en">Ingredients (green), amounts (blue), dishes/tools (purple), time/heat (orange), and prep/actions (brown) highlight automatically. Tap any box to fine-tune, or stamp heat level, parallel prep, and cleanup timing.</span></p>
         </div>
 
         <div class="step-box">
@@ -993,19 +993,19 @@
     <p>&copy; 2026 Wasabi &amp; Karashi (wasabikarashi.com). All rights reserved.</p>
   </footer>
 
-  <script src="vocab_curated.js?v=1206.12"></script>
-  <script src="js/ingredient_dict.js?v=1206.12"></script>
+  <script src="vocab_curated.js?v=1207.02"></script>
+  <script src="js/ingredient_dict.js?v=1207.02"></script>
   <script>
     (function () {
       "use strict";
 
-      const AppEntryPath = "./index.html";
+      const AppEntryPath = "./app.html";
       let activeLang = "ja";
 
       // Stage 2 スタンプ器具（vocab_curated.js 外の集計専用ラベルも一覧に含める）
       const StampUtensilsExtra = {
-        ja: ["フライパン", "鍋", "炊飯器・電気圧力鍋", "蓋・落し蓋", "ボウル", "ザル", "バット・袋", "保存容器・製氷皿", "おろし器", "小鉢", "小皿", "中皿", "丼", "盛皿", "計量カップ", "生肉箸", "菜箸", "トング", "木べら・ゴムべら", "泡立て器・ミキサー", "お玉", "キッチンバサミ", "ピーラー", "天板・耐熱皿", "トースター・オーブン", "電子レンジ"],
-        en: ["Skillet", "Pot", "Rice / Pressure Cooker", "Lid", "Bowl", "Colander", "Tray / Bag", "Storage Container / Tray", "Grater", "Small Bowl", "Small Dish", "Medium Plate", "Rice Bowl", "Serving Plate", "Measuring Cup", "Raw Meat Tongs", "Chopsticks", "Tongs", "Spatula", "Whisk / Mixer", "Ladle", "Kitchen Shears", "Peeler", "Sheet Pan / Dish", "Toaster / Oven", "Microwave"]
+        ja: ["まな板・包丁", "フライパン", "鍋", "炊飯器・電気圧力鍋", "蓋・落し蓋", "ボウル", "ザル", "バット・袋", "ペーパー・ラップ類", "保存容器・製氷皿", "おろし器", "小鉢", "小皿", "中皿", "丼", "盛皿", "計量カップ・スプーン", "生肉箸", "菜箸", "トング", "木べら・ゴムべら", "泡立て器・ミキサー", "お玉", "キッチンバサミ", "ピーラー", "天板・耐熱皿", "トースター・オーブン", "電子レンジ"],
+        en: ["Knife & Board", "Skillet", "Pot", "Rice / Pressure Cooker", "Lid", "Bowl", "Colander", "Tray / Bag", "Paper / Wrap / Foil", "Storage Container / Tray", "Grater", "Small Bowl", "Small Dish", "Medium Plate", "Rice Bowl", "Serving Plate", "Measuring Cup / Spoon", "Raw Meat Tongs", "Chopsticks", "Tongs", "Spatula", "Whisk / Mixer", "Ladle", "Kitchen Shears", "Peeler", "Sheet Pan / Dish", "Toaster / Oven", "Microwave"]
       };
 
       function uniquePush(arr, seen, word) {

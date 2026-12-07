@@ -8,35 +8,143 @@ const FreePrefixLookbackChars = 24;
 const FreeSuffixLookaheadChars = 12;
 const TagBoundaryCharRegex = /[\s　、。，．・：:；;（）()「」『』【】［］\[\]\/／]/;
 
-// 手順本文中の「食器・道具」表現と UtensilCatalog ID の対応定義（複合語・限定表現を先に評価）
+// 手順本文中の「食器・道具・消耗品・設備」表現と UtensilCatalog ID の対応定義（複合語・限定表現を先に評価、id:"" は設備・補助道具の紫枠表示用）
 const UtensilInlinePatternDefs = [
-  { id: "frypan", re: /(?:フライパン|卵焼き器|玉子焼き器|中華鍋)|\b(?:skillet|frying pan|wok|griddle)\b/gi },
+  { id: "knife", re: /(?:まな板|包丁)|\b(?:carving knife|cutting board|chopping board|knife)\b/gi },
+  { id: "frypan", re: /(?:深型フライパン|小さいフライパン|フライパン|卵焼き器|玉子焼き器|中華鍋)|\b(?:cast-iron skillet|frying pan|dry pan|skillet|wok|griddle)\b/gi },
   { id: "cooker", re: /(?:電気圧力鍋|炊飯器|内釜|内鍋|ホットクック)|\b(?:instant pot|slow cooker|rice cooker)\b/gi },
-  { id: "pot", re: /(?:小鍋|大鍋|深鍋|土鍋|圧力鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:saucepan|dutch oven|bamboo steamer|pot)\b/gi },
+  { id: "pot", re: /(?:圧力鍋|別鍋|小鍋|大鍋|深鍋|土鍋|せいろ|蒸し器|鍋(?!底|肌))|\b(?:cold saucepan|saucepan|large pot|dutch oven|bamboo steamer|pot)\b/gi },
   { id: "lid", re: /(?:落とし蓋|落し蓋|ふた|フタ|蓋)|\b(?:lid|cover)\b/gi },
-  { id: "zaru", re: /(?:ザル|ざる|粉ふるい|裏ごし器|茶こし)|\b(?:colander|strainer|sieve)\b/gi },
-  { id: "oroshi", re: /(?:すりおろし器|すりおろして|すりおろし|すりおろす|おろし金|おろし器|すり鉢)|\b(?:grater|grate|mortar)\b/gi },
-  { id: "peeler", re: /(?:皮をむいて|皮をむき|皮をむく|皮をむ|ピーラー)|\b(?:peeler|peel)\b/gi },
+  { id: "zaru", re: /(?:粉ふるい|裏ごし器|茶こし|ザル|ざる)|\b(?:fine-mesh strainer|mesh sieve|coarse sieve|colander|strainer|sieve)\b/gi },
+  { id: "container", re: /(?:保存容器|ホーロー容器|タッパー|製氷皿|フリージングトレー|おかずカップ|アルミカップ)|\b(?:airtight container|meal prep containers?|ice cube tray)\b/gi },
+  { id: "bat", re: /(?:ジッパー付き保存袋|ジッパー袋|フリーザーバッグ|保存袋|アイラップ|ポリ袋|バット)|\b(?:zip-top bag|zip-top|ziploc|tray)\b/gi },
+  { id: "sheet", re: /(?:キッチンペーパー|クッキングシート|オーブンシート|アルミホイル|だしパック|サランラップ|(?<![ァ-ヴー])ペーパー(?![ァ-ヴー])|(?<![ァ-ヴー])ラップ(?![ァ-ヴー])|(?<![ァ-ヴー])ホイル(?![ァ-ヴー]))|\b(?:paper towels?|plastic wrap|parchment paper|aluminum foil|foil)\b/gi },
+  { id: "oroshi", re: /(?:すりおろし器|おろし金|おろし器|すり鉢)|\b(?:grater|mortar)\b/gi },
+  { id: "peeler", re: /ピーラー|\bpeeler\b/gi },
   { id: "scissors", re: /(?:キッチンバサミ|キッチンばさみ|ハサミ)|\b(?:kitchen shears|shears|scissors)\b/gi },
-  { id: "tenpan", re: /(?:天板|耐熱皿|耐熱容器|グラタン皿|パウンド型|ケーキ型|マフィン型|タルト型|シフォン型|セルクル)|\b(?:sheet pan|baking sheet|roasting pan|baking dish|springform(?: pan| tin)?|muffin tin|loaf pan)\b/gi },
-  { id: "toaster", re: /(?:オーブントースター|トースター|オーブン|魚焼きグリル|グリル|ホームベーカリー)|\b(?:toaster|oven|roast|bake|broil)\b/gi },
-  { id: "microwave", re: /(?:電子レンジ|レンジ|レンチン)|\bmicrowave\b/gi },
-  { id: "otama", re: /(?:お玉|おたま|レードル)|\bladle\b/gi },
-  { id: "whisk", re: /(?:泡立て器|ハンドミキサー|ハンドブレンダー|ブレンダー|ミキサー|フードプロセッサー)|\b(?:whisk|stand mixer|hand mixer|immersion blender|blender|food processor)\b/gi },
-  { id: "hera", re: /(?:木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|ヘラ|めん棒|スケッパー|刷毛)|\b(?:spatula|wooden spoon|rolling pin)\b/gi },
+  { id: "tenpan", re: /(?:オーブン天板|天板|耐熱皿|耐熱容器|耐熱ボウル|グラタン皿|パウンド型|ケーキ型|マフィン型|タルト型|シフォン型|セルクル)|\b(?:sheet pan|baking sheet|roasting pan|baking dish|springform(?: pan| tin)?|muffin tin|loaf pan)\b/gi },
+  { id: "toaster", re: /(?:オーブントースター|トースター|オーブン|魚焼きグリル|グリル|ホームベーカリー)|\b(?:toaster|oven)\b/gi },
+  { id: "microwave", re: /(?:電子レンジ|(?<!オ)レンジ|レンチン)|\bmicrowave\b/gi },
+  { id: "measure", re: /(?:計量カップ|計量スプーン)|\bmeasuring (?:cups?|spoons?)\b/gi },
+  { id: "otama", re: /(?:お玉|おたま|レードル)|\b(?:ladle|basting spoon)\b/gi },
+  { id: "whisk", re: /(?:泡立て器|ハンドミキサー|ハンドブレンダー|ブレンダー|ミキサー|フードプロセッサー)|\b(?:stand mixer|hand mixer|immersion blender|blender|food processor)\b/gi },
+  { id: "hera", re: /(?:木べら|木ベラ|ゴムべら|ゴムベラ|スパチュラ|(?<![ァ-ヴー])ヘラ(?![ァ-ヴー])|めん棒|スケッパー|刷毛)|\b(?:rubber spatula|spatula|wooden spoon|rolling pin)\b/gi },
   { id: "tongs", re: /トング|\btongs\b/gi },
   { id: "hashi_raw", re: /生肉箸|\braw meat tongs\b/gi },
-  { id: "hashi", re: /菜箸|\bchopsticks\b/gi },
-  { id: "kobachi", re: /小鉢|\bsmall bowl\b/gi },
-  { id: "donburi", re: /丼|\brice bowl\b/gi },
-  { id: "bowl", re: /ボウル|\bbowl\b/gi },
-  { id: "container", re: /(?:保存容器|ホーロー容器|タッパー|製氷皿|フリージングトレー|おかずカップ|アルミカップ)|\b(?:airtight container|meal prep containers?|ice cube tray)\b/gi },
-  { id: "bat", re: /(?:バット|ポリ袋|アイラップ|ジッパー付き保存袋|ジッパー袋|フリーザーバッグ|保存袋)|\b(?:zip-top bag|zip-top|ziploc|tray)\b/gi },
+  { id: "hashi", re: /(?:菜箸|(?<!生肉)箸(?!休))|\bchopsticks\b/gi },
+  { id: "kobachi", re: /(?:小鉢|中鉢)|\bsmall bowl\b/gi },
+  { id: "donburi", re: /(?<!親子|牛|豚|海鮮|中華|天|かつ|カツ|鉄火|まぐろ|うな)丼|\brice bowl\b/gi },
+  { id: "bowl", re: /(?:大きめのボウル|ボウル)|\b(?:mixing bowl|bowl)\b/gi },
   { id: "kozara", re: /(?:小皿|ココット)|\bsmall dish\b/gi },
   { id: "chuzara", re: /中皿|\bmedium plate\b/gi },
-  { id: "measure", re: /計量カップ|\bmeasuring cup\b/gi },
-  { id: "sara", re: /(?:皿に盛る|皿に盛り|器に盛る|器に盛り|お皿へ|盛り付ける|盛り付け|皿に敷く|皿に敷き|盛皿)|\b(?:serving plate|transfer to a plate|garnish and serve|serve)\b/gi }
+  { id: "sara", re: /(?:大皿|盛皿|お皿|(?<![小中大盛グラタン耐熱])皿|(?<![おすり裏ごし蒸し炊飯卵焼き玉子焼き容土])器)|\b(?:serving plate|platter|plate)\b/gi },
+  { id: "frypan", re: /\bpan\b/gi },
+  { id: "", re: /(?:冷蔵庫|ガスバーナー|(?<![ァ-ヴー])バーナー(?![ァ-ヴー])|キッチンタイマー|肉叩き|竹串|(?<![ァ-ヴー])フォーク(?![ァ-ヴー])|調味料のボトル|生肉の皿と箸)|\b(?:refrigerator|fridge|kitchen timer|meat mallet|skewers?|toothpicks?|fork|seasoning bottles|raw meat board)\b/gi }
 ];
+
+// 複合フレーズ分解後の動作パーツ・ひらがな表記ゆれ・基本調理動作（vocab_curated.js の全動作語と自動合流）
+const ExtraRegisteredActionWords = [
+  "切れ目を入れる", "切れ目をいれる", "ヘタを取る", "ヘタをとる", "種とワタをとる", "種を取る", "種をとる",
+  "芯をとる", "石づきをとる", "筋をとる", "背ワタをとる", "アクをとる", "粗熱をとる", "水気をきる",
+  "水気をよく絞る", "水気をよくしぼる", "水気を絞る", "水気をしぼる", "水気を拭く", "穴を開ける", "穴をあける",
+  "押さえながら焼く", "スッと通るまで", "竹串が通るまで", "余分な脂を", "拭き取る", "ふき取る", "水切り", "拭く", "ふく",
+  "粉をまぶす", "余分な粉をはたく", "まぶす", "はたく", "くぐらせる", "衣をつける", "つける", "振る", "ふる",
+  "溶けるまで混ぜる", "混ぜ続けながらとろみをつける", "少しずつ加える", "蒸し焼きにする", "蒸し焼き",
+  "弱火で煮込む", "煮込む", "先に煮立たせる", "煮立たせる", "鍋底に線が描けるまで煮詰める", "線が描けるまで煮詰める", "煮詰める",
+  "煮汁に浸す", "浸す", "コトコト煮る", "煮る", "再利用する", "おく", "片付ける", "ゆすりながら絡める", "照りが出るまで絡める", "仕上げに加えて絡める",
+  "絡める", "からめる", "半熟手前で", "とろみがつく寸前で", "水分を飛ばす", "火を通す",
+  "さっと洗う", "洗い物", "洗う", "調味料を合わせる", "付け合わせを切る", "よけておく",
+  "冷やしておく", "味をなじませる", "休ませる", "冷やす", "汁ごと冷ます", "冷ます", "味を含ませる",
+  "温める", "かけて加熱", "レンジ加熱", "加熱する", "加熱", "お湯を沸かす", "沸かす",
+  "氷水を用意する", "用意する", "氷水で締める", "水でさっと締める", "流水で洗って締める", "締める", "冷水にとる",
+  "湯切りする", "湯切り", "塩ゆでする", "塩茹でする", "塩ゆで", "塩茹で", "さっと茹でる", "下茹でする", "下茹で", "表示通り茹でる", "茹でる", "ゆでる",
+  "あげる", "大根おろしにする", "おろしにする", "白髪ねぎにする", "白髪", "おかか和えにする", "おかか和え", "和える", "あえる",
+  "盛り付ける", "盛り付け", "盛る", "敷く", "上からかける", "かける", "仕上げに散らす", "仕上げにのせる", "のせる", "散らす", "添える",
+  "半量回し入れる", "回し入れる", "半量を入れる", "残りの半量を加える", "2回に分けて入れる", "戻し入れる", "一度取り出す", "取り出す",
+  "油ごと入れる", "汁ごと使う", "加える", "入れる", "割り入れる", "軽く溶く", "溶きほぐす", "溶く", "溶かす",
+  "粘りが出るまでこねる", "こねる", "崩しながら混ぜる", "よく混ぜる", "混ぜ合わせる", "混ぜる", "合わせておく", "合わせる",
+  "下味をもみ込む", "もみ込む", "揉み込む", "塩もみする", "塩もみ", "アク抜きをする", "アク抜き", "油抜きをする", "油抜き", "砂抜きをする", "砂抜き",
+  "漬ける", "水で戻す", "戻す", "解凍する", "解凍", "水にさらす", "さらす", "水洗いする", "水洗い",
+  "手でほぐす", "ほぐす", "手でちぎる", "ちぎる", "観音開きにする", "観音開き", "厚い部分を開く", "叩いて薄く伸ばす",
+  "葉と軸に分ける", "芯と葉に分ける", "分ける", "皮ごと", "青い部分", "白い部分", "あいた所に",
+  "食べやすい大きさに切る", "食べやすい長さに切る", "食べやすい厚さに切る", "さいの目切り",
+  "細かめのみじん切り", "粗みじん切り", "細みじん切り", "みじん切り", "斜め薄切り", "薄切り", "斜め乱切り", "乱切り",
+  "厚めのくし切り", "くし切り", "いちょう切り", "半月切り", "小口切り", "輪切り", "千切り", "細切り", "ざく切り",
+  "削ぎ切り", "そぎ切り", "角切り", "短冊切り", "ささがき", "一口大に切る", "一口大",
+  "すりおろす", "すりおろし", "おろす", "皮をむく", "むく", "切る",
+  "皮目から焼く", "両面焼く", "焼き色がつくまで焼く", "こんがり焼く", "触らずに焼く",
+  "盛り付ける表側を下にして焼く", "側面に立てかけて皮を焼く", "裏返す", "途中上下を返す", "返す", "焼く", "炙る", "あぶる",
+  "しんなりするまで炒める", "香りが出るまで炒める", "色が変わるまで炒める", "サッと炒める", "ほぐしながら炒める", "炒め合わせる",
+  "きつね色になるまで焦がす", "香り出し", "油を熱する", "熱する", "炒める",
+  "揚げ焼きにする", "揚げ焼き", "油を切る", "揚げる", "とろみをつける", "味を調える", "麺を整える", "整える", "蒸す",
+  "pat dry", "bring to room temperature", "season", "toss to coat", "whisk together", "whisk sauce", "whisk", "marinate",
+  "preheat", "heat oil", "arrange in a single layer", "roast", "bring to a boil", "boil until al dente", "boil",
+  "baste", "fold in", "fold", "scrape the bottom", "wipe excess oil", "transfer directly", "transfer",
+  "cut against the grain", "cut into bite-sized pieces", "cut into strips", "cut into chunks", "cut into wedges", "cut",
+  "reheat covered", "reheat", "taste and adjust seasoning", "strain", "let rest", "carve thinly", "carve", "slide onto",
+  "garnish and serve", "garnish", "serve", "finely chop", "roughly chop", "chop", "mince", "dice",
+  "thinly slice", "slice into rounds", "slice at an angle", "slice", "julienne", "halve", "score the fat", "score",
+  "remove seeds and ribs", "trim excess fat", "trim", "grate", "peel", "thaw", "rinse and drain", "rinse", "drain",
+  "squeeze out excess water", "squeeze out excess", "squeeze", "cook undisturbed until browned", "cook until golden brown", "cook until barely set",
+  "sear skin-side down", "sear fat-side down", "sear all over", "sear", "render the fat", "lay away from you",
+  "toast in a dry pan", "toast cut-side down", "toast", "brown the butter", "brown",
+  "sauté until translucent", "sauté until fragrant", "sauté", "saute", "stir-fry", "flip halfway through", "flip",
+  "skim off foam", "skim off fat", "skim", "simmer", "steam", "mash", "pour resting juices into sauce", "pour",
+  "thicken sauce", "thicken", "deglaze", "crack", "lightly beat", "beat", "separate", "stir constantly", "stir",
+  "add", "put away", "wash hands", "wash", "bake", "broil", "grill", "fry", "mix", "toss",
+  "chopped", "minced", "diced", "sliced", "grated", "peeled", "melted", "softened", "drained", "rinsed", "mashed", "halved", "beaten"
+];
+
+let cachedActionMatchers = null;
+
+function ensureRegisteredActionMatchers() {
+  if (cachedActionMatchers) return cachedActionMatchers;
+  ensureIngredientLookups();
+  const actionSet = {};
+
+  function addActionPhrase(raw) {
+    const w = String(raw || "").trim();
+    if (!w || w.length < 2) return;
+    if (cachedIngredientLookup && cachedIngredientLookup[w]) return;
+    actionSet[w] = true;
+  }
+
+  ExtraRegisteredActionWords.forEach(addActionPhrase);
+
+  if (typeof PrepNoteTokens === "object" && PrepNoteTokens) {
+    Object.keys(PrepNoteTokens).forEach(function (k) {
+      addActionPhrase(k);
+      if (PrepNoteTokens[k] && PrepNoteTokens[k].text) {
+        addActionPhrase(PrepNoteTokens[k].text);
+      }
+    });
+  }
+
+  ["ja", "en"].forEach(function (lk) {
+    const vd = window.WagayaVocab && window.WagayaVocab[lk];
+    if (!vd) return;
+    const actionCatIds = { prep_cut: true, heat_cook: true };
+    (vd.categories || []).forEach(function (cat) {
+      if (!actionCatIds[cat.id]) return;
+      (cat.items || []).forEach(function (it) {
+        if (it.word) addActionPhrase(it.word);
+        if (it.group && vd.groups && vd.groups[it.group]) {
+          (vd.groups[it.group].choices || []).forEach(addActionPhrase);
+        }
+      });
+    });
+    if (vd.followUps) {
+      Object.keys(vd.followUps).forEach(function (fk) {
+        (vd.followUps[fk] || []).forEach(addActionPhrase);
+      });
+    }
+  });
+
+  cachedActionMatchers = Object.keys(actionSet).sort(function (a, b) {
+    return b.length - a.length;
+  });
+  return cachedActionMatchers;
+}
 
 function findUtensilCatalogItem(utensilId) {
   for (let i = 0; i < UtensilCatalog.length; i++) {
@@ -136,8 +244,8 @@ function isFalsePositiveSingleCharMatch(lineText, startIdx, surface) {
   return false;
 }
 
-// 1行から「青枠＝分量」「紫枠＝食器・道具」「橙枠＝時間・火加減」「緑枠＝食材・調味料」の4種スパンを重複なく抽出する
-function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeUtensilMap) {
+// 1行から「青枠＝分量」「橙枠＝時間・火加減」「紫枠＝食器・道具」「緑枠＝食材・調味料」「茶枠＝切る・動き」の5種スパンを重複なく抽出する
+function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, _activeUtensilMap) {
   if (!lineText) return [];
   const occupied = new Array(lineText.length).fill(false);
   const spans = [];
@@ -159,7 +267,7 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
     return true;
   }
 
-  // 1) 青枠：分量（各大さじ3、大1、小1/2、300g、2cm、1 (14 oz) can、2 tbsp、to taste 等）
+  // 1) 青枠：分量（各大さじ3、大1、小1/2、300g、2cm、少々、1 (14 oz) can、2 tbsp、to taste 等）
   const stage2JaQtySrc = isIngBlock ? HeaderFullQtyPatternSrc : FreeQtyPatternSrc;
   const jaQtyGlobalRe = new RegExp("(?:各\\s*)?(?:約\\s*)?(?:" + stage2JaQtySrc + ")", "gi");
   let qm;
@@ -171,37 +279,34 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
     tryClaim(qm.index, qm.index + qm[0].length, "qty", "", "");
   }
 
-  // 2) 紫枠：食器・道具 ＆ 3) 橙枠：時間・温度・火加減（手順ブロックのみ）
+  // 2) 橙枠：時間・温度・火加減・待ち時間 ＆ 3) 紫枠：食器・道具・消耗品・設備（手順ブロックのみ）
   if (!isIngBlock) {
-    if (activeUtensilMap) {
-      UtensilInlinePatternDefs.forEach(function (def) {
-        if (!(activeUtensilMap[def.id] > 0)) return;
-        def.re.lastIndex = 0;
-        let um;
-        while ((um = def.re.exec(lineText)) !== null) {
-          tryClaim(um.index, um.index + um[0].length, "utensil", "", def.id);
-        }
-      });
-    }
-
-    const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*(?:[〜~\-–]|to)\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前|短)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?:半)?(?![a-zA-Z])/gi;
+    const timeGlobalRe = /(?:約|about\s*)?[0-9]+(?:\.[0-9]+)?(?:\s*(?:[〜~\-–]|to)\s*[0-9]+(?:\.[0-9]+)?)?\s*(?:時間|分(?!前|短|長)|秒|hours?|hrs?|minutes?|mins?|seconds?|secs?)(?:半)?(?![a-zA-Z])/gi;
     let tm;
     while ((tm = timeGlobalRe.exec(lineText)) !== null) {
       const prevCh = tm.index > 0 ? lineText.charAt(tm.index - 1) : "";
       if (prevCh === "等" || prevCh === "人" || prevCh === "半") continue;
       tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }
-    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|[0-9]{3,4}\s*[Ww]|[0-9]{2,3}\s*(?:℃|°C|°F|degrees\s*[FC])|\b(?:high heat|medium-high heat|medium heat|medium-low heat|low heat|simmer|boil)\b)/gi;
+    const heatGlobalRe = /(?:弱めの中火|強めの中火|強火|中火|弱火|とろ火|火を止める|火を少し弱める|火を弱める|火を強めて|火をつけ直す|余熱|待ち時間|[0-9]{3,4}\s*[Ww](?![a-zA-Z])|[0-9]{2,3}\s*(?:℃|°C|°F|degrees\s*[FC])|\b(?:medium-high heat|medium-low heat|high heat|medium heat|low heat|remove from heat|on and off heat|reduce heat to low|meanwhile)\b)/gi;
     while ((tm = heatGlobalRe.exec(lineText)) !== null) {
       tryClaim(tm.index, tm.index + tm[0].length, "meta", "", "");
     }
+
+    UtensilInlinePatternDefs.forEach(function (def) {
+      def.re.lastIndex = 0;
+      let um;
+      while ((um = def.re.exec(lineText)) !== null) {
+        tryClaim(um.index, um.index + um[0].length, "utensil", "", def.id);
+      }
+    });
   }
 
   // 4) 緑枠：食材・調味料
   ingMatchers.forEach(function (m) {
     const w = m.surface;
     if (!w) return;
-    const isAsciiWord = /^[a-zA-Z]/.test(w);
+    const isAsciiWord = /^[a-zA-Z\u00C0-\u024F]/.test(w);
     let searchFrom = 0;
     while (searchFrom < lineText.length) {
       const idx = isAsciiWord
@@ -211,8 +316,8 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
       const end = idx + w.length;
 
       if (isAsciiWord) {
-        const beforeOk = idx === 0 || !/[a-zA-Z]/.test(lineText.charAt(idx - 1));
-        const afterOk = end >= lineText.length || !/[a-zA-Z]/.test(lineText.charAt(end));
+        const beforeOk = idx === 0 || !/[a-zA-Z\u00C0-\u024F]/.test(lineText.charAt(idx - 1));
+        const afterOk = end >= lineText.length || !/[a-zA-Z\u00C0-\u024F]/.test(lineText.charAt(end));
         if (!beforeOk || !afterOk) {
           searchFrom = idx + 1;
           continue;
@@ -223,6 +328,31 @@ function findAllAnnotationSpansInLine(lineText, ingMatchers, isIngBlock, activeU
         continue;
       }
       tryClaim(idx, end, "ing", m.targetBaseName, "");
+      searchFrom = end;
+    }
+  });
+
+  // 5) 茶枠：切る・下処理・調理動作・部位指定（登録された全動作キーワードを最長一致で照合）
+  const actionList = ensureRegisteredActionMatchers();
+  actionList.forEach(function (actWord) {
+    if (!actWord) return;
+    const isAsciiAct = /^[a-zA-Z\u00C0-\u024F]/.test(actWord);
+    let searchFrom = 0;
+    while (searchFrom < lineText.length) {
+      const idx = isAsciiAct
+        ? lineText.toLowerCase().indexOf(actWord.toLowerCase(), searchFrom)
+        : lineText.indexOf(actWord, searchFrom);
+      if (idx === -1) break;
+      const end = idx + actWord.length;
+      if (isAsciiAct) {
+        const beforeOk = idx === 0 || !/[a-zA-Z\u00C0-\u024F]/.test(lineText.charAt(idx - 1));
+        const afterOk = end >= lineText.length || !/[a-zA-Z\u00C0-\u024F]/.test(lineText.charAt(end));
+        if (!beforeOk || !afterOk) {
+          searchFrom = idx + 1;
+          continue;
+        }
+      }
+      tryClaim(idx, end, "action", "", "");
       searchFrom = end;
     }
   });
@@ -343,6 +473,11 @@ function renderStage2() {
   oChip.className = "meta-inline-tag";
   oChip.textContent = currentLang === "en" ? "Time / Heat" : "時間・火加減";
   legendRow.appendChild(oChip);
+
+  const aChip = document.createElement("span");
+  aChip.className = "action-inline-tag";
+  aChip.textContent = currentLang === "en" ? "Prep / Action" : "切る・動き";
+  legendRow.appendChild(aChip);
 
   guideBar.appendChild(legendRow);
   const guideNote = document.createElement("div");
@@ -494,7 +629,9 @@ function renderStage2() {
               ? "utensil-inline-tag"
               : sp.spanType === "meta"
                 ? "meta-inline-tag"
-                : "ing-inline-tag";
+                : sp.spanType === "action"
+                  ? "action-inline-tag"
+                  : "ing-inline-tag";
           tagSpan.className = baseClass + (isCurrentActive ? " active-tag" : "");
           tagSpan.textContent = sp.surfaceWord;
           tagSpan.addEventListener("click", function (ev) {
@@ -605,9 +742,9 @@ function renderStage2() {
         const lbl = document.createElement("span");
         lbl.style.fontWeight = "700";
         if (activeTagEdit.spanType === "utensil") {
-          const uItem = findUtensilCatalogItem(activeTagEdit.utensilId);
+          const uItem = activeTagEdit.utensilId ? findUtensilCatalogItem(activeTagEdit.utensilId) : null;
           const uLabel = uItem ? utensilName(uItem) : "";
-          const uIcon = uItem ? uItem.icon : "";
+          const uIcon = uItem ? uItem.icon : "🔧";
           const extraNote = uLabel && uLabel.toLowerCase() !== activeTagEdit.surfaceWord.toLowerCase()
             ? (currentLang === "en" ? " (" + uLabel + ")" : "（" + uLabel + "）")
             : "";
@@ -619,7 +756,9 @@ function renderStage2() {
             ? (currentLang === "en" ? "Amount " : "分量")
             : activeTagEdit.spanType === "meta"
               ? (currentLang === "en" ? "Time/Heat " : "時間・火")
-              : (currentLang === "en" ? "Ingredient " : "食材");
+              : activeTagEdit.spanType === "action"
+                ? (currentLang === "en" ? "Prep/Action " : "切る・動き")
+                : (currentLang === "en" ? "Ingredient " : "食材");
           lbl.textContent = kindPrefix + "「" + activeTagEdit.surfaceWord + "」：";
         }
         adjBar.appendChild(lbl);
@@ -681,6 +820,23 @@ function renderStage2() {
           adjBar.appendChild(btnRight);
         }
 
+        if (activeTagEdit.spanType === "utensil" && activeTagEdit.utensilId && !((p.utensils[activeTagEdit.utensilId] || 0) > 0)) {
+          const uItemForAdd = findUtensilCatalogItem(activeTagEdit.utensilId);
+          if (uItemForAdd) {
+            const btnAddUtensilInline = document.createElement("button");
+            btnAddUtensilInline.type = "button";
+            btnAddUtensilInline.className = "tag-adj-btn primary";
+            btnAddUtensilInline.textContent = currentLang === "en" ? "Add" : "足す";
+            btnAddUtensilInline.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              p.utensils[activeTagEdit.utensilId] = uItemForAdd.perPerson ? baseServings : 1;
+              activeTagEdit = null;
+              renderStage2();
+            });
+            adjBar.appendChild(btnAddUtensilInline);
+          }
+        }
+
         const btnEditLine = document.createElement("button");
         btnEditLine.type = "button";
         btnEditLine.className = "tag-adj-btn primary";
@@ -705,7 +861,7 @@ function renderStage2() {
             renderStage2();
           });
           adjBar.appendChild(btnRemove);
-        } else if (activeTagEdit.spanType === "utensil" && activeTagEdit.utensilId) {
+        } else if (activeTagEdit.spanType === "utensil" && activeTagEdit.utensilId && (p.utensils[activeTagEdit.utensilId] || 0) > 0) {
           const btnRemoveUtensil = document.createElement("button");
           btnRemoveUtensil.type = "button";
           btnRemoveUtensil.className = "tag-adj-btn danger";
@@ -913,7 +1069,11 @@ function renderStampDock() {
     const currentCleanLine = sel
       ? (sel.lines.filter(function (l) { return isCleanupLine(l); })[0] || "")
       : "";
-    const candidates = collectCleanupCandidates(selectedParaIndex);
+    const sheetCatalogItem = findUtensilCatalogItem("sheet");
+    const sheetSkipToken = sheetCatalogItem ? (sheetCatalogItem.icon + utensilName(sheetCatalogItem)) : "";
+    const candidates = collectCleanupCandidates(selectedParaIndex).filter(function (token) {
+      return !sheetSkipToken || token !== sheetSkipToken;
+    });
     candidates.forEach(function (token) {
       const active = currentCleanLine.indexOf(token) !== -1;
       const btn = document.createElement("button");

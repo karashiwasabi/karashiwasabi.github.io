@@ -1653,7 +1653,7 @@ body {
 }
 
 
-/* 食器・道具（4色目枠タグ） */
+/* 食器・道具（4色目枠タグ：紫） */
 .utensil-inline-tag {
   display: inline-block;
   padding: 0 4px;
@@ -1669,6 +1669,25 @@ body {
 .utensil-inline-tag.active-tag {
   background: #7c5295;
   border-color: #532c6d;
+  color: #ffffff;
+}
+
+/* 切る・調理動作（5色目枠タグ：茶） */
+.action-inline-tag {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1.5px solid #9c7348;
+  border-radius: 4px;
+  background: #f7f1e8;
+  color: #5c3b18;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.action-inline-tag.active-tag {
+  background: #855a30;
+  border-color: #5c3b18;
   color: #ffffff;
 }
 
