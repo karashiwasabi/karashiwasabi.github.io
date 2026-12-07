@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Googleドキュメント・Word（.docx）縦書き・ルビ・表 取り込みガイド＆対応書式一覧 | Line-aligned</title>
+  <meta name="description" content="GoogleドキュメントやWord（.docx）の原稿を1クリックで直接読み込み、縦書き・横書き混在の美しい紙面（PDF・PNG・Kindle EPUB 3）へ自動整列。ふりがな・送り仮名・合体返り点（一レ）・圏点の記法早見表と、表・写真回り込み・段組・脚注の対応書式〇×一覧表（非対応5項目明記）。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
+  <meta property="og:title" content="Googleドキュメント・Word（.docx）1クリック取り込み見本＆対応書式〇×一覧 | Line-aligned">
+  <meta property="og:description" content="1つのGoogleドキュメント／Word原稿から見出し・ルビ・漢文返り点・段組・表・写真回り込み・脚注まで自動整列した4ページ実物見本と、対応書式〇×一覧表・ルビ記法早見表。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/manual_02_import_4formats_boxes.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/manual_02_import_4formats_boxes.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Googleドキュメントにふりがな（ルビ）や漢文の返り点・圏点を入れて縦書きPDFにできますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。Googleドキュメントの本文中に {漢字|ふりがな}（または ｜漢字《ふりがな》）、漢文訓読は {学|まな|ビテ|一レ}、圏点（傍点）は 《《強調語》》 と記述して Line-aligned の「☁ ドライブから開く」で読み込むだけで、縦書き・横書き両対応の美しいルビ・送り仮名・合体返り点・圏点として組版・PDF出力できます。Word（.docx）直接読み込み時は Word 標準のルビ・傍点機能にもそのまま対応しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "GoogleドキュメントやWord（.docx）の表・セル結合・写真回り込み・2段組はそのまま取り込めますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。見出し階層、文字装飾、両端揃え、多階層リスト、チェックリスト、2段組・3段組、表の列幅比率・セル結合・個別罫線・枠線なし透過表、画像の行内配置・左右/両側テキスト回り込み・上下分割・前面/背面配置、文末脚注まで自動で取り込まれます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "取り込みに対応していない書式（できないこと）は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "罫線グリッド（6/7/8mm）へ厳密に揃える設計上、①段落前後の自由なポイント余白・任意行間倍率、②表の周囲へのテキスト回り込み（浮動表）、③ヘッダー・フッター内の表や画像・奇偶ページ別テキスト出し分け、④Googleドキュメントに変換した際に消去された元Wordの標準ルビデータ、⑤Wordのオートシェイプ図形・グラフ・SmartArt（PNG等の画像は対応）の5項目は非対応です。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+    .nav-group { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-pill-back { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .nav-pill-back:hover { background: #e2e8f0; }
+    .nav-pill-launch { background: var(--emerald); color: #ffffff; }
+    .nav-pill-launch:hover { background: var(--emerald-hover); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.15), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
+        linear-gradient(180deg, #0b1120 0%, #162033 100%);
+      border-bottom: 1px solid #1e293b;
+      padding: 2.6rem 1.2rem 2.4rem;
+      color: #f8fafc;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.13);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.95rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.32;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+    .hero-lead {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.75;
+    }
+    .hero-lead strong { color: #ffffff; }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 auto 1.35rem;
+      text-align: left;
+    }
+    @media (max-width: 920px) {
+      .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+    .page-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .page-card:hover {
+      transform: translateY(-2px);
+      border-color: #7dd3fc;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+    .page-thumb-wrap {
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 210 / 297;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+    }
+    .page-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .page-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .page-caption-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+    .page-caption-desc {
+      font-size: 0.77rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-emerald { background: var(--emerald); color: #ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28); }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-glass { background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.2rem 3.5rem;
+      display: grid;
+      gap: 2.2rem;
+    }
+    .card-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .sec-tag {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .sec-title {
+      font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sec-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .cat-row td {
+      background: #e8f0fe !important;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+    }
+    code {
+      font-family: "Consolas", "SFMono-Regular", Menlo, "BIZ UDPGothic", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: #0f172a;
+    }
+    .mark-ok, .mark-part, .mark-no, .mark-na {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .mark-ok { background: #dcfce7; color: #166534; }
+    .mark-part { background: #fef3c7; color: #92400e; }
+    .mark-no { background: #fee2e2; color: #991b1b; }
+    .mark-na { background: #f1f5f9; color: #64748b; }
+    .col-center { text-align: center; white-space: nowrap; width: 115px; }
+
+    .limit-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+    .limit-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .limit-list {
+      padding-left: 1.3rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: #451a03;
+      line-height: 1.6;
+    }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 0.8rem;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .step-item strong { display: block; font-size: 0.92rem; margin-bottom: 4px; color: #0f172a; }
+    .step-item p { font-size: 0.83rem; color: #475569; }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 0.8rem;
+    }
+    .footer-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+
+    .img-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      cursor: zoom-out;
+    }
+    .img-modal.open { display: flex; }
+    .img-modal-inner {
+      max-width: min(960px, 95vw);
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .img-modal-inner img {
+      max-width: 100%;
+      max-height: calc(92vh - 44px);
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .img-modal-hint {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/linealigned/" class="brand">
+      <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="30" height="30" style="border-radius: 7px;" />
+      <span class="logo-text">Line-aligned</span>
+    </a>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill nav-pill-back">← 製品トップへ戻る</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill nav-pill-launch">🚀 エディタを開く ↗</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📂 Googleドキュメント ＆ Word（.docx）ダイレクト取り込みガイド</div>
+      <h1>いつもの Googleドキュメント・Word 原稿が、<br>1クリックで「罫線に揃った印刷紙面」へ</h1>
+      <p class="hero-lead">
+        下の4枚は、<strong>実際に1つの原稿を「☁ ドライブから開く」で読み込んだ直後の出力見本</strong>です（クリックで原寸拡大）。<br>
+        見出し・文字装飾・ふりがな・漢文返り点・段組・表・写真回り込み・脚注まで自動で箱割りされ、その場ですぐ<strong>縦書き／横書き切替</strong>や PDF・EPUB 出力へ進めます。
+      </p>
+
+      <div class="showcase-grid">
+        <div class="page-card">
+          <div class="page-thumb-wrap" onclick="openImageModal('../images/paper-editor/gdoc_word_import_p1.svg')">
+            <img src="../images/paper-editor/gdoc_word_import_p1.svg" alt="1ページ目：見出し階層・文字装飾・合体返り点（一レ）・両端揃えの取り込み結果" />
+          </div>
+          <span class="page-badge">1 / 4 ページ（クリック拡大）</span>
+          <div class="page-caption-title">見出し階層・ルビ・漢文訓読・両端揃え</div>
+          <div class="page-caption-desc">大見出し〜小見出し、色・蛍光ペン、送り仮名＆合体返り点（<code>一レ</code>）、圏点、両端揃え、字下げを自動整列。</div>
+        </div>
+
+        <div class="page-card">
+          <div class="page-thumb-wrap" onclick="openImageModal('../images/paper-editor/gdoc_word_import_p2.svg')">
+            <img src="../images/paper-editor/gdoc_word_import_p2.svg" alt="2ページ目：囲み枠・3階層リスト・チェックリスト・数式・2段組＆3段組の取り込み結果" />
+          </div>
+          <span class="page-badge">2 / 4 ページ（クリック拡大）</span>
+          <div class="page-caption-title">囲み枠・多階層リスト・数式・2段／3段組</div>
+          <div class="page-caption-desc">段落の囲み枠・背景色、3階層リスト、チェックリスト（<code>☐/☑</code>）、数式、文書途中の2段組・3段組を再現。</div>
+        </div>
+
+        <div class="page-card">
+          <div class="page-thumb-wrap" onclick="openImageModal('../images/paper-editor/gdoc_word_import_p3.svg')">
+            <img src="../images/paper-editor/gdoc_word_import_p3.svg" alt="3ページ目：1×1コールアウト・表の配置・セル結合・枠線なし透過表の取り込み結果" />
+          </div>
+          <span class="page-badge">3 / 4 ページ（クリック拡大）</span>
+          <div class="page-caption-title">表の左／中／右配置・セル結合・枠線なし表</div>
+          <div class="page-caption-desc">1×1全幅コールアウト展開、表の配置・左インデント、横縦セル結合＋個別太赤枠、枠線0ptの透過段組表に対応。</div>
+        </div>
+
+        <div class="page-card">
+          <div class="page-thumb-wrap" onclick="openImageModal('../images/paper-editor/gdoc_word_import_p4.svg')">
+            <img src="../images/paper-editor/gdoc_word_import_p4.svg" alt="4ページ目：行内画像・左右テキスト回り込み・上下配置・末尾自動脚注の取り込み結果" />
+          </div>
+          <span class="page-badge">4 / 4 ページ（クリック拡大）</span>
+          <div class="page-caption-title">写真の左右回り込み・上下分割・末尾脚注</div>
+          <div class="page-caption-desc">行内アイコン、左／右／両側テキスト回り込み（端の1文字こぼれ防止付）、上下分割画像、末尾の自動ぶら下げ脚注。</div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">🚀 エディタを開いて原稿を読み込む（無料体験）</a>
+        <a href="#notation-guide" class="btn btn-glass">✍️ ルビ・返り点・圏点の書き方 ↓</a>
+        <a href="#compat-table" class="btn btn-glass">📋 対応書式 〇×一覧表を見る ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="card-section">
+      <div class="sec-head">
+        <span class="sec-tag">3ステップ</span>
+        <h2 class="sec-title">Googleドキュメント・Word（.docx）を読み込む手順</h2>
+      </div>
+      <p class="sec-desc">アドオンのインストールや事前変換は一切不要です。元の Googleドキュメントや Word ファイルは<strong>読み取り専用で参照されるだけで上書き変更されない</strong>ため、安心して何度でも試せます。</p>
+      <div class="steps-strip">
+        <div class="step-item">
+          <div class="step-num">STEP 1</div>
+          <strong>原稿を開く</strong>
+          <p>エディタ上部の「<strong>☁ ドライブから開く</strong>」でマイドライブ上の Googleドキュメントまたは <code>.docx</code> を選択（PC内の <code>.docx</code> は「<strong>📂 開く</strong>」から直接選択）。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">STEP 2</div>
+          <strong>罫線グリッドへ自動箱割り</strong>
+          <p>見出し・段落・表・画像・脚注が 6 / 7 / 8mm 罫線の箱へ自動整列。縦書き設定の Word 文書は自動で「縦罫線（右綴じ）」モードに切り替わります。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">STEP 3</div>
+          <strong>縦横切替・微調整して出力</strong>
+          <p>左サイドバーでページ全体を「縦罫線／横罫線／原稿用紙」に切り替えたり、箱ごとに縦書き・横書きを混在させて PDF・PNG・EPUB 3 へ書き出せます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="notation-guide" class="card-section">
+      <div class="sec-head">
+        <span class="sec-tag" style="background: #059669;">記法早見表</span>
+        <h2 class="sec-title">Googleドキュメント／Word 原稿で使える「ルビ・漢文訓読・圏点・脚注」5行早見表</h2>
+      </div>
+      <p class="sec-desc">
+        Googleドキュメントには標準のルビ機能・傍点機能がありませんが、原稿の本文中に下記の記号をそのまま書いておくだけで、読み込み時に自動で美しいルビ・送り仮名・合体返り点・圏点・脚注に変換されます（途中で太字や文字色が変わっていても自動連結されます。<strong>Word <code>.docx</code> を直接読み込む場合は、下記記法に加えて Word 標準のルビ・傍点機能にもそのまま対応</strong>しています）。
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 210px;">表現したい組版</th>
+              <th style="width: 270px;">原稿での書き方（コピペ用）</th>
+              <th>入力例と読み込み後の仕上がり</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ふりがな（ルビ）</strong></td>
+              <td><code>{親文字|ふりがな}</code><br>または <code>｜親文字《ふりがな》</code></td>
+              <td>例：<code>{青空|あおぞら}</code> ／ <code>｜吾輩《わがはい》</code><br>縦書き（右ルビ）・横書き（上ルビ）の両方で罫線に欠けず自動配置されます。</td>
+            </tr>
+            <tr>
+              <td><strong>漢文訓読<br>（ルビ＋送り仮名＋返り点）</strong></td>
+              <td><code>{漢字|よみ|送り|返り点}</code></td>
+              <td>例：<code>{学|まな|ビテ|一レ}</code><br>親文字にふりがな、右上に送り仮名、右下に合体返り点（<code>一レ</code>・<code>二レ</code>・<code>上レ</code>・<code>甲レ</code> 等）を同時配置します。</td>
+            </tr>
+            <tr>
+              <td><strong>返り点・送り仮名のみ<br>（ふりがな無し）</strong></td>
+              <td><code>{漢字||送り|返り点}</code></td>
+              <td>例：<code>{不|||レ}</code>（レ点のみ） ／ <code>{習||ヒテ|}</code>（送り仮名のみ）<br>空欄にした枠は省略され、必要な訓読記号だけが正確に組まれます。</td>
+            </tr>
+            <tr>
+              <td><strong>圏点（傍点・ゴマ点）</strong></td>
+              <td><code>《《強調したい文字》》</code></td>
+              <td>例：<code>ここが《《最重要》》のポイントです</code><br>囲んだ文字1文字ずつに自動で圏点（傍点）が付きます。</td>
+            </tr>
+            <tr>
+              <td><strong>脚注（文末自動番号）</strong></td>
+              <td>標準の「脚注を挿入」<br>または <code>{^脚注の文章}</code></td>
+              <td>Googleドキュメント／Word メニューの「挿入 ＞ 脚注」で入れた脚注も、本文中の <code>{^注釈テキスト}</code> も、自動で該当ページ末尾に <code>[1]</code> ぶら下げ整列されます。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="compat-table" class="card-section">
+      <div class="sec-head">
+        <span class="sec-tag" style="background: #1a73e8;">対応一覧</span>
+        <h2 class="sec-title">Googleドキュメント ＆ Word（.docx）対応書式 〇×一覧表</h2>
+      </div>
+      <p class="sec-desc">
+        読み込む前に「どこまで再現できて、何ができないか」がひと目で分かるよう、<strong>仕様上対応していない5項目</strong>を先に明記したうえで全書式の対応状況を一覧にまとめています。
+      </p>
+
+      <div class="limit-box">
+        <div class="limit-title">⚠️ 先にご確認ください：仕様上対応していない 5 項目（できないこと）</div>
+        <ol class="limit-list">
+          <li><strong>段落前後の自由なポイント余白・任意の行間倍率（1.15倍など）：</strong>すべての文字・見出し・表をノート罫線（<code>6 / 7 / 8mm</code>）の整数倍グリッドへ1ミリの狂いなく揃える設計のため、微妙な段落前後余白は罫線ピッチ単位へ自動正規化されます（空行での1行あけはそのまま反映されます）。</li>
+          <li><strong>表の周囲への本文テキスト回り込み（浮動表）：</strong>表は常に回り込みなしの独立ブロックとして配置されます。Googleドキュメントの「クイック レイアウト」による浮動表ではなく、通常の「表のプロパティ ＞ 表の配置（左・中央・右・左インデント）」をご使用ください。</li>
+          <li><strong>ヘッダー・フッター内の表や画像、ページ別（奇偶別・1頁目別）の柱テキスト出し分け：</strong>天地の柱（ヘッダー・フッター）は全ページ共通の1行テキストとして取り込まれます（「1ページ目のページ番号のみ非表示」には対応しています）。</li>
+          <li><strong>Googleドキュメントへ変換した際に消えた元 Word の標準ルビ・傍点データ：</strong>Googleドキュメント自体が <code>.docx</code> を開く際に Word 標準ルビ・傍点を消去する仕様のため、Googleドキュメント上では上の <code>{漢字|ルビ}</code>・<code>《《圏点》》</code> 記法をお使いください（<strong>Word <code>.docx</code> ファイルを直接 Line-aligned で開く場合は、Word 標準のルビ・傍点もそのまま取り込めます</strong>）。</li>
+          <li><strong>Word のオートシェイプ図形・グラフ・SmartArt・Google描画キャンバス：</strong>ベクター描画オブジェクトは直接変換されません。PNG / JPEG 画像として貼り付けた図版・写真はすべて取り込めます（また、Word の数式オブジェクトは2次元画像ではなく <code>x=(-b±√(b²-4ac))/(2a)</code> のような1行の数式テキストとして本文へ復元されます）。</li>
+        </ol>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>書式・機能項目</th>
+              <th class="col-center">Google<br>ドキュメント</th>
+              <th class="col-center">Word<br>（.docx）</th>
+              <th>取り込み時の動き・補足</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cat-row"><td colspan="4">1. 用紙設定・複数タブ・見出し・文字装飾</td></tr>
+            <tr>
+              <td><strong>用紙の向き（A4縦・A4横）の自動反映</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>横向き原稿は自動で A4 横へ切替。さらに縦書き設定の <code>.docx</code> は自動で「縦罫線」モードに切り替わります。</td>
+            </tr>
+            <tr>
+              <td><strong>複数タブ（親タブ・子タブ）の一括統合</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-na">―</span></td>
+              <td>Googleドキュメントの複数タブを上から深さ優先で順番に結合して1つの文書に取り込みます。</td>
+            </tr>
+            <tr>
+              <td><strong>タイトル・サブタイトル・見出し 1〜6</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>文字サイズに応じた必要な行数（2行取り等）を自動確保し、EPUB 3 出力時の目次項目にも連動します。</td>
+            </tr>
+            <tr>
+              <td><strong>太字・斜体・下線・取消線・上付き／下付き文字</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>文字単位でそのまま保持されます。</td>
+            </tr>
+            <tr>
+              <td><strong>文字色・蛍光ペン背景色・フォント種類の引き継ぎ</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>原稿の色・マーカー塗り・明朝／ゴシック等のフォント指定を文字単位で引き継ぎます。</td>
+            </tr>
+            <tr>
+              <td><strong>リンク文字・スマートチップ（日付／人物等）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>表示テキストを欠落なく本文へ展開します。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">2. ふりがな（ルビ）・漢文訓読・圏点（傍点）</td></tr>
+            <tr>
+              <td><strong>記法によるふりがな（<code>{漢字|ルビ}</code> ／ <code>｜漢字《ルビ》</code>）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>途中で太字や文字色が変わっていても自動認識し、縦書き・横書き両対応のルビに変換します。</td>
+            </tr>
+            <tr>
+              <td><strong>記法による漢文送り仮名・返り点・合体点（<code>一レ</code> 等）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td><code>{学|まな|ビテ|一レ}</code> や <code>{不|||レ}</code> を3枠訓読データへ自動変換します。</td>
+            </tr>
+            <tr>
+              <td><strong>記法による圏点・傍点（<code>《《強調》》</code>）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>囲んだ文字列に1文字ずつ圏点を自動付与します。</td>
+            </tr>
+            <tr>
+              <td><strong>Word 標準機能のルビ・傍点</strong></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td><code>.docx</code> 直接読込時は Word 標準ルビ・傍点をそのまま再現（Googleドキュメント経由時は上記記法を使用）。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">3. 行揃え・字下げ・段落囲み枠・区切り線</td></tr>
+            <tr>
+              <td><strong>左揃え・中央揃え・右揃え</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>縦罫線モードへ切り替えた際は、自動的に上揃え・中央・下揃えとして機能します。</td>
+            </tr>
+            <tr>
+              <td><strong>両端揃え（均等割付）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>折り返し行を行末ぴったりに均等配分し、段落最終行は左揃えを維持（ルビ熟語・英単語の途中割れ防止付）。</td>
+            </tr>
+            <tr>
+              <td><strong>段落字下げ（左インデント）・1行目字下げ・ぶら下げ</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>原稿のインデント幅をミリ単位で保持します。</td>
+            </tr>
+            <tr>
+              <td><strong>段落の囲み枠・下線枠・段落背景色</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>囲みコールアウト枠や背景網掛け付き見出しをそのまま再現します。</td>
+            </tr>
+            <tr>
+              <td><strong>水平線（区切り線）・改ページ・強制改行</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>Word の下罫線のみの空段落区切り線にも対応しています。</td>
+            </tr>
+            <tr>
+              <td><strong>段落前後の自由なポイント余白・任意行間倍率</strong></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td>罫線グリッド（<code>6 / 7 / 8mm</code>）の整数倍へ自動整列されます。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">4. 箇条書き・多階層番号リスト・チェックリスト</td></tr>
+            <tr>
+              <td><strong>箇条書き（黒丸・白丸・四角・ひし形等）と多階層ネスト</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>最大9段階の階層インデントと行頭記号の自動ぶら下げに対応。</td>
+            </tr>
+            <tr>
+              <td><strong>番号付きリスト（<code>1.</code>・<code>(1)</code>・<code>①</code>・<code>a.</code>・ローマ数字等）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>階層ごとの番号書式と連番を維持します。</td>
+            </tr>
+            <tr>
+              <td><strong>チェックリスト（未完了 <code>☐</code> ／ 完了 <code>☑</code>）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>チェック状態を含めて行頭ボックス記号として取り込みます。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">5. 段組・脚注・数式・ヘッダー／フッター（柱・ページ番号）</td></tr>
+            <tr>
+              <td><strong>2段組・3段組（文書途中の段組切替・段区切り含む）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>大見出しは1段ぶち抜き、続く本文だけ2段組／3段組といった新聞レイアウトもそのまま再現します。</td>
+            </tr>
+            <tr>
+              <td><strong>脚注（標準の脚注挿入 ＆ <code>{^脚注}</code> 記法）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>本文中に上付き番号を振り、そのページの末尾へ自動で区切り線＋ぶら下げ脚注を配置します。</td>
+            </tr>
+            <tr>
+              <td><strong>挿入した数式</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-part">△</span></td>
+              <td>Googleドキュメントの数式は2次元数式画像として保持。Word の数式は <code>x=(-b±√(b²-4ac))/(2a)</code> 形式の1行テキストとして本文へ復元します。</td>
+            </tr>
+            <tr>
+              <td><strong>ヘッダー・フッター（柱テキスト）＆ 1頁目ページ番号非表示</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>全ページ共通の柱テキストとページ番号設定を反映（柱内の表・画像や奇偶別出し分けは <code>×</code>）。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">6. 表（テーブル）・セル結合・枠線なし透過表</td></tr>
+            <tr>
+              <td><strong>列幅比率・横／縦セル結合・セル背景色・セル余白</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>原稿の実寸列幅比率を保ったまま罫線グリッド高さへ整列します（取り込み後に縦書き転置表へも切替可）。</td>
+            </tr>
+            <tr>
+              <td><strong>セル別の個別枠線（太赤枠など）＆「枠線 0pt（なし）」透過表</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>枠線を消した2列レイアウト表や、特定セルだけの強調太枠も忠実に再現します。</td>
+            </tr>
+            <tr>
+              <td><strong>1×1 マスの表を全幅「囲みコールアウト枠」へ自動展開</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>Googleドキュメントで定番の「1×1表による囲み枠」を扱いやすい段落囲みボックスへ自動変換します。</td>
+            </tr>
+            <tr>
+              <td><strong>表全体の配置（左・中央・右・左インデント）＆ セル内リスト</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>セル内の複数段落・行揃え・箇条書きにも対応しています。</td>
+            </tr>
+            <tr>
+              <td><strong>表の周囲へのテキスト回り込み（浮動表）</strong></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td>表は常に回り込みなしのブロック配置となります。</td>
+            </tr>
+
+            <tr class="cat-row"><td colspan="4">7. 画像・写真テキスト回り込み・前面／背面シール</td></tr>
+            <tr>
+              <td><strong>行内画像（文字と同じ行に並べる画像）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>行高さに合わせてベースライン上に自動配置されます。</td>
+            </tr>
+            <tr>
+              <td><strong>テキストの折り返し（左回り込み・右回り込み・両側回り込み）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>原稿の横位置と四辺余白を反映。紙面端の狭い隙間（12mm未満）に1文字だけこぼれる現象も自動防止します。</td>
+            </tr>
+            <tr>
+              <td><strong>テキストを分割（上下配置：左右に文字を流さない独立配置）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>画像の左右を空白に保ち上下で改行します（※<code>.docx</code> を一度Googleドキュメントへ変換するとGoogle側の仕様で「折り返し」に変わるため、直接開くかGoogle上で設定してください）。</td>
+            </tr>
+            <tr>
+              <td><strong>テキストの前面・背面画像（印章・透かしシール）</strong></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>本文の文字組を動かさない前面ハンコ・背面透かしレイヤーとして自由移動できる状態で取り込みます。</td>
+            </tr>
+            <tr>
+              <td><strong>オートシェイプ図形・Wordグラフ・SmartArt・描画キャンバス</strong></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td class="col-center"><span class="mark-no">×</span></td>
+              <td>PNG / JPEG 画像として貼り付けた図版はすべて <code>〇</code> 対応です。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 1.5rem; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">🚀 無料でエディタを開いて手元の原稿を試す</a>
+        <a href="/linealigned/#license" class="btn btn-primary">🔑 製品版買い切りライセンス（先着980円〜）を見る</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">総合トップ</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="/linealigned/kanbun-print.html">国語・漢文プリント作成ガイド</a>
+      <a href="/linealigned/school-newspaper.html">学級新聞・広報紙ガイド</a>
+      <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindleガイド</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/terms.html">利用規約</a>
+    </div>
+    <div>&copy; 2026 WasabiKarashi (Line-aligned). All rights reserved.</div>
+  </footer>
+
+  <div id="imageModal" class="img-modal" onclick="closeImageModal()">
+    <div class="img-modal-inner" onclick="event.stopPropagation(); closeImageModal();">
+      <img id="imageModalTarget" src="" alt="拡大プレビュー" />
+      <div class="img-modal-hint">クリックまたは Esc キーで閉じる</div>
+    </div>
+  </div>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var img = document.getElementById('imageModalTarget');
+      if (!modal || !img) return;
+      img.src = src;
+      modal.classList.add('open');
+    }
+    function closeImageModal() {
+      var modal = document.getElementById('imageModal');
+      if (modal) modal.classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeImageModal();
+    });
+  </script>
+</body>
+</html>
