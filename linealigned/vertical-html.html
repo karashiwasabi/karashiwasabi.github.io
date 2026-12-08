@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>縦書きHTML・漢文返り点Webページの作り方 | フォント埋め込みで崩れない単一 .html 出力 — Line-aligned</title>
+  <meta name="description" content="使った文字のフォントデータを直接埋め込むから、どのスマホ（iPhone / Android）やPCでも選んだ通りの書体で表示されます。縦書き・ふりがな・漢文の返り点（一レ・二レ）・縦横混在のお品書きを、画像やPDFにせずそのまま1枚のHTMLページとして出力できるWebエディタ。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/vertical-html.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/vertical-html.html">
+  <meta property="og:title" content="フォントを埋めるからどの端末でも選んだ書体のまま。そのまま使える縦書き単一 .html 出力 | Line-aligned">
+  <meta property="og:description" content="毛筆・明朝・ゴシック等約90種のオープン書体から使用文字だけを .html 1枚に直接封入。お品書き・漢文訓読・案内状を画像にせずそのままWebページとして公開できます。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "スマホ（iPhoneやAndroid）で縦書きのHTMLページを開くとフォントが変わったり段がズレたりするのは防げますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。Line-aligned の「HTMLページ出力」は、原稿内で実際に使った文字のサブセットWebフォント（WOFF2）を単一 .html ファイルの中に直接埋め込み、ミリ単位の座標で配置します。閲覧者の端末にそのフォントが入っていなくても、選んだ通りの書体・位置で表示されます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "漢文の返り点（一レ・二レなどの合体返り点）や送り仮名・ふりがなもHTMLのまま出力できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。親文字・ふりがな・送り仮名・合体返り点を画像化せずベクター文字のまま単一 .html に出力します。ピンチ拡大してもボヤけず、本文コピー時にふりがなが混ざらない制御や、視覚障害者向け音声読み上げソフト用のセマンティックHTMLレイヤーも内蔵しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "どのようなフォントを埋め込めますか？公開場所はどこが使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "商用利用・Web埋め込みが許可された収録オープンフォント（明朝・毛筆・教科書体風・ゴシック・丸ゴシックなど約90書体）をそのまま埋め込めます（PC固有フォントは自動でNoto系オープン書体へ置換されます）。書き出した .html は外部通信ゼロの単一ファイルのため、レンタルサーバーや GitHub Pages、Cloudflare Pages などの静的Webサーバーへそのまま置いて公開できます。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1e293b;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #0b1120 0%, #162033 100%);
+      color: #f8fafc;
+      padding: 2.8rem 1.2rem 2.4rem;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    .hero-inner { max-width: 920px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+    .hero-copy {
+      font-size: clamp(0.98rem, 2.1vw, 1.12rem);
+      color: #e2e8f0;
+      max-width: 780px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.8;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      max-width: 880px;
+      margin: 0 auto 1.2rem;
+      text-align: left;
+    }
+    .demo-card {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+    }
+    .demo-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .demo-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .demo-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .demo-action {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 3rem;
+      display: grid;
+      gap: 1.6rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    table.cmp-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+    table.cmp-table td.is-best {
+      background: #f0fdf4;
+      font-weight: 700;
+      color: #065f46;
+    }
+    .note-list {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 1.1rem;
+    }
+    .cta-btn {
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cta-emerald { background: var(--emerald); color: #ffffff; }
+    .cta-emerald:hover { background: var(--emerald-hover); }
+    .cta-blue { background: var(--primary); color: #ffffff; }
+    .cta-blue:hover { background: var(--primary-hover); }
+    .cta-dark { background: #1e293b; color: #ffffff; border: 1px solid #475569; }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+  </style>
+</head>
+<body class="lang-ja">
+  <header>
+    <div class="nav-left">
+      <a href="/linealigned/" class="nav-pill" style="background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);">
+        ← <span class="lang-content ja">Line-aligned 紹介トップ</span><span class="lang-content en">Line-aligned Overview</span><span class="lang-content zh">Line-aligned 總覽</span><span class="lang-content ko">Line-aligned 소개 홈</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: #10b981; color: #ffffff;">
+        🚀 <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Launch Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
+      </a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        🌐 <span class="lang-content ja">単一 .html ページ出力（外部通信ゼロ・約90書体サブセット直接埋込）</span>
+        <span class="lang-content en">Single-File .html Page Export (Zero External Requests · ~90 Embedded Open Fonts)</span>
+        <span class="lang-content zh">單一 .html 網頁輸出（零外部請求・直接內嵌約90種開源字體）</span>
+        <span class="lang-content ko">단일 .html 웹페이지 출력 (외부 통신 제로 · 약 90종 오픈 서체 직접 내장)</span>
+      </div>
+
+      <h1>
+        <span class="lang-content ja">フォントを埋め込むから、どの端末でも選んだ書体のまま。<br>そのままHTMLページとして利用できます。</span>
+        <span class="lang-content en">Used Font Glyphs Are Embedded Inside the File—<br>Your Chosen Fonts Render Identically as a Single HTML Page.</span>
+        <span class="lang-content zh">直接將所用文字的字體嵌入檔案中——<br>任何手機或電腦皆依所選字體顯示，可直接作為 HTML 網頁使用。</span>
+        <span class="lang-content ko">사용한 글자의 폰트를 파일 안에 직접 내장하므로<br>어떤 스마트폰·PC에서도 선택한 서체 그대로 HTML 페이지로 쓸 수 있습니다.</span>
+      </h1>
+
+      <p class="hero-copy">
+        <span class="lang-content ja">縦書きのお品書き、ふりがな・送り仮名・合体返り点（一レ・二レ）付きの漢文、縦書きと横書きの表が混在した案内紙面を、<strong>画像やPDFに逃げず 1枚の <code>.html</code> ファイル</strong>として書き出せます。スマホで開けば画面幅にピタッと収まり、何倍にピンチ拡大しても文字も落款もボヤけません。</span>
+        <span class="lang-content en">Export vertical Japanese menus, Kanbun classics with furigana &amp; return marks, or mixed vertical/horizontal sheets as <strong>one self-contained <code>.html</code> file</strong> instead of blurry images or PDFs. Fits mobile screens immediately and stays razor-sharp at any pinch-zoom level.</span>
+        <span class="lang-content zh">將直書菜單、附振假名與返點的古文講義、直橫混排的公告版面，直接匯出為<strong>單一 <code>.html</code> 網頁檔案</strong>，不必轉成模糊圖片或 PDF。手機開啟即自動貼齊畫面寬度，任意雙指放大依然銳利清晰。</span>
+        <span class="lang-content ko">세로쓰기 메뉴판, 후리가나·반점이 붙은 한문 교재, 세로·가로 표가 섞인 안내 지면을 <strong>이미지나 PDF로 변환하지 않고 단 하나의 <code>.html</code> 파일</strong>로 출력합니다. 스마트폰에서 열면 화면 폭에 딱 맞게 표시되며 아무리 확대해도 글자가 선명합니다.</span>
+      </p>
+
+      <div class="demo-grid">
+        <a href="/linealigned/sample-oshinagaki.html" target="_blank" rel="noopener" class="demo-card">
+          <div>
+            <span class="demo-tag"><span class="lang-content ja">実物 .html 見本 ①（491 KB）</span><span class="lang-content en">Live .html Sample 1 (491 KB)</span><span class="lang-content zh">實物 .html 範例 ①（491 KB）</span><span class="lang-content ko">실물 .html 샘플 ① (491 KB)</span></span>
+            <div class="demo-title" style="margin-top: 6px;">🍱 <span class="lang-content ja">A4横・和食懐石お品書き（縦横混在）</span><span class="lang-content en">A4 Landscape Kaiseki Menu (Mixed V/H)</span><span class="lang-content zh">A4橫・和食懷石菜單（直橫混排）</span><span class="lang-content ko">A4 가로 · 일식 가이세키 메뉴판 (세로·가로 혼용)</span></div>
+            <p class="demo-desc" style="margin-top: 4px;">
+              <span class="lang-content ja">毛筆書体（Yuji Syuku）＋しっぽり明朝＋難読献立ふりがな＋価格右揃え2列表＋タップできる予約リンクを1ファイルに封入。</span>
+              <span class="lang-content en">Brush calligraphy (Yuji Syuku) + Shippori Mincho + furigana + right-aligned drink price table + clickable reservation link.</span>
+              <span class="lang-content zh">毛筆字體（Yuji Syuku）＋明朝體＋振假名＋價格靠右對齊雙欄表＋可點擊預約連結。</span>
+              <span class="lang-content ko">붓글씨 서체(Yuji Syuku) + 명조체 + 후리가나 + 가격 우측 정렬 2열 표 + 클릭 가능한 예약 링크 내장.</span>
+            </p>
+          </div>
+          <div class="demo-action"><span class="lang-content ja">実物 .html を開いてピンチ拡大を試す →</span><span class="lang-content en">Open live .html &amp; pinch-zoom →</span><span class="lang-content zh">開啟實物 .html 體驗縮放 →</span><span class="lang-content ko">실물 .html 열고 확대해 보기 →</span></div>
+        </a>
+
+        <a href="/linealigned/sample-kanbun-html.html" target="_blank" rel="noopener" class="demo-card">
+          <div>
+            <span class="demo-tag"><span class="lang-content ja">実物 .html 見本 ②（漢文訓読）</span><span class="lang-content en">Live .html Sample 2 (Kanbun Classics)</span><span class="lang-content zh">實物 .html 範例 ②（漢文訓讀）</span><span class="lang-content ko">실물 .html 샘플 ② (한문 훈독)</span></span>
+            <div class="demo-title" style="margin-top: 6px;">📜 <span class="lang-content ja">A4横・諸葛亮『出師表』（合体返り点「一レ」）</span><span class="lang-content en">A4 Landscape Classical Kanbun ("Suishi no Hyo")</span><span class="lang-content zh">A4橫・諸葛亮《出師表》（合體返點「一レ」）</span><span class="lang-content ko">A4 가로 · 제갈량 『출사표』 (합체 반점 「一レ」)</span></div>
+            <p class="demo-desc" style="margin-top: 4px;">
+              <span class="lang-content ja">縦書き訓読（ふりがな・送り仮名・一二点・合体点「一レ」「二レ」）＋書き下し文＋現代語訳＋横書き語釈表＋地図リンク。</span>
+              <span class="lang-content en">Vertical Kanbun with furigana, okurigana &amp; compound return marks + translation + horizontal vocabulary table + map link.</span>
+              <span class="lang-content zh">直書訓讀（振假名・送假名・一二點・合體返點）＋白話譯文＋橫書詞彙表＋歷史地圖連結。</span>
+              <span class="lang-content ko">세로 한문 훈독(후리가나·오쿠리가나·합체 반점) + 현대어역 + 가로 어휘 표 + 역사 지도 링크.</span>
+            </p>
+          </div>
+          <div class="demo-action"><span class="lang-content ja">実物 .html を開いて返り点を確認する →</span><span class="lang-content en">Open live Kanbun .html →</span><span class="lang-content zh">開啟漢文訓讀實物 .html →</span><span class="lang-content ko">한문 훈독 실물 .html 열기 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card">
+      <h2>
+        <span class="lang-content ja">従来のCSS縦書き・PNG画像・フォント埋込単一 .html の違い</span>
+        <span class="lang-content en">How Font-Embedded Single .html Compares to CSS Vertical Text &amp; Images</span>
+        <span class="lang-content zh">傳統 CSS 直書、PNG 圖片與內嵌字體單一 .html 的比較</span>
+        <span class="lang-content ko">기존 CSS 세로쓰기 · PNG 이미지 · 폰트 내장 단일 .html 비교</span>
+      </h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th><span class="lang-content ja">項目</span><span class="lang-content en">Feature</span><span class="lang-content zh">比較項目</span><span class="lang-content ko">항목</span></th>
+              <th><span class="lang-content ja">通常のWeb縦書き（writing-mode）</span><span class="lang-content en">Raw CSS Vertical</span><span class="lang-content zh">一般 CSS 直書</span><span class="lang-content ko">일반 CSS 세로쓰기</span></th>
+              <th><span class="lang-content ja">PNG画像にして貼る</span><span class="lang-content en">PNG Image</span><span class="lang-content zh">轉成 PNG 圖片</span><span class="lang-content ko">PNG 이미지</span></th>
+              <th><span class="lang-content ja">Line-aligned 単一 .html</span><span class="lang-content en">Line-aligned .html</span><span class="lang-content zh">Line-aligned 單一 .html</span><span class="lang-content ko">Line-aligned 단일 .html</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="lang-content ja">iPhone / Android での書体一致</span><span class="lang-content en">Exact font on iOS / Android</span><span class="lang-content zh">手機端字體一致性</span><span class="lang-content ko">스마트폰 서체 일치</span></td>
+              <td>× <span class="lang-content ja">端末標準ゴシック等に化けて段ズレ</span><span class="lang-content en">Falls back to system fonts &amp; shifts</span><span class="lang-content zh">退回系統預設字體且易跑版</span><span class="lang-content ko">기기 기본 글꼴로 바뀌며 줄 어긋남</span></td>
+              <td>〇</td>
+              <td class="is-best">◎ <span class="lang-content ja">使用文字のサブセットフォントを直接内蔵</span><span class="lang-content en">Used glyphs embedded as WOFF2</span><span class="lang-content zh">直接內嵌所用字元 WOFF2</span><span class="lang-content ko">사용 글자 서브셋 WOFF2 직접 내장</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-content ja">漢文の合体返り点（一レ）・縦横表混在</span><span class="lang-content en">Kanbun marks &amp; mixed V/H tables</span><span class="lang-content zh">古文合體返點與直橫表格混排</span><span class="lang-content ko">한문 합체 반점 · 세로/가로 표 혼용</span></td>
+              <td>× <span class="lang-content ja">ブラウザごとに位置が崩れる</span><span class="lang-content en">Breaks across browsers</span><span class="lang-content zh">各瀏覽器位置不一</span><span class="lang-content ko">브라우저마다 위치 깨짐</span></td>
+              <td>〇</td>
+              <td class="is-best">◎ <span class="lang-content ja">ミリ座標固定でどのブラウザでも不変</span><span class="lang-content en">Exact mm coordinates on all browsers</span><span class="lang-content zh">毫米級固定座標不跑位</span><span class="lang-content ko">mm 좌표 고정으로 모든 브라우저 동일</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-content ja">スマホでのピンチ拡大の鮮明さ</span><span class="lang-content en">Pinch-zoom sharpness</span><span class="lang-content zh">手機雙指放大清晰度</span><span class="lang-content ko">스마트폰 핀치 확대 선명도</span></td>
+              <td>〇</td>
+              <td>△ <span class="lang-content ja">拡大するとボヤける・ファイルが重い</span><span class="lang-content en">Blurs on zoom / heavy file size</span><span class="lang-content zh">放大易模糊且檔案較大</span><span class="lang-content ko">확대 시 흐려지며 용량 큼</span></td>
+              <td class="is-best">◎ <span class="lang-content ja">ベクター文字（約400〜500KB）で無限に鮮明</span><span class="lang-content en">Vector text (~400–500 KB), infinitely crisp</span><span class="lang-content zh">向量文字（約400〜500KB）無限清晰</span><span class="lang-content ko">벡터 문자(약 400~500KB)로 무한 선명</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-content ja">リンクのタップ・文字コピー・音声読み上げ</span><span class="lang-content en">Clickable links, clean copy &amp; screen readers</span><span class="lang-content zh">點擊連結・純淨複製・語音朗讀</span><span class="lang-content ko">링크 클릭 · 텍스트 복사 · 음성 낭독</span></td>
+              <td>△ <span class="lang-content ja">コピー時にルビが混ざる</span><span class="lang-content en">Ruby pollutes copied text</span><span class="lang-content zh">複製時易混入注音</span><span class="lang-content ko">복사 시 루비 섞임</span></td>
+              <td>× <span class="lang-content ja">すべて不可</span><span class="lang-content en">None supported</span><span class="lang-content zh">皆不支援</span><span class="lang-content ko">모두 불가</span></td>
+              <td class="is-best">◎ <span class="lang-content ja">リンク動作・ルビ除外コピー・読み上げ本文層内蔵</span><span class="lang-content en">Live links, ruby-free copy &amp; SR semantic layer</span><span class="lang-content zh">支援連結、無注音干擾複製與無障礙朗讀層</span><span class="lang-content ko">링크 작동 · 루비 제외 복사 · 스크린리더 본문 내장</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-content ja">10年後の長期保存（外部CDN切れ耐性）</span><span class="lang-content en">10-year archival stability (no CDN)</span><span class="lang-content zh">10年長期保存（不依賴外部 CDN）</span><span class="lang-content ko">10년 장기 보존 (외부 CDN 무의존)</span></td>
+              <td>△ <span class="lang-content ja">外部Webフォント終了で崩れる</span><span class="lang-content en">Breaks if external font CDN changes</span><span class="lang-content zh">外部字體服務變更即失效</span><span class="lang-content ko">외부 웹폰트 종료 시 깨짐</span></td>
+              <td>〇</td>
+              <td class="is-best">◎ <span class="lang-content ja">外部通信ゼロ（オフラインでも100%同一表示）</span><span class="lang-content en">Zero external requests (100% offline-ready)</span><span class="lang-content zh">零外部請求（離線亦100%相同顯示）</span><span class="lang-content ko">외부 통신 제로 (오프라인에서도 100% 동일)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="lang-content ja">ご利用前に知っておきたい事実・仕様（正直なご案内）</span>
+        <span class="lang-content en">Honest Technical Facts Before You Use It</span>
+        <span class="lang-content zh">使用前請先了解的技術事實與限制</span>
+        <span class="lang-content ko">사용 전 알아두실 기술적 사실 및 사양</span>
+      </h2>
+      <ul class="note-list">
+        <li>
+          <span class="lang-content ja"><strong>埋め込める書体（約90書体）：</strong>エディタ収録のオープンライセンスWebフォント（明朝・毛筆・教科書体風・ゴシック・丸ゴシック・繁体字・韓国語・欧文など約90種）は選んだ書体のまま100%埋め込まれます。パソコン固有の商用フォント（游明朝やMS明朝など）を選んでいた箇所だけは、ライセンス保護のため出力時に自動で近いオープン書体（<code>Noto Serif / Sans</code>）へ置き換わります。</span>
+          <span class="lang-content en"><strong>Embeddable fonts (~90 open fonts):</strong> All ~90 curated open-license Google/UD fonts (serif, brush calligraphy, textbook, sans, rounded, TC/KR/Latin) are embedded directly. Local OS-proprietary fonts (e.g., Arial, Times New Roman, Yu Mincho) are automatically mapped to open <code>Noto Serif / Sans</code> equivalents to respect font licensing.</span>
+          <span class="lang-content zh"><strong>可內嵌之字體（約90種開源字體）：</strong>編輯器內建的約90種開源授權字體（明朝、毛筆、教科書體、黑體、圓體、繁中、韓文等）皆原樣嵌入；若選用電腦本機專屬商用字體（如標楷體、微軟正黑體），匯出時會自動替換為開源 <code>Noto Serif / Sans</code> 以符合字體授權規範。</span>
+          <span class="lang-content ko"><strong>내장 가능한 서체(약 90종 오픈 폰트):</strong> 에디터에 수록된 약 90종의 오픈 라이선스 웹폰트(명조·붓글씨·교과서체·고딕·둥근고딕·한국어·번체 등)는 선택한 서체 그대로 내장됩니다. PC 전용 상용 폰트(궁서·맑은 고딕 등)만 라이선스 보호를 위해 오픈 서체(<code>Noto Serif / Sans</code>)로 자동 대체됩니다.</span>
+        </li>
+        <li>
+          <span class="lang-content ja"><strong>公開できる場所：</strong>書き出した <code>.html</code> は、自前のレンタルサーバー（Xserver・さくら・ロリポップ等）や静的ホスティング（GitHub Pages・Cloudflare Pages 等）へそのままアップロードして単体URLとして公開したり、既存ページからリンク・<code>&lt;iframe&gt;</code> 埋め込みで利用できます（※note や アメブロ、標準設定の WordPress 投稿欄など <code>.html</code> ファイル自体の配置を受け付けないサービスには、「🖼️ PNG画像出力」や「📝 Markdown出力」をお使いください）。</span>
+          <span class="lang-content en"><strong>Where to host:</strong> Upload the exported <code>.html</code> file directly to any web server or static host (Cloudflare Pages, GitHub Pages, standard FTP hosting), or embed via <code>&lt;iframe&gt;</code>. (For blog platforms that block raw <code>.html</code> uploads, use Line-aligned's 300 dpi PNG or Markdown export instead.)</span>
+          <span class="lang-content zh"><strong>發布方式：</strong>匯出的 <code>.html</code> 可直接上傳至自有網站空間或靜態託管（GitHub Pages、Cloudflare Pages 等）作為獨立網址公開，或以 <code>&lt;iframe&gt;</code> 嵌入既有網頁。（若為不允許上傳 <code>.html</code> 的部落格平台，請改用 300dpi PNG 或 Markdown 匯出。）</span>
+          <span class="lang-content ko"><strong>게시 가능한 환경:</strong> 출력된 <code>.html</code> 파일은 일반 웹호스팅 서버나 정적 호스팅(GitHub Pages, Cloudflare Pages 등)에 그대로 올려 단독 URL로 공개하거나 <code>&lt;iframe&gt;</code>으로 삽입할 수 있습니다. (<code>.html</code> 파일 업로드를 막는 블로그 플랫폼에는 300dpi PNG 또는 Markdown 출력을 이용해 주세요.)</span>
+        </li>
+        <li>
+          <span class="lang-content ja"><strong>紙への印刷について：</strong>パソコンの Chrome / Edge からは <code>.html</code> のままでも用紙サイズ通りに印刷できますが、iPhone（AirPrint）や Mac Safari はOS仕様でHTML印刷時に余白縮小が入るため、紙へ1対1で正確に印刷・配布したい場合はエディタの<strong>「🖨️ 印刷 / PDF保存」</strong>をお使いください。</span>
+          <span class="lang-content en"><strong>Physical printing note:</strong> Desktop Chrome/Edge prints the <code>.html</code> at 1-to-1 scale, whereas iOS AirPrint and macOS Safari enforce hardware margins on HTML pages. Whenever you need exact physical paper printing on all devices, use <strong>"🖨️ Print / Save as PDF"</strong>.</span>
+          <span class="lang-content zh"><strong>實體紙張列印說明：</strong>電腦版 Chrome / Edge 可直接按原尺寸列印該 <code>.html</code>；但 iPhone AirPrint 與 Mac Safari 因系統限制會自動縮放 HTML 邊界，若需跨裝置精確紙本列印，請使用編輯器內的<strong>「🖨️ 列印 / 儲存 PDF」</strong>。</span>
+          <span class="lang-content ko"><strong>종이 인쇄 안내:</strong> PC용 Chrome / Edge에서는 <code>.html</code> 그대로 정사이즈 인쇄가 가능하나, iPhone(AirPrint) 및 Mac Safari는 OS 사양상 HTML 인쇄 시 여백 축소가 적용되므로 정확한 종이 인쇄용으로는 <strong>「🖨️ 인쇄 / PDF 저장」</strong>을 사용해 주세요.</span>
+        </li>
+      </ul>
+
+      <div class="cta-row">
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-emerald">
+          🚀 <span class="lang-content ja">登録不要でエディタを無料体験する</span><span class="lang-content en">Try Editor Free in Browser</span><span class="lang-content zh">免註冊免費試用編輯器</span><span class="lang-content ko">가입 없이 에디터 무료 체험하기</span>
+        </a>
+        <a href="https://karashiwasabi.gumroad.com/l/vhrfbz" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-blue">
+          🔑 <span class="lang-content ja">製品版キーを購入（買い切り 980円〜2,980円）</span><span class="lang-content en">Buy Perpetual License (¥980–¥2,980)</span><span class="lang-content zh">購買買斷版授權（980〜2,980日圓）</span><span class="lang-content ko">영구 라이선스 구매 (980~2,980엔)</span>
+        </a>
+        <a href="/linealigned/" class="cta-btn cta-dark">
+          📘 <span class="lang-content ja">Line-aligned 全機能・価格詳細を見る</span><span class="lang-content en">Full Features &amp; Pricing</span><span class="lang-content zh">查看完整功能與價格說明</span><span class="lang-content ko">전체 기능 및 가격 안내 보기</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned 公式紹介トップ</a>
+      <a href="/linealigned/kanbun-print.html">漢文プリント・返り点作成ガイド</a>
+      <a href="/linealigned/school-newspaper.html">学級新聞・広報紙作成ガイド</a>
+      <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindle EPUBガイド</a>
+      <a href="/linealigned/gdoc-word-import.html">Googleドキュメント・Word取込対応表</a>
+      <a href="/linealigned/terms.html">利用規約</a>
+      <a href="/linealigned/privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned — わさびとからし (Wasabi &amp; Karashi). All rights reserved.</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      var valid = ['ja', 'en', 'zh', 'ko'];
+      var target = valid.indexOf(lang) >= 0 ? lang : 'ja';
+      document.body.className = 'lang-' + target;
+      var btns = document.querySelectorAll('.lang-btn');
+      var map = ['ja', 'en', 'zh', 'ko'];
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', map[i] === target);
+      }
+    }
+    (function initLangFromQuery() {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      if (q === 'en') setLang('en');
+      else if (q.indexOf('zh') === 0 || q === 'tw') setLang('zh');
+      else if (q.indexOf('ko') === 0) setLang('ko');
+    })();
+  </script>
+</body>
+</html>
