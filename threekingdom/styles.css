@@ -293,24 +293,20 @@ html, body {
 
 /* 縦書き・右→左 横スクロールモード（日・繁の標準、全言語で切替可） */
 .reader-viewport.is-vertical {
+  --vert-pitch: var(--pc-vert-line-pitch-px);
   writing-mode: vertical-rl;
   text-orientation: mixed;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 18px 22px;
+  padding: 16px 18px;
   font-size: var(--pc-vert-font-size-px);
-  line-height: var(--pc-vert-line-pitch-px);
+  line-height: var(--vert-pitch);
   letter-spacing: 0.04em;
-  background-image: repeating-linear-gradient(
-    to left,
-    transparent 0px,
-    transparent calc(var(--pc-vert-line-pitch-px) - 1px),
-    var(--paper-rule-color) calc(var(--pc-vert-line-pitch-px) - 1px),
-    var(--paper-rule-color) var(--pc-vert-line-pitch-px)
-  );
-  background-attachment: local;
+  background-image: none;
 }
 
 /* 横書き・上→下 縦スクロールモード（簡・韓の標準、全言語で切替可） */
@@ -327,51 +323,65 @@ html, body {
   background-image: none;
 }
 
-/* 縦書き時の段落カード */
+/* 縦書き時の段落カード（各カード右端 0px 基準で --vert-pitch 等間隔罫線を描画し、横ボーダー 0px で累積ズレを根絶） */
 .is-vertical .rec-block {
   display: inline-block;
   height: 100%;
-  margin-left: var(--pc-vert-line-pitch-px);
-  padding-top: 2px;
-  padding-bottom: 4px;
+  margin: 0;
+  padding: 4px 0 6px var(--vert-pitch);
   vertical-align: top;
-  border-right: 2px solid transparent;
-  transition: background 0.14s;
+  border-top: 3px solid transparent;
+  border-right: none;
+  border-left: none;
+  line-height: var(--vert-pitch);
+  background-image: repeating-linear-gradient(
+    to left,
+    var(--paper-rule-color) 0px,
+    var(--paper-rule-color) 1px,
+    transparent 1px,
+    transparent var(--vert-pitch)
+  );
+  background-position: top right;
+  background-repeat: repeat;
+  transition: background-color 0.14s, border-color 0.14s;
 }
 .is-vertical .rec-block.active-reading {
-  background: rgba(212, 175, 55, 0.10);
-  border-right-color: #b71c1c;
+  background-color: rgba(212, 175, 55, 0.10);
+  border-top-color: #b71c1c;
 }
 .is-vertical .rec-block.is-pei {
-  padding-top: 1.15em;
+  padding-top: calc(4px + 1.1em);
   color: var(--pei-ink-color);
   font-size: 0.94em;
+  line-height: var(--vert-pitch);
 }
 .is-vertical .rec-meta {
-  display: inline-block;
-  width: var(--pc-vert-line-pitch-px);
-  height: 100%;
+  display: block;
+  width: var(--vert-pitch);
+  min-width: var(--vert-pitch);
+  max-width: var(--vert-pitch);
+  height: auto;
+  margin: 0;
+  padding: 0;
   font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   font-size: 0.72rem;
-  line-height: var(--pc-vert-line-pitch-px);
+  line-height: var(--vert-pitch);
   color: #6d4c41;
-  vertical-align: top;
+  overflow: hidden;
   user-select: none;
 }
 .is-vertical .rec-badge {
   display: inline-block;
-  padding: 3px 1px;
+  padding: 2px 0;
   border-radius: 3px;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: bold;
-  line-height: 1.15;
+  line-height: 1.1;
   margin-bottom: 6px;
   color: #fff;
 }
 .is-vertical .rec-body {
-  display: inline;
-  text-align: justify;
-  line-break: strict;
+  display: contents;
 }
 
 /* 横書き時の段落カード */
@@ -425,17 +435,19 @@ html, body {
 .tcy {
   text-combine-upright: all;
   -webkit-text-combine: horizontal;
+  line-height: 1;
 }
 .is-horizontal .tcy {
   text-combine-upright: none;
   -webkit-text-combine: none;
+  line-height: inherit;
 }
 
 /* 本文内インラインタグ（4種限定：地名・人物・官職・引用史料） */
-.is-vertical .inl-place  { border-right: 1.8px solid #1b5e20; color: #144d18; cursor: pointer; padding-right: 1px; }
-.is-vertical .inl-person { border-right: 1.6px dotted #b71c1c; color: #7f1d1d; cursor: pointer; padding-right: 1px; }
-.is-vertical .inl-office { border-right: 1.5px dashed #1565c0; color: #0d3c78; cursor: pointer; padding-right: 1px; }
-.is-vertical .inl-source { border-right: 1.5px dotted #6a1b9a; color: #4a148c; cursor: pointer; padding-right: 1px; }
+.is-vertical .inl-place  { border-right: 1.8px solid #1b5e20; color: #144d18; cursor: pointer; padding-right: 1px; line-height: 1; }
+.is-vertical .inl-person { border-right: 1.6px dotted #b71c1c; color: #7f1d1d; cursor: pointer; padding-right: 1px; line-height: 1; }
+.is-vertical .inl-office { border-right: 1.5px dashed #1565c0; color: #0d3c78; cursor: pointer; padding-right: 1px; line-height: 1; }
+.is-vertical .inl-source { border-right: 1.5px dotted #6a1b9a; color: #4a148c; cursor: pointer; padding-right: 1px; line-height: 1; }
 
 .is-horizontal .inl-place  { border-bottom: 1.8px solid #1b5e20; color: #144d18; cursor: pointer; padding-bottom: 1px; }
 .is-horizontal .inl-person { border-bottom: 1.6px dotted #b71c1c; color: #7f1d1d; cursor: pointer; padding-bottom: 1px; }
@@ -971,23 +983,13 @@ html, body {
     font-size: 0.72rem;
   }
   .reader-viewport.is-vertical {
-    padding: 10px 14px;
+    --vert-pitch: var(--mobile-vert-line-pitch-px);
+    padding: 8px 12px;
     font-size: var(--mobile-vert-font-size-px);
-    line-height: var(--mobile-vert-line-pitch-px);
-    background-image: repeating-linear-gradient(
-      to left,
-      transparent 0px,
-      transparent calc(var(--mobile-vert-line-pitch-px) - 1px),
-      var(--paper-rule-color) calc(var(--mobile-vert-line-pitch-px) - 1px),
-      var(--paper-rule-color) var(--mobile-vert-line-pitch-px)
-    );
-  }
-  .is-vertical .rec-block {
-    margin-left: calc(var(--mobile-vert-line-pitch-px) * 0.75);
+    line-height: var(--vert-pitch);
+    background-image: none;
   }
   .is-vertical .rec-meta {
-    width: var(--mobile-vert-line-pitch-px);
-    line-height: var(--mobile-vert-line-pitch-px);
     font-size: 0.68rem;
   }
   .reader-viewport.is-horizontal {
@@ -1086,18 +1088,12 @@ html, body {
 }
 
 /* 複数テキスト種別（原文 → 書き下し → 訳）の対照表示（縦書き罫線ピッチ完全保護） */
-.is-vertical .rec-meta {
-  display: block;
-  width: auto;
-  height: auto;
-}
-.is-vertical .rec-body {
-  display: contents;
-}
 .is-vertical .rec-text-layer {
   display: block;
   margin: 0;
   padding: 0;
+  border: none;
+  line-height: var(--vert-pitch);
   text-align: justify;
   line-break: strict;
 }
@@ -1151,9 +1147,6 @@ html, body {
   .reader-menu-dropdown {
     top: calc(var(--mobile-reader-bar-height-px) + 4px);
     left: 6px;
-  }
-  .is-vertical .rec-block {
-    margin-left: var(--mobile-vert-line-pitch-px);
   }
 }
 
