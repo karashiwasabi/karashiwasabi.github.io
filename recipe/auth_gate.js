@@ -1,4 +1,4 @@
-/* Family Recipe Note — Google ログイン ＆ Gumroad ライセンスキー 1対1 認証ゲート */
+/* Family Recipe Note — Google ログイン ＆ Creem ライセンスキー 1対1 認証ゲート */
 (function () {
   "use strict";
 
@@ -6,7 +6,7 @@
   const StatusPath = "/api/recipe-note/status";
   const GoogleAuthPath = "/api/recipe-note/google";
   const ActivatePath = "/api/recipe-note/activate";
-  const DefaultGumroadUrl = "https://karashiwasabi.gumroad.com/l/dcvjn";
+  const DefaultCreemUrl = "https://www.creem.io/payment/prod_2dcN0EtPAqCcQH3ExJMtCG";
   const DefaultGoogleClientId = "435629186234-cic5ngb6vf9nuvpsbbqjgvbcnjun3tp7.apps.googleusercontent.com";
   const DefaultFreeMaxRecipes = 3;
   const AuthCacheStorageKey = "family_recipe_note_auth_v1";
@@ -20,10 +20,10 @@
       limitBackupReason: "バックアップファイル（.json）の保存・復元はライセンス登録後にご利用いただけます。",
       leadHtml:
         "<p style=\"margin:0 0 8px;\">手順入力・人数換算・1枚画像（PNG）での送信はすべて無料でお使いいただけます。<br>" +
-        "<strong>レシピ帳への無制限保存</strong>と<strong>バックアップ（.json）保存・復元</strong>は、Gumroad で発行されるライセンスキーを <strong>Google アカウントに初回1回登録</strong>すると永久に解除されます。</p>" +
+        "<strong>レシピ帳への無制限保存</strong>と<strong>バックアップ（.json）保存・復元</strong>は、購入時に発行されるライセンスキーを <strong>Google アカウントに初回1回登録</strong>すると永久に解除されます。</p>" +
         "<div style=\"background:#e6f0ec;border:1px solid #9fc2b5;border-radius:7px;padding:8px 10px;font-size:12.5px;color:#193c31;\">" +
-        "<strong>🎁 公開記念：先着50名 無料（$0・カード入力不要）</strong><br>" +
-        "先着50名枠はメールアドレスのみで即時キーが発行されます（51名以降は買い切り $8 ／ 約980円・月額課金なし）。一度 Google アカウントに紐づければ、機種変更後も Google ログインだけでそのまま使えます。" +
+        "<strong>🔑 買い切り永久ライセンス（先着特別価格 $5.00 ／ 通常 $8・月額課金なし）</strong><br>" +
+        "日本語の決済画面（Apple Pay / Google Pay / カード対応）で即時キーが発行されます。一度 Google アカウントに紐づければ、機種変更後も Google ログインだけでそのまま使えます。" +
         "</div>",
       step1Title: "手順 1：Google アカウントでログイン",
       step1Sub: "※ すでに別端末でキーを登録済みの方は、Google ログインだけで自動的に「✓ Pro」へ切り替わります。",
@@ -31,16 +31,16 @@
       loggedInPrefix: "ログイン中：",
       logoutBtn: "ログアウト",
       afterLoginHint: "↓ 続けて下の「手順 2」でライセンスキーを入力してください。",
-      step2Title: "手順 2：Gumroad のライセンスキーを登録（初回1回のみ）",
+      step2Title: "手順 2：ライセンスキーを登録（初回1回のみ）",
       activeBannerFmt: function (mask) {
         return "✓ ライセンス有効化済み（キー：" + mask + "）— 無制限保存とバックアップをお使いいただけます。";
       },
-      shopPrefix: "① キーの取得：",
-      shopLinkText: "Gumroad でライセンスキーを取得（先着50名 無料 $0 ／ 通常 $8） ↗",
-      shopAfter: "（右上で「First 50 Free」を選び、「Name a fair price」欄に半角で 0 と入力して「I want this!」を押すと即時発行されます）",
+      shopPrefix: "① キーの購入：",
+      shopLinkText: "ライセンスキーを購入する（買い切り $5.00 ／ 通常 $8・日本語決済） ↗",
+      shopAfter: "（購入完了画面とメールの両方に、すぐに固有のライセンスキーが発行されます）",
       keyGuideReady: "② 発行されたライセンスキーを貼り付けて「有効化する」を押してください。",
       keyGuideLoginFirst: "② 先に上の「手順 1」で Google ログインするとキーを入力できます。",
-      keyPhReady: "XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX",
+      keyPhReady: "XXXXX-XXXXX-XXXXX-XXXXX",
       keyPhLoginFirst: "先に手順 1 でログインしてください",
       activateBtn: "有効化する",
       msgAlreadyLicensed: "✓ ログインしました。すでにライセンスが有効です。",
@@ -55,27 +55,27 @@
       limitBackupReason: "Full JSON backup export & restore requires an active Pro license.",
       leadHtml:
         "<p style=\"margin:0 0 8px;\">Writing steps, scaling servings, and sharing single-image PNG cards are always free.<br>" +
-        "<strong>Unlimited Recipe Book storage</strong> and <strong>full JSON backup/restore</strong> are permanently unlocked by linking your Gumroad license key to your <strong>Google account once</strong>.</p>" +
+        "<strong>Unlimited Recipe Book storage</strong> and <strong>full JSON backup/restore</strong> are permanently unlocked by linking your license key to your <strong>Google account once</strong>.</p>" +
         "<div style=\"background:#e6f0ec;border:1px solid #9fc2b5;border-radius:7px;padding:8px 10px;font-size:12.5px;color:#193c31;\">" +
-        "<strong>🎁 Launch Gift: First 50 Free ($0 — No Card Needed)</strong><br>" +
-        "First 50 licenses are $0 (regularly $8 one-time, no subscription). Once linked to your Google account, signing in on a new phone or PC restores Pro automatically." +
+        "<strong>🔑 Lifetime Pro License ($5.00 One-Time / Reg. $8 — No Subscription)</strong><br>" +
+        "Your unique license key is issued immediately at checkout. Once linked to your Google account, signing in on a new phone or PC restores Pro automatically." +
         "</div>",
       step1Title: "Step 1: Sign in with Google",
       step1Sub: "* Already registered on another device? Signing in restores Pro automatically.",
       brandNote: "* On Google's sign-in screen, our shared authentication platform \"Line-aligned\" is shown.",
       loggedInPrefix: "Signed in: ",
       logoutBtn: "Sign Out",
-      afterLoginHint: "↓ Next, paste your Gumroad license key in Step 2 below.",
-      step2Title: "Step 2: Register Gumroad License Key (One-Time)",
+      afterLoginHint: "↓ Next, paste your license key in Step 2 below.",
+      step2Title: "Step 2: Register License Key (One-Time)",
       activeBannerFmt: function (mask) {
         return "✓ Pro License Active (Key: " + mask + ") — Unlimited recipes & backups unlocked.";
       },
       shopPrefix: "1. Get a key: ",
-      shopLinkText: "Get License Key on Gumroad (First 50 Free $0 / Reg. $8) ↗",
-      shopAfter: " (Select \"First 50 Free\", enter 0 in \"Name a fair price\", and click \"I want this!\" to receive your key immediately.)",
-      keyGuideReady: "2. Paste your Gumroad license key below and tap Activate.",
+      shopLinkText: "Buy Lifetime License ($5.00 One-Time / Reg. $8) ↗",
+      shopAfter: " (Your unique license key appears immediately on screen and via email.)",
+      keyGuideReady: "2. Paste your license key below and tap Activate.",
       keyGuideLoginFirst: "2. Sign in with Google in Step 1 first to enter your license key.",
-      keyPhReady: "XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX",
+      keyPhReady: "XXXXX-XXXXX-XXXXX-XXXXX",
       keyPhLoginFirst: "Sign in at Step 1 first",
       activateBtn: "Activate",
       msgAlreadyLicensed: "✓ Signed in. Your Pro license is active.",
@@ -92,7 +92,7 @@
     licensed: false,
     maskedSerial: "",
     googleClientId: DefaultGoogleClientId,
-    licenseShopUrl: DefaultGumroadUrl,
+    licenseShopUrl: DefaultCreemUrl,
     freeTrialMaxRecipes: DefaultFreeMaxRecipes,
     allowDevAuth: false
   };
@@ -338,7 +338,7 @@
       const s1 = document.createElement("span");
       s1.textContent = T.shopPrefix;
       const a = document.createElement("a");
-      a.href = state.licenseShopUrl || DefaultGumroadUrl;
+      a.href = state.licenseShopUrl || DefaultCreemUrl;
       a.target = "_blank";
       a.rel = "noopener";
       a.style.cssText = "color:#1a73e8;font-weight:700;";
