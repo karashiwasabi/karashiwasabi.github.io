@@ -702,8 +702,9 @@
     state.focusedPlaceKey = placeKey;
     activeAreaGroup.clearLayers();
 
-    // 親エリア（所属州・郡）の角丸破線枠
-    const parentKey = p.parentArea || p.province;
+    // 点ピン（県・局地・単独山）を選んだときのみ、所属する親郡（または親州）の角丸破線枠を添える
+    // ※郡・州・大地域（p.isArea）自体を選んだときに上位の州全体・天下全体の巨大枠を重ねると範囲を誤認するため非表示とする
+    const parentKey = (!p.isArea && !p.isRiver) ? (p.parentArea || p.province) : "";
     if (parentKey && parentKey !== placeKey) {
       const parentObj = state.placeCache.get(parentKey);
       if (parentObj && Array.isArray(parentObj.polygon) && parentObj.polygon.length >= 3) {
