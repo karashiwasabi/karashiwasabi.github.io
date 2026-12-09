@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM', { page_path: '/threekingdom/app.html' });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>正史三國志 — 大陸歴史地図連動・縦横四言語リーダー</title>
+  <link rel="canonical" href="https://wasabikarashi.com/threekingdom/app.html">
+  <link rel="icon" type="image/png" href="/threekingdom/favicon.png">
+  <link rel="apple-touch-icon" href="/threekingdom/apple-touch-icon.png">
+  <link rel="stylesheet" href="/threekingdom/pd_geodata/leaflet.css">
+  <link rel="stylesheet" href="/threekingdom/styles.css">
+  <script src="/threekingdom/pd_geodata/leaflet.js"></script>
+  <script src="/threekingdom/map_assets/pd_east_asia_vectors.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 左ペイン（スマホでは上ペイン）：大陸カラー歴史白地図 ＋ 原典登場箇所ループ / 索引 (#glossaryModal) -->
+  <section class="map-pane">
+    <header class="map-header-bar">
+      <div class="nav-select-group">
+        <select id="volSelect" class="nav-left-select vol-select" aria-label="巻・索引選択"></select>
+        <select id="paraSelect" class="nav-left-select para-select" aria-label="段落目次選択"></select>
+      </div>
+      <button type="button" id="openPassModalBtn" class="pass-status-btn"></button>
+    </header>
+
+    <div id="map">
+      <button type="button" id="reopenIndexFloatingBtn" class="reopen-index-floating-btn" style="display:none;"></button>
+      <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- 右（下）ペインの本文を隠さず左（上）ペイン内に開く原典登場箇所ループ ＆ 総合索引小窓 -->
+    <div id="glossaryModal" class="glossary-modal-overlay" aria-hidden="true">
+      <!-- モードA：原典登場箇所ループ -->
+      <div id="loopPanel" class="modal-inner-panel">
+        <div class="loop-header">
+          <span id="loopTitle" class="loop-title"></span>
+          <div class="loop-header-btns">
+            <button type="button" id="loopToIndexBtn" class="loop-btn secondary" style="display:none;"></button>
+            <button type="button" id="loopBackBtn" class="loop-btn" style="display:none;"></button>
+            <button type="button" id="loopCloseMapBtn" class="loop-btn map-green"></button>
+          </div>
+        </div>
+        <div id="loopHomonymBar" class="homonym-bar" style="display:none;"></div>
+        <div id="loopList" class="loop-list"></div>
+      </div>
+
+      <!-- モードB：総合索引（人物・地名・官職・引用史料） -->
+      <div id="catalogPanel" class="modal-inner-panel" style="display:none;">
+        <div class="catalog-search-bar">
+          <input type="search" id="catalogSearchInput" class="catalog-search-input" autocomplete="off">
+          <button type="button" id="catalogMapPeekBtn" class="loop-btn map-green"></button>
+        </div>
+        <div id="catalogCatTabs" class="catalog-cat-tabs" role="tablist"></div>
+        <div id="catalogRowTabs" class="catalog-row-tabs" role="tablist" style="display:none;"></div>
+        <div id="catalogGridWrap" class="catalog-grid-wrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右ペイン（スマホでは下ペイン）：4言語・縦横切替リーダー ＆ 索引初期案内画面 -->
+  <section class="reader-pane">
+    <header class="reader-toolbar">
+      <div id="readerControlsGroup" class="reader-controls-group">
+        <!-- ハンバーガー表示メニュー（原文・書き下し・訳・裴注の複数チェック組み合わせ） -->
+        <button type="button" id="readerMenuBtn" class="hamburger-menu-btn" aria-expanded="false" aria-controls="readerMenuDropdown"></button>
+
+        <!-- [縦 / 横] ワンタップ切替（全言語対応） -->
+        <div class="seg-group" role="group" aria-label="書字方向">
+          <button type="button" id="dirVertBtn" class="seg-btn" data-dir="vertical"></button>
+          <button type="button" id="dirHorizBtn" class="seg-btn" data-dir="horizontal"></button>
+        </div>
+
+        <!-- 登場箇所ジャンプ後の元位置復帰 -->
+        <button type="button" id="returnSpotBtn" class="return-spot-btn" style="display:none;"></button>
+      </div>
+
+      <!-- 索引モード時の右ペイン最上部タイトル（左ペインと完全統一） -->
+      <div id="indexRightHeaderTitle" class="index-right-title" style="display:none;"></div>
+
+      <!-- 4言語切替 [日 / 繁 / 簡 / 韓] -->
+      <div id="langSwitchGroup" class="seg-group lang-seg-group" role="group" aria-label="表示言語"></div>
+    </header>
+
+    <!-- ハンバーガー表示設定ポップオーバー（原文＋書き下し＋訳＋裴注の自由チェック対照） -->
+    <div id="readerMenuDropdown" class="reader-menu-dropdown" style="display:none;" role="menu">
+      <div id="menuLayersHeading" class="reader-menu-heading"></div>
+      <label class="reader-check-row" id="chkRowRaw">
+        <input type="checkbox" id="chkShowRaw">
+        <span id="lblShowRaw"></span>
+      </label>
+      <label class="reader-check-row" id="chkRowKaki">
+        <input type="checkbox" id="chkShowKaki">
+        <span id="lblShowKaki"></span>
+      </label>
+      <label class="reader-check-row" id="chkRowTrans">
+        <input type="checkbox" id="chkShowTrans">
+        <span id="lblShowTrans"></span>
+      </label>
+      <div class="reader-menu-divider"></div>
+      <label class="reader-check-row" id="chkRowPei">
+        <input type="checkbox" id="chkShowPei">
+        <span id="lblShowPei"></span>
+      </label>
+    </div>
+
+    <!-- 本編読書ビューポート（縦書き左右スクロール ⇔ 横書き上下スクロール 動的切替） -->
+    <main id="readerViewport" class="reader-viewport is-vertical"></main>
+
+    <!-- 索引初期画面（しおり ＋ 検索案内＆代表タグ ＋ 公開巻一覧） -->
+    <div id="indexWelcomePane" class="index-welcome-pane" style="display:none;"></div>
+  </section>
+</div>
+
+<!-- Creem 買い切り $8.00（1,200円・永久有効）ライセンス認証ダイアログ -->
+<div id="passDialogBackdrop" class="pass-dialog-backdrop" style="display:none;">
+  <div class="pass-dialog-card" role="dialog" aria-modal="true" aria-labelledby="passDialogTitle">
+    <div class="pass-dialog-head">
+      <strong id="passDialogTitle"></strong>
+      <button type="button" id="closePassDialogBtn" class="pass-close-x" aria-label="閉じる">✕</button>
+    </div>
+    <div id="passDialogBody" class="pass-dialog-body"></div>
+  </div>
+</div>
+
+<script src="/threekingdom/app.js"></script>
+</body>
+</html>
