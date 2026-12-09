@@ -613,9 +613,21 @@
     }
   }
 
+  const MajorOverviewNatureKeys = new Set(["黄河", "長江", "秦嶺山脈", "太行山脈"]);
+  const MidZoomNatureKeys = new Set([
+    "黄河", "長江", "秦嶺山脈", "太行山脈",
+    "淮水", "漢水", "渭水", "洞庭湖", "彭蠡沢", "大別山", "祁連山脈", "燕山山脈"
+  ]);
+  const NatureMidZoomThreshold = 6.15;
+  const NatureDetailZoomThreshold = 7.15;
+
   function renderNatureGuideLabels() {
     natureGuideGroup.clearLayers();
+    const z = map.getZoom();
     for (const feat of state.naturalFeatures) {
+      const fKey = feat.key || (feat.name && feat.name.ja) || "";
+      if (z < NatureMidZoomThreshold && !MajorOverviewNatureKeys.has(fKey)) continue;
+      if (z < NatureDetailZoomThreshold && !MidZoomNatureKeys.has(fKey)) continue;
       const label = (feat.name && (feat.name[state.lang] || feat.name.ja)) || "";
       const isMt = feat.type === "mountain";
       L.marker([feat.lat, feat.lng], {
@@ -630,6 +642,7 @@
       }).addTo(natureGuideGroup);
     }
   }
+  map.on("zoomend", renderNatureGuideLabels);
 
   function getPlaceDisplayName(p) {
     if (!p) return "";
