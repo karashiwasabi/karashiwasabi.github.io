@@ -771,10 +771,16 @@
     drawParagraphPins();
 
     if (showToast) {
+      const MinTierForParentSuffix = 3; // 第3段階（郡・県・局地）のみ親枠名を括弧併記し、大地域・州（第1〜2段階）の自己重複を防ぐ
       const toastEl = document.getElementById("mapToast");
-      const parentObj = parentKey ? state.placeCache.get(parentKey) : null;
-      const provStr = parentObj ? `（${escapeHtml(getPlaceDisplayName(parentObj))}）` : (p.province ? `（${escapeHtml(p.province)}）` : "");
-      const mod = getPlaceModernText(p);
+      const selfDisp = getPlaceDisplayName(p);
+      const showParentSuffix = typeof p.tier === "number" ? p.tier >= MinTierForParentSuffix : !p.isArea;
+      const parentObj = (showParentSuffix && parentKey) ? state.placeCache.get(parentKey) : null;
+      const parentDisp = parentObj ? getPlaceDisplayName(parentObj) : (showParentSuffix && p.province ? p.province : "");
+      const provStr = (parentDisp && parentDisp !== selfDisp && parentDisp !== p.key)
+        ? `（${escapeHtml(parentDisp)}）`
+        : "";
+      const mod = getPlaceModernText(p).replace(/^(?:現在の|現在[：:]\s*|今[：:]?\s*|현재의\s+|현재[：:]\s*)/, "");
       const modernHtml = mod ? `<div style="color:#d7ccc8;font-size:0.71rem;margin-top:2px;">${escapeHtml(t("modernPrefix"))}${escapeHtml(mod)}</div>` : "";
       toastEl.innerHTML =
         `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">` +
@@ -1688,12 +1694,21 @@
         `</div>` +
         `<div id="passActionMsg" class="pass-msg"></div>` +
         `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #d7cbb8;">` +
-          `<a href="${escapeHtml(state.auth.licenseShopUrl || "#")}" target="_blank" rel="noopener noreferrer" class="action-secondary-btn" style="display:inline-block;text-decoration:none;">${escapeHtml(t("buyBtn"))}</a>` +
+          `<a href="${escapeHtml(state.auth.licenseShopUrl || "#")}" id="passBuyLicenseLink" target="_blank" rel="noopener noreferrer" class="action-secondary-btn" style="display:inline-block;text-decoration:none;">${escapeHtml(t("buyBtn"))}</a>` +
         `</div>`;
     }
 
     body.innerHTML = noticeHtml + licenseBlockHtml;
     backdrop.style.display = "flex";
+
+    const buyLink = document.getElementById("passBuyLicenseLink");
+    if (buyLink) {
+      buyLink.addEventListener("click", () => {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "click_buy_gumroad", { app: "threekingdom_pro" });
+        }
+      });
+    }
 
     const logoutBtn = document.getElementById("logoutPassBtn");
     if (logoutBtn) {
