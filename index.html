@@ -198,6 +198,18 @@
       color: var(--text-sub);
     }
 
+    .tools-trust-bar {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -461,6 +473,7 @@
         <h2 class="dept-title" id="tools-heading">🛠 ツール</h2>
         <span class="dept-sub" id="tools-sub">インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ</span>
       </div>
+      <div class="tools-trust-bar" id="tools-trust">🔒 3製品すべて、無料体験・手元ファイルの入出力・完成書き出し・製品版ライセンスキー有効化まで Googleアカウント・Google権限は一切不要です（Googleドキュメント読込・Googleドライブ保存を使いたい方のみ、その操作時だけGoogle連携を使用します）。</div>
 
       <div class="tools-grid">
 
@@ -471,7 +484,7 @@
             <ul class="card-points">
               <li id="la-p1">.txt・Googleドキュメント・Word（.docx）・Markdown（.md）の直接読込とGoogleドライブ保存に対応</li>
               <li id="la-p2">箱ごとの縦横切替・並び替え、横書き・縦書き両対応のルビ・送り仮名・合体返り点、段組、書籍5判型・ノド余白に対応</li>
-              <li id="la-p3">編集と見本7種は登録不要で無料体験可 ／ 印刷・PDF・PNG・EPUB 3・単一HTML出力は買い切りライセンス（$7.00）</li>
+              <li id="la-p3">Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $7.00・ドライブ操作時のみGoogle連携）</li>
             </ul>
           </div>
           <div class="card-actions">
@@ -487,7 +500,7 @@
             <ul class="card-points">
               <li id="vg-p1">ブラウザ内蔵の画面録画・再生中連続切り出し・上下バー自動カット・個人情報の伏せ枠マスクを搭載</li>
               <li id="vg-p2">サーバー不要の単体HTML（1ファイル）書き出しと、「左＝解説文・右＝拡大図」のA4印刷 / PDF変換に両対応</li>
-              <li id="vg-p3">Googleドキュメント直接読込・日英中韓4言語UI連動 ／ 録画・位置登録は無料体験可（製品版買い切り $9.00）</li>
+              <li id="vg-p3">Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $9.00・ドライブ／GDoc操作時のみGoogle連携）</li>
             </ul>
           </div>
           <div class="card-actions">
@@ -503,7 +516,7 @@
             <ul class="card-points">
               <li id="fr-p1">6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応</li>
               <li id="fr-p2">サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載</li>
-              <li id="fr-p3">日英バイリンガル対応・3品保存まで無料体験可 ／ 無制限保存・バックアップは買い切りライセンス（$5.00）</li>
+              <li id="fr-p3">Googleアカウント・外部クラウド連携一切不要（3品保存まで無料 ／ 無制限保存・控え出力は買い切り $5.00）</li>
             </ul>
           </div>
           <div class="card-actions">
@@ -601,25 +614,26 @@
         introDesc: 'ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。',
         toolsHeading: '🛠 ツール',
         toolsSub: 'インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ',
+        toolsTrust: '🔒 3製品すべて、無料体験・手元ファイルの入出力・完成書き出し・製品版ライセンスキー有効化まで Googleアカウント・Google権限は一切不要です（Googleドキュメント読込・Googleドライブ保存を使いたい方のみ、その操作時だけGoogle連携を使用します）。',
         laTitle: 'Line-aligned — 縦書き・横書き混在エディタ',
         laLead: '横罫線（左綴じ）・縦罫線（右綴じ）・400字原稿用紙を選び、手元の原稿を読み込むだけで段落や表がグリッド箱に自動整列。通常文書から広報紙・漢文教材・同人誌・Kindle本までブラウザ1つで作成できます。',
         laP1: '.txt・Googleドキュメント・Word（.docx）・Markdown（.md）の直接読込とGoogleドライブ保存に対応',
         laP2: '箱ごとの縦横切替・並び替え、横書き・縦書き両対応のルビ・送り仮名・合体返り点、段組、書籍5判型・ノド余白に対応',
-        laP3: '編集と見本7種は登録不要で無料体験可 ／ 印刷・PDF・PNG・EPUB 3・単一HTML出力は買い切りライセンス（$7.00）',
+        laP3: 'Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $7.00・ドライブ操作時のみGoogle連携）',
         laBtnDetail: '📖 詳しい説明・見本',
         laBtnApp: '🚀 アプリを開く',
         vgTitle: 'Visual Guide Studio — 図面・画面連動手順書スタジオ',
         vgLead: '「動画の取説かえってわかりにくい」を解消。操作動画や部品写真から必要な場面を切り出し、説明文のボタン名・部品名に場所を登録して1クリック拡大する手順書を作成できます。',
         vgP1: 'ブラウザ内蔵の画面録画・再生中連続切り出し・上下バー自動カット・個人情報の伏せ枠マスクを搭載',
         vgP2: 'サーバー不要の単体HTML（1ファイル）書き出しと、「左＝解説文・右＝拡大図」のA4印刷 / PDF変換に両対応',
-        vgP3: 'Googleドキュメント直接読込・日英中韓4言語UI連動 ／ 録画・位置登録は無料体験可（製品版買い切り $9.00）',
+        vgP3: 'Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $9.00・ドライブ／GDoc操作時のみGoogle連携）',
         vgBtnDetail: '📖 詳しい説明・見本',
         vgBtnApp: '🚀 アプリを開く',
         frTitle: 'Family Recipe Note — 早打ち＆1枚画像レシピ帳',
         frLead: '調理中の撮影は不要。親指タップで手順を書いていくだけで、最初に並べる食器総数・人数換算つきの材料表・並行タイムライン入りの縦長1枚画像（PNG）を作成できます。',
         frP1: '6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応',
         frP2: 'サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載',
-        frP3: '日英バイリンガル対応・3品保存まで無料体験可 ／ 無制限保存・バックアップは買い切りライセンス（$5.00）',
+        frP3: 'Googleアカウント・外部クラウド連携一切不要（3品保存まで無料 ／ 無制限保存・控え出力は買い切り $5.00）',
         frBtnDetail: '📖 詳しい説明・見本',
         frBtnApp: '🚀 アプリを開く',
         readingHeading: '📚 よみもの・短詩',
@@ -658,25 +672,26 @@
         introDesc: 'Browser-based document layout and visual manual studios alongside interactive map-linked readers for world and East Asian classics.',
         toolsHeading: '🛠 Tools',
         toolsSub: 'Practical browser-based web apps — try instantly with no installation or sign-up',
+        toolsTrust: '🔒 Zero Google account or Google permissions required for free trials, local file I/O, exports, or Pro license key activation across all 3 tools (Google permissions are requested strictly when you choose to open or save via Google Docs / Google Drive).',
         laTitle: 'Line-aligned — Vertical & Horizontal Mixed Layout Editor',
         laLead: 'Pick Horizontal Notebook Rules or Vertical Grids, import existing manuscripts into grid-locked boxes, and mix horizontal & vertical layouts for reports, worksheets, zines, and Kindle books.',
         laP1: 'Direct import of .txt, Google Docs, Word (.docx), and Markdown (.md) with Google Drive saving',
         laP2: 'Per-box direction switching, horizontal & vertical furigana/Kanbun marks, 2/3 columns, and 5 book trim sizes',
-        laP3: 'Free trial with 7 live samples; unlock printing, vector PDF, 300 dpi PNG, EPUB 3 & single-file HTML for a $7.00 one-time license',
+        laP3: 'No Google account needed for free trial or $7.00 license key activation (Google auth used only for Drive/Docs I/O)',
         laBtnDetail: '📖 Overview & Samples',
         laBtnApp: '🚀 Open App',
         vgTitle: 'Visual Guide Studio — Interactive HTML & A4 Manual Builder',
         vgLead: 'Capture frames from screen recordings or part photos and link button or part names in your text for 1-click pinpoint zoom.',
         vgP1: 'Built-in screen recorder, continuous frame cutting, auto top/bottom bar crop, and privacy mask boxes',
         vgP2: 'Exports a single standalone HTML file plus automatic A4 Print / PDF sheets pairing step text with cropped focus visuals',
-        vgP3: 'Direct Google Docs import & 4-language UI (JA/EN/ZH/KO); free trial available ($9.00 one-time license)',
+        vgP3: 'No Google account needed for free trial or $9.00 license key activation (Google auth used only for Drive/Docs I/O)',
         vgBtnDetail: '📖 Overview & Samples',
         vgBtnApp: '🚀 Open App',
         frTitle: 'Family Recipe Note — 1-Image Recipe Card Builder',
         frLead: 'No mid-cooking photos needed. Tap words and amounts in cooking order to build a single vertical PNG recipe card with upfront dish counts, scaled ingredients, and parallel cues.',
         frP1: 'Zero double-entry ingredient extraction & automatic 1–6 serving scaling from 6 organized word tabs',
         frP2: 'Private on-device IndexedDB Recipe Book (.json backup ready) & instant single-PNG sharing',
-        frP3: 'Bilingual JA/EN support · Free up to 3 saved recipes / Unlimited storage & JSON backup for $5.00 one-time',
+        frP3: 'Zero Google or cloud permissions ever — free up to 3 recipes / $5.00 one-time key for unlimited storage & backup',
         frBtnDetail: '📖 Overview & Samples',
         frBtnApp: '🚀 Open App',
         readingHeading: '📚 Classics & Poetry',
@@ -715,25 +730,26 @@
         introDesc: '提供免安装的浏览器排版与操作手册制作工具，以及结合历史地图与竖排影像的古典及世界文学阅读器。',
         toolsHeading: '🛠 实用工具',
         toolsSub: '免注册免安装，打开浏览器即可试用的排版与图文手册Web应用',
+        toolsTrust: '🔒 三款工具在免费试用、本地文件读写、成品导出及正式版密钥激活中均完全无需 Google 账号或 Google 权限（仅在您主动选择读取 Google 文档或保存到 Google 云端硬盘时才使用 Google 授权）。',
         laTitle: 'Line-aligned — 竖排·横排混排编辑器',
         laLead: '支持横罫线（左装订）、竖罫线与400字稿纸，导入原稿即可自动拆分为对齐格线的段落与表格方块，轻松制作日常报告、讲义试卷、小册子与电子书。',
         laP1: '支持直接读取 .txt、Google 文档、Word（.docx）与 Markdown（.md），并可保存至 Google 云端硬盘',
         laP2: '支持注音/训读输入、上下2/3栏、A4至文库本5种书籍开本与装订留白，内置中日韩台竖排模式',
-        laP3: '全部编辑功能与7种范例可免费试用；打印、矢量PDF、300dpi PNG、EPUB 3与单文件HTML导出为买断制（$7.00）',
+        laP3: '无需 Google 账号即可免费试用并激活买断密钥（$7.00・仅在使用云端硬盘/Google文档时才请求授权）',
         laBtnDetail: '📖 详细介绍与范例',
         laBtnApp: '🚀 打开应用',
         vgTitle: 'Visual Guide Studio — 图文联动操作手册工坊',
         vgLead: '从录屏视频或零件照片中连续截取画面，为说明文中的按钮或零件注册位置，一键生成点击放大的单文件HTML手册。',
         vgP1: '内置浏览器录屏、边播放边截取、自动裁除上下栏及拖拽隐私遮罩框功能',
         vgP2: '支持导出免服务器的单文件HTML，并可一键转换为“左文右放大图”成对排版的A4打印 / PDF文档',
-        vgP3: '支持读取 Google 文档与中日英韩4语界面联动；录屏与定位可免费体验（正式版买断 $9.00）',
+        vgP3: '无需 Google 账号即可免费试用并激活买断密钥（$9.00・仅在使用云端硬盘/Google文档时才请求授权）',
         vgBtnDetail: '📖 详细介绍与范例',
         vgBtnApp: '🚀 打开应用',
         frTitle: 'Family Recipe Note — 速录与单图食谱笔记本',
         frLead: '做菜途中无需拍照。只需按烹饪顺序点按词汇与分量滚轮，即可自动汇总餐具总数、按人数换算食材表，并导出含并行提示的竖长单张PNG食谱图。',
         frP1: '免二次输入自动提取食材与调料，支持1～6人份分量与盛盘数量一键换算',
         frP2: '数据仅保存在本地设备（支持 .json 备份），一键生成便于聊天分享的单张长图（PNG）',
-        frP3: '支持日英双语词库・免费保存3道食谱 ／ 无限保存与备份为买断制永久授权（$5.00）',
+        frP3: '全程零 Google 账号与云端权限（免费保存3道食谱 ／ 无限保存与备份买断 $5.00）',
         frBtnDetail: '📖 详细介绍与范例',
         frBtnApp: '🚀 打开应用',
         readingHeading: '📚 经典阅读·短诗',
@@ -772,25 +788,26 @@
         introDesc: '提供免安裝的瀏覽器排版與操作手冊製作工具，以及結合歷史地圖與直書影像的古典及世界文學閱讀器。',
         toolsHeading: '🛠 實用工具',
         toolsSub: '免註冊免安裝，開啟瀏覽器即可試用的直橫排版與圖文手冊Web應用',
+        toolsTrust: '🔒 三款工具在免費試用、本機檔案讀寫、成品匯出及正式版金鑰啟用中皆完全無須 Google 帳號或 Google 權限（僅在您主動選擇讀取 Google 文件或儲存至 Google 雲端硬碟時才使用 Google 授權）。',
         laTitle: 'Line-aligned — 直書・橫書混排編輯器',
         laLead: '支援橫罫線（左裝訂）、直罫線（右裝訂）與400字稿紙，匯入原稿即自動拆分為貼齊格線的方塊，輕鬆完成報告、班刊、考卷、同人誌與 Kindle 電子書。',
         laP1: '支援直接讀取 .txt、Google 文件、Word（.docx）與 Markdown（.md），並可儲存至 Google 雲端硬碟',
         laP2: '支援台灣直書（置中標點・單欄注音）、上下2/3欄、A4至文庫本5種書籍開本與裝訂留白',
-        laP3: '全部編輯功能與7種範例可免費試用；列印、向量PDF、300dpi PNG、EPUB 3與單一HTML匯出為買斷制（$7.00）',
+        laP3: '無須 Google 帳號即可免費試用並啟用買斷金鑰（$7.00・僅在使用雲端硬碟/Google文件時才要求授權）',
         laBtnDetail: '📖 詳細介紹與範例',
         laBtnApp: '🚀 開啟應用',
         vgTitle: 'Visual Guide Studio — 圖文連動操作手冊工坊',
         vgLead: '從錄影畫面或零件照片連續擷取步驟圖，為說明文中的按鈕或零件註冊位置，一鍵產生點擊放大的單檔HTML手冊。',
         vgP1: '內建瀏覽器錄影、邊播放邊擷取、自動裁除上下欄及拖曳隱私遮罩框功能',
         vgP2: '支援匯出免伺服器的單檔HTML，並可一鍵轉換為「左文右放大圖」成對排版的A4列印 / PDF文件',
-        vgP3: '支援讀取 Google 文件與繁中/日/英/韓4語介面連動；錄影與定位可免費體驗（正式版買斷 $9.00）',
+        vgP3: '無須 Google 帳號即可免費試用並啟用買斷金鑰（$9.00・僅在使用雲端硬碟/Google文件時才要求授權）',
         vgBtnDetail: '📖 詳細介紹與範例',
         vgBtnApp: '🚀 開啟應用',
         frTitle: 'Family Recipe Note — 速錄與單圖食譜筆記本',
         frLead: '料理途中無需拍照。只需依烹飪順序點選詞彙與分量滾輪，即可自動統計餐具總數、依人數換算食材表，並匯出含並行提示的直長單張PNG食譜圖。',
         frP1: '免重複輸入自動擷取食材與調味料，支援1～6人份分量與餐盤數量即時換算',
         frP2: '食譜與照片僅儲存於本機裝置（支援 .json 備份），一鍵產生適合通訊軟體傳送的單張PNG長圖',
-        frP3: '支援日英雙語詞庫・免費儲存3道食譜 ／ 無限儲存與備份為買斷制永久授權（$5.00）',
+        frP3: '全程零 Google 帳號與雲端權限（免費儲存3道食譜 ／ 無限儲存與備份買斷 $5.00）',
         frBtnDetail: '📖 詳細介紹與範例',
         frBtnApp: '🚀 開啟應用',
         readingHeading: '📚 經典閱讀・短詩',
@@ -829,25 +846,26 @@
         introDesc: '브라우저에서 바로 쓰는 실용 웹 도구와 역사 지도·세로 영상으로 즐기는 고전·세계문학 라이브러리를 공개하고 있습니다.',
         toolsHeading: '🛠 도구',
         toolsSub: '설치·가입 없이 브라우저에서 바로 체험하는 조판 및 매뉴얼 제작 웹앱',
+        toolsTrust: '🔒 3개 도구 모두 무료 체험·기기 내 파일 입출력·완성본 내보내기·정식 라이선스 키 인증까지 Google 계정이나 Google 권한이 일절 필요하지 않습니다(Google 문서 불러오기·Google 드라이브 저장을 원하는 분만 해당 조작 시에만 Google 연동을 사용합니다).',
         laTitle: 'Line-aligned — 세로쓰기·가로쓰기 혼용 에디터',
         laLead: '가로 노트 괘선(좌철)·세로 괘선(우철)·400자 원고지를 고르고 원고를 불러오면 단락과 표가 그리드 상자로 자동 정렬되어 보고서·교재·소식지·동인지·전자책을 손쉽게 완성합니다.',
         laP1: '.txt, Google 문서, Word(.docx), Markdown(.md) 직접 불러오기 및 Google 드라이브 저장 지원',
         laP2: '한국 세로쓰기(한글·한자 음훈 루비·반각 마침표 정립)·일본·대만 모드, 상하 2/3단, A4~문고 5판형·제본 여백 탑재',
-        laP3: '편집 기능과 샘플 7종 무료 체험 가능 / 인쇄·PDF·PNG·EPUB 3·단일 HTML 출력은 영구 라이선스($7.00)',
+        laP3: 'Google 계정 없이 무료 체험 및 영구 라이선스($7.00) 키 인증 가능(드라이브·GDoc 사용 시에만 Google 연동)',
         laBtnDetail: '📖 상세 설명·샘플',
         laBtnApp: '🚀 앱 열기',
         vgTitle: 'Visual Guide Studio — 화면·도면 연동 매뉴얼 스튜디오',
         vgLead: '화면 녹화 영상이나 부품 사진에서 필요한 장면을 캡처하고 설명문의 버튼·부품 이름에 위치를 연결해 원클릭 확대 매뉴얼을 제작합니다.',
         vgP1: '브라우저 내장 화면 녹화, 재생 중 연속 캡처, 상하단 바 자동 제거 및 개인정보 가림 마스크 탑재',
         vgP2: '서버 불필요 단일 HTML 파일 출력 및 「왼쪽 설명문·오른쪽 확대 이미지」 A4 인쇄 / PDF 자동 변환 지원',
-        vgP3: 'Google 문서 직접 불러오기 및 한·일·영·중 4개 국어 UI 연동 / 무료 체험 가능(정식판 일시불 $9.00)',
+        vgP3: 'Google 계정 없이 무료 체험 및 영구 라이선스($9.00) 키 인증 가능(드라이브·GDoc 사용 시에만 Google 연동)',
         vgBtnDetail: '📖 상세 설명·샘플',
         vgBtnApp: '🚀 앱 열기',
         frTitle: 'Family Recipe Note — 빠른 입력 & 한 장 이미지 레시피북',
         frLead: '조리 중 촬영 불필요. 조리 순서대로 단어와 분량 드럼을 탭하기만 하면 필요한 식기 총수·인원별 재료표·동시 작업 타임라인이 담긴 세로형 한 장 이미지(PNG)가 완성됩니다.',
         frP1: '두 번 입력할 필요 없는 재료 자동 추출 및 1~6인분 분량·접시 수 즉시 환산 지원',
         frP2: '서버 전송 없는 기기 내 안전한 레시피북 저장(.json 백업 지원) 및 메신저 공유용 단일 PNG 출력',
-        frP3: '일·영 2개 국어 사전 탑재 · 3품목 저장까지 무료 체험 / 무제한 저장·백업은 영구 라이선스(일시불 $5.00)',
+        frP3: 'Google 계정 및 외부 클라우드 권한 일절 불필요(3품목 무료 / 무제한 저장·백업 일시불 $5.00)',
         frBtnDetail: '📖 상세 설명·샘플',
         frBtnApp: '🚀 앱 열기',
         readingHeading: '📚 읽을거리·단시',
@@ -888,6 +906,7 @@
       'intro-desc': 'introDesc',
       'tools-heading': 'toolsHeading',
       'tools-sub': 'toolsSub',
+      'tools-trust': 'toolsTrust',
       'la-title': 'laTitle',
       'la-lead': 'laLead',
       'la-p1': 'laP1',

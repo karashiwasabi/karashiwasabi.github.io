@@ -91,19 +91,19 @@
 
   <div class="container">
     <h1>プライバシーポリシー</h1>
-    <p>最終更新日: 2026年12月1日</p>
+    <p>最終更新日: 2026年12月10日</p>
 
-    <p>「Line-aligned」および関連スタジオ（縦書き新聞・紙面エディタ、Visual Guide Studio を含み、以下総称して「本アプリ」といいます）は、ユーザーのプライバシーを最優先事項として尊重し、個人情報の保護に最大限の配慮を行っています。本プライバシーポリシーでは、本アプリにおけるユーザーデータの取り扱いについて説明します。</p>
+    <p>「わさびとからし（wasabikarashi.com）」が提供する「Line-aligned」「Visual Guide Studio」「Family Recipe Note」および関連Webアプリ（以下総称して「本アプリ」といいます）は、ユーザーのプライバシーを最優先事項として尊重し、個人情報の保護に最大限の配慮を行っています。本プライバシーポリシーでは、本アプリにおけるユーザーデータの取り扱いについて説明します。</p>
 
-    <h2>1. 取得する情報およびその利用目的</h2>
-    <p>本アプリは、ブラウザ上での紙面組版・手順書作成・PDF見開き変換機能、および製品版ライセンス認証・Google ドライブへの原稿保存機能を提供します。ユーザーがログインまたはドライブ連携を実行した際に限り、最小限の権限（<code>openid</code> / <code>email</code> / <code>profile</code> および <code>https://www.googleapis.com/auth/drive.file</code>）を用いて以下の情報を取り扱います。</p>
+    <h2>1. Google 権限を使用しない基本利用と、Google ドライブ連携選択時の取り扱い</h2>
+    <p><strong>（1）Google ドキュメント・Google ドライブ機能を利用しない場合（Google 権限不要）:</strong> 無料体験、お使いの端末内ファイルの読み込み・保存、各種書き出し（印刷・PDF・PNG・EPUB・単体HTML等）、および製品版ライセンスキーの有効化・認証確認において、Google アカウントへのログインや Google API 権限は一切不要であり、Google ユーザーデータを取得することはありません（なお、「Family Recipe Note」には Google 連携機能自体が存在せず、レシピおよび写真はすべてユーザー端末内のブラウザ領域に保存されます）。製品版ライセンスの確認では、入力されたライセンスキーのハッシュ値とランダムな端末セッション識別子のみを照合します。</p>
+    <p><strong>（2）Google ドキュメント読込・Google ドライブ保存／読込を選択した場合のみ:</strong>「Line-aligned」または「Visual Guide Studio」において、ユーザーが自らの意思で Google ドキュメントの読み込み、または Google ドライブからのファイル読み込み・保存メニューを実行した際に限り、最小限の非機密権限（<code>https://www.googleapis.com/auth/drive.file</code> 等）を用いて以下の情報を取り扱います。</p>
     <ul>
-      <li><strong>ドキュメント・原稿データ:</strong> 組版計算またはユーザー自身の Google ドライブへの原稿ファイル保存・読み込み（本アプリで作成またはユーザーが明示的に選択したファイルのみ）のために処理されます。原稿本文や画像データを開発者のサーバーに蓄積・保存することはありません。</li>
-      <li><strong>アカウント識別情報（メールアドレス・ユーザーID）:</strong> 製品版ライセンスキーの有効化およびアカウント紐づけ確認のためにのみ利用します。</li>
+      <li><strong>ユーザーが明示的に選択または保存したドキュメント・原稿データ:</strong> 組版・手順書変換、またはユーザー自身の Google ドライブへの原稿ファイル保存・読み込み（本アプリで作成またはユーザーが Google Picker 等で明示的に選択したファイルのみ）のために一時的に処理されます。原稿本文や画像・動画データを開発者のサーバーに蓄積・保存することはありません。</li>
     </ul>
 
     <h2>2. Google ユーザーデータの保持期間および削除方法 (Retention and Deletion of Google User Data)</h2>
-    <p>本アプリは、ユーザーの原稿本文やドキュメント内容、画像・動画ファイルを開発者のデータベースに保存しません（原稿データのサーバー保持期間：0日）。製品版ライセンスの紐づけ記録（Google アカウント識別子とライセンス有効状態）のみ、ライセンス維持の目的で保持されます。一時的な OAuth アクセストークンはセッション中のみメモリ上で保持され、終了または有効期限切れとともに破棄されます。ユーザーは <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google アカウントのアクセス権限設定ページ（https://myaccount.google.com/permissions）</a> からいつでもアクセス権限を取り消すことができ、<a href="mailto:support@wasabikarashi.com"><code>support@wasabikarashi.com</code></a> へのご連絡によるデータ削除リクエストにも7営業日以内に対応いたします。</p>
+    <p>本アプリは、ユーザーの原稿本文やドキュメント内容、画像・動画ファイル、および Google アカウント識別情報を開発者のデータベースに保存しません（Google ユーザーデータのサーバー保持期間：0日）。Google ドライブ連携時にブラウザ上で発行される一時的な OAuth アクセストークンはセッション中のみメモリ上で保持され、タブの終了または有効期限切れとともに破棄されます。ユーザーは <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google アカウントのアクセス権限設定ページ（https://myaccount.google.com/permissions）</a> からいつでもアクセス権限を取り消すことができ、<a href="mailto:support@wasabikarashi.com"><code>support@wasabikarashi.com</code></a> へのご連絡によるデータ削除・確認リクエストにも7営業日以内に対応いたします。</p>
 
     <h2>3. Google API 限定使用ポリシーの遵守</h2>
     <p>本アプリが Google API から受け取った情報の使用および他のアプリへの転送は、関連する制限要件を含め、<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API サービスのユーザーデータポリシー</a>（Limited Use 要件を含む）に準拠します。</p>
@@ -111,8 +111,8 @@
     <h2>4. 第三者への開示・提供</h2>
     <p>本アプリは、取得したデータをいかなる第三者にも開示、販売、共有、提供することはありません。</p>
 
-    <h2>5. アフィリエイトプログラムに関する表記</h2>
-    <p>本ウェブサイト（<code>wasabikarashi.com</code>）の一部のコンテンツページでは、Amazonアソシエイトおよび楽天アフィリエイト等のアフィリエイトプログラムを利用しています。Amazonのアソシエイトとして、わさびとからしは適格販売により収入を得ています（※なお、Google API から取得したデータや認証情報を広告配信やターゲティングに使用することは一切ありません）。</p>
+    <h2>5. 広告・第三者トラッキングに関する表記</h2>
+    <p>本ウェブサイト（<code>wasabikarashi.com</code>）および本アプリには、第三者配信の広告ネットワークやアフィリエイト広告は一切設置していません。また、Google API から取得したデータを広告配信やターゲティングに使用することは一切ありません。</p>
 
     <h2>6. お問い合わせ</h2>
     <p>本プライバシーポリシーに関するご質問やお問い合わせは、以下までご連絡ください：</p>
