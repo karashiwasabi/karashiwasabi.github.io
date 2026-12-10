@@ -1,15 +1,16 @@
-/* Family Recipe Note — Google ログイン ＆ Creem ライセンスキー 1対1 認証ゲート */
+/* Family Recipe Note — Creem ライセンスキー単体認証ゲート（Googleログイン不要・同時1台枠・自動入替） */
 (function () {
   "use strict";
 
   const ApiBaseUrl = "https://visualguide.wasabikarashi.com";
   const StatusPath = "/api/recipe-note/status";
-  const GoogleAuthPath = "/api/recipe-note/google";
   const ActivatePath = "/api/recipe-note/activate";
+  const DeactivatePath = "/api/recipe-note/deactivate";
   const DefaultCreemUrl = "https://www.creem.io/payment/prod_2dcN0EtPAqCcQH3ExJMtCG";
-  const DefaultGoogleClientId = "435629186234-cic5ngb6vf9nuvpsbbqjgvbcnjun3tp7.apps.googleusercontent.com";
   const DefaultFreeMaxRecipes = 3;
-  const AuthCacheStorageKey = "family_recipe_note_auth_v1";
+  const DefaultMaxActiveDevices = 1;
+  const AuthCacheStorageKey = "family_recipe_note_auth_v2";
+  const LegacyAuthCacheStorageKey = "family_recipe_note_auth_v1";
 
   const AUTH_TEXT = {
     ja: {
@@ -20,32 +21,27 @@
       limitBackupReason: "バックアップファイル（.json）の保存・復元はライセンス登録後にご利用いただけます。",
       leadHtml:
         "<p style=\"margin:0 0 8px;\">手順入力・人数換算・1枚画像（PNG）での送信はすべて無料でお使いいただけます。<br>" +
-        "<strong>レシピ帳への無制限保存</strong>と<strong>バックアップ（.json）保存・復元</strong>は、購入時に発行されるライセンスキーを <strong>Google アカウントに初回1回登録</strong>すると永久に解除されます。</p>" +
+        "<strong>レシピ帳への無制限保存</strong>と<strong>バックアップ（.json）保存・復元</strong>は、購入時に発行されるライセンスキーを入力するだけで永久に解除されます（<strong>Google アカウントや会員登録は不要</strong>です）。</p>" +
         "<div style=\"background:#e6f0ec;border:1px solid #9fc2b5;border-radius:7px;padding:8px 10px;font-size:12.5px;color:#193c31;\">" +
         "<strong>🔑 買い切り永久ライセンス（先着特別価格 $5.00 ／ 通常 $8・月額課金なし）</strong><br>" +
-        "日本語の決済画面（Apple Pay / Google Pay / カード対応）で即時キーが発行されます。一度 Google アカウントに紐づければ、機種変更後も Google ログインだけでそのまま使えます。" +
+        "日本語の決済画面（Apple Pay / Google Pay / カード対応）で即時キーが発行されます。1つのキーで同時 1台まで有効化でき、機種変更や別端末でキーを入力すると前の端末から自動で切り替わります。" +
         "</div>",
-      step1Title: "手順 1：Google アカウントでログイン",
-      step1Sub: "※ すでに別端末でキーを登録済みの方は、Google ログインだけで自動的に「✓ Pro」へ切り替わります。",
-      brandNote: "※ Google のログイン確認画面では、当サイトの共通認証基盤「Line-aligned」と表示されます。",
-      loggedInPrefix: "ログイン中：",
-      logoutBtn: "ログアウト",
-      afterLoginHint: "↓ 続けて下の「手順 2」でライセンスキーを入力してください。",
-      step2Title: "手順 2：ライセンスキーを登録（初回1回のみ）",
+      boxTitle: "ライセンスキーの有効化（Googleログイン不要）",
       activeBannerFmt: function (mask) {
-        return "✓ ライセンス有効化済み（キー：" + mask + "）— 無制限保存とバックアップをお使いいただけます。";
+        return "✓ この端末で有効化済み（キー：" + mask + " ／ 同時利用 1台）— 無制限保存とバックアップをお使いいただけます。";
       },
+      activeSwitchHint: "※ 新しいスマホやパソコンで同じキーを入力すると、自動的に新しい端末へ切り替わります。",
+      deactivateBtn: "この端末の登録を解除",
+      msgDeactivatedOk: "この端末のライセンス登録を解除しました。",
       shopPrefix: "① キーの購入：",
       shopLinkText: "ライセンスキーを購入する（買い切り $5.00 ／ 通常 $8・日本語決済） ↗",
       shopAfter: "（購入完了画面とメールの両方に、すぐに固有のライセンスキーが発行されます）",
       keyGuideReady: "② 発行されたライセンスキーを貼り付けて「有効化する」を押してください。",
-      keyGuideLoginFirst: "② 先に上の「手順 1」で Google ログインするとキーを入力できます。",
       keyPhReady: "XXXXX-XXXXX-XXXXX-XXXXX",
-      keyPhLoginFirst: "先に手順 1 でログインしてください",
       activateBtn: "有効化する",
-      msgAlreadyLicensed: "✓ ログインしました。すでにライセンスが有効です。",
-      msgLoggedInNeedKey: "Google ログインが完了しました。続けてライセンスキーを入力してください。",
-      msgActivatedOk: "✓ ライセンスの有効化が完了しました。無制限に保存できます。"
+      msgEmptyKey: "ライセンスキーを入力してください。",
+      msgActivatedOk: "✓ ライセンスの有効化が完了しました。無制限に保存できます。",
+      msgSwitchedOk: "✓ ライセンスをこの端末へ切り替えました（前の端末は自動解除されました）。"
     },
     en: {
       badgeTrial: "🔑 License",
@@ -55,46 +51,38 @@
       limitBackupReason: "Full JSON backup export & restore requires an active Pro license.",
       leadHtml:
         "<p style=\"margin:0 0 8px;\">Writing steps, scaling servings, and sharing single-image PNG cards are always free.<br>" +
-        "<strong>Unlimited Recipe Book storage</strong> and <strong>full JSON backup/restore</strong> are permanently unlocked by linking your license key to your <strong>Google account once</strong>.</p>" +
+        "<strong>Unlimited Recipe Book storage</strong> and <strong>full JSON backup/restore</strong> are permanently unlocked simply by entering your license key (<strong>no Google account or sign-in required</strong>).</p>" +
         "<div style=\"background:#e6f0ec;border:1px solid #9fc2b5;border-radius:7px;padding:8px 10px;font-size:12.5px;color:#193c31;\">" +
         "<strong>🔑 Lifetime Pro License ($5.00 One-Time / Reg. $8 — No Subscription)</strong><br>" +
-        "Your unique license key is issued immediately at checkout. Once linked to your Google account, signing in on a new phone or PC restores Pro automatically." +
+        "Your unique license key is issued immediately at checkout. Valid on 1 active device at a time; entering your key on a new phone or PC automatically transfers activation from the previous device." +
         "</div>",
-      step1Title: "Step 1: Sign in with Google",
-      step1Sub: "* Already registered on another device? Signing in restores Pro automatically.",
-      brandNote: "* On Google's sign-in screen, our shared authentication platform \"Line-aligned\" is shown.",
-      loggedInPrefix: "Signed in: ",
-      logoutBtn: "Sign Out",
-      afterLoginHint: "↓ Next, paste your license key in Step 2 below.",
-      step2Title: "Step 2: Register License Key (One-Time)",
+      boxTitle: "Activate License Key (No Account Required)",
       activeBannerFmt: function (mask) {
-        return "✓ Pro License Active (Key: " + mask + ") — Unlimited recipes & backups unlocked.";
+        return "✓ Pro License Active on This Device (Key: " + mask + " / 1 active device) — Unlimited recipes & backups unlocked.";
       },
+      activeSwitchHint: "* Entering the same key on a new phone or PC automatically transfers your license to that device.",
+      deactivateBtn: "Deactivate This Device",
+      msgDeactivatedOk: "Deactivated license on this device.",
       shopPrefix: "1. Get a key: ",
       shopLinkText: "Buy Lifetime License ($5.00 One-Time / Reg. $8) ↗",
       shopAfter: " (Your unique license key appears immediately on screen and via email.)",
       keyGuideReady: "2. Paste your license key below and tap Activate.",
-      keyGuideLoginFirst: "2. Sign in with Google in Step 1 first to enter your license key.",
       keyPhReady: "XXXXX-XXXXX-XXXXX-XXXXX",
-      keyPhLoginFirst: "Sign in at Step 1 first",
       activateBtn: "Activate",
-      msgAlreadyLicensed: "✓ Signed in. Your Pro license is active.",
-      msgLoggedInNeedKey: "Signed in with Google. Paste your license key below.",
-      msgActivatedOk: "✓ Pro license activated. Unlimited storage is now unlocked."
+      msgEmptyKey: "Please enter your license key.",
+      msgActivatedOk: "✓ Pro license activated. Unlimited storage is now unlocked.",
+      msgSwitchedOk: "✓ Transferred Pro license to this device (previous device deactivated)."
     }
   };
 
   let currentUiLang = "ja";
   const state = {
     sessionToken: "",
-    authenticated: false,
-    user: null,
     licensed: false,
     maskedSerial: "",
-    googleClientId: DefaultGoogleClientId,
+    maxDevices: DefaultMaxActiveDevices,
     licenseShopUrl: DefaultCreemUrl,
-    freeTrialMaxRecipes: DefaultFreeMaxRecipes,
-    allowDevAuth: false
+    freeTrialMaxRecipes: DefaultFreeMaxRecipes
   };
 
   let modalBackdropEl = null;
@@ -106,13 +94,12 @@
 
   function loadCachedAuth() {
     try {
+      localStorage.removeItem(LegacyAuthCacheStorageKey);
       const raw = localStorage.getItem(AuthCacheStorageKey);
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== "object") return;
       state.sessionToken = String(saved.sessionToken || "");
-      state.authenticated = Boolean(saved.authenticated && state.sessionToken);
-      state.user = saved.user || null;
       state.licensed = Boolean(saved.licensed && state.sessionToken);
       state.maskedSerial = String(saved.maskedSerial || "");
     } catch (_e) {}
@@ -124,13 +111,19 @@
         AuthCacheStorageKey,
         JSON.stringify({
           sessionToken: state.sessionToken,
-          authenticated: state.authenticated,
-          user: state.user,
           licensed: state.licensed,
           maskedSerial: state.maskedSerial
         })
       );
     } catch (_e) {}
+  }
+
+  function clearLocalAuth() {
+    state.sessionToken = "";
+    state.licensed = false;
+    state.maskedSerial = "";
+    saveCachedAuth();
+    refreshBadgeLabel();
   }
 
   function injectStyles() {
@@ -148,12 +141,12 @@
       ".frn-auth-body{padding:14px;font-size:13px;line-height:1.58;display:flex;flex-direction:column;gap:11px;}" +
       ".frn-reason-box{background:#fff8e6;border:1px solid #e6b84d;color:#6e4800;padding:8px 10px;border-radius:8px;font-weight:700;font-size:12.5px;}" +
       ".frn-step-box{background:#faf8f4;border:1px solid #dcd6cc;border-radius:10px;padding:10px 11px;}" +
-      ".frn-step-box h4{font-size:13px;color:#22201d;margin:0 0 5px;}" +
+      ".frn-step-box h4{font-size:13px;color:#22201d;margin:0 0 6px;}" +
       ".frn-key-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}" +
       ".frn-key-input{flex:1 1 190px;padding:7px 9px;border:1px solid #bdb6aa;border-radius:7px;font-family:monospace;font-size:13px;}" +
       ".frn-act-btn{background:#26594a;color:#ffffff;border:none;border-radius:7px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}" +
       ".frn-act-btn:disabled{opacity:0.45;cursor:not-allowed;}" +
-      ".frn-out-btn{border:1px solid #cfc9be;background:#ffffff;color:#5f5a52;border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer;}" +
+      ".frn-out-btn{border:1px solid #cfc9be;background:#ffffff;color:#5f5a52;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;margin-top:8px;}" +
       ".frn-active-ok{background:#e6f0ec;border:1px solid #7ab39e;color:#193c31;padding:8px 10px;border-radius:8px;font-weight:700;}" +
       ".frn-feedback{font-size:12.5px;font-weight:700;min-height:1.2em;}" +
       ".frn-feedback.err{color:#b42318;}" +
@@ -221,35 +214,6 @@
     feedbackEl.className = "frn-feedback " + (isError ? "err" : "ok");
   }
 
-  function renderGoogleSignIn(hostEl) {
-    if (state.googleClientId && window.google && window.google.accounts && window.google.accounts.id) {
-      window.google.accounts.id.initialize({
-        client_id: state.googleClientId,
-        callback: function (resp) {
-          if (resp && resp.credential) submitGoogleToken(resp.credential);
-        }
-      });
-      window.google.accounts.id.renderButton(hostEl, {
-        theme: "outline",
-        size: "large",
-        text: "signin_with",
-        locale: currentUiLang === "en" ? "en" : "ja"
-      });
-    } else {
-      const retryNote = document.createElement("p");
-      retryNote.style.cssText = "font-size:12px;color:#6e685f;";
-      retryNote.textContent = currentUiLang === "en"
-        ? "Loading Google Sign-In button... (check internet connection)"
-        : "Google ログインボタンを読み込み中です（通信環境をご確認ください）";
-      hostEl.appendChild(retryNote);
-      setTimeout(function () {
-        if (window.google && window.google.accounts && window.google.accounts.id && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
-          renderModalBody("");
-        }
-      }, 900);
-    }
-  }
-
   function renderModalBody(reasonText) {
     ensureModalDom();
     const T = txt();
@@ -268,70 +232,31 @@
     lead.innerHTML = T.leadHtml;
     body.appendChild(lead);
 
-    const step1 = document.createElement("div");
-    step1.className = "frn-step-box";
-    const h1 = document.createElement("h4");
-    h1.textContent = T.step1Title;
-    step1.appendChild(h1);
-
-    if (state.authenticated && state.user) {
-      const row = document.createElement("div");
-      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;";
-      const uSpan = document.createElement("span");
-      uSpan.style.fontWeight = "700";
-      uSpan.textContent = T.loggedInPrefix + (state.user.email || state.user.name || "");
-      const outBtn = document.createElement("button");
-      outBtn.type = "button";
-      outBtn.className = "frn-out-btn";
-      outBtn.textContent = T.logoutBtn;
-      outBtn.addEventListener("click", function () {
-        state.sessionToken = "";
-        state.authenticated = false;
-        state.user = null;
-        state.licensed = false;
-        state.maskedSerial = "";
-        saveCachedAuth();
-        refreshBadgeLabel();
-        renderModalBody("");
-      });
-      row.appendChild(uSpan);
-      row.appendChild(outBtn);
-      step1.appendChild(row);
-
-      if (!state.licensed) {
-        const hint = document.createElement("p");
-        hint.style.cssText = "margin:6px 0 0;font-size:12px;color:#5f5a52;";
-        hint.textContent = T.afterLoginHint;
-        step1.appendChild(hint);
-      }
-    } else {
-      const sub = document.createElement("p");
-      sub.style.cssText = "margin:0 0 5px;font-size:12px;color:#5f5a52;";
-      sub.textContent = T.step1Sub;
-      step1.appendChild(sub);
-
-      const bNote = document.createElement("p");
-      bNote.style.cssText = "margin:0 0 8px;font-size:11.5px;color:#1e3a8a;";
-      bNote.textContent = T.brandNote;
-      step1.appendChild(bNote);
-
-      const gHost = document.createElement("div");
-      step1.appendChild(gHost);
-      renderGoogleSignIn(gHost);
-    }
-    body.appendChild(step1);
-
-    const step2 = document.createElement("div");
-    step2.className = "frn-step-box";
-    const h2 = document.createElement("h4");
-    h2.textContent = T.step2Title;
-    step2.appendChild(h2);
+    const keyBox = document.createElement("div");
+    keyBox.className = "frn-step-box";
+    const h = document.createElement("h4");
+    h.textContent = T.boxTitle;
+    keyBox.appendChild(h);
 
     if (state.licensed) {
       const okDiv = document.createElement("div");
       okDiv.className = "frn-active-ok";
       okDiv.textContent = T.activeBannerFmt(state.maskedSerial || "PRO");
-      step2.appendChild(okDiv);
+      keyBox.appendChild(okDiv);
+
+      const hintP = document.createElement("p");
+      hintP.style.cssText = "margin:7px 0 0;font-size:12px;color:#5f5a52;";
+      hintP.textContent = T.activeSwitchHint;
+      keyBox.appendChild(hintP);
+
+      const outBtn = document.createElement("button");
+      outBtn.type = "button";
+      outBtn.className = "frn-out-btn";
+      outBtn.textContent = T.deactivateBtn;
+      outBtn.addEventListener("click", function () {
+        submitDeactivate(outBtn);
+      });
+      keyBox.appendChild(outBtn);
     } else {
       const shopP = document.createElement("p");
       shopP.style.margin = "0 0 6px";
@@ -348,33 +273,39 @@
       shopP.appendChild(s1);
       shopP.appendChild(a);
       shopP.appendChild(s2);
-      step2.appendChild(shopP);
+      keyBox.appendChild(shopP);
 
       const guide = document.createElement("p");
       guide.style.cssText = "margin:0;font-size:12px;color:#5f5a52;";
-      guide.textContent = state.authenticated ? T.keyGuideReady : T.keyGuideLoginFirst;
-      step2.appendChild(guide);
+      guide.textContent = T.keyGuideReady;
+      keyBox.appendChild(guide);
 
       const kRow = document.createElement("div");
       kRow.className = "frn-key-row";
       const inp = document.createElement("input");
       inp.type = "text";
       inp.className = "frn-key-input";
-      inp.placeholder = state.authenticated ? T.keyPhReady : T.keyPhLoginFirst;
-      inp.disabled = !state.authenticated;
+      inp.placeholder = T.keyPhReady;
+      inp.autocomplete = "off";
+      inp.spellcheck = false;
       const actBtn = document.createElement("button");
       actBtn.type = "button";
       actBtn.className = "frn-act-btn";
       actBtn.textContent = T.activateBtn;
-      actBtn.disabled = !state.authenticated;
       actBtn.addEventListener("click", function () {
         submitLicenseKey(inp.value, actBtn);
       });
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          submitLicenseKey(inp.value, actBtn);
+        }
+      });
       kRow.appendChild(inp);
       kRow.appendChild(actBtn);
-      step2.appendChild(kRow);
+      keyBox.appendChild(kRow);
     }
-    body.appendChild(step2);
+    body.appendChild(keyBox);
 
     feedbackEl = document.createElement("div");
     feedbackEl.className = "frn-feedback";
@@ -384,6 +315,7 @@
   function openLicenseModal(reasonText) {
     renderModalBody(reasonText || "");
     modalBackdropEl.classList.add("is-open");
+    refreshServerStatus();
   }
 
   function buildAuthHeaders(withJson) {
@@ -394,61 +326,40 @@
   }
 
   function refreshServerStatus() {
-    fetch(ApiBaseUrl + StatusPath, { headers: buildAuthHeaders(false) })
+    return fetch(ApiBaseUrl + StatusPath, { headers: buildAuthHeaders(false) })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
-        if (data.googleClientId) state.googleClientId = data.googleClientId;
         if (data.licenseShopUrl) state.licenseShopUrl = data.licenseShopUrl;
         if (typeof data.freeTrialMaxRecipes === "number") state.freeTrialMaxRecipes = data.freeTrialMaxRecipes;
+        if (typeof data.maxDevices === "number") state.maxDevices = data.maxDevices;
         if (state.sessionToken) {
-          state.authenticated = Boolean(data.authenticated);
-          state.user = data.user || null;
+          const wasLicensed = state.licensed;
           state.licensed = Boolean(data.licensed);
-          state.maskedSerial = data.maskedSerial || "";
-          if (!state.authenticated) state.sessionToken = "";
+          state.maskedSerial = state.licensed ? (data.maskedSerial || state.maskedSerial) : "";
+          if (!state.licensed) state.sessionToken = "";
           saveCachedAuth();
+          if (wasLicensed !== state.licensed && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
+            renderModalBody("");
+          }
         }
         refreshBadgeLabel();
       })
       .catch(function () {});
   }
 
-  function submitGoogleToken(credential) {
-    const T = txt();
-    fetch(ApiBaseUrl + GoogleAuthPath, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential: credential })
-    })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
-      .then(function (res) {
-        if (!res.ok) {
-          setFeedback((res.data && res.data.error) || "Sign-in error", true);
-          return;
-        }
-        state.sessionToken = String(res.data.sessionToken || "");
-        state.authenticated = true;
-        state.user = res.data.user || null;
-        state.licensed = Boolean(res.data.licensed);
-        state.maskedSerial = res.data.maskedSerial || "";
-        saveCachedAuth();
-        refreshBadgeLabel();
-        renderModalBody("");
-        setFeedback(state.licensed ? T.msgAlreadyLicensed : T.msgLoggedInNeedKey, false);
-      })
-      .catch(function (err) {
-        setFeedback(err.message || "Network error", true);
-      });
-  }
-
   function submitLicenseKey(rawKey, btnEl) {
     const T = txt();
+    const trimmed = String(rawKey || "").trim();
+    if (!trimmed) {
+      setFeedback(T.msgEmptyKey, true);
+      return;
+    }
     if (btnEl) btnEl.disabled = true;
     fetch(ApiBaseUrl + ActivatePath, {
       method: "POST",
       headers: buildAuthHeaders(true),
-      body: JSON.stringify({ serialCode: rawKey })
+      body: JSON.stringify({ serialCode: trimmed })
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
       .then(function (res) {
@@ -457,16 +368,35 @@
           setFeedback((res.data && res.data.error) || "Activation failed", true);
           return;
         }
-        state.licensed = true;
+        state.sessionToken = String(res.data.sessionToken || state.sessionToken || "");
+        state.licensed = Boolean(res.data.licensed);
         state.maskedSerial = res.data.maskedSerial || "";
         saveCachedAuth();
         refreshBadgeLabel();
         renderModalBody("");
-        setFeedback(T.msgActivatedOk, false);
+        const evicted = Number(res.data.evictedCount || 0) > 0;
+        setFeedback(evicted ? T.msgSwitchedOk : T.msgActivatedOk, false);
       })
       .catch(function (err) {
         if (btnEl) btnEl.disabled = false;
         setFeedback(err.message || "Network error", true);
+      });
+  }
+
+  function submitDeactivate(btnEl) {
+    const T = txt();
+    if (btnEl) btnEl.disabled = true;
+    fetch(ApiBaseUrl + DeactivatePath, {
+      method: "POST",
+      headers: buildAuthHeaders(true),
+      body: JSON.stringify({})
+    })
+      .catch(function () {})
+      .finally(function () {
+        if (btnEl) btnEl.disabled = false;
+        clearLocalAuth();
+        renderModalBody("");
+        setFeedback(T.msgDeactivatedOk, false);
       });
   }
 
@@ -499,5 +429,17 @@
     loadCachedAuth();
     mountBadgeInBookModal();
     refreshServerStatus();
+
+    const openBookBtn = document.getElementById("btnOpenBook");
+    if (openBookBtn) {
+      openBookBtn.addEventListener("click", function () {
+        refreshServerStatus();
+      });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && state.sessionToken) {
+        refreshServerStatus();
+      }
+    });
   });
 })();
