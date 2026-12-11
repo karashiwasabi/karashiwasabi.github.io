@@ -472,12 +472,28 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">📂 Googleドキュメント ＆ Word（.docx）ダイレクト取り込みガイド</div>
-      <h1>いつもの Googleドキュメント・Word 原稿が、<br>1クリックで「罫線に揃った印刷紙面」へ</h1>
+      <div class="hero-badge">📂 Word（.docx）・Markdown（.md）・Googleドキュメント・.txt 直接取り込みガイド</div>
+      <h1>Wordで行間やルビが崩れる原稿・Markdown下書きが、<br>1クリックで「見切れゼロの整った紙面」へ</h1>
       <p class="hero-lead">
-        下の4枚は、<strong>実際に1つの原稿を「☁ ドライブから開く」で読み込んだ直後の出力見本</strong>です（クリックで原寸拡大）。<br>
-        見出し・文字装飾・ふりがな・漢文返り点・段組・表・写真回り込み・脚注まで自動で箱割りされ、その場ですぐ<strong>縦書き／横書き切替</strong>や PDF・EPUB 出力へ進めます。
+        Wordで固定行間にすると見出しやルビが欠ける <code>.docx</code> も、AI出力の <code>.md</code> や Googleドキュメントもそのまま読み込むだけ。<br>
+        見出し・ふりがな・漢文返り点・段組・表・写真回り込み・脚注まで罫線の整数行に自動整列し、<strong>縦書き／横書き切替</strong>や単一 <code>.html</code>・PDF・EPUB 出力へ進めます。
       </p>
+
+      <div style="max-width: 960px; margin: 0 auto 1.35rem; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.35); border-radius: 14px; padding: 13px; text-align: left;">
+        <div style="font-size: 0.84rem; font-weight: 800; color: #fde68a; margin-bottom: 9px; text-align: center;">
+          👀 実物 Before → After：まったく同じ Word（.docx）原稿を 7mm 行間固定で開いた比較（クリックで拡大）
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+          <div style="background: #fff1f2; border: 2px solid #ef4444; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_before_word_7mm_clipped.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #991b1b; margin-bottom: 5px;">❌ Before：Wordで「行間：固定値 7mm」に設定（大見出しとルビが重なって見切れる）</div>
+            <img src="../images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordで行間固定値7mmに設定して見出しとルビが重なった実物出力" style="width: 100%; height: auto; border-radius: 6px; display: block; background: #ffffff;" />
+          </div>
+          <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_after_linealigned_7mm_clean.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 5px;">⭕ After：同じ .docx を Line-aligned で開いた直後（見切れゼロ・全行7mm罫線に整列）</div>
+            <img src="../images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="同じ.docxをLine-alignedで開いて見切れゼロで7mm横罫線に整列した実機画面" style="width: 100%; height: auto; border-radius: 6px; display: block;" />
+          </div>
+        </div>
+      </div>
 
       <div class="showcase-grid">
         <div class="page-card">

@@ -943,20 +943,32 @@
         </div>
       </div>
 
-      <div style="max-width: 940px; margin: 1.35rem auto 0; background: #0f172a; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 12px; box-shadow: 0 22px 50px rgba(0,0,0,0.45);">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
-          <div style="cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/manual_01_rail_and_paper.png')">
-            <img src="../images/paper-editor/manual_01_rail_and_paper.png" alt="横罫線ノートモードの実機編集画面" style="width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.15);" />
-          </div>
-          <div style="cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png')">
-            <img src="../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦罫線×横書き箱組み混在モードの実機編集画面" style="width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.15);" />
-          </div>
+      <div style="max-width: 960px; margin: 1.35rem auto 0; background: #0f172a; border: 1.5px solid rgba(255,255,255,0.24); border-radius: 14px; padding: 14px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); text-align: left;">
+        <div style="font-size: 0.85rem; font-weight: 800; color: #fde68a; margin-bottom: 10px; text-align: center;">
+          👀 <span class="lang-content ja">実物 Before → After 比較：まったく同じ Word（.docx）ファイルを7mm行間固定で開いた結果（画像クリックで原寸拡大）</span>
+          <span class="lang-content en">Actual Before → After: Opening the Exact Same 7 mm Fixed-Pitch Word (.docx) File (Click to Enlarge)</span>
+          <span class="lang-content zh">實物 Before → After 對比：開啟同一份 7mm 固定行高 Word（.docx）檔案的結果（點擊放大）</span>
+          <span class="lang-content ko">실물 Before → After 비교: 동일한 7mm 줄간격 고정 Word(.docx) 파일을 열었을 때의 차이 (클릭 시 확대)</span>
         </div>
-        <div style="font-size: 0.8rem; color: #cbd5e1; margin-top: 8px; font-weight: 600;">
-          ▲ <span class="lang-content ja">左：横罫線ノート（左綴じ） ／ 右：縦罫線×横書き囲みの混在箱組み（クリックで原寸拡大）</span>
-          <span class="lang-content en">Left: Horizontal Notebook Rules (Left-Bound) · Right: Mixed Vertical &amp; Horizontal Box Layout (Click to enlarge)</span>
-          <span class="lang-content zh">左：橫罫線筆記模式（左裝訂） ／ 右：直罫線×橫書方塊混排（點擊放大）</span>
-          <span class="lang-content ko">좌: 가로 노트 괘선(좌철) ／ 우: 세로 괘선×가로 상자 혼용 조판 (클릭 시 확대)</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;">
+          <div style="background: #fff1f2; border: 2px solid #ef4444; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_before_word_7mm_clipped.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #991b1b; margin-bottom: 6px;">
+              ❌ <span class="lang-content ja">Before：Wordで「行間：固定値 7mm」に設定（見出しとルビが重なって見切れる）</span>
+              <span class="lang-content en">Before: Word "Exact 7 mm" Line Spacing (Headings &amp; ruby collide and clip)</span>
+              <span class="lang-content zh">Before：Word 設為「固定行高 7mm」（大標題與振假名重疊切字）</span>
+              <span class="lang-content ko">Before: Word 「고정 7mm」 줄간격 설정 (큰 제목과 루비가 겹치고 잘림)</span>
+            </div>
+            <img src="../images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Before：Wordで行間固定値7mmに設定すると大見出しとルビが上の行に重なって見切れる実物画像" style="width: 100%; height: auto; border-radius: 6px; display: block; background: #ffffff; border: 1px solid #fecaca;" />
+          </div>
+          <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_after_linealigned_7mm_clean.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 6px;">
+              ⭕ <span class="lang-content ja">After：同じ .docx を Line-aligned で開いた直後（見切れゼロ・7mm罫線に自動整列）</span>
+              <span class="lang-content en">After: Same .docx Opened in Line-aligned (Zero clipping, locked to 7 mm grid)</span>
+              <span class="lang-content zh">After：同一 .docx 用 Line-aligned 開啟（零切字・自動對齊 7mm 整數行）</span>
+              <span class="lang-content ko">After: 같은 .docx를 Line-aligned로 연 직후 (잘림 제로 · 7mm 괘선에 자동 정렬)</span>
+            </div>
+            <img src="../images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="After：同じ.docxをLine-alignedで開くと大見出しもルビも表も見切れゼロで7mm横罫線に整列した実機画面" style="width: 100%; height: auto; border-radius: 6px; display: block; border: 1px solid #6ee7b7;" />
+          </div>
         </div>
       </div>
 
@@ -1012,6 +1024,69 @@
           <span class="merit-tag"><span class="lang-content ja">④ 4形式そのまま読込 ＆ 紙の実用品まで</span><span class="lang-content en">4. Direct .md / .docx / Docs / .txt &amp; Practical Printables</span><span class="lang-content zh">④ 4種原稿直接讀取 ＆ 豐富紙本實用品</span><span class="lang-content ko">④ .md 등 4형식 직접 불러오기 &amp; 실용 인쇄물</span></span>
           <h3><span class="lang-content ja">Markdown（.md）・Word（.docx）・Googleドキュメント・青空文庫 .txt 読込と、封筒・のし紙10種見本</span><span class="lang-content en">Import .md, Word (.docx), Google Docs &amp; .txt — Plus Book Sizes, Envelopes &amp; Noshi</span><span class="lang-content zh">直接讀取 .md・.docx・Google 文件・.txt，內建書籍開本、A4信封與10款熨斗紙</span><span class="lang-content ko">Markdown(.md)·.docx·Google 문서·.txt 불러오기 및 서적·봉투·노시가미 10종 내장</span></h3>
           <p><span class="lang-content ja">AI出力や執筆メモの <strong>Markdown（<code>.md</code>：見出し・表・リスト・脚注）</strong>、<strong>Word（<code>.docx</code>）</strong>、<strong>Googleドキュメント</strong>、<strong>青空文庫 <code>.txt</code>（外字注記も漢字＋ルビに自動復元）</strong> を直接取り込み。小説5判型（B6〜文庫・綴じしろ付）や学級新聞から、A4で作る定形封筒（縦・横）・A4横のし紙10種まで実用品もワンクリックで作れます。</span><span class="lang-content en">Directly import AI/notes <strong>Markdown (<code>.md</code> tables, headings, footnotes)</strong>, <strong>Word (<code>.docx</code>)</strong>, <strong>Google Docs</strong>, and <strong>novel <code>.txt</code></strong>. Includes 1-click templates for 5 book trim sizes (with spine gutters), newsletters, foldable A4 envelopes, and 10 gift-wrap sheets.</span><span class="lang-content zh">直接匯入 AI 與筆記常用的 <strong>Markdown（<code>.md</code> 標題、表格、腳註）</strong>、<strong>Word（<code>.docx</code>）</strong>、<strong>Google 文件</strong>與<strong>小說 <code>.txt</code>（自動還原外字注記與注音）</strong>；從 B6／文庫等 5 種書籍裝訂開本到 A4 摺疊信封、10 款禮品熨斗紙皆可一鍵套用列印。</span><span class="lang-content ko">AI 출력이나 메모에 쓰는 <strong>Markdown(<code>.md</code> 제목·표·각주)</strong>, <strong>Word(<code>.docx</code>)</strong>, <strong>Google 문서</strong>, <strong>소설 <code>.txt</code></strong>를 그대로 불러오며, 문고·B6 등 5종 서적 판형(제본 여백)부터 A4 접이식 봉투·선물용 노시가미 10종까지 즉시 인쇄할 수 있습니다.</span></p>
+        </div>
+      </div>
+
+      <div style="background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 1.15rem; margin-bottom: 1.35rem;">
+        <div style="font-size: 0.92rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
+          🔄 <span class="lang-content ja">実物 Before → After ②：素の Markdown（.md）テキスト原稿を読み込み、1クリックで「縦書き紙面」へ切り替え</span>
+          <span class="lang-content en">Actual Before → After #2: Importing a Plain Markdown (.md) Draft &amp; Switching to Vertical Print Layout in 1 Click</span>
+          <span class="lang-content zh">實物 Before → After ②：直接讀取純文字 Markdown（.md）原稿，一鍵切換為「直書版面」</span>
+          <span class="lang-content ko">실물 Before → After ②: 일반 Markdown(.md) 원고를 불러와 원클릭으로 「세로쓰기 지면」 전환</span>
+        </div>
+        <pre style="background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; font-size: 0.78rem; overflow-x: auto; margin-bottom: 10px; line-height: 1.55;"><code># 秋の読書週間だより（図書委員会）
+夏目漱石『{草枕|くさまくら}』の冒頭には、「{山路|やまみち}を{登|のぼ}りながら、こう{考|かんが}えた…」という名文があります。
+- 開催期間：十月二十一日（月）〜十一月一日（金）</code></pre>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_02_before_md_horizontal.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 5px;">
+              📄 <span class="lang-content ja">Before：上の .md 原稿を読み込んだ直後（横罫線・ルビ自動展開）</span>
+              <span class="lang-content en">Before: Immediately After Importing .md (Horizontal Rules + Ruby)</span>
+              <span class="lang-content zh">Before：匯入上方 .md 原稿後（橫罫線＋自動展開振假名）</span>
+              <span class="lang-content ko">Before: 위 .md 원고를 불러온 직후 (가로 괘선 + 루비 자동 전개)</span>
+            </div>
+            <img src="../images/paper-editor/ba_02_before_md_horizontal.png" alt="Markdown原稿を読み込んだ直後の横罫線組版画面" loading="lazy" style="width: 100%; height: auto; border-radius: 6px; display: block;" />
+          </div>
+          <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_02_after_md_vertical.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 5px;">
+              ⭕ <span class="lang-content ja">After：「縦罫線」を1クリック（書き直しゼロで右綴じ縦書きへ一発変換）</span>
+              <span class="lang-content en">After: 1 Click to "Vertical Rules" (Instant right-bound vertical layout)</span>
+              <span class="lang-content zh">After：一鍵切換「直罫線」（免重打字即刻轉為右裝訂直書版面）</span>
+              <span class="lang-content ko">After: 「세로 괘선」 원클릭 (재입력 없이 우철 세로쓰기 지면으로 즉시 변환)</span>
+            </div>
+            <img src="../images/paper-editor/ba_02_after_md_vertical.png" alt="縦罫線へ1クリックで切り替えた縦書き組版画面" loading="lazy" style="width: 100%; height: auto; border-radius: 6px; display: block;" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-bottom: 1.35rem;">
+        <div style="background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 10px;">
+          <div style="font-size: 0.82rem; font-weight: 800; color: #92400e; margin-bottom: 6px;">
+            🌐 <span class="lang-content ja">実物出力①：フォント埋込 単一 .html（懐石お品書き：縦書き＋横書き価格表）</span>
+            <span class="lang-content en">Actual Export #1: Font-Embedded Single .html (Vertical Menu + Horizontal Price Table)</span>
+            <span class="lang-content zh">實物輸出①：內嵌字體單一 .html（直書菜單＋橫書酒水價格表同頁對齊）</span>
+            <span class="lang-content ko">실물 출력①: 폰트 내장 단일 .html (세로 메뉴판 + 가로 가격표 완벽 정렬)</span>
+          </div>
+          <div style="cursor: zoom-in; border-radius: 8px; overflow: hidden; border: 1px solid #fde68a; margin-bottom: 7px;" onclick="openImageModal('../images/paper-editor/showcase_oshinagaki_single_html.png')">
+            <img src="../images/paper-editor/showcase_oshinagaki_single_html.png" alt="フォント埋込単一HTML出力による和食お品書き実物画面" loading="lazy" style="width: 100%; height: auto; display: block;" />
+          </div>
+          <a href="sample-oshinagaki.html" target="_blank" rel="noopener" style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-decoration: underline;">
+            <span class="lang-content ja">この実物 .html ファイルをブラウザで開いて確認する ↗</span><span class="lang-content en">Open this live standalone .html sample in browser ↗</span><span class="lang-content zh">在瀏覽器直接開啟這份實物 .html 檢視 ↗</span><span class="lang-content ko">이 실물 .html 파일을 브라우저에서 직접 열어보기 ↗</span>
+          </a>
+        </div>
+        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px;">
+          <div style="font-size: 0.82rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">
+            🎁 <span class="lang-content ja">実物出力②：A4白紙にすぐ刷れる「のし紙・掛け紙」4区分（全10種見本内蔵）</span>
+            <span class="lang-content en">Actual Printable #2: 10 Built-In A4 Gift-Wrap "Noshi" Templates (4 Etiquette Styles)</span>
+            <span class="lang-content zh">實物輸出②：A4白紙即印即用「禮品熨斗紙」4大正式區分（內建10款）</span>
+            <span class="lang-content ko">실물 출력②: A4 백지에 바로 인쇄하는 「노시가미」 4구분 (전 10종 샘플 내장)</span>
+          </div>
+          <div style="cursor: zoom-in; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; margin-bottom: 7px;" onclick="openImageModal('../images/paper-editor/showcase_noshi_4types.png')">
+            <img src="../images/paper-editor/showcase_noshi_4types.png" alt="Line-aligned内蔵A4横のし紙・掛け紙4区分の実物図解" loading="lazy" style="width: 100%; height: auto; display: block;" />
+          </div>
+          <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" style="font-size: 0.8rem; font-weight: 800; color: #1d4ed8; text-decoration: underline;">
+            <span class="lang-content ja">エディタでのし紙10種見本を開いて名前を書き換えてみる ↗</span><span class="lang-content en">Open all 10 Noshi templates live in the editor ↗</span><span class="lang-content zh">在編輯器開啟 10 款熨斗紙範例直接改名試用 ↗</span><span class="lang-content ko">에디터에서 노시가미 10종 샘플을 열어 이름 수정해보기 ↗</span>
+          </a>
         </div>
       </div>
 
