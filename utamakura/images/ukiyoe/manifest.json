@@ -658,5 +658,15 @@
     "caption": "歌川広重『名所江戸百景 堀切の花菖蒲』（シカゴ美術館所蔵 / CC0）",
     "file_key": "aic_34100_horikiri_hanashobu.jpg",
     "local_path": "images/ukiyoe/aic_34100_horikiri_hanashobu.jpg"
+  },
+  {
+    "place": "駿河の海",
+    "id": "commons_hiroshige_suruga_satta_kaijo",
+    "artist": "歌川広重",
+    "series": "冨士三十六景",
+    "title": "駿河薩タ之海上",
+    "caption": "歌川広重『冨士三十六景 駿河薩タ之海上』（Google Art Project / Wikimedia Commons PDM）",
+    "file_key": "commons_21977175_suruga_satta_kaijo.jpg",
+    "local_path": "images/ukiyoe/commons_21977175_suruga_satta_kaijo.jpg"
   }
 ]
