@@ -454,11 +454,13 @@
     }
 
     .la-pillars li {
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.65;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
+      padding-left: 1.9em;
+      text-indent: -1.9em;
     }
 
     .la-pillars li:last-child {
@@ -502,18 +504,34 @@
       gap: 0.85rem;
     }
 
+    .la-vis-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 0.6rem 0.65rem;
+    }
+
+    .la-vis-head {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--tool-la);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+
     .la-ba-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.55rem;
     }
 
-    .la-ba-pair img,
-    .la-sample-shot img {
+    .la-ba-pair img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      padding: 2px;
       display: block;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid var(--border-soft);
       background: #ffffff;
     }
@@ -570,10 +588,10 @@
         <div>
           <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 行間固定・縦書き組版ソフト</a></h3>
           <ul class="la-pillars">
-            <li id="la-s1">Googleドキュメントや Word（.docx）を読み込んで、</li>
-            <li id="la-s2">ルーズリーフのように行間を固定。</li>
-            <li id="la-s3">縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
-            <li id="la-s4">印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+            <li id="la-s1">１．GoogleドキュメントもWord（.docx）も読み込めて、</li>
+            <li id="la-s2">２．ルーズリーフのように行間を固定。</li>
+            <li id="la-s3">３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+            <li id="la-s4">４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。</li>
           </ul>
           <p class="card-lead" id="la-lead">見出しやふりがなを入れても特定の行だけ行間が広がらず、罫線の整数倍に揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。</p>
           <div class="la-trust-note" id="la-trust">インストール不要・Googleアカウント不要で Mac・Chromebook・Windows のブラウザからすぐに試せます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。</div>
@@ -584,16 +602,21 @@
           </div>
         </div>
         <div class="la-visuals">
-          <div>
+          <div class="la-vis-block">
+            <div class="la-vis-head" id="la-vis-h1">２．ルーズリーフのように行間を固定</div>
             <div class="la-ba-pair">
               <a href="/linealigned/"><img src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordの固定行間で文字が欠ける例" loading="eager"></a>
               <a href="/linealigned/"><img src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="Line-alignedで罫線に揃えた例" loading="eager"></a>
             </div>
             <p class="la-visual-cap" id="la-ba-cap1">左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（罫線の整数倍に揃う）</p>
           </div>
-          <div class="la-sample-shot">
-            <a href="/linealigned/"><img src="/images/paper-editor/showcase_oshinagaki_single_html.png" alt="お品書きの出力例（印刷・PNG画像・フォント内蔵HTML）" loading="lazy"></a>
-            <p class="la-visual-cap" id="la-ba-cap2">出力例：印刷・SNS用画像（PNG）・フォント内蔵HTML（1ファイル）に対応</p>
+          <div class="la-vis-block">
+            <div class="la-vis-head" id="la-vis-h2">３．縦書きとふりがな・漢文（返り点・送り仮名）</div>
+            <div class="la-ba-pair">
+              <a href="/linealigned/"><img src="/images/paper-editor/kanbun_3box_closeup.png" alt="親文字を囲む3枠でふりがな・送り仮名・返り点を入力する画面" loading="eager"></a>
+              <a href="/linealigned/"><img src="/images/paper-editor/kanbun_vertical_closeup.png" alt="縦書きの罫線にふりがな・送り仮名・返り点が組まれた紙面" loading="eager"></a>
+            </div>
+            <p class="la-visual-cap" id="la-ba-cap2">左：漢字を囲む3枠でふりがな・送り仮名・返り点を入力 ／ 右：縦書きで組まれた漢文紙面</p>
           </div>
         </div>
       </article>
@@ -677,17 +700,19 @@
         toolsHeading: '🛠 ツール',
         toolsSub: 'ブラウザですぐに試せる行間固定・縦書き組版ソフト',
         laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
-        laS1: 'Googleドキュメントや Word（.docx）を読み込んで、',
-        laS2: 'ルーズリーフのように行間を固定。',
-        laS3: '縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。',
-        laS4: '印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。',
+        laS1: '１．GoogleドキュメントもWord（.docx）も読み込めて、',
+        laS2: '２．ルーズリーフのように行間を固定。',
+        laS3: '３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。',
+        laS4: '４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。',
         laLead: '見出しやふりがなを入れても特定の行だけ行間が広がらず、罫線の整数倍に揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。',
         laTrust: 'インストール不要・Googleアカウント不要で Mac・Chromebook・Windows のブラウザからすぐに試せます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
         laBtnApp: '🚀 アプリを試す（無料）',
         laBtnDetail: '📖 詳しい説明・見本',
         laBtnBuy: '🔑 製品版を購入（$7.00）',
+        laVisH1: '２．ルーズリーフのように行間を固定',
+        laVisH2: '３．縦書きとふりがな・漢文（返り点・送り仮名）',
         laBaCap1: '左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（罫線の整数倍に揃う）',
-        laBaCap2: '出力例：印刷・SNS用画像（PNG）・フォント内蔵HTML（1ファイル）に対応',
+        laBaCap2: '左：漢字を囲む3枠でふりがな・送り仮名・返り点を入力 ／ 右：縦書きで組まれた漢文紙面',
         readingHeading: '📚 よみもの',
         readingSub: '歴史地図と連動して読む古典・世界文学シリーズ',
         tkTitle: '地図と一緒によむ三国志',
@@ -720,17 +745,19 @@
         toolsHeading: '🛠 Tool',
         toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
         laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
-        laS1: 'Import Google Docs and Word (.docx) files directly,',
-        laS2: 'Lock line spacing like ruled loose-leaf paper.',
-        laS3: 'Typeset vertical text, furigana, and Kanbun marks with ease.',
-        laS4: 'Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file), and eBook (EPUB).',
+        laS1: '1. Import both Google Docs and Word (.docx) files,',
+        laS2: '2. Lock line spacing like ruled loose-leaf paper.',
+        laS3: '3. Typeset vertical text, furigana, and Kanbun marks (return marks & okurigana) easily.',
+        laS4: '4. Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file), and eBook (EPUB).',
         laLead: 'Headings and ruby annotations align to integer multiples of the ruled grid instead of expanding a single line unevenly. Suitable for shop printouts, social media images, font-embedded HTML pages for websites, and vertical eBooks.',
         laTrust: 'No installation or Google account required on Mac, Chromebook, or Windows ($7.00 one-time purchase; Google authorization is used only when opening Google Docs or saving to Google Drive).',
         laBtnApp: '🚀 Try the App (Free)',
         laBtnDetail: '📖 Overview & Samples',
         laBtnBuy: '🔑 Buy License ($7.00)',
+        laVisH1: '2. Lock line spacing like ruled loose-leaf paper',
+        laVisH2: '3. Vertical text, furigana & Kanbun marks (return marks & okurigana)',
         laBaCap1: 'Left: Fixed line spacing in Word (clipped) / Right: Line-aligned (aligned to ruled grid)',
-        laBaCap2: 'Sample output: Print, PNG image for social media, and font-embedded single HTML',
+        laBaCap2: 'Left: 3-box input for furigana, okurigana & return marks / Right: Vertical ruled page',
         readingHeading: '📚 Classics',
         readingSub: 'Classical & world literature readers linked with historical maps',
         tkTitle: 'Reading the Three Kingdoms with Maps',
@@ -763,17 +790,19 @@
         toolsHeading: '🛠 排版工具',
         toolsSub: '打开浏览器即可试用的固定行距与竖排排版软件',
         laTitle: 'Line-aligned — 固定行距与竖排排版软件',
-        laS1: '读取 Google 文档与 Word（.docx）原稿，',
-        laS2: '像活页横线纸一样固定行距。',
-        laS3: '轻松编排竖排文字、注音与汉文训读符号。',
-        laS4: '输出为打印（PDF）、图片（PNG）、内嵌字体 HTML（单文件）与电子书（EPUB）。',
+        laS1: '1. 支持读取 Google 文档与 Word（.docx），',
+        laS2: '2. 像活页横线纸一样固定行距。',
+        laS3: '3. 轻松编排竖排文字、注音与汉文训读（返点·送假名）。',
+        laS4: '4. 输出为打印（PDF）、图片（PNG）、内嵌字体 HTML（单文件）与电子书（EPUB）。',
         laLead: '加入大标题或注音时不会令单行行距失衡，而是对齐网格线整数倍。可用于门店菜单打印、社交平台图片、可直接部署到网站的内嵌字体单文件 HTML 以及竖排电子书。',
         laTrust: '免安装、无需 Google 账号，在 Mac、Chromebook、Windows 浏览器中即可试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
         laBtnApp: '🚀 免费试用应用',
         laBtnDetail: '📖 详细介绍与范例',
         laBtnBuy: '🔑 购买正式版（$7.00）',
+        laVisH1: '2. 像活页横线纸一样固定行距',
+        laVisH2: '3. 竖排文字、注音与汉文训读（返点·送假名）',
         laBaCap1: '左：Word 固定行距（大字与注音被裁切） ／ 右：Line-aligned（按网格整数行对齐）',
-        laBaCap2: '输出范例：支持打印、社交图片（PNG）与内嵌字体单文件 HTML',
+        laBaCap2: '左：围绕汉字的三框面板输入注音、送假名与返点 ／ 右：竖排训读版面',
         readingHeading: '📚 经典阅读',
         readingSub: '结合历史地图阅读古典与世界名著系列',
         tkTitle: '配图共读三国志',
@@ -806,17 +835,19 @@
         toolsHeading: '🛠 排版工具',
         toolsSub: '開啟瀏覽器即可試用的固定行距與直書排版軟體',
         laTitle: 'Line-aligned — 固定行距與直書排版軟體',
-        laS1: '讀取 Google 文件與 Word（.docx）原稿，',
-        laS2: '像活頁紙罫線一樣固定行距。',
-        laS3: '輕鬆編排直書文字、振假名／注音與漢文訓讀符號。',
-        laS4: '匯出為列印（PDF）、圖片（PNG）、內嵌字體 HTML（單一檔案）與電子書（EPUB）。',
+        laS1: '1. 支援讀取 Google 文件與 Word（.docx），',
+        laS2: '2. 像活頁紙罫線一樣固定行距。',
+        laS3: '3. 輕鬆編排直書文字、振假名／注音與漢文訓讀（返點・送假名）。',
+        laS4: '4. 匯出為列印（PDF）、圖片（PNG）、內嵌字體 HTML（單一檔案）與電子書（EPUB）。',
         laLead: '加入大標題或注音時不會只讓單行行距撐開，而是對齊罫線整數倍。可用於店家菜單列印、社群圖片、可直接嵌入網站的內嵌字體單檔 HTML 以及直書電子書。',
         laTrust: '免安裝、無須 Google 帳號，在 Mac、Chromebook、Windows 瀏覽器即可試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
         laBtnApp: '🚀 免費試用應用',
         laBtnDetail: '📖 詳細介紹與範例',
         laBtnBuy: '🔑 購買正式版（$7.00）',
+        laVisH1: '2. 像活頁紙罫線一樣固定行距',
+        laVisH2: '3. 直書文字、振假名／注音與漢文訓讀（返點・送假名）',
         laBaCap1: '左：Word 固定行距（標題與注音遭裁切） ／ 右：Line-aligned（對齊罫線整數倍）',
-        laBaCap2: '輸出範例：支援列印、社群圖片（PNG）與內嵌字體單一 HTML',
+        laBaCap2: '左：圍繞漢字的三框面板輸入注音、送假名與返點 ／ 右：直書訓讀版面',
         readingHeading: '📚 經典閱讀',
         readingSub: '結合歷史地圖閱讀古典與世界名著系列',
         tkTitle: '配圖共讀三國志',
@@ -849,17 +880,19 @@
         toolsHeading: '🛠 도구',
         toolsSub: '브라우저에서 바로 체험하는 줄간격 고정·세로쓰기 조판 소프트웨어',
         laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
-        laS1: 'Google 문서와 Word(.docx) 파일을 불러와,',
-        laS2: '루즈리프 노트처럼 줄간격을 고정.',
-        laS3: '세로쓰기와 루비(후리가나)·한문 반점도 간편하게 조판.',
-        laS4: '인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)으로 출력.',
+        laS1: '1. Google 문서도 Word(.docx)도 불러올 수 있고,',
+        laS2: '2. 루즈리프 노트처럼 줄간격을 고정.',
+        laS3: '3. 세로쓰기와 후리가나·한문(반점·오쿠리가나)도 간편하게.',
+        laS4: '4. 인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)도 출력.',
         laLead: '큰 제목이나 루비를 넣어도 특정 줄만 벌어지지 않고 괘선의 정수배에 맞춰 정렬됩니다. 매장 인쇄물, SNS 이미지, 웹사이트에 바로 설치할 수 있는 폰트 내장 단일 HTML, 세로쓰기 전자책 제작에 활용할 수 있습니다.',
         laTrust: '설치 및 Google 계정 없이 Mac·Chromebook·Windows 브라우저에서 바로 체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
         laBtnApp: '🚀 앱 무료 체험',
         laBtnDetail: '📖 상세 설명·샘플',
         laBtnBuy: '🔑 정식판 구매 ($7.00)',
+        laVisH1: '2. 루즈리프 노트처럼 줄간격을 고정',
+        laVisH2: '3. 세로쓰기와 후리가나·한문(반점·오쿠리가나)',
         laBaCap1: '왼쪽: Word 고정 줄간격(제목·루비 잘림) / 오른쪽: Line-aligned(괘선 정수배 정렬)',
-        laBaCap2: '출력 예시: 인쇄·SNS 이미지(PNG)·폰트 내장 단일 HTML 지원',
+        laBaCap2: '왼쪽: 한자를 둘러싼 3칸으로 후리가나·오쿠리가나·반점 입력 / 오른쪽: 세로쓰기 한문 지면',
         readingHeading: '📚 읽을거리',
         readingSub: '역사 지도와 함께 읽는 고전·세계문학 시리즈',
         tkTitle: '지도와 함께 읽는 삼국지',
@@ -903,6 +936,8 @@
       'la-btn-app': 'laBtnApp',
       'la-btn-detail': 'laBtnDetail',
       'la-btn-buy': 'laBtnBuy',
+      'la-vis-h1': 'laVisH1',
+      'la-vis-h2': 'laVisH2',
       'la-ba-cap1': 'laBaCap1',
       'la-ba-cap2': 'laBaCap2',
       'reading-heading': 'readingHeading',
