@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
   <title>Line-aligned | Googleドキュメント・Word・Markdownを読み込み、ルーズリーフのように行間を固定する縦書き組版ソフト</title>
-  <meta name="description" content="GoogleドキュメントやWord（.docx）・Markdown（.md）を読み込んで、ルーズリーフのように行間を固定。縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に組めて、印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力できるブラウザ組版ソフト（インストール・Googleアカウント不要、買い切り$7.00）。">
+  <meta name="description" content="GoogleドキュメントやWord（.docx）・Markdown（.md）を読み込んで、ルーズリーフのように行間を固定（ミリ単位指定）。縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に組めて、印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力できるブラウザ組版ソフト（インストール・Googleアカウント不要、買い切り$7.00）。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/">
@@ -65,18 +65,21 @@
   </script>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --emerald: #059669;
-      --emerald-hover: #047857;
-      --emerald-light: #ecfdf5;
-      --text: #0f172a;
-      --text-sub: #334155;
-      --text-muted: #64748b;
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --border: #cbd5e1;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --vivid-blue: #0057FF;
+      --vivid-blue-hover: #0041C4;
+      --vivid-cyan: #0088EE;
+      --vivid-green: #00B853;
+      --vivid-green-hover: #009643;
+      --vivid-yellow: #FFE600;
+      --vivid-magenta: #FF0055;
+      --vivid-orange: #FF6D00;
+      --text: #111827;
+      --text-sub: #1f2937;
+      --text-muted: #4b5563;
+      --bg-cream: #FAF9F4;
+      --box-gray: #E5E8EE;
+      --card-bg: #FFFFFF;
+      --border-strong: #CBD5E1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,7 +88,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       color: var(--text);
-      background: var(--bg);
+      background: var(--bg-cream);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
@@ -102,14 +105,13 @@
     body.lang-zh span.lang-content.zh { display: inline; }
     body.lang-ko span.lang-content.ko { display: inline; }
 
-    /* 上部固定バー */
+    /* 上部固定ナビバー（ビビッドアクセント付き） */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #1e293b;
+      background: #0B1120;
+      border-bottom: 3px solid var(--vivid-yellow);
       padding: 0.65rem 1.25rem;
       display: flex;
       justify-content: space-between;
@@ -134,44 +136,44 @@
     }
 
     .logo-text {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.18rem;
+      font-weight: 900;
       letter-spacing: -0.3px;
     }
 
     .brand-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #111827;
+      background: var(--vivid-yellow);
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
     .nav-pill {
       text-decoration: none;
       font-size: 0.83rem;
-      font-weight: 700;
-      padding: 5px 12px;
+      font-weight: 800;
+      padding: 6px 13px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
+    .nav-pill:hover { transform: translateY(-1px); }
 
     .lang-switcher {
       display: flex;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 20px;
       padding: 2px;
       gap: 2px;
@@ -183,124 +185,188 @@
       padding: 4px 9px;
       border-radius: 16px;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: #cbd5e1;
+      font-weight: 800;
+      color: #e2e8f0;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: #ffffff;
-      color: #0f172a;
+      background: var(--vivid-yellow);
+      color: #111827;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 1.35rem 1rem 3rem;
+      padding: 1.7rem 1rem 3.2rem;
     }
 
-    /* 【1段目】01〜09 早見一覧（3×3） */
-    .overview-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.25rem 1.25rem 1.35rem;
-      margin-bottom: 1.75rem;
-      box-shadow: var(--shadow);
+    /* 参考画像スタイル：見出し＋蛍光イエロー太マーカー下線 */
+    .top-marker-heading-wrap {
+      text-align: center;
+      margin-bottom: 1.85rem;
     }
 
-    .overview-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .overview-heading {
-      font-size: clamp(1.02rem, 2.2vw, 1.22rem);
-      font-weight: 800;
+    .top-marker-heading {
+      display: inline-block;
+      font-size: clamp(1.38rem, 3vw, 1.85rem);
+      font-weight: 900;
       color: var(--text);
-      line-height: 1.4;
+      padding: 0 10px 2px;
+      background: linear-gradient(transparent 58%, var(--vivid-yellow) 58%, var(--vivid-yellow) 95%, transparent 95%);
+      line-height: 1.35;
     }
 
-    .overview-subnote {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .overview-quick-links {
+    .top-quick-bar {
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-top: 0.85rem;
     }
 
     .quick-docx-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       text-decoration: none;
-      font-size: 0.83rem;
-      font-weight: 800;
-      background: var(--emerald);
+      font-size: 0.9rem;
+      font-weight: 900;
+      background: var(--vivid-green);
       color: #ffffff;
-      padding: 7px 13px;
-      border-radius: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 184, 83, 0.35);
     }
-    .quick-docx-link:hover { background: var(--emerald-hover); }
+    .quick-docx-link:hover { background: var(--vivid-green-hover); }
 
     .quick-jump-samples {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #f8fafc;
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: var(--vivid-orange);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(255, 109, 0, 0.3);
     }
-    .quick-jump-samples:hover { border-color: var(--primary); color: var(--primary); }
+    .quick-jump-samples:hover { opacity: 0.92; }
+
+    /* 参考画像スタイル：グレー角丸ボックス＋上辺中央にまたがるビビッドカプセル帯 */
+    .overview-box {
+      position: relative;
+      background: var(--box-gray);
+      border-radius: 20px;
+      padding: 2.3rem 1.3rem 1.45rem;
+      margin-bottom: 2.6rem;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    }
+
+    .pill-Floating-head {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--vivid-blue);
+      color: #ffffff;
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 14px rgba(0, 87, 255, 0.32);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-num {
+      background: var(--vivid-yellow);
+      color: #111827;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .overview-subnote {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
 
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 13px;
     }
 
     .overview-card {
       display: flex;
       flex-direction: column;
-      background: #f8fafc;
-      border: 1.5px solid #dbe2ea;
-      border-radius: 12px;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-vivid, var(--vivid-blue));
+      border-radius: 14px;
       overflow: hidden;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
     .overview-card:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(17, 24, 39, 0.15);
+    }
+
+    .overview-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px 8px;
+      background: #ffffff;
+    }
+
+    /* 参考画像スタイル：丸数字（ビビッド背景＋白抜き太字） */
+    .circle-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .overview-card-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--text);
     }
 
     .overview-thumb {
-      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9.5;
-      background: #e2e8f0;
-      border-bottom: 1px solid #dbe2ea;
+      aspect-ratio: 16 / 9.2;
+      background: #f1f5f9;
+      border-top: 1.5px solid #e2e8f0;
       overflow: hidden;
     }
 
@@ -312,97 +378,60 @@
       display: block;
     }
 
-    .overview-num {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      background: rgba(15, 23, 42, 0.9);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .overview-card-title {
-      padding: 9px 11px 10px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      line-height: 1.42;
-      color: var(--text);
-    }
-
-    /* 【2段目】01〜09 詳細ブロック */
+    /* 【2段目】01〜09 詳細ブロック（上辺カプセルピル＋蛍光イエローマーカー見出し） */
     .detail-section {
+      position: relative;
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 1.4rem;
-      margin-bottom: 1.4rem;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 76px;
-    }
-
-    .detail-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 0.75rem;
-    }
-
-    .detail-num {
-      flex-shrink: 0;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 8px;
-      margin-top: 2px;
+      border: 2.5px solid var(--sec-vivid, var(--vivid-blue));
+      border-radius: 20px;
+      padding: 2.25rem 1.45rem 1.5rem;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 8px 22px rgba(17, 24, 39, 0.07);
+      scroll-margin-top: 90px;
     }
 
     .detail-title {
-      font-size: clamp(1.08rem, 2.3vw, 1.32rem);
-      font-weight: 800;
+      font-size: clamp(1.1rem, 2.3vw, 1.34rem);
+      font-weight: 900;
       color: var(--text);
-      line-height: 1.42;
+      line-height: 1.48;
+      margin-bottom: 0.75rem;
+    }
+
+    .yellow-marker {
+      background: linear-gradient(transparent 62%, rgba(255, 230, 0, 0.65) 62%);
+      padding: 0 2px;
     }
 
     .detail-desc {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-sub);
-      margin-bottom: 1.1rem;
-      line-height: 1.7;
+      margin-bottom: 1.15rem;
+      line-height: 1.72;
     }
 
     .detail-desc code, .bottom-section code {
-      background: #e2e8f0;
+      background: #FEF08A;
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.86rem;
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 800;
+      color: #111827;
     }
 
     .detail-media-grid {
       display: grid;
       gap: 14px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
     }
 
-    .detail-media-grid.one-col {
-      grid-template-columns: 1fr;
-    }
-
-    .detail-media-grid.two-cols {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .detail-media-grid.one-col { grid-template-columns: 1fr; }
+    .detail-media-grid.two-cols { grid-template-columns: repeat(2, 1fr); }
 
     .detail-figure {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
+      background: var(--box-gray);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
       padding: 10px;
       cursor: zoom-in;
       display: flex;
@@ -411,14 +440,14 @@
     }
 
     .detail-figure.is-warn {
-      background: #fff1f2;
-      border-color: #fca5a5;
+      background: #FFE4EC;
+      border-color: var(--vivid-magenta);
     }
 
     .detail-img-box {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -433,36 +462,36 @@
     }
 
     .detail-caption {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-sub);
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text);
       margin-top: 8px;
       line-height: 1.45;
     }
 
     .detail-figure.is-warn .detail-caption {
-      color: #991b1b;
+      color: #BE123C;
     }
 
     .svg-thumb-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 1.05rem;
+      margin-bottom: 1.1rem;
     }
 
     .svg-thumb-btn {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      background: var(--box-gray);
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
       padding: 7px;
       cursor: zoom-in;
       text-align: left;
       font: inherit;
       color: var(--text);
-      transition: border-color 0.15s ease;
+      transition: border-color 0.14s ease, transform 0.14s ease;
     }
-    .svg-thumb-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .svg-thumb-btn:hover { border-color: var(--vivid-blue); transform: translateY(-2px); background: #ffffff; }
     .svg-thumb-btn img {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -475,9 +504,9 @@
     }
     .svg-thumb-btn span {
       display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-sub);
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--text);
       line-height: 1.35;
     }
 
@@ -485,96 +514,109 @@
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      padding-top: 0.3rem;
+      padding-top: 0.25rem;
     }
 
     .detail-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 15px;
-      border-radius: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 0.87rem;
-      font-weight: 800;
+      font-weight: 900;
       text-decoration: none;
       line-height: 1.35;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
+    .detail-btn:hover { transform: translateY(-1px); }
 
-    .detail-btn-primary {
-      background: var(--primary);
+    .detail-btn-blue {
+      background: var(--vivid-blue);
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 87, 255, 0.28);
     }
-    .detail-btn-primary:hover { background: var(--primary-hover); }
+    .detail-btn-blue:hover { background: var(--vivid-blue-hover); }
+
+    .detail-btn-green {
+      background: var(--vivid-green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 184, 83, 0.28);
+    }
+    .detail-btn-green:hover { background: var(--vivid-green-hover); }
 
     .detail-btn-sub {
-      background: #f8fafc;
+      background: #ffffff;
       color: var(--text);
-      border: 1.5px solid #94a3b8;
+      border: 2px solid #111827;
     }
     .detail-btn-sub:hover {
-      background: #eff6ff;
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--vivid-yellow);
+      border-color: #111827;
     }
 
-    /* 【3段目】サンプル一覧・3ボタン・料金表 */
+    /* 【3段目】下部サンプル一覧・料金表（グレー角丸枠＋上辺ビビッドカプセル帯） */
     .bottom-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 1.4rem;
-      margin-bottom: 1.4rem;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 76px;
+      position: relative;
+      background: var(--box-gray);
+      border-radius: 20px;
+      padding: 2.35rem 1.4rem 1.55rem;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      scroll-margin-top: 90px;
     }
 
     .bottom-title {
-      font-size: clamp(1.12rem, 2.4vw, 1.35rem);
-      font-weight: 800;
+      font-size: clamp(1.14rem, 2.4vw, 1.38rem);
+      font-weight: 900;
       color: var(--text);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
+      text-align: center;
     }
 
     .bottom-lead {
       font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
+      text-align: center;
     }
 
     .sample-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 1.2rem;
+      gap: 11px;
+      margin-bottom: 1.25rem;
     }
 
     .sample-launch-btn {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: #ffffff;
+      border: 2px solid #111827;
+      border-radius: 12px;
+      padding: 11px 13px;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
 
     .sample-launch-btn:hover {
-      background: #eff6ff;
-      border-color: var(--primary);
+      background: #FFFDE7;
+      border-color: var(--vivid-blue);
+      transform: translateY(-2px);
     }
 
     .sample-launch-title {
-      font-size: 0.89rem;
-      font-weight: 800;
+      font-size: 0.9rem;
+      font-weight: 900;
       color: var(--text);
     }
 
     .sample-launch-sub {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
+      font-weight: 600;
       color: var(--text-sub);
       line-height: 1.45;
     }
@@ -582,8 +624,8 @@
     .cta-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 1rem;
+      gap: 11px;
+      margin-bottom: 1.05rem;
     }
 
     .cta-btn {
@@ -591,30 +633,43 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 13px 14px;
-      border-radius: 10px;
-      font-size: 0.91rem;
-      font-weight: 800;
+      padding: 14px 15px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
       text-decoration: none;
       text-align: center;
       line-height: 1.35;
+      transition: transform 0.12s ease;
     }
+    .cta-btn:hover { transform: translateY(-2px); }
 
-    .cta-btn-emerald { background: var(--emerald); color: #ffffff; }
-    .cta-btn-emerald:hover { background: var(--emerald-hover); }
-    .cta-btn-primary { background: var(--primary); color: #ffffff; }
-    .cta-btn-primary:hover { background: var(--primary-hover); }
-    .cta-btn-outline { background: #f8fafc; color: var(--text); border: 1.5px solid #94a3b8; }
-    .cta-btn-outline:hover { background: #f1f5f9; border-color: #475569; }
+    .cta-btn-emerald {
+      background: var(--vivid-green);
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(0, 184, 83, 0.35);
+    }
+    .cta-btn-primary {
+      background: var(--vivid-magenta);
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(255, 0, 85, 0.35);
+    }
+    .cta-btn-outline {
+      background: #ffffff;
+      color: #111827;
+      border: 2.5px solid #111827;
+    }
+    .cta-btn-outline:hover { background: var(--vivid-yellow); }
 
     .no-google-note {
-      background: var(--emerald-light);
-      border: 1.5px solid #6ee7b7;
+      background: #ffffff;
+      border: 2.5px solid var(--vivid-green);
       color: #064e3b;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.85rem;
-      line-height: 1.6;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.62;
     }
 
     .pricing-grid {
@@ -625,31 +680,38 @@
     }
 
     .pricing-card {
-      border-radius: 14px;
-      padding: 1.3rem;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1.35rem;
+      border: 2.5px solid #111827;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .pricing-card.is-pro {
-      border: 2px solid var(--emerald);
-      background: #f0fdf4;
+      border: 3px solid var(--vivid-magenta);
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(255, 0, 85, 0.14);
     }
 
     .pricing-card h3 {
-      font-size: 1.04rem;
-      font-weight: 800;
+      font-size: 1.06rem;
+      font-weight: 900;
       color: var(--text);
     }
 
     .price-tag {
-      font-size: 1.6rem;
-      font-weight: 800;
+      font-size: 1.75rem;
+      font-weight: 900;
       color: var(--text);
-      margin: 0.35rem 0 0.65rem;
+      margin: 0.4rem 0 0.7rem;
+    }
+
+    .price-highlight {
+      background: var(--vivid-yellow);
+      padding: 0 8px;
+      border-radius: 6px;
     }
 
     .price-tag small {
@@ -662,20 +724,20 @@
       padding-left: 1.2rem;
       font-size: 0.89rem;
       color: var(--text-sub);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
 
     .pricing-list li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.48rem;
       line-height: 1.55;
     }
 
     .activation-box {
-      margin-top: 1.1rem;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.95rem 1.1rem;
+      margin-top: 1.15rem;
+      background: #ffffff;
+      border: 2px solid var(--vivid-blue);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
       font-size: 0.86rem;
       color: var(--text-sub);
       line-height: 1.65;
@@ -685,7 +747,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 12px;
       padding: 0.85rem 1.1rem;
       line-height: 1.6;
@@ -696,7 +758,7 @@
       position: fixed;
       z-index: 9999;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(11, 17, 32, 0.9);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -708,15 +770,15 @@
       max-height: 92vh;
       border-radius: 10px;
       background: #ffffff;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
 
     footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      padding: 1.85rem 1.2rem;
+      background: #0B1120;
+      border-top: 4px solid var(--vivid-blue);
+      padding: 1.9rem 1.2rem;
       text-align: center;
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-size: 0.85rem;
     }
 
@@ -730,11 +792,11 @@
     }
 
     .footer-links a {
-      color: var(--text-sub);
+      color: #f8fafc;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .footer-links a:hover { color: var(--primary); }
+    .footer-links a:hover { color: var(--vivid-yellow); }
 
     @media (max-width: 900px) {
       .overview-grid, .sample-grid, .cta-grid {
@@ -746,9 +808,7 @@
     }
 
     @media (max-width: 640px) {
-      header {
-        padding: 0.6rem 0.85rem;
-      }
+      header { padding: 0.6rem 0.85rem; }
       .overview-grid,
       .detail-media-grid.two-cols,
       .sample-grid,
@@ -757,7 +817,7 @@
         grid-template-columns: 1fr;
       }
       .detail-section, .bottom-section, .overview-box {
-        padding: 1.15rem 1rem;
+        padding: 2.1rem 0.95rem 1.2rem;
       }
     }
   </style>
@@ -766,36 +826,36 @@
 
   <header>
     <div class="brand-wrap">
-      <a href="/" class="nav-pill" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0;">
+      <a href="/" class="nav-pill" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); color: #ffffff;">
         🏠 <span class="lang-content ja">総合トップ</span><span class="lang-content en">Portal Home</span><span class="lang-content zh">綜合首頁</span><span class="lang-content ko">종합 홈</span>
       </a>
       <a href="/linealigned/" class="brand">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0; display: block;">
           <rect width="32" height="32" rx="7" fill="#0b1120"/>
-          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
-          <rect x="17.5" y="4" width="10.5" height="24" rx="2.5" fill="#2563eb"/>
-          <text x="22.75" y="19.5" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="800" font-size="9.5" fill="#ffffff">縦</text>
-          <rect x="4" y="4" width="11.5" height="11.5" rx="2.5" fill="#0d9488"/>
-          <text x="9.75" y="13.2" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="800" font-size="9.2" fill="#ffffff">横</text>
-          <rect x="4" y="17.5" width="11.5" height="10.5" rx="2.5" fill="#1e293b" stroke="#475569" stroke-width="0.9"/>
-          <line x1="6.5" y1="21" x2="13" y2="21" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
-          <line x1="6.5" y1="24.5" x2="11.5" y2="24.5" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#FFE600" stroke-width="1.5"/>
+          <rect x="17.5" y="4" width="10.5" height="24" rx="2.5" fill="#0057FF"/>
+          <text x="22.75" y="19.5" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="900" font-size="9.5" fill="#ffffff">縦</text>
+          <rect x="4" y="4" width="11.5" height="11.5" rx="2.5" fill="#00B853"/>
+          <text x="9.75" y="13.2" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="900" font-size="9.2" fill="#ffffff">横</text>
+          <rect x="4" y="17.5" width="11.5" height="10.5" rx="2.5" fill="#FF0055"/>
+          <line x1="6.5" y1="21" x2="13" y2="21" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6.5" y1="24.5" x2="11.5" y2="24.5" stroke="#FFE600" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         <span class="logo-text">Line-aligned</span>
         <span class="brand-tag"><span class="lang-content ja">行間固定・縦書き組版ソフト</span><span class="lang-content en">Fixed Line-Spacing & Vertical</span><span class="lang-content zh">固定行距・直書排版</span><span class="lang-content ko">줄간격 고정·세로쓰기</span></span>
       </a>
     </div>
     <div class="nav-group">
-      <a href="#samples" class="nav-pill" style="background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16);">
+      <a href="#samples" class="nav-pill" style="background: #FF6D00; color: #ffffff;">
         🗂️ <span class="lang-content ja">サンプル一覧</span><span class="lang-content en">Samples</span><span class="lang-content zh">範例一覽</span><span class="lang-content ko">샘플 목록</span>
       </a>
-      <a href="#license" class="nav-pill" style="background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16);">
+      <a href="#license" class="nav-pill" style="background: #FF0055; color: #ffffff;">
         🔑 <span class="lang-content ja">料金 ($7.00)</span><span class="lang-content en">Pricing ($7.00)</span><span class="lang-content zh">價格 ($7.00)</span><span class="lang-content ko">가격 ($7.00)</span>
       </a>
-      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="nav-pill" style="background: rgba(255,255,255,0.1); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.18);">
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="nav-pill" style="background: #0057FF; color: #ffffff;">
         📘 <span class="lang-content ja">説明書</span><span class="lang-content en">Manual</span><span class="lang-content zh">說明書</span><span class="lang-content ko">설명서</span>
       </a>
-      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: #10b981; color: #ffffff;">
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: #00B853; color: #ffffff;">
         🚀 <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
       </a>
       <div class="lang-switcher">
@@ -809,111 +869,133 @@
 
   <main class="container">
 
-    <!-- 【1段目】01〜09 早見一覧（3列×3段） -->
-    <section class="overview-box" aria-label="機能一覧">
-      <div class="overview-top-bar">
-        <div>
-          <h1 class="overview-heading">
-            <span class="lang-content ja">Line-aligned でできること（01〜09）</span><span class="lang-content en">What You Can Do with Line-aligned (01–09)</span><span class="lang-content zh">Line-aligned 功能一覽（01〜09）</span><span class="lang-content ko">Line-aligned로 할 수 있는 작업 (01~09)</span>
-          </h1>
-          <p class="overview-subnote">
-            <span class="lang-content ja">カードを押すと下の画面例とサンプルへ移動します（インストール不要・Googleログイン不要）</span><span class="lang-content en">Click any card to jump to screen examples and live samples below (no install or Google login needed)</span><span class="lang-content zh">點擊卡片可跳至下方畫面範例與實機試用（免安裝・免登入 Google）</span><span class="lang-content ko">카드를 누르면 아래 화면 예시와 샘플로 이동합니다 (설치·Google 로그인 불필요)</span>
-          </p>
-        </div>
-        <div class="overview-quick-links">
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="quick-docx-link">
-            📂 <span class="lang-content ja">手元の .docx / .md を読み込んで試す（無料）</span><span class="lang-content en">Import Your .docx / .md Free</span><span class="lang-content zh">免費讀取本機 .docx / .md 試用</span><span class="lang-content ko">내 .docx / .md 무료로 불러와 시험하기</span>
-          </a>
-          <a href="#samples" class="quick-jump-samples">
-            ↓ <span class="lang-content ja">サンプル・購入へ</span><span class="lang-content en">Samples & License</span><span class="lang-content zh">範例與購買</span><span class="lang-content ko">샘플·구매로 이동</span>
-          </a>
-        </div>
+    <!-- 見出し（参考画像スタイル：蛍光イエロー太マーカー下線） -->
+    <div class="top-marker-heading-wrap">
+      <h1 class="top-marker-heading">
+        <span class="lang-content ja">できること一覧</span><span class="lang-content en">What Line-aligned Does</span><span class="lang-content zh">功能一覽</span><span class="lang-content ko">할 수 있는 작업 목록</span>
+      </h1>
+      <div class="top-quick-bar">
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="quick-docx-link">
+          📂 <span class="lang-content ja">手元の .docx / .md を読み込んで試す（無料）</span><span class="lang-content en">Import Your .docx / .md Free</span><span class="lang-content zh">免費讀取本機 .docx / .md 試用</span><span class="lang-content ko">내 .docx / .md 무료로 불러와 시험하기</span>
+        </a>
+        <a href="#samples" class="quick-jump-samples">
+          ↓ <span class="lang-content ja">サンプル・購入へ</span><span class="lang-content en">Samples & License</span><span class="lang-content zh">範例與購買</span><span class="lang-content ko">샘플·구매로 이동</span>
+        </a>
       </div>
+    </div>
+
+    <!-- 【1段目】参考画像スタイル：グレー角丸枠＋上辺ビビッドブルーカプセル帯＋丸数字1〜9カード -->
+    <section class="overview-box" aria-label="機能一覧">
+      <div class="pill-Floating-head" style="background: #0057FF;">
+        <span class="lang-content ja">Line-aligned の 9 項目（01〜09）</span><span class="lang-content en">Line-aligned 9 Capabilities (01–09)</span><span class="lang-content zh">Line-aligned 9 項功能（01〜09）</span><span class="lang-content ko">Line-aligned 9가지 항목 (01~09)</span>
+      </div>
+      <p class="overview-subnote">
+        <span class="lang-content ja">項目を押すと下の画面例とサンプルへ移動します（インストール不要・Googleログイン不要）</span><span class="lang-content en">Click any item to jump to screen examples and live samples below (no install or Google login needed)</span><span class="lang-content zh">點擊項目可跳至下方畫面範例與實機試用（免安裝・免登入 Google）</span><span class="lang-content ko">항목을 누르면 아래 화면 예시와 샘플로 이동합니다 (설치·Google 로그인 불필요)</span>
+      </p>
 
       <div class="overview-grid">
 
-        <a href="#merit-01" class="overview-card">
+        <a href="#merit-01" class="overview-card" style="--card-vivid: #0057FF;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #0057FF;">1</span>
+            <span class="overview-card-title"><span class="lang-content ja">Word（.docx）・Googleドキュメントを書式ごと読み込み</span><span class="lang-content en">Import Word (.docx) & Google Docs with Formatting</span><span class="lang-content zh">帶格式讀取 Word（.docx）與 Google 文件</span><span class="lang-content ko">Word(.docx)·Google 문서를 서식째 불러오기</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">01</span>
             <img src="../images/paper-editor/manual_02_import_4formats_boxes.png" alt="Word（.docx）やGoogleドキュメントの読み込み画面" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">Word（.docx）・Googleドキュメントを書式ごと読み込み</span><span class="lang-content en">Import Word (.docx) & Google Docs with Formatting</span><span class="lang-content zh">帶格式讀取 Word（.docx）與 Google 文件</span><span class="lang-content ko">Word(.docx)·Google 문서를 서식째 불러오기</span></div>
         </a>
 
-        <a href="#merit-02" class="overview-card">
+        <a href="#merit-02" class="overview-card" style="--card-vivid: #00B853;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #00B853;">2</span>
+            <span class="overview-card-title"><span class="lang-content ja">Markdown（.md）・青空文庫テキスト（.txt）の直接読み込み</span><span class="lang-content en">Direct Import of Markdown (.md) & Plain Text (.txt)</span><span class="lang-content zh">直接讀取 Markdown（.md）與純文字（.txt）</span><span class="lang-content ko">Markdown(.md)·일반 텍스트(.txt) 직접 불러오기</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">02</span>
             <img src="../images/paper-editor/md_imported_vertical_closeup.png" alt="Markdown（.md）を読み込んだ縦書き紙面" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">Markdown（.md）・青空文庫テキスト（.txt）の直接読み込み</span><span class="lang-content en">Direct Import of Markdown (.md) & Plain Text (.txt)</span><span class="lang-content zh">直接讀取 Markdown（.md）與純文字（.txt）</span><span class="lang-content ko">Markdown(.md)·일반 텍스트(.txt) 직접 불러오기</span></div>
         </a>
 
-        <a href="#merit-03" class="overview-card">
+        <a href="#merit-03" class="overview-card" style="--card-vivid: #FF0055;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #FF0055;">3</span>
+            <span class="overview-card-title"><span class="lang-content ja">ふりがなで行間が広がらず、見出しの上下も切れない行間固定（ミリ自由指定）</span><span class="lang-content en">Fixed Line Spacing in Custom Millimeters Without Clipping</span><span class="lang-content zh">公釐自由指定固定行距：加注音不撐寬、大標題不切字</span><span class="lang-content ko">밀리미터 자유 지정 줄간격 고정: 루비 벌어짐·제목 잘림 방지</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">03</span>
             <img src="../images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="見出しやルビが混ざっても見切れず罫線に揃う紙面" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">ふりがなで行間が広がらず、大見出しの上下も切れない行間固定</span><span class="lang-content en">Fixed Line Spacing Without Bloated Ruby Lines or Clipped Headings</span><span class="lang-content zh">加注音不撐寬行距、設固定行高也不切字的罫線對齊</span><span class="lang-content ko">루비로 줄간격이 벌어지지 않고 큰 제목 위아래도 잘리지 않는 줄간격 고정</span></div>
         </a>
 
-        <a href="#merit-04" class="overview-card">
+        <a href="#merit-04" class="overview-card" style="--card-vivid: #651FFF;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #651FFF;">4</span>
+            <span class="overview-card-title"><span class="lang-content ja">隣り合う段の行位置が揃う2段・3段組（論文・予稿・紀要）</span><span class="lang-content en">2- & 3-Column Layouts with Aligned Rows Across Columns</span><span class="lang-content zh">相鄰欄位行位水平對齊的 2 欄・3 欄排版（論文・紀要）</span><span class="lang-content ko">이웃한 단의 줄 위치가 나란히 맞는 2단·3단 조판 (논문·기요)</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">04</span>
             <img src="../images/paper-editor/paper_medical_page1.png" alt="左右2段組の論文・特許明細書レイアウト" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">隣り合う段の行位置が揃う2段・3段組（論文・予稿・紀要）</span><span class="lang-content en">2- & 3-Column Layouts with Aligned Rows Across Columns</span><span class="lang-content zh">相鄰欄位行位水平對齊的 2 欄・3 欄排版（論文・紀要）</span><span class="lang-content ko">이웃한 단의 줄 위치가 나란히 맞는 2단·3단 조판 (논문·기요)</span></div>
         </a>
 
-        <a href="#merit-05" class="overview-card">
+        <a href="#merit-05" class="overview-card" style="--card-vivid: #FF6D00;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #FF6D00;">5</span>
+            <span class="overview-card-title"><span class="lang-content ja">縦書き枠・横書き枠・表・画像の5種配置（会報・広報紙）</span><span class="lang-content en">Text Blocks, Merged Tables & 5 Image Placement Modes</span><span class="lang-content zh">直書框・橫書框・表格與圖片 5 種配置（會訊・宣傳報）</span><span class="lang-content ko">세로·가로 상자, 표 및 이미지 5종 배치 (회보·소식지)</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">05</span>
             <img src="../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦書き枠・横書き枠・表・画像を1ページに配置した画面" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">縦書き枠・横書き枠・表・画像の混在配置（会報・広報紙）</span><span class="lang-content en">Combine Text Blocks, Merged-Cell Tables & Wrapped Photos</span><span class="lang-content zh">直書框・橫書框・表格・圖片同頁配置（會訊・宣傳報）</span><span class="lang-content ko">세로 상자·가로 상자·표·이미지 혼합 배치 (회보·소식지)</span></div>
         </a>
 
-        <a href="#merit-06" class="overview-card">
+        <a href="#merit-06" class="overview-card" style="--card-vivid: #0091EA;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #0091EA;">6</span>
+            <span class="overview-card-title"><span class="lang-content ja">3つの枠に入れるだけのふりがな・送り仮名・返り点（漢文・古典）</span><span class="lang-content en">3-Box Panel for Furigana, Okurigana & Kanbun Return Marks</span><span class="lang-content zh">三框輸入振假名・送假名・返點（漢文訓讀與古典教材）</span><span class="lang-content ko">3개의 칸에 입력하는 후리가나·오쿠리가나·반점 (한문·고전)</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">06</span>
             <img src="../images/paper-editor/kanbun_3box_closeup.png" alt="ふりがな・送り仮名・返り点の3枠入力パネル" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">3つの枠に入れるだけのふりがな・送り仮名・返り点（漢文・古典）</span><span class="lang-content en">3-Box Panel for Furigana, Okurigana & Kanbun Return Marks</span><span class="lang-content zh">三框輸入振假名・送假名・返點（漢文訓讀與古典教材）</span><span class="lang-content ko">3개의 칸에 입력하는 후리가나·오쿠리가나·반점 (한문·고전)</span></div>
         </a>
 
-        <a href="#merit-07" class="overview-card">
+        <a href="#merit-07" class="overview-card" style="--card-vivid: #D500F9;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #D500F9;">7</span>
+            <span class="overview-card-title"><span class="lang-content ja">印刷（PDF）・画像（PNG）出力と書籍判型・のし紙・定形封筒</span><span class="lang-content en">Print (PDF) & High-Res PNG Export + Book Sizes, Noshi & Envelopes</span><span class="lang-content zh">列印（PDF）・圖片（PNG）輸出與書籍開本・熨斗紙・信封</span><span class="lang-content ko">인쇄(PDF)·이미지(PNG) 출력 및 서적 판형·노시가미·정형 봉투</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">07</span>
             <img src="../images/paper-editor/manual_08_book_gutter_header_nombre.png" alt="のど余白・柱・ページ番号つきの印刷（PDF）と画像（PNG）出力" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">印刷（PDF）・画像（PNG）出力と書籍判型・のし紙・定形封筒</span><span class="lang-content en">Print (PDF) & High-Res PNG Export + Book Sizes, Noshi & Envelopes</span><span class="lang-content zh">列印（PDF）・圖片（PNG）輸出與書籍開本・熨斗紙・信封</span><span class="lang-content ko">인쇄(PDF)·이미지(PNG) 출력 및 서적 판형·노시가미·정형 봉투</span></div>
         </a>
 
-        <a href="#merit-08" class="overview-card">
+        <a href="#merit-08" class="overview-card" style="--card-vivid: #00BFA5;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #00BFA5;">8</span>
+            <span class="overview-card-title"><span class="lang-content ja">選んだ書体ごと1ファイルにまとめるフォント内蔵HTML出力</span><span class="lang-content en">Font-Embedded Single-File HTML Export for Identical Web Display</span><span class="lang-content zh">連同所選字體封入單一檔案的內嵌字體 HTML 輸出</span><span class="lang-content ko">선택한 서체째 단일 파일로 묶는 폰트 내장 HTML 출력</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">08</span>
             <img src="../images/paper-editor/showcase_oshinagaki_single_html.png" alt="書体を内蔵した単一HTMLファイルのお品書き出力例" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">選んだ書体ごと1ファイルにまとめるフォント内蔵HTML出力</span><span class="lang-content en">Font-Embedded Single-File HTML Export for Identical Web Display</span><span class="lang-content zh">連同所選字體封入單一檔案的內嵌字體 HTML 輸出</span><span class="lang-content ko">선택한 서체째 단일 파일로 묶는 폰트 내장 HTML 출력</span></div>
         </a>
 
-        <a href="#merit-09" class="overview-card">
+        <a href="#merit-09" class="overview-card" style="--card-vivid: #FF3D00;">
+          <div class="overview-card-head">
+            <span class="circle-num" style="background: #FF3D00;">9</span>
+            <span class="overview-card-title"><span class="lang-content ja">目次・奥付つき縦書き電子書籍（EPUB 3）の直接書き出し</span><span class="lang-content en">Direct Vertical eBook (EPUB 3) Export with Auto TOC & Colophon</span><span class="lang-content zh">直接匯出含自動目錄與版權頁的直書電子書（EPUB 3）</span><span class="lang-content ko">목차·판권 페이지 포함 세로쓰기 전자책(EPUB 3) 직접 출력</span></span>
+          </div>
           <div class="overview-thumb">
-            <span class="overview-num">09</span>
             <img src="../images/paper-editor/15_novel_b6_spread.png" alt="縦書き小説の見開きとEPUB 3出力" loading="eager" />
           </div>
-          <div class="overview-card-title"><span class="lang-content ja">目次・奥付つき縦書き電子書籍（EPUB 3）の直接書き出し</span><span class="lang-content en">Direct Vertical eBook (EPUB 3) Export with Auto TOC & Colophon</span><span class="lang-content zh">直接匯出含自動目錄與版權頁的直書電子書（EPUB 3）</span><span class="lang-content ko">목차·판권 페이지 포함 세로쓰기 전자책(EPUB 3) 직접 출력</span></div>
         </a>
       </div>
     </section>
 
     <!-- 【2段目】01〜09 詳細ブロック -->
 
-      <article id="merit-01" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">01</span>
-          <h2 class="detail-title"><span class="lang-content ja">Word（.docx）・Googleドキュメントの書式タグに幅広く対応しているから、書き溜めた原稿をそのまま行間固定・縦書きに流し込める</span><span class="lang-content en">Broad support for Word (.docx) and Google Docs formatting tags lets you flow existing drafts straight into fixed-line or vertical layouts</span><span class="lang-content zh">廣泛支援 Word（.docx）與 Google 文件的格式標籤，可將既有原稿直接排入固定行距與直書版面</span><span class="lang-content ko">Word(.docx)·Google 문서의 서식 태그를 폭넓게 지원하여 작성해 둔 원고를 그대로 줄간격 고정·세로쓰기 지면에 흘려 넣을 수 있습니다</span></h2>
+      <article id="merit-01" class="detail-section" style="--sec-vivid: #0057FF;">
+        <div class="pill-Floating-head" style="background: #0057FF;">
+          <span class="pill-num">01</span>
+          <span><span class="lang-content ja">Word（.docx）・Googleドキュメントを書式ごと読み込み</span><span class="lang-content en">Import Word (.docx) & Google Docs with Formatting</span><span class="lang-content zh">帶格式讀取 Word（.docx）與 Google 文件</span><span class="lang-content ko">Word(.docx)·Google 문서를 서식째 불러오기</span></span>
         </div>
-        <p class="detail-desc"><span class="lang-content ja">見出し・太字・文字色・ふりがな・表・埋め込み画像・脚注などの書式を保ったまま読み込み、元のファイルを変更せずに行間固定の縦書き・横罫線紙面へ変換します。手元の <code>.docx</code> ファイルはGoogleログインなしでそのまま開いて無料で試せます。</span><span class="lang-content en">Preserves headings, bold text, colors, ruby annotations, tables, embedded images, and footnotes without altering your source file. Open local <code>.docx</code> files directly in your browser for free without signing into Google.</span><span class="lang-content zh">保留標題、粗體、字色、振假名、表格、圖片與腳註等格式，不更動原始檔案即可轉為固定行距的直書或橫罫線版面。本機 <code>.docx</code> 檔案免登入 Google 即可直接免費開啟試用。</span><span class="lang-content ko">제목·굵게·글자색·루비·표·삽입 이미지·각주 등의 서식을 유지한 채 불러오며 원본 파일을 변경하지 않고 줄간격 고정 세로쓰기·가로 괘선 지면으로 변환합니다. PC의 <code>.docx</code> 파일은 Google 로그인 없이 바로 열어 무료로 시험해 볼 수 있습니다.</span></p>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">Word（.docx）・Googleドキュメントの書式タグに幅広く対応しているから、書き溜めた原稿をそのまま行間固定・縦書きに流し込める</span><span class="lang-content en">Broad support for Word (.docx) and Google Docs formatting tags lets you flow existing drafts straight into fixed-line or vertical layouts</span><span class="lang-content zh">廣泛支援 Word（.docx）與 Google 文件的格式標籤，可將既有原稿直接排入固定行距與直書版面</span><span class="lang-content ko">Word(.docx)·Google 문서의 서식 태그를 폭넓게 지원하여 작성해 둔 원고를 그대로 줄간격 고정·세로쓰기 지면에 흘려 넣을 수 있습니다</span></span></h2>
+        <p class="detail-desc"><span class="lang-content ja">見出し・太字・文字色・ふりがな・表・画像・脚注などの書式を保ったまま読み込み、元のファイルを変更せずに行間固定の縦書き・横罫線紙面へ変換します。手元の <code>.docx</code> ファイルはGoogleログインなしでそのまま開いて無料で試せます。</span><span class="lang-content en">Preserves headings, bold text, colors, ruby annotations, tables, images, and footnotes without altering your source file. Open local <code>.docx</code> files directly in your browser for free without signing into Google.</span><span class="lang-content zh">保留標題、粗體、字色、振假名、表格、圖片與腳註等格式，不更動原始檔案即可轉為固定行距的直書或橫罫線版面。本機 <code>.docx</code> 檔案免登入 Google 即可直接免費開啟試用。</span><span class="lang-content ko">제목·굵게·글자색·루비·표·이미지·각주 등의 서식을 유지한 채 불러오며 원본 파일을 변경하지 않고 줄간격 고정 세로쓰기·가로 괘선 지면으로 변환합니다. PC의 <code>.docx</code> 파일은 Google 로그인 없이 바로 열어 무료로 시험해 볼 수 있습니다.</span></p>
         <div class="detail-media-grid one-col">
 
           <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/manual_02_import_4formats_boxes.png')">
@@ -946,17 +1028,18 @@
           </button>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">📂 手元の .docx / .md を無料で読み込んで試す</span><span class="lang-content en">📂 Open Local .docx / .md Free in Editor</span><span class="lang-content zh">📂 免費讀取本機 .docx / .md 試用</span><span class="lang-content ko">📂 내 PC의 .docx / .md 무료로 불러와 시험하기</span></a>
-          <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🗂️ 書式・段組・表の総合サンプルを開く</span><span class="lang-content en">🗂️ Open All-Tags Sample</span><span class="lang-content zh">🗂️ 開啟全格式綜合範例</span><span class="lang-content ko">🗂️ 서식·다단·표 종합 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-green"><span class="lang-content ja">📂 手元の .docx / .md を無料で読み込んで試す</span><span class="lang-content en">📂 Open Local .docx / .md Free in Editor</span><span class="lang-content zh">📂 免費讀取本機 .docx / .md 試用</span><span class="lang-content ko">📂 내 PC의 .docx / .md 무료로 불러와 시험하기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">🗂️ 書式・段組・表の総合サンプルを開く</span><span class="lang-content en">🗂️ Open All-Tags Sample</span><span class="lang-content zh">🗂️ 開啟全格式綜合範例</span><span class="lang-content ko">🗂️ 서식·다단·표 종합 샘플 열기</span></a>
           <a href="gdoc-word-import.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">📄 Googleドキュメント・Word読込の対応一覧を見る</span><span class="lang-content en">📄 View Google Docs & Word Import Details</span><span class="lang-content zh">📄 查看 Google 文件與 Word 支援明細</span><span class="lang-content ko">📄 Google 문서·Word 불러오기 지원 목록 보기</span></a>
         </div>
       </article>
 
-      <article id="merit-02" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">02</span>
-          <h2 class="detail-title"><span class="lang-content ja">Markdown（.md）や青空文庫テキスト（.txt）も直接読み込めるから、普段のエディタで書いた原稿がすぐ縦書き紙面になる</span><span class="lang-content en">Direct Markdown (.md) and plain-text (.txt) import turns drafts from your everyday text editor into ruled layouts right away</span><span class="lang-content zh">可直接讀取 Markdown（.md）與純文字（.txt），將平時用文字編輯器寫好的原稿直接排成直書版面</span><span class="lang-content ko">Markdown(.md)과 텍스트(.txt)도 직접 불러올 수 있어 평소 쓰던 에디터로 작성한 원고가 바로 세로쓰기 지면이 됩니다</span></h2>
+      <article id="merit-02" class="detail-section" style="--sec-vivid: #00B853;">
+        <div class="pill-Floating-head" style="background: #00B853;">
+          <span class="pill-num">02</span>
+          <span><span class="lang-content ja">Markdown（.md）・青空文庫テキスト（.txt）の直接読み込み</span><span class="lang-content en">Direct Import of Markdown (.md) & Plain Text (.txt)</span><span class="lang-content zh">直接讀取 Markdown（.md）與純文字（.txt）</span><span class="lang-content ko">Markdown(.md)·일반 텍스트(.txt) 직접 불러오기</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">Markdown（.md）や青空文庫テキスト（.txt）も直接読み込めるから、普段のエディタで書いた原稿がすぐ縦書き紙面になる</span><span class="lang-content en">Direct Markdown (.md) and plain-text (.txt) import turns drafts from your everyday text editor into ruled layouts right away</span><span class="lang-content zh">可直接讀取 Markdown（.md）與純文字（.txt），將平時用文字編輯器寫好的原稿直接排成直書版面</span><span class="lang-content ko">Markdown(.md)과 텍스트(.txt)도 직접 불러올 수 있어 평소 쓰던 에디터로 작성한 원고가 바로 세로쓰기 지면이 됩니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja"><code>#</code> 見出し・箇条書き・表・コード囲みに加え、青空文庫や小説投稿サイトで使われるルビ記法（<code>｜漢字《かんじ》</code>）・HTML <code>&lt;ruby&gt;</code> タグ・改ページ記法（<code>===</code>）をそのまま解釈して紙面へ反映します。</span><span class="lang-content en">Parses <code>#</code> headings, lists, tables, callout blocks, ruby notation (<code>｜漢字《かんじ》</code> and HTML <code>&lt;ruby&gt;</code>), and page-break markers (<code>===</code>) directly into clean pages.</span><span class="lang-content zh">支援解析 <code>#</code> 標題、清單、表格、提示框，以及小說常用的振假名記法（<code>｜漢字《かんじ》</code>）、HTML <code>&lt;ruby&gt;</code> 與換頁符號（<code>===</code>）。</span><span class="lang-content ko"><code>#</code> 제목·목록·표·글상자에 더해 소설 원고의 루비 표기(<code>｜漢字《かんじ》</code>), HTML <code>&lt;ruby&gt;</code> 태그, 쪽바꿈 기호(<code>===</code>)를 그대로 해석해 지면에 반영합니다.</span></p>
         <div class="detail-media-grid two-cols">
 
@@ -975,16 +1058,17 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">📖 小説・.txt 読込サンプルを開く</span><span class="lang-content en">📖 Open Novel / .txt Sample</span><span class="lang-content zh">📖 開啟小說・.txt 範例</span><span class="lang-content ko">📖 소설·.txt 불러오기 샘플 열기</span></a>
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">📂 手元の .md / .txt を読み込んで試す（無料）</span><span class="lang-content en">📂 Import Your Own .md / .txt (Free)</span><span class="lang-content zh">📂 讀取本機 .md / .txt 試用（免費）</span><span class="lang-content ko">📂 내 PC의 .md / .txt 불러와 시험하기 (무료)</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">📖 小説・.txt 読込サンプルを開く</span><span class="lang-content en">📖 Open Novel / .txt Sample</span><span class="lang-content zh">📖 開啟小說・.txt 範例</span><span class="lang-content ko">📖 소설·.txt 불러오기 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-green"><span class="lang-content ja">📂 手元の .md / .txt を読み込んで試す（無料）</span><span class="lang-content en">📂 Import Your Own .md / .txt (Free)</span><span class="lang-content zh">📂 讀取本機 .md / .txt 試用（免費）</span><span class="lang-content ko">📂 내 PC의 .md / .txt 불러와 시험하기 (무료)</span></a>
         </div>
       </article>
 
-      <article id="merit-03" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">03</span>
-          <h2 class="detail-title"><span class="lang-content ja">ふりがなで行間がガタつかず、Wordの「固定値」のように大きな見出しの上下が切れることもないから、ページ全体の行位置が揃う</span><span class="lang-content en">Furigana never bloats a single line, and large headings never clip like Word’s "Exact" line spacing—keeping every line aligned across the page</span><span class="lang-content zh">加了振假名行距不會忽寬忽窄，也不會像 Word「固定行高」那樣切掉大標題上下緣，整頁行位維持一致</span><span class="lang-content ko">후리가나 때문에 줄간격이 들쭉날쭉해지지 않고 Word의 「고정」 줄간격처럼 큰 제목 위아래가 잘리지도 않아 페이지 전체의 줄 위치가 맞습니다</span></h2>
+      <article id="merit-03" class="detail-section" style="--sec-vivid: #FF0055;">
+        <div class="pill-Floating-head" style="background: #FF0055;">
+          <span class="pill-num">03</span>
+          <span><span class="lang-content ja">ふりがなで行間が広がらず、見出しの上下も切れない行間固定（ミリ自由指定）</span><span class="lang-content en">Fixed Line Spacing in Custom Millimeters Without Clipping</span><span class="lang-content zh">公釐自由指定固定行距：加注音不撐寬、大標題不切字</span><span class="lang-content ko">밀리미터 자유 지정 줄간격 고정: 루비 벌어짐·제목 잘림 방지</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">ふりがなで行間がガタつかず、Wordの「固定値」のように大きな見出しの上下が切れることもないから、ページ全体の行位置が揃う</span><span class="lang-content en">Furigana never bloats a single line, and large headings never clip like Word’s "Exact" line spacing—keeping every line aligned across the page</span><span class="lang-content zh">加了振假名行距不會忽寬忽窄，也不會像 Word「固定行高」那樣切掉大標題上下緣，整頁行位維持一致</span><span class="lang-content ko">후리가나 때문에 줄간격이 들쭉날쭉해지지 않고 Word의 「고정」 줄간격처럼 큰 제목 위아래가 잘리지도 않아 페이지 전체의 줄 위치가 맞습니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja">すべての行をルーズリーフのような罫線間隔（4〜30mmの範囲でミリ単位指定・初期値 7mm）の整数倍に配置します。ふりがな付きの行だけ広がって1ページから溢れたり、行間を固定した途端に見出しとふりがなが重なって欠けたりする現象が起きません。</span><span class="lang-content en">Places every line on an integer multiple of your chosen ruled pitch (freely adjustable in millimeters from 4 to 30 mm; default 7 mm). Lines with ruby annotations do not push surrounding lines apart, and large headings allocate the needed grid rows automatically without clipping.</span><span class="lang-content zh">將所有文字配置於自訂罫線間距（4〜30mm 範圍內以公釐自由指定・預設 7mm）的整數倍位置。有注音的單行不會撐開導致超頁，大標題也會自動分配所需行數而不重疊切字。</span><span class="lang-content ko">모든 줄을 루즈리프 노트 같은 괘선 간격(4~30mm 범위에서 밀리미터 단위로 자유 지정·기본값 7mm)의 정수배에 배치합니다. 루비가 달린 줄만 벌어져 한 페이지를 넘기거나, 줄간격을 고정했을 때 제목과 루비가 겹쳐 잘리는 현상이 발생하지 않습니다.</span></p>
         <div class="detail-media-grid two-cols">
 
@@ -1003,16 +1087,17 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">🗂️ 見出し・ルビ・表の整列サンプルを開く</span><span class="lang-content en">🗂️ Open Grid-Aligned Sample</span><span class="lang-content zh">🗂️ 開啟標題・注音・表格對齊範例</span><span class="lang-content ko">🗂️ 제목·루비·표 정렬 샘플 열기</span></a>
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">📂 手元の .docx を開いて行間を確認する（無料）</span><span class="lang-content en">📂 Test Your Own .docx Line Spacing (Free)</span><span class="lang-content zh">📂 開啟本機 .docx 確認行距（免費）</span><span class="lang-content ko">📂 내 .docx 파일을 열어 줄간격 확인하기 (무료)</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">🗂️ 見出し・ルビ・表の整列サンプルを開く</span><span class="lang-content en">🗂️ Open Grid-Aligned Sample</span><span class="lang-content zh">🗂️ 開啟標題・注音・表格對齊範例</span><span class="lang-content ko">🗂️ 제목·루비·표 정렬 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="detail-btn detail-btn-green"><span class="lang-content ja">📂 手元の .docx を開いて行間を確認する（無料）</span><span class="lang-content en">📂 Test Your Own .docx Line Spacing (Free)</span><span class="lang-content zh">📂 開啟本機 .docx 確認行距（免費）</span><span class="lang-content ko">📂 내 .docx 파일을 열어 줄간격 확인하기 (무료)</span></a>
         </div>
       </article>
 
-      <article id="merit-04" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">04</span>
-          <h2 class="detail-title"><span class="lang-content ja">2段・3段組でも隣り合う段の行位置が横一線に揃うから、論文・学会予稿・特許明細書・紀要が整然と組める</span><span class="lang-content en">Adjacent columns stay aligned on the same horizontal grid lines in 2- and 3-column modes for papers, proceedings, patents, and journals</span><span class="lang-content zh">2 欄與 3 欄排版時相鄰欄位的行位維持在同一水平線上，適合編排學術論文、研討會預稿、專利說明書與紀要</span><span class="lang-content ko">2단·3단 조판에서도 이웃한 단의 줄 위치가 가로 일직선으로 맞아 논문·학회 예고·특허 명세서·기요를 정돈해 조판할 수 있습니다</span></h2>
+      <article id="merit-04" class="detail-section" style="--sec-vivid: #651FFF;">
+        <div class="pill-Floating-head" style="background: #651FFF;">
+          <span class="pill-num">04</span>
+          <span><span class="lang-content ja">隣り合う段の行位置が揃う2段・3段組（論文・予稿・紀要）</span><span class="lang-content en">2- & 3-Column Layouts with Aligned Rows Across Columns</span><span class="lang-content zh">相鄰欄位行位水平對齊的 2 欄・3 欄排版（論文・紀要）</span><span class="lang-content ko">이웃한 단의 줄 위치가 나란히 맞는 2단·3단 조판 (논문·기요)</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">2段・3段組でも隣り合う段の行位置が横一線に揃うから、論文・学会予稿・特許明細書・紀要が整然と組める</span><span class="lang-content en">Adjacent columns stay aligned on the same horizontal grid lines in 2- and 3-column modes for papers, proceedings, patents, and journals</span><span class="lang-content zh">2 欄與 3 欄排版時相鄰欄位的行位維持在同一水平線上，適合編排學術論文、研討會預稿、專利說明書與紀要</span><span class="lang-content ko">2단·3단 조판에서도 이웃한 단의 줄 위치가 가로 일직선으로 맞아 논문·학회 예고·특허 명세서·기요를 정돈해 조판할 수 있습니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja">「表題と抄録は1段抜き、本文は左右2・3段（縦書き時は上下2・3段）」といった段数切り替え、段間の区切り線、末尾の自動ぶら下げ脚注（2桁番号対応）、JIS X 4051 に準拠した行頭・行末禁則処理を備えています。</span><span class="lang-content en">Mix full-width titles/abstracts with 2- or 3-column body sections, optional column dividers, auto-numbered hanging footnotes (supporting 2-digit numbers), and proper line-breaking rules.</span><span class="lang-content zh">支援「標題與摘要單欄、內文 2・3 欄（直書時為上下 2・3 欄）」切換、欄間分隔線、文末自動凸排腳註（支援雙位數編號）與避頭尾禁則處理。</span><span class="lang-content ko">「제목과 초록은 1단, 본문은 좌우 2·3단(세로쓰기 시 상하 2·3단)」 전환, 단간 구분선, 문서 끝 자동 내어쓰기 각주(2자리 번호 지원), 금칙처리를 갖추고 있습니다.</span></p>
         <div class="detail-media-grid two-cols">
 
@@ -1031,17 +1116,18 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="paper-layout.html" class="detail-btn detail-btn-primary"><span class="lang-content ja">📄 論文風・特許風の2段組作成ガイドを見る</span><span class="lang-content en">📄 View 2-Column Paper & Patent Guide</span><span class="lang-content zh">📄 查看論文・專利雙欄排版指南</span><span class="lang-content ko">📄 논문·특허풍 2단 조판 가이드 보기</span></a>
-          <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🗂️ 段組・表・脚注サンプルをエディタで開く</span><span class="lang-content en">🗂️ Open Multi-Column & Footnote Sample</span><span class="lang-content zh">🗂️ 於編輯器開啟多欄與腳註範例</span><span class="lang-content ko">🗂️ 다단·표·각주 샘플 에디터에서 열기</span></a>
+          <a href="paper-layout.html" class="detail-btn detail-btn-blue"><span class="lang-content ja">📄 論文風・特許風の2段組作成ガイドを見る</span><span class="lang-content en">📄 View 2-Column Paper & Patent Guide</span><span class="lang-content zh">📄 查看論文・專利雙欄排版指南</span><span class="lang-content ko">📄 논문·특허풍 2단 조판 가이드 보기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=paper_medical" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🚀 医学論文風2段組サンプルを開く</span><span class="lang-content en">🚀 Open 2-Column Paper Sample</span><span class="lang-content zh">🚀 開啟醫學論文雙欄範例</span><span class="lang-content ko">🚀 의학 논문풍 2단 샘플 열기</span></a>
         </div>
       </article>
 
-      <article id="merit-05" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">05</span>
-          <h2 class="detail-title"><span class="lang-content ja">行間グリッドを保ったまま縦書き枠・横書き枠・表・画像を1ページに置けるから、会報・広報紙・案内状のレイアウトが崩れない</span><span class="lang-content en">Place vertical blocks, horizontal callouts, tables, and photos on the same ruled grid so newsletters, flyers, and notices stay stable</span><span class="lang-content zh">在維持行距網格的前提下，可於同一頁配置直書框、橫書框、表格與圖片，編排會訊、班刊與通知單不易跑版</span><span class="lang-content ko">줄간격 그리드를 유지한 채 세로 상자·가로 상자·표·이미지를 한 페이지에 놓을 수 있어 회보·홍보지·안내장 레이아웃이 흐트러지지 않습니다</span></h2>
+      <article id="merit-05" class="detail-section" style="--sec-vivid: #FF6D00;">
+        <div class="pill-Floating-head" style="background: #FF6D00;">
+          <span class="pill-num">05</span>
+          <span><span class="lang-content ja">縦書き枠・横書き枠・表・画像の5種配置（会報・広報紙）</span><span class="lang-content en">Text Blocks, Merged Tables & 5 Image Placement Modes</span><span class="lang-content zh">直書框・橫書框・表格與圖片 5 種配置（會訊・宣傳報）</span><span class="lang-content ko">세로·가로 상자, 표 및 이미지 5종 배치 (회보·소식지)</span></span>
         </div>
-        <p class="detail-desc"><span class="lang-content ja">短い横書き枠の下にできた空きスペースへ別の段落や表を積み重ねたり、<code>⠿</code> ハンドルのドラッグで順番を入れ替えたりできます。セル結合・網掛け対応の表エディタ（縦書き90度転置表にも対応）や、写真の回り込み配置・前面印章／背面透かし画像の重ね配置も使えます。</span><span class="lang-content en">Stack blocks or tables into open spaces below short callouts and reorder anytime via <code>⠿</code> drag handles. Includes a merged-cell table editor, photo text-wrapping, and front/back stamp or watermark layers.</span><span class="lang-content zh">可在短框下方的空位繼續堆疊段落或表格，並以 <code>⠿</code> 拖曳調整順序。內建支援合併儲存格與底色的表格編輯器（含直書 90 度轉置表）、圖片文字繞排與前景印章／背景浮水印圖層。</span><span class="lang-content ko">짧은 상자 아래의 빈 공간에 다른 단락이나 표를 쌓거나 <code>⠿</code> 핸들 드래그로 순서를 바꿀 수 있습니다. 셀 병합·배경색을 지원하는 표 편집기(세로 90도 전치 표 지원), 사진 텍스트 둘러싸기, 전면 직인·배면 워터마크 배치도 사용할 수 있습니다.</span></p>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">行間グリッドを保ったまま縦書き枠・横書き枠・表・画像を1ページに置けるから、会報・広報紙・案内状のレイアウトが崩れない</span><span class="lang-content en">Place vertical blocks, horizontal callouts, tables, and images on the same ruled grid so newsletters, flyers, and notices stay stable</span><span class="lang-content zh">在維持行距網格的前提下，可於同一頁配置直書框、橫書框、表格與圖片，編排會訊、班刊與通知單不易跑版</span><span class="lang-content ko">줄간격 그리드를 유지한 채 세로 상자·가로 상자·표·이미지를 한 페이지에 놓을 수 있어 회보·홍보지·안내장 레이아웃이 흐트러지지 않습니다</span></span></h2>
+        <p class="detail-desc"><span class="lang-content ja">短い横書き枠の下にできた空きスペースへ別の段落や表を積み重ねたり、<code>⠿</code> ハンドルで順番を入れ替えたりできます。セル結合対応の表エディタに加え、画像は<strong>「行内 ／ 折り返し ／ 上下 ／ 背面 ／ 前面」</strong>の5通り（前面・背面は「文字列と一緒に移動」「ページ上で位置を固定」を選択可）で配置できます。</span><span class="lang-content en">Stack blocks or tables into open spaces below short callouts and reorder via <code>⠿</code> handles. Includes a merged-cell table editor plus 5 image placement modes: <strong>Inline, Wrap text, Top & Bottom, Behind text, and In front of text</strong> (with Move with text or Fix position on page).</span><span class="lang-content zh">可在短框下方的空位繼續堆疊段落或表格，並以 <code>⠿</code> 拖曳調整順序。內建合併儲存格表格編輯器，圖片支援<strong>「行內／文字折行／上下／背面／前面」</strong>五種配置（前面與背面可選「隨文字一起移動」或「在頁面上固定位置」）。</span><span class="lang-content ko">짧은 상자 아래의 빈 공간에 다른 단락이나 표를 쌓거나 <code>⠿</code> 핸들로 순서를 바꿀 수 있습니다. 셀 병합 표 편집기에 더해 이미지는 <strong>「줄 안 / 텍스트 줄바꿈(折り返し) / 상하 / 배면 / 전면」</strong> 5가지 방식(전면·배면은 「텍스트와 함께 이동」「페이지에서 위치 고정」 선택 가능)으로 배치할 수 있습니다.</span></p>
         <div class="detail-media-grid two-cols">
 
           <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png')">
@@ -1059,17 +1145,19 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">📰 学級新聞・会報サンプルを開く</span><span class="lang-content en">📰 Open Newsletter Sample</span><span class="lang-content zh">📰 開啟班刊・會訊範例</span><span class="lang-content ko">📰 학급신문·회보 샘플 열기</span></a>
-          <a href="https://linealigned.wasabikarashi.com/?sample=wrap_vertical" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🖼️ 写真の回り込みサンプルを開く</span><span class="lang-content en">🖼️ Open Photo Text-Wrap Sample</span><span class="lang-content zh">🖼️ 開啟圖片繞排範例</span><span class="lang-content ko">🖼️ 사진 둘러싸기 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">📰 学級新聞・会報サンプルを開く</span><span class="lang-content en">📰 Open Newsletter Sample</span><span class="lang-content zh">📰 開啟班刊・會訊範例</span><span class="lang-content ko">📰 학급신문·회보 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=wrap_vertical" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🖼️ 画像の折り返し（縦書き）サンプルを開く</span><span class="lang-content en">🖼️ Open Image Wrap (Vertical) Sample</span><span class="lang-content zh">🖼️ 開啟圖片文字折行（直書）範例</span><span class="lang-content ko">🖼️ 이미지 텍스트 줄바꿈(세로) 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=wrap_horizontal" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🖼️ 画像の折り返し（横書き）サンプルを開く</span><span class="lang-content en">🖼️ Open Image Wrap (Horizontal) Sample</span><span class="lang-content zh">🖼️ 開啟圖片文字折行（橫書）範例</span><span class="lang-content ko">🖼️ 이미지 텍스트 줄바꿈(가로) 샘플 열기</span></a>
           <a href="school-newspaper.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">📘 会報・広報紙の作成ガイドを見る</span><span class="lang-content en">📘 View Newsletter Layout Guide</span><span class="lang-content zh">📘 查看會訊・宣傳報製作指南</span><span class="lang-content ko">📘 회보·홍보지 제작 가이드 보기</span></a>
         </div>
       </article>
 
-      <article id="merit-06" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">06</span>
-          <h2 class="detail-title"><span class="lang-content ja">ふりがな・送り仮名・返り点を3つの枠に入れるだけだから、漢文訓読プリントや古典テキストを迷わず作れる</span><span class="lang-content en">Entering furigana, okurigana, and return marks into three dedicated boxes makes Kanbun worksheets and classical texts straightforward to prepare</span><span class="lang-content zh">只需在三個專用框填入振假名、送假名與返點，無須摸索即可製作漢文訓讀講義與古典教材</span><span class="lang-content ko">후리가나·오쿠리가나·반점을 3개의 칸에 넣기만 하면 되므로 한문 훈독 프린트와 고전 교재를 헤매지 않고 만들 수 있습니다</span></h2>
+      <article id="merit-06" class="detail-section" style="--sec-vivid: #0091EA;">
+        <div class="pill-Floating-head" style="background: #0091EA;">
+          <span class="pill-num">06</span>
+          <span><span class="lang-content ja">3つの枠に入れるだけのふりがな・送り仮名・返り点（漢文・古典）</span><span class="lang-content en">3-Box Panel for Furigana, Okurigana & Kanbun Return Marks</span><span class="lang-content zh">三框輸入振假名・送假名・返點（漢文訓讀與古典教材）</span><span class="lang-content ko">3개의 칸에 입력하는 후리가나·오쿠리가나·반점 (한문·고전)</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">ふりがな・送り仮名・返り点を3つの枠に入れるだけだから、漢文訓読プリントや古典テキストを迷わず作れる</span><span class="lang-content en">Entering furigana, okurigana, and return marks into three dedicated boxes makes Kanbun worksheets and classical texts straightforward to prepare</span><span class="lang-content zh">只需在三個專用框填入振假名、送假名與返點，無須摸索即可製作漢文訓讀講義與古典教材</span><span class="lang-content ko">후리가나·오쿠리가나·반점을 3개의 칸에 넣기만 하면 되므로 한문 훈독 프린트와 고전 교재를 헤매지 않고 만들 수 있습니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja">外字フォントの導入やテキストボックスの手作業配置は不要です。親文字を囲む3枠パネルに入力するだけで、「一レ」「二レ」「上レ」などの合体返り点も1マスに収まり、縦書き・横書きのどちらでも所定の位置に組まれます（台湾直書の句読点中央配置・右横ボポモフォ注音、韓国縦書モードへの切替にも対応）。</span><span class="lang-content en">No custom fonts or floating text boxes needed. Enter annotations in three boxes around the base character; compound return marks (such as 一レ and 二レ) fit neatly in both vertical and horizontal layouts (also includes Taiwan Bopomofo and Korean vertical modes).</span><span class="lang-content zh">無須安裝外字字體或手動微調文字框，在圍繞漢字的三框面板輸入即可自動排好送假名與「一レ」「二レ」等合體返點（亦支援切換台灣直書置中標點／注音模式與韓國縱書模式）。</span><span class="lang-content ko">외자 폰트 설치나 글상자 수동 위치 조정이 필요 없습니다. 한자를 둘러싼 3칸 패널에 입력하기만 하면 「一レ」「二レ」 같은 합체 반점도 제자리에 조판됩니다 (한국 세로쓰기 한자 음훈 루비·대만 직서 주음 모드 전환 지원).</span></p>
         <div class="detail-media-grid two-cols">
 
@@ -1088,26 +1176,27 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">📜 漢文訓読サンプルをエディタで開く</span><span class="lang-content en">📜 Open Kanbun Kundoku Sample</span><span class="lang-content zh">📜 於編輯器開啟漢文訓讀範例</span><span class="lang-content ko">📜 한문 훈독 샘플 에디터에서 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">📜 漢文訓読サンプルをエディタで開く</span><span class="lang-content en">📜 Open Kanbun Kundoku Sample</span><span class="lang-content zh">📜 於編輯器開啟漢文訓讀範例</span><span class="lang-content ko">📜 한문 훈독 샘플 에디터에서 열기</span></a>
           <a href="kanbun-print.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">📄 漢文プリント・返り点作成ガイドを見る</span><span class="lang-content en">📄 View Kanbun Worksheet Guide</span><span class="lang-content zh">📄 查看漢文講義製作指南</span><span class="lang-content ko">📄 한문 프린트·반점 제작 가이드 보기</span></a>
           <a href="ruby-guide.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">🔍 図解ズーム手順書（ルビ・訓読の入れ方）</span><span class="lang-content en">🔍 Interactive Zoom Guide: Ruby & Kundoku</span><span class="lang-content zh">🔍 圖解縮放指南（振假名與訓讀）</span><span class="lang-content ko">🔍 도해 줌 가이드 (후리가나·훈독 입력법)</span></a>
           <a href="https://www.youtube.com/shorts/fkBrp-Ks3UI" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">▶ 3枠入力の実演ショート動画（YouTube）</span><span class="lang-content en">▶ Watch 3-Box Input Demo Short (YouTube)</span><span class="lang-content zh">▶ 觀看三框輸入實演短片（YouTube）</span><span class="lang-content ko">▶ 3칸 입력 시연 쇼츠 영상 보기 (YouTube)</span></a>
         </div>
       </article>
 
-      <article id="merit-07" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">07</span>
-          <h2 class="detail-title"><span class="lang-content ja">のど余白・柱・ページ番号つきの印刷（PDF）と高精細画像（PNG）に出せるから、冊子印刷にも店舗メニュー・SNS画像にも使える</span><span class="lang-content en">Export to Print (PDF) with spine gutters, running headers, and page numbers—or high-resolution PNG images for menus and social posts</span><span class="lang-content zh">支援含裝訂邊、頁眉與頁碼的列印（PDF）及高解析圖片（PNG），冊子印刷、店家菜單與社群貼圖皆可製作</span><span class="lang-content ko">제본 여백·머리말·쪽번호가 포함된 인쇄(PDF)와 고해상도 이미지(PNG)로 출력할 수 있어 책자 인쇄에도 매장 메뉴·SNS 이미지에도 쓸 수 있습니다</span></h2>
+      <article id="merit-07" class="detail-section" style="--sec-vivid: #D500F9;">
+        <div class="pill-Floating-head" style="background: #D500F9;">
+          <span class="pill-num">07</span>
+          <span><span class="lang-content ja">印刷（PDF）・画像（PNG）出力と書籍判型・のし紙・定形封筒</span><span class="lang-content en">Print (PDF) & High-Res PNG Export + Book Sizes, Noshi & Envelopes</span><span class="lang-content zh">列印（PDF）・圖片（PNG）輸出與書籍開本・熨斗紙・信封</span><span class="lang-content ko">인쇄(PDF)·이미지(PNG) 출력 및 서적 판형·노시가미·정형 봉투</span></span>
         </div>
-        <p class="detail-desc"><span class="lang-content ja">A4縦横のほか、文庫・新書・B6・四六・A5の5判型、奇偶ページで自動反転する綴じ代（のど余白）、柱、ページ番号を設定できます。冊子や配布プリントに加えて、A4用紙にそのまま印刷して使える「のし紙・掛け紙 10種」「A4で折って作る縦書き定形封筒」サンプルも収録しています。</span><span class="lang-content en">Supports A4 Portrait/Landscape plus 5 Japanese book trim sizes (Bunko, Shinsho, B6, Shiroku, A5) with alternating spine gutters, running headers, and page numbers. Also includes ready-to-print A4 templates for 10 gift-wrap Noshi styles and foldable postal envelopes.</span><span class="lang-content zh">除 A4 直橫向外，亦內建文庫、新書、B6、四六、A5 五種書籍開本、奇偶頁對稱裝訂留白、頁眉與頁碼；另收錄可直接以 A4 白紙印出使用的「10 款禮品熨斗紙」與「A4 摺疊自製直書信封」範例。</span><span class="lang-content ko">A4 가로·세로 외에 문고·신서·B6·46판·A5 5종 서적 판형과 홀짝 페이지 교차 제본 여백, 머리말, 쪽번호를 설정할 수 있습니다. A4 용지에 바로 인쇄해 쓰는 「노시가미 10종」「A4로 접어 만드는 세로 주소 정형 봉투」 샘플도 수록되어 있습니다.</span></p>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">のど余白・柱・ページ番号つきの印刷（PDF）と高精細画像（PNG）に出せるから、冊子印刷にも店舗メニュー・SNS画像にも使える</span><span class="lang-content en">Export to Print (PDF) with spine gutters, running headers, and page numbers—or high-resolution PNG images for menus and social posts</span><span class="lang-content zh">支援含裝訂邊、頁眉與頁碼的列印（PDF）及高解析圖片（PNG），冊子印刷、店家菜單與社群貼圖皆可製作</span><span class="lang-content ko">제본 여백·머리말·쪽번호가 포함된 인쇄(PDF)와 고해상도 이미지(PNG)로 출력할 수 있어 책자 인쇄에도 매장 메뉴·SNS 이미지에도 쓸 수 있습니다</span></span></h2>
+        <p class="detail-desc"><span class="lang-content ja">A4縦横のほか、文庫・新書・B6・四六・A5の5判型、奇偶ページで自動反転する綴じ代（のど余白）、ヘッダー・フッター、ページ番号を設定できます。冊子や配布プリントに加えて、A4用紙にそのまま印刷して使える「のし紙・掛け紙 10種」「A4で折って作る縦書き定形封筒」サンプルも収録しています。</span><span class="lang-content en">Supports A4 Portrait/Landscape plus 5 Japanese book trim sizes (Bunko, Shinsho, B6, Shiroku, A5) with alternating spine gutters, headers/footers, and page numbers. Also includes ready-to-print A4 templates for 10 gift-wrap Noshi styles and foldable postal envelopes.</span><span class="lang-content zh">除 A4 直橫向外，亦內建文庫、新書、B6、四六、A5 五種書籍開本、奇偶頁對稱裝訂留白、頁眉頁尾與頁碼；另收錄可直接以 A4 白紙印出使用的「10 款禮品熨斗紙」與「A4 摺疊自製直書信封」範例。</span><span class="lang-content ko">A4 가로·세로 외에 문고·신서·B6·46판·A5 5종 서적 판형과 홀짝 페이지 교차 제본 여백, 머리말·바닥글, 쪽번호를 설정할 수 있습니다. A4 용지에 바로 인쇄해 쓰는 「노시가미 10종」「A4로 접어 만드는 세로 주소 정형 봉투」 샘플도 수록되어 있습니다.</span></p>
         <div class="detail-media-grid two-cols">
 
           <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/manual_08_book_gutter_header_nombre.png')">
             <div class="detail-img-box">
               <img src="../images/paper-editor/manual_08_book_gutter_header_nombre.png" alt="書籍判型・のど余白・柱・ページ番号とPDF/PNG出力画面" loading="lazy" />
             </div>
-            <figcaption class="detail-caption"><span class="lang-content ja">書籍判型・のど余白・柱・ページ番号の設定と印刷（PDF）／画像（PNG）出力</span><span class="lang-content en">Book trim sizes, spine gutters, headers, page numbers & PDF / PNG export</span><span class="lang-content zh">書籍開本、裝訂留白、頁眉頁碼設定與 PDF／PNG 輸出</span><span class="lang-content ko">서적 판형·제본 여백·머리말·쪽번호 설정 및 PDF/PNG 출력</span></figcaption>
+            <figcaption class="detail-caption"><span class="lang-content ja">書籍判型・のど余白・ヘッダー・ページ番号の設定と印刷（PDF）／画像（PNG）出力</span><span class="lang-content en">Book trim sizes, spine gutters, headers, page numbers & PDF / PNG export</span><span class="lang-content zh">書籍開本、裝訂留白、頁眉頁碼設定與 PDF／PNG 輸出</span><span class="lang-content ko">서적 판형·제본 여백·머리말·쪽번호 설정 및 PDF/PNG 출력</span></figcaption>
           </figure>
 
           <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/showcase_noshi_4types.png')">
@@ -1118,17 +1207,18 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">📖 書籍判型（B6・のど余白）サンプルを開く</span><span class="lang-content en">📖 Open B6 Book Trim Sample</span><span class="lang-content zh">📖 開啟 B6 書籍開本範例</span><span class="lang-content ko">📖 서적 판형(B6·제본 여백) 샘플 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">📖 書籍判型（B6・のど余白）サンプルを開く</span><span class="lang-content en">📖 Open B6 Book Trim Sample</span><span class="lang-content zh">📖 開啟 B6 書籍開本範例</span><span class="lang-content ko">📖 서적 판형(B6·제본 여백) 샘플 열기</span></a>
           <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🎁 のし紙・掛け紙10種サンプルを開く</span><span class="lang-content en">🎁 Open A4 Noshi (10 Styles) Sample</span><span class="lang-content zh">🎁 開啟 A4 熨斗紙 10 款範例</span><span class="lang-content ko">🎁 A4 노시가미 10종 샘플 열기</span></a>
           <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">✉️ A4で折って作る定形封筒サンプルを開く</span><span class="lang-content en">✉️ Open Foldable A4 Envelope Sample</span><span class="lang-content zh">✉️ 開啟 A4 摺疊信封範例</span><span class="lang-content ko">✉️ A4 접이식 정형 봉투 샘플 열기</span></a>
         </div>
       </article>
 
-      <article id="merit-08" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">08</span>
-          <h2 class="detail-title"><span class="lang-content ja">選んだ書体ごと1つのHTMLファイルに内蔵して出力できるから、お品書きや縦書きページをどの端末でも同じ見た目でWeb公開できる</span><span class="lang-content en">Embeds used font glyphs right inside a single .html file so vertical menus and pages look identical on any phone or computer</span><span class="lang-content zh">可將所用文字的字體一併內嵌至單一 .html 檔案匯出，無論在任何手機或電腦開啟皆能維持相同書體與直書版面</span><span class="lang-content ko">선택한 서체를 하나의 HTML 파일에 내장해 출력할 수 있어 세로 메뉴판이나 웹페이지를 어떤 기기에서도 같은 모양으로 공개할 수 있습니다</span></h2>
+      <article id="merit-08" class="detail-section" style="--sec-vivid: #00BFA5;">
+        <div class="pill-Floating-head" style="background: #00BFA5;">
+          <span class="pill-num">08</span>
+          <span><span class="lang-content ja">選んだ書体ごと1ファイルにまとめるフォント内蔵HTML出力</span><span class="lang-content en">Font-Embedded Single-File HTML Export for Identical Web Display</span><span class="lang-content zh">連同所選字體封入單一檔案的內嵌字體 HTML 輸出</span><span class="lang-content ko">선택한 서체째 단일 파일로 묶는 폰트 내장 HTML 출력</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">選んだ書体ごと1つのHTMLファイルに内蔵して出力できるから、お品書きや縦書きページをどの端末でも同じ見た目でWeb公開できる</span><span class="lang-content en">Embeds used font glyphs right inside a single .html file so vertical menus and pages look identical on any phone or computer</span><span class="lang-content zh">可將所用文字的字體一併內嵌至單一 .html 檔案匯出，無論在任何手機或電腦開啟皆能維持相同書體與直書版面</span><span class="lang-content ko">선택한 서체를 하나의 HTML 파일에 내장해 출력할 수 있어 세로 메뉴판이나 웹페이지를 어떤 기기에서도 같은 모양으로 공개할 수 있습니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja">原稿内で使用した文字のフォントデータだけを抽出して1つの <code>.html</code> ファイルにまとめます。見る人のスマホやPCに同じ書体が入っていなくても書体・行間・ふりがな・合体返り点が崩れず、画像と違って文字検索・音声読み上げ・（ふりがなを除いた）本文コピーも機能します。そのままWebサーバーへ置いてページとして公開できます。</span><span class="lang-content en">Packages only the glyphs used in your document into one self-contained <code>.html</code> file. Viewers see your exact chosen typeface, line spacing, ruby, and Kanbun marks even without those fonts installed—while text search, screen readers, and clean body-text copying continue to work.</span><span class="lang-content zh">僅抽取原稿中實際用到的字形封裝進單一 <code>.html</code> 檔案。瀏覽者的手機或電腦即使未安裝該字體，書體、行距、振假名與返點也不會跑版，且仍支援文字搜尋、語音朗讀與不含注音的純本文複製，可直接上傳網站公開。</span><span class="lang-content ko">원고에 사용된 글자의 폰트 데이터만 추출해 하나의 <code>.html</code> 파일로 묶습니다. 보는 사람의 스마트폰이나 PC에 해당 폰트가 없어도 서체·줄간격·루비·합체 반점이 유지되며, 이미지와 달리 텍스트 검색·음성 낭독·루비를 제외한 본문 복사도 작동합니다.</span></p>
         <div class="detail-media-grid one-col">
 
@@ -1140,17 +1230,18 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="sample-oshinagaki.html" target="_blank" rel="noopener" class="detail-btn detail-btn-primary"><span class="lang-content ja">🍶 実物HTMLサンプル①：和食お品書きを開く</span><span class="lang-content en">🍶 Open Live HTML Sample 1: Kaiseki Menu</span><span class="lang-content zh">🍶 開啟實物 HTML 範例①：和食菜單</span><span class="lang-content ko">🍶 실물 HTML 샘플 ①: 일식 메뉴판 열기</span></a>
+          <a href="sample-oshinagaki.html" target="_blank" rel="noopener" class="detail-btn detail-btn-blue"><span class="lang-content ja">🍶 実物HTMLサンプル①：和食お品書きを開く</span><span class="lang-content en">🍶 Open Live HTML Sample 1: Kaiseki Menu</span><span class="lang-content zh">🍶 開啟實物 HTML 範例①：和食菜單</span><span class="lang-content ko">🍶 실물 HTML 샘플 ①: 일식 메뉴판 열기</span></a>
           <a href="sample-kanbun-html.html" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">📜 実物HTMLサンプル②：漢文『出師表』を開く</span><span class="lang-content en">📜 Open Live HTML Sample 2: Kanbun Classics</span><span class="lang-content zh">📜 開啟實物 HTML 範例②：諸葛亮《出師表》</span><span class="lang-content ko">📜 실물 HTML 샘플 ②: 한문 『출사표』 열기</span></a>
           <a href="vertical-html.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">🌐 フォント内蔵HTML出力の詳しい説明を見る</span><span class="lang-content en">🌐 View Font-Embedded HTML Details</span><span class="lang-content zh">🌐 查看內嵌字體 HTML 詳細說明</span><span class="lang-content ko">🌐 폰트 내장 HTML 출력 상세 설명 보기</span></a>
         </div>
       </article>
 
-      <article id="merit-09" class="detail-section">
-        <div class="detail-head">
-          <span class="detail-num">09</span>
-          <h2 class="detail-title"><span class="lang-content ja">目次・奥付つきの縦書き電子書籍（EPUB 3）を直接書き出せるから、小説・同人誌・研究書をそのままKindle等で出版できる</span><span class="lang-content en">Direct vertical EPUB 3 export with automatic table of contents and colophon lets you publish novels, zines, and books to Kindle and e-readers</span><span class="lang-content zh">可直接匯出含目錄與版權頁的直書電子書（EPUB 3），方便將小說、同人誌與研究書籍上架至 Kindle 等平台</span><span class="lang-content ko">목차와 판권 페이지가 포함된 세로쓰기 전자책(EPUB 3)을 직접 내보낼 수 있어 소설·동인지·연구서를 그대로 Kindle 등에 출판할 수 있습니다</span></h2>
+      <article id="merit-09" class="detail-section" style="--sec-vivid: #FF3D00;">
+        <div class="pill-Floating-head" style="background: #FF3D00;">
+          <span class="pill-num">09</span>
+          <span><span class="lang-content ja">目次・奥付つき縦書き電子書籍（EPUB 3）の直接書き出し</span><span class="lang-content en">Direct Vertical eBook (EPUB 3) Export with Auto TOC & Colophon</span><span class="lang-content zh">直接匯出含自動目錄與版權頁的直書電子書（EPUB 3）</span><span class="lang-content ko">목차·판권 페이지 포함 세로쓰기 전자책(EPUB 3) 직접 출력</span></span>
         </div>
+        <h2 class="detail-title"><span class="yellow-marker"><span class="lang-content ja">目次・奥付つきの縦書き電子書籍（EPUB 3）を直接書き出せるから、小説・同人誌・研究書をそのままKindle等で出版できる</span><span class="lang-content en">Direct vertical EPUB 3 export with automatic table of contents and colophon lets you publish novels, zines, and books to Kindle and e-readers</span><span class="lang-content zh">可直接匯出含目錄與版權頁的直書電子書（EPUB 3），方便將小說、同人誌與研究書籍上架至 Kindle 等平台</span><span class="lang-content ko">목차와 판권 페이지가 포함된 세로쓰기 전자책(EPUB 3)을 직접 내보낼 수 있어 소설·동인지·연구서를 그대로 Kindle 등에 출판할 수 있습니다</span></span></h2>
         <p class="detail-desc"><span class="lang-content ja">原稿内の見出しから目次ページを自動生成し、表紙画像・著者名・奥付を含めた縦書き EPUB 3 ファイルを出力します。読書端末側で文字サイズを変えられる「リフロー型」と、組んだ紙面をそのまま収録する「固定レイアウト型」の両方を選べます。</span><span class="lang-content en">Generates a navigable table of contents from your headings and packages cover art, metadata, and colophon into a valid EPUB 3 file. Supports both reflowable vertical text and fixed-layout page export.</span><span class="lang-content zh">可由原稿標題自動產生目錄，並封裝封面圖片、作者資訊與版權頁輸出為直書 EPUB 3 檔案；同時提供可調整字級的「流式版面」與保留原排版的「固定版面」兩種模式。</span><span class="lang-content ko">원고의 제목에서 목차 페이지를 자동 생성하고 표지 이미지·저자 정보·판권 페이지를 포함한 세로쓰기 EPUB 3 파일을 출력합니다. 기기에서 글자 크기를 바꿀 수 있는 리플로우형과 지면을 그대로 수록하는 고정 레이아웃형을 모두 선택할 수 있습니다.</span></p>
         <div class="detail-media-grid two-cols">
 
@@ -1169,19 +1260,22 @@
           </figure>
         </div>
         <div class="detail-actions">
-          <a href="novel-kindle.html" class="detail-btn detail-btn-primary"><span class="lang-content ja">📖 小説・同人誌・Kindle出版ガイドを見る</span><span class="lang-content en">📖 View Novel & Kindle EPUB Guide</span><span class="lang-content zh">📖 查看小說・同人誌・Kindle 出版指南</span><span class="lang-content ko">📖 소설·동인지·Kindle 출판 가이드 보기</span></a>
+          <a href="novel-kindle.html" class="detail-btn detail-btn-blue"><span class="lang-content ja">📖 小説・同人誌・Kindle出版ガイドを見る</span><span class="lang-content en">📖 View Novel & Kindle EPUB Guide</span><span class="lang-content zh">📖 查看小說・同人誌・Kindle 出版指南</span><span class="lang-content ko">📖 소설·동인지·Kindle 출판 가이드 보기</span></a>
           <a href="novel-epub-guide.html" class="detail-btn detail-btn-sub"><span class="lang-content ja">🔍 図解ズーム手順書（小説 .txt 読込〜EPUB出力）</span><span class="lang-content en">🔍 Interactive Zoom Guide: .txt to EPUB</span><span class="lang-content zh">🔍 圖解縮放指南（小說讀取至 EPUB 匯出）</span><span class="lang-content ko">🔍 도해 줌 가이드 (소설 .txt 불러오기~EPUB 출력)</span></a>
-          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-sub"><span class="lang-content ja">🚀 小説・B6判サンプルをエディタで開く</span><span class="lang-content en">🚀 Open B6 Novel Sample in Editor</span><span class="lang-content zh">🚀 於編輯器開啟 B6 小說範例</span><span class="lang-content ko">🚀 소설·B6판 샘플 에디터에서 열기</span></a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="detail-btn detail-btn-green"><span class="lang-content ja">🚀 小説・B6判サンプルをエディタで開く</span><span class="lang-content en">🚀 Open B6 Novel Sample in Editor</span><span class="lang-content zh">🚀 於編輯器開啟 B6 小說範例</span><span class="lang-content ko">🚀 소설·B6판 샘플 에디터에서 열기</span></a>
         </div>
       </article>
 
     <!-- 【3段目】下部：実機サンプル一覧（熨斗・封筒含む）＋ 3ボタン ＋ Google不要案内 -->
     <section id="samples" class="bottom-section">
+      <div class="pill-Floating-head" style="background: #FF6D00;">
+        🗂️ <span class="lang-content ja">サンプル一覧（登録・ログイン不要）</span><span class="lang-content en">Live Samples (No Login Needed)</span><span class="lang-content zh">實機範例一覽（免註冊登入）</span><span class="lang-content ko">실물 샘플 목록 (가입·로그인 불필요)</span>
+      </div>
       <h2 class="bottom-title">
-        <span class="lang-content ja">ブラウザでそのまま開いて試せるサンプル一覧</span><span class="lang-content en">Live Samples You Can Open & Edit in Your Browser</span><span class="lang-content zh">可直接在瀏覽器開啟試用的範例一覽</span><span class="lang-content ko">브라우저에서 바로 열어 시험해 볼 수 있는 샘플 목록</span>
+        <span class="yellow-marker"><span class="lang-content ja">ブラウザでそのまま開いて試せるサンプル一覧</span><span class="lang-content en">Live Samples You Can Open & Edit in Your Browser</span><span class="lang-content zh">可直接在瀏覽器開啟試用的範例一覽</span><span class="lang-content ko">브라우저에서 바로 열어 시험해 볼 수 있는 샘플 목록</span></span>
       </h2>
       <p class="bottom-lead">
-        <span class="lang-content ja">登録やログインは不要です。サンプルを押すとエディタが開き、文字の書き換えや手元のファイル（.docx / .md / .txt）の読み込みを試せます。</span><span class="lang-content en">No registration or sign-in required. Click any sample to launch the editor, edit text freely, or import your own .docx / .md / .txt files.</span><span class="lang-content zh">無須註冊或登入。點擊任一範例即可開啟編輯器修改文字，或讀取您手邊的 .docx / .md / .txt 檔案。</span><span class="lang-content ko">가입이나 로그인이 필요 없습니다. 샘플을 누르면 에디터가 열리며 글자를 수정하거나 PC의 .docx / .md / .txt 파일을 불러와 시험할 수 있습니다.</span>
+        <span class="lang-content ja">サンプルを押すとエディタが開き、文字の書き換えや手元のファイル（.docx / .md / .txt）の読み込みを試せます。</span><span class="lang-content en">Click any sample to launch the editor, edit text freely, or import your own .docx / .md / .txt files.</span><span class="lang-content zh">點擊任一範例即可開啟編輯器修改文字，或讀取您手邊的 .docx / .md / .txt 檔案。</span><span class="lang-content ko">샘플을 누르면 에디터가 열리며 글자를 수정하거나 PC의 .docx / .md / .txt 파일을 불러와 시험할 수 있습니다.</span>
       </p>
 
       <div class="sample-grid">
@@ -1207,13 +1301,13 @@
           </a>
 
           <a href="https://linealigned.wasabikarashi.com/?sample=wrap_vertical" target="_blank" rel="noopener" class="sample-launch-btn">
-            <span class="sample-launch-title"><span class="lang-content ja">🖼️ 写真の回り込み（縦書き）</span><span class="lang-content en">🖼️ Photo Text-Wrap (Vertical)</span><span class="lang-content zh">🖼️ 圖片文字繞排（直書）</span><span class="lang-content ko">🖼️ 사진 텍스트 둘러싸기 (세로쓰기)</span></span>
-            <span class="sample-launch-sub"><span class="lang-content ja">配置した写真の周囲を避けて縦書き本文が折り返す見本</span><span class="lang-content en">Vertical text flows cleanly around placed photographs</span><span class="lang-content zh">直書內文自動避開圖片範圍換行排列</span><span class="lang-content ko">배치한 사진 주변을 피해 세로 본문이 줄바꿈되는 샘플</span></span>
+            <span class="sample-launch-title"><span class="lang-content ja">🖼️ 画像の折り返し（縦書き・横書き）</span><span class="lang-content en">🖼️ Image Text-Wrap (Vertical)</span><span class="lang-content zh">🖼️ 圖片文字折行（直書）</span><span class="lang-content ko">🖼️ 이미지 텍스트 줄바꿈 (세로쓰기)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">配置した画像のまわりを文字が避けて流れる見本</span><span class="lang-content en">Text flows around placed images along the ruled grid</span><span class="lang-content zh">文字自動避開圖片範圍換行排列</span><span class="lang-content ko">배치한 이미지 주변을 피해 본문이 줄바꿈되는 샘플</span></span>
           </a>
 
           <a href="https://linealigned.wasabikarashi.com/?sample=sticker" target="_blank" rel="noopener" class="sample-launch-btn">
-            <span class="sample-launch-title"><span class="lang-content ja">🏷️ 前面印章・背面透かしレイヤー配置</span><span class="lang-content en">🏷️ Front Stamp & Back Watermark Layers</span><span class="lang-content zh">🏷️ 前景印章與背景浮水印圖層</span><span class="lang-content ko">🏷️ 전면 직인·배면 워터마크 레이어 배치</span></span>
-            <span class="sample-launch-sub"><span class="lang-content ja">文字の並びを動かさずに印影や背景イラストを重ねる見本</span><span class="lang-content en">Overlay seals or background art without shifting text lines</span><span class="lang-content zh">不更動文字排列，自由疊加印章或背景插圖</span><span class="lang-content ko">글자 배열을 움직이지 않고 직인이나 배경 이미지를 겹치기</span></span>
+            <span class="sample-launch-title"><span class="lang-content ja">🏷️ 画像の前面・背面配置（移動／ページ固定）</span><span class="lang-content en">🏷️ Front & Back Image Placement</span><span class="lang-content zh">🏷️ 圖片前面・背面配置（隨文移動／頁面固定）</span><span class="lang-content ko">🏷️ 이미지 전면·배면 배치 (이동/페이지 고정)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">文字は動かさず前面（上）や背面（下）に画像を重ねる見本</span><span class="lang-content en">Place images in front of or behind text without shifting lines</span><span class="lang-content zh">不更動文字排列，於文字上方或下方疊放圖片</span><span class="lang-content ko">글자 배열을 움직이지 않고 전면·배면에 이미지를 배치</span></span>
           </a>
 
           <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="sample-launch-btn">
@@ -1251,8 +1345,11 @@
 
     <!-- 料金表 -->
     <section id="license" class="bottom-section">
+      <div class="pill-Floating-head" style="background: #FF0055;">
+        🔑 <span class="lang-content ja">無料お試しと買い切りライセンス（$7.00）</span><span class="lang-content en">Free Trial & One-Time License ($7.00)</span><span class="lang-content zh">免費試用與一次買斷授權（$7.00）</span><span class="lang-content ko">무료 체험 및 일시불 라이선스 ($7.00)</span>
+      </div>
       <h2 class="bottom-title">
-        <span class="lang-content ja">無料お試し版と製品版ライセンス（買い切り $7.00）</span><span class="lang-content en">Free Trial & Full License ($7.00 One-Time Purchase)</span><span class="lang-content zh">免費試用版與正式版買斷授權（$7.00）</span><span class="lang-content ko">무료 체험판 및 정식판 영구 라이선스 (일시불 $7.00)</span>
+        <span class="yellow-marker"><span class="lang-content ja">無料お試し版と製品版ライセンス</span><span class="lang-content en">Free Trial Scope & Full License</span><span class="lang-content zh">免費試用範圍與正式版授權</span><span class="lang-content ko">무료 체험 범위 및 정식판 라이선스</span></span>
       </h2>
 
       <div class="pricing-grid">
@@ -1261,8 +1358,8 @@
             <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
             <div class="price-tag">0<small> <span class="lang-content ja">円（期間制限なし）</span><span class="lang-content en">USD (No time limit)</span><span class="lang-content zh">元（無期限）</span><span class="lang-content ko">원 (기간 제한 없음)</span></small></div>
             <ul class="pricing-list">
-              <li><span class="lang-content ja">全編集機能（行間固定・縦書き／横罫線・ふりがな・漢文訓読・段組・表・画像配置）の確認</span><span class="lang-content en">Use all editing features (ruled grid, vertical/horizontal blocks, ruby, Kanbun, columns, tables & images)</span><span class="lang-content zh">可使用所有編輯排版功能（固定行距、直橫框、注音、漢文訓讀、多欄、表格與圖片）</span><span class="lang-content ko">모든 편집 기능(줄간격 고정·세로/가로 상자·루비·한문 훈독·다단·표·이미지 배치) 체험</span></li>
-              <li><span class="lang-content ja">収録サンプル（漢文訓読・小説B6判・会報・のし紙10種・A4定形封筒など）の読み込みと編集</span><span class="lang-content en">Load and edit all built-in samples including B6 novel, 10 Noshi sheets & foldable A4 envelopes</span><span class="lang-content zh">載入並修改所有內建範例（含漢文訓讀、B6 小說、會訊、10 款熨斗紙與 A4 信封）</span><span class="lang-content ko">수록 샘플(한문 훈독·소설 B6판·회보·노시가미 10종·A4 정형 봉투 등) 불러오기 및 편집</span></li>
+              <li><span class="lang-content ja">全編集機能（行間ミリ単位指定・縦書き／横罫線・ふりがな・漢文訓読・段組・表・画像5配置）の確認</span><span class="lang-content en">Use all editing features (custom mm line pitch, vertical/horizontal blocks, ruby, Kanbun, columns, tables & 5 image modes)</span><span class="lang-content zh">可使用所有編輯排版功能（公釐行距指定、直橫框、注音、漢文訓讀、多欄、表格與圖片 5 種配置）</span><span class="lang-content ko">모든 편집 기능(밀리미터 줄간격 지정·세로/가로 상자·루비·한문 훈독·다단·표·이미지 5종 배치) 체험</span></li>
+              <li><span class="lang-content ja">収録サンプル（漢文訓読・小説B6判・会報・のし紙10種・A4定形封筒・論文2段組など）の読み込みと編集</span><span class="lang-content en">Load and edit all built-in samples including B6 novel, 10 Noshi sheets, foldable A4 envelopes & 2-column papers</span><span class="lang-content zh">載入並修改所有內建範例（含漢文訓讀、B6 小說、會訊、10 款熨斗紙、A4 信封與雙欄論文）</span><span class="lang-content ko">수록 샘플(한문 훈독·소설 B6판·회보·노시가미 10종·A4 정형 봉투·논문 2단 등) 불러오기 및 편집</span></li>
               <li><span class="lang-content ja"><strong>手元の Word（.docx）・Googleドキュメント・Markdown（.md）・テキスト（.txt）の読み込み確認、および1ページ以内の作業データ（.json）保存</strong></span><span class="lang-content en"><strong>Import your own Word (.docx), Google Docs, Markdown (.md), and .txt files, plus save 1-page project (.json) files</strong></span><span class="lang-content zh"><strong>讀取您手邊的 Word（.docx）、Google 文件、Markdown（.md）與 .txt 檔案，並儲存 1 頁以內作業檔（.json）</strong></span><span class="lang-content ko"><strong>내 Word(.docx)·Google 문서·Markdown(.md)·텍스트(.txt) 불러오기 확인 및 1페이지 이내 작업 파일(.json) 저장</strong></span></li>
             </ul>
           </div>
@@ -1274,7 +1371,7 @@
         <div class="pricing-card is-pro">
           <div>
             <h3>🔑 <span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
-            <div class="price-tag">$7.00<small> <span class="lang-content ja">（買い切り・先着特別価格 ／ 通常 $19・月額費用なし）</span><span class="lang-content en">(One-time early-bird / Reg. $19 · No subscription)</span><span class="lang-content zh">（一次買斷早鳥價 ／ 原價 $19・無月費）</span><span class="lang-content ko">(일시불 특별가 / 정가 $19 · 월 구독료 없음)</span></small></div>
+            <div class="price-tag"><span class="price-highlight">$7.00</span><small> <span class="lang-content ja">（買い切り・先着特別価格 ／ 通常 $19・月額費用なし）</span><span class="lang-content en">(One-time early-bird / Reg. $19 · No subscription)</span><span class="lang-content zh">（一次買斷早鳥價 ／ 原價 $19・無月費）</span><span class="lang-content ko">(일시불 특별가 / 정가 $19 · 월 구독료 없음)</span></small></div>
             <ul class="pricing-list">
               <li><span class="lang-content ja"><strong>プリンター直接印刷・印刷用 PDF 出力・高精細画像（300dpi PNG）出力</strong></span><span class="lang-content en"><strong>Direct Printer Output, Vector PDF Export & 300 dpi PNG Image Export</strong></span><span class="lang-content zh"><strong>印表機直接列印、印刷用向量 PDF 輸出與 300dpi PNG 圖片輸出</strong></span><span class="lang-content ko"><strong>프린터 직접 인쇄·인쇄용 PDF 출력·고해상도 이미지(300dpi PNG) 출력</strong></span></li>
               <li><span class="lang-content ja"><strong>フォント内蔵HTML（1ファイル）出力</strong>（お品書きや縦書き・漢文ページをどの端末でも同じ書体でWeb公開）</span><span class="lang-content en"><strong>Font-Embedded Single-File HTML Export</strong> for publishing menus and vertical pages with consistent fonts</span><span class="lang-content zh"><strong>內嵌字體單一 HTML 檔案輸出</strong>（跨裝置皆以相同字體顯示直書菜單與漢文網頁）</span><span class="lang-content ko"><strong>폰트 내장 단일 HTML 파일 출력</strong> (메뉴판이나 세로·한문 페이지를 어느 기기에서나 같은 서체로 공개)</span></li>
@@ -1283,7 +1380,7 @@
               <li><span class="lang-content ja"><strong>Googleアカウント不要・キー入力だけで有効化（同時1台・端末切替自由）：</strong>カード・Apple Pay・Google Pay対応。別のPCやMac・Chromebookで同じキーを入力すると自動で新しい端末へ切り替わります。</span><span class="lang-content en"><strong>Key-Only Activation (1 Active Device · Free Transfer):</strong> Supports Card, Apple Pay & Google Pay. Enter your key on another PC, Mac, or Chromebook anytime to switch devices.</span><span class="lang-content zh"><strong>免 Google 帳號・輸入金鑰即啟用（同時 1 台・自由切換）：</strong>支援信用卡、Apple Pay 與 Google Pay；於其他電腦或 Chromebook 輸入同一金鑰即可自動切換裝置。</span><span class="lang-content ko"><strong>Google 계정 불필요 · 키 입력만으로 인증 (동시 1대 · 기기 전환 자유):</strong> 카드·Apple Pay·Google Pay 지원. 다른 PC·Mac·Chromebook에서 같은 키를 입력하면 새 기기로 자동 전환됩니다.</span></li>
             </ul>
           </div>
-          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
             🔑 <span class="lang-content ja">ライセンスキーを購入する（買い切り $7.00・即時発行）</span><span class="lang-content en">Buy License Key ($7.00 One-Time · Instant Key)</span><span class="lang-content zh">購買正式版授權金鑰（買斷 $7.00・即時發送）</span><span class="lang-content ko">라이선스 키 구매하기 (일시불 $7.00 · 즉시 발급)</span>
           </a>
         </div>
