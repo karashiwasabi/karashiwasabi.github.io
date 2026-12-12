@@ -12,13 +12,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="XTUyp1ouHdnj1jkzypNTPJRBj4YpdgQYlUPgpsipJKk" />
-  <title>Line-aligned | ふりがなで行間が広がらない・どの端末でも書体ごと崩れない縦横組版エディタ（Mac・Chromebook・Windows対応）</title>
-  <meta name="description" content="全行をノート罫線の整数行に揃える設計で、Wordのようにルビや見出しで1行だけ広がったり固定値で文字が欠けたりしない縦書き・横書き組版Webエディタ。インストール・Googleアカウント不要、Markdown（.md）・Word（.docx）・Googleドキュメント・青空文庫.txt直接読込、フォント埋込単一.html・ベクターPDF・Kindle EPUB 3出力対応（買い切り$7.00）。">
+  <title>Line-aligned | Googleドキュメント・Wordを読み込み、ルーズリーフのように行間を固定する縦書き組版ソフト</title>
+  <meta name="description" content="GoogleドキュメントやWord（.docx）を読み込んで、ルーズリーフのように行間を固定。縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に組めて、印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力できるブラウザ組版ソフト（インストール・Googleアカウント不要、買い切り$7.00）。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/">
-  <meta property="og:title" content="Line-aligned | ふりがなで行間が広がらない。どのスマホ・PCでも書体ごと崩れない。">
-  <meta property="og:description" content="ノート罫線基準で行がピタッと揃う縦書き・横書き組版エディタ。Googleアカウント・インストール不要、.md/.docx/GDoc/.txt読込、フォント埋込単一.html・PDF・EPUB 3出力対応。">
+  <meta property="og:title" content="Line-aligned | Googleドキュメント・Wordを読み込み、ルーズリーフのように行間を固定。">
+  <meta property="og:description" content="縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に組めて、印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/01_paper_margin.png">
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Line-aligned",
-    "alternateName": "Line-aligned 縦書き・横書き混在エディタ",
+    "alternateName": "Line-aligned 行間固定・縦書き組版ソフト",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web, Windows, macOS, ChromeOS, Linux",
     "url": "https://wasabikarashi.com/linealigned/",
@@ -37,7 +37,7 @@
       { "@type": "Offer", "name": "無料お試し版（全編集機能・見本体験・1枚保存）", "price": "0", "priceCurrency": "JPY" },
       { "@type": "Offer", "name": "製品版永久ライセンス（先着特別価格・買い切り）", "price": "7.00", "priceCurrency": "USD", "url": "https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" }
     ],
-    "description": "縦書きと横書き、写真回り込み、表、段組、3枠入力のルビ・漢文訓読を1枚の紙面に自在に箱組みできるブラウザ単体動作のWeb組版エディタ（Googleドキュメント・Word .docx 直接読込、Googleドライブ保存対応。旧 Google Workspace アドオン Ruled Note & Vertical PDF は提供を終了し本Webアプリへ統合済）。"
+    "description": "GoogleドキュメントやWord（.docx）を読み込んで、ルーズリーフのように行間を固定。縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に組めて、印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力できるブラウザ単体動作の組版ソフト。"
   }
   </script>
   <script type="application/ld+json">
@@ -50,7 +50,7 @@
         "name": "Googleドキュメントで書いた原稿をそのまま読み込んで縦書きにできますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。エディタ上部の「☁ ドライブから開く」からマイドライブ上の Googleドキュメント（または Word .docx ファイル）を選択するだけで、手元で別形式へ書き出す手間なく1クリックで直接読み込み、見出し・装飾・表・埋め込み画像・脚注を保ったまま縦書き・横書き混在の紙面へ流し込めます（元の Googleドキュメントは上書き変更されない安全設計です）。"
+          "text": "はい。エディタ上部の「☁ ドライブから開く」からマイドライブ上の Googleドキュメント（または Word .docx ファイル）を選択するだけで、別形式へ書き出す手間なく直接読み込み、見出し・装飾・表・埋め込み画像・脚注を保ったまま行間固定の縦書き（または横罫線）紙面へ流し込めます（元の Googleドキュメントは上書き変更されません）。"
         }
       },
       {
@@ -58,7 +58,7 @@
         "name": "Line-aligned は Google Workspace アドオンですか？それともブラウザ単体のWebアプリですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "現在の『Line-aligned — 縦書き・横書き混在エディタ』は、アドオン導入やソフトのインストールが不要で Web ブラウザ（Chrome / Edge）単体で動作する紙面組版 Web アプリケーションです。旧 Google Workspace アドオン版（Line-aligned - Ruled Note & Vertical PDF）は提供を終了し、縦書き・横書き混在箱組み、Googleドキュメントおよび Word（.docx）直接読み込み、Google ドライブ直接保存、3枠入力のルビ・送り仮名・合体返り点、表・写真回り込みを備えた現在の Web 組版エディタへ完全移行・一本化されました。"
+          "text": "現在の『Line-aligned — 行間固定・縦書き組版ソフト』は、アドオン導入やソフトのインストールが不要で Web ブラウザ（Chrome / Edge）単体で動作するWebアプリケーションです。旧 Google Workspace アドオン版（Line-aligned - Ruled Note & Vertical PDF）は提供を終了し、Googleドキュメントおよび Word（.docx）直接読み込み、ルーズリーフのような行間固定、縦書き・ルビ・送り仮名・返り点、印刷（PDF）・画像（PNG）・フォント内蔵HTML・電子書籍（EPUB）出力を備えた現在の組版ソフトへ一本化されました。"
         }
       }
     ]
@@ -614,7 +614,7 @@
         </svg>
         <div class="logo-text" style="color: #ffffff; letter-spacing: -0.3px;">Line-aligned</div>
         <span style="font-size: 0.72rem; font-weight: 700; color: #93c5fd; background: rgba(59,130,246,0.18); border: 1px solid rgba(147,197,253,0.3); padding: 2px 8px; border-radius: 999px;">
-          <span class="lang-content ja">縦書き・横書き混在エディタ</span><span class="lang-content en">Mixed Layout</span><span class="lang-content zh">直橫混排</span><span class="lang-content ko">세로·가로 혼용</span>
+          <span class="lang-content ja">行間固定・縦書き組版ソフト</span><span class="lang-content en">Fixed Line-Spacing &amp; Vertical</span><span class="lang-content zh">固定行距・直書排版</span><span class="lang-content ko">줄간격 고정·세로쓰기</span>
         </span>
       </a>
     </div>
@@ -845,41 +845,41 @@
       </div>
 
       <h1>
-        <span class="lang-content ja">ふりがなで行間が広がらない。<br>どのスマホ・PCでも書体ごと崩れない。</span>
-        <span class="lang-content en">Furigana Never Bloats Line Spacing.<br>Exact Fonts &amp; Layout on Every Device.</span>
-        <span class="lang-content zh">加注音行距絕不暴增。<br>任何手機與電腦皆連同字體原樣呈現。</span>
-        <span class="lang-content ko">루비를 달아도 줄간격이 벌어지지 않고,<br>어느 스마트폰·PC에서도 서체까지 그대로.</span>
+        <span class="lang-content ja">Googleドキュメントや Word（.docx）を読み込んで、<br>ルーズリーフのように行間を固定。</span>
+        <span class="lang-content en">Import Google Docs &amp; Word (.docx),<br>Lock Line Spacing Like Ruled Loose-Leaf Paper.</span>
+        <span class="lang-content zh">讀取 Google 文件與 Word（.docx），<br>像活頁紙罫線一樣固定行距。</span>
+        <span class="lang-content ko">Google 문서와 Word(.docx)를 불러와,<br>루즈리프 노트처럼 줄간격을 고정.</span>
         <span class="hero-subname">
-          <span class="lang-content ja">Line-aligned — ノート罫線基準で行がピタッと揃う、縦書き・横書き組版エディタ</span>
-          <span class="lang-content en">Line-aligned — Ruled-Grid Locked Vertical &amp; Horizontal Layout Editor</span>
-          <span class="lang-content zh">Line-aligned — 依筆記罫線精準對齊的直書・橫書排版編輯器</span>
-          <span class="lang-content ko">Line-aligned — 노트 괘선 기준으로 줄이 정확히 맞는 세로·가로 조판 에디터</span>
+          <span class="lang-content ja">縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。<br>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</span>
+          <span class="lang-content en">Typeset vertical text, furigana &amp; Kanbun marks with ease.<br>Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file) &amp; eBook (EPUB).</span>
+          <span class="lang-content zh">直書、振假名／注音與漢文訓讀符號也能輕鬆編排。<br>匯出為列印（PDF）・圖片（PNG）・內嵌字體 HTML（單一檔案）・電子書（EPUB）。</span>
+          <span class="lang-content ko">세로쓰기와 루비(후리가나)·한문 반점도 간편하게.<br>인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)으로 출력.</span>
         </span>
       </h1>
 
       <p class="hero-lead">
-        <span class="lang-content ja">全行をノート罫線（6 / 7 / 8mm）の整数行に揃える設計により、Wordのように<strong>ルビや大見出しを入れた1行だけ勝手に広がったり、固定値でルビが欠けたりせず</strong>、縦書き・横書き・段組・漢文の合体返り点（一レ・二レ）まで1ミリのズレもなく揃います。<strong>ソフト導入もGoogleログインも一切不要</strong>。手元の <strong>Markdown（<code>.md</code>）・Word（<code>.docx</code>）・Googleドキュメント・青空文庫 <code>.txt</code></strong> をそのまま読み込め、原寸印刷・ベクターPDF・Kindle EPUB 3・<strong>相手の端末にフォントがなくても崩れない「単一 <code>.html</code>」出力</strong>までブラウザ1つで完結します。</span>
-        <span class="lang-content en">By locking every line to integer multiples of notebook rules (6 / 7 / 8 mm), Line-aligned prevents Word’s classic headaches—<strong>ruby annotations never bloat a single line, and fixed spacing never clips characters</strong>. <strong>Zero installation and no Google login required</strong>: import <strong>Markdown (<code>.md</code>), Word (<code>.docx</code>), Google Docs, or <code>.txt</code></strong> directly, and export to Vector PDF, Kindle EPUB 3, or a <strong>font-embedded single <code>.html</code> file</strong> that renders identically on any phone or PC.</span>
-        <span class="lang-content zh">採用全行貼齊筆記罫線（6 / 7 / 8mm）整數行的設計，徹底解決 Word <strong>加振假名就單行暴增、設為固定行高又切掉注音</strong>的困擾，直書、橫書、多欄與合體返點（一レ・二レ）皆零誤差對齊。<strong>免安裝軟體、免登入 Google</strong>，可直接讀取 <strong>Markdown（<code>.md</code>）・Word（<code>.docx</code>）・Google 文件・<code>.txt</code></strong>，並匯出原寸列印、向量 PDF、Kindle EPUB 3 與<strong>對方手機免裝字體也不跑版的「單一 <code>.html</code>」</strong>。</span>
-        <span class="lang-content ko">모든 줄을 노트 괘선(6 / 7 / 8mm) 정수 행에 맞추는 설계로 Word처럼 <strong>루비나 큰 제목을 넣은 줄만 벌어지거나 고정 줄간격에서 글자가 잘리지 않으며</strong>, 세로·가로·다단·한문 합체 반점(一レ·二レ)까지 오차 없이 정렬됩니다. <strong>설치와 Google 로그인이 일절 불필요</strong>하며 <strong>Markdown(<code>.md</code>)·Word(<code>.docx</code>)·Google 문서·<code>.txt</code></strong>를 그대로 불러와 인쇄·벡터 PDF·Kindle EPUB 3·<strong>상대 기기에 폰트가 없어도 안 깨지는 「단일 <code>.html</code>」</strong>까지 한 번에 출력합니다.</span>
+        <span class="lang-content ja">行の位置を罫線（6 / 7 / 8mm）の整数倍に揃える設計のため、Wordのように<strong>ふりがなや大見出しを入れた1行だけ広がったり、固定値で文字が欠けたりしません</strong>。<strong>ソフトの導入もGoogleログインも不要</strong>で、手元の <strong>Word（<code>.docx</code>）・Googleドキュメント・Markdown（<code>.md</code>）・青空文庫 <code>.txt</code></strong> を書式付きで読み込めます。お店の<strong>印刷（PDF）・SNS画像（PNG）</strong>にも、Web制作やサイト運営でそのまま設置できる<strong>フォント内蔵HTML（1ファイル）</strong>にも、Kindleなどの<strong>縦書き電子書籍（EPUB）</strong>にも使えます。</span>
+        <span class="lang-content en">Every line aligns to integer multiples of the ruled grid (6 / 7 / 8 mm), avoiding uneven single-line expansion or clipped ruby in Word. With <strong>no installation and no Google login required</strong>, import <strong>Word (<code>.docx</code>), Google Docs, Markdown (<code>.md</code>), or <code>.txt</code></strong> with formatting, and export to <strong>Print (PDF), social media PNG images, font-embedded single-file HTML</strong> for websites, or <strong>vertical EPUB eBooks</strong>.</span>
+        <span class="lang-content zh">每行皆對齊筆記罫線（6 / 7 / 8mm）的整數倍，解決 Word <strong>加注音單行撐開、設固定行高又裁切文字</strong>的困擾。<strong>免安裝軟體、免登入 Google</strong>，可帶格式讀取 <strong>Word（<code>.docx</code>）・Google 文件・Markdown（<code>.md</code>）・<code>.txt</code></strong>，並匯出為<strong>店家列印（PDF）、社群圖片（PNG）、可直接嵌入網站的內嵌字體單檔 HTML</strong> 與<strong>直書電子書（EPUB）</strong>。</span>
+        <span class="lang-content ko">모든 줄을 노트 괘선(6 / 7 / 8mm)의 정수배에 맞추는 설계로 Word처럼 <strong>루비나 큰 제목을 넣은 줄만 벌어지거나 고정 줄간격에서 글자가 잘리지 않습니다</strong>. <strong>설치와 Google 로그인이 필요 없으며</strong> <strong>Word(<code>.docx</code>)·Google 문서·Markdown(<code>.md</code>)·<code>.txt</code></strong>를 서식째 불러와 <strong>매장 인쇄(PDF)·SNS 이미지(PNG)·웹사이트에 바로 설치하는 폰트 내장 단일 HTML·세로쓰기 전자책(EPUB)</strong>으로 출력할 수 있습니다.</span>
       </p>
 
       <div class="quick-launch-card" style="border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);">
         <div class="quick-launch-title">
-          👇 <span class="lang-content ja">登録・ログイン不要！1クリックで完成見本を画面に開いて今すぐ触れます</span>
+          👇 <span class="lang-content ja">登録・ログイン不要 — 見本をクリックするとブラウザ上でそのまま開いて試せます</span>
           <span class="lang-content en">No sign-up needed — Click any sample below to open &amp; edit live in your browser</span>
-          <span class="lang-content zh">免註冊登入！點擊下方任一範例即可直接在畫面中試用編輯</span>
-          <span class="lang-content ko">가입 불필요! 아래 샘플을 클릭하면 브라우저에서 바로 열어 편집해 볼 수 있습니다</span>
+          <span class="lang-content zh">免註冊登入 — 點擊下方任一範例即可直接在畫面中試用編輯</span>
+          <span class="lang-content ko">가입 불필요 — 아래 샘플을 클릭하면 브라우저에서 바로 열어 편집해 볼 수 있습니다</span>
         </div>
 
         <div class="sample-grid">
-          <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="sample-launch-btn">
-            <span class="sample-launch-title">📐 <span class="lang-content ja">縦書き×横書き混在（箱組み見本）</span><span class="lang-content en">Vertical × Horizontal Mix</span><span class="lang-content zh">直書×橫書混排範例</span><span class="lang-content ko">세로×가로 혼용 배치 샘플</span></span>
-            <span class="sample-launch-sub"><span class="lang-content ja">題字＋縦書き本文＋横書き囲み枠＋下の空き箱積み</span><span class="lang-content en">Title + vertical text + stacked horizontal callout</span><span class="lang-content zh">標題＋直書內文＋橫書框＋下方空位堆疊</span><span class="lang-content ko">제목 + 세로 본문 + 가로 상자 + 빈칸 쌓기</span></span>
-          </a>
           <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" class="sample-launch-btn">
-            <span class="sample-launch-title">📜 <span class="lang-content ja">ルビ・漢文訓読（合体返り点）</span><span class="lang-content en">Furigana &amp; Kanbun Kundoku</span><span class="lang-content zh">振假名與漢文訓讀（合體返點）</span><span class="lang-content ko">후리가나·한문 훈독 (합체 반점)</span></span>
+            <span class="sample-launch-title">📜 <span class="lang-content ja">ルビ・漢文訓読（返り点・送り仮名）</span><span class="lang-content en">Furigana &amp; Kanbun Kundoku</span><span class="lang-content zh">振假名與漢文訓讀（返點・送假名）</span><span class="lang-content ko">후리가나·한문 훈독 (반점·오쿠리가나)</span></span>
             <span class="sample-launch-sub"><span class="lang-content ja">ふりがな・送り仮名・「一レ」「二レ」1マス収容</span><span class="lang-content en">Furigana, okurigana &amp; compound kaeriten marks</span><span class="lang-content zh">振假名、送假名與「一レ」「二レ」單格收納</span><span class="lang-content ko">후리가나·오쿠리가나·「一レ」 반점 수납</span></span>
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="sample-launch-btn">
+            <span class="sample-launch-title">📰 <span class="lang-content ja">学級新聞・会報（縦書き＋横書き枠）</span><span class="lang-content en">Newsletter (Vertical + Callout Box)</span><span class="lang-content zh">班刊與會訊（直書＋橫書專欄框）</span><span class="lang-content ko">학급신문·회보 (세로 기사 + 가로 상자)</span></span>
+            <span class="sample-launch-sub"><span class="lang-content ja">題字＋縦書き本文＋横書き囲み枠＋空きへの段積み</span><span class="lang-content en">Title + vertical text + stacked horizontal callout</span><span class="lang-content zh">標題＋直書內文＋橫書框＋下方空位堆疊</span><span class="lang-content ko">제목 + 세로 본문 + 가로 상자 + 빈칸 쌓기</span></span>
           </a>
           <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="sample-launch-btn">
             <span class="sample-launch-title">🗂️ <span class="lang-content ja">全機能総合見本（段組・表・脚注）</span><span class="lang-content en">All-Features Showcase</span><span class="lang-content zh">全功能綜合範例（多欄・表格・腳註）</span><span class="lang-content ko">전체 기능 종합 샘플 (다단·표·각주)</span></span>
@@ -1005,13 +1005,13 @@
         <div class="merit-card is-highlight">
           <span class="merit-tag"><span class="lang-content ja">① 行がそろう（対 Wordの行間崩壊・外字問題）</span><span class="lang-content en">1. Locked Line Pitch &amp; Easy Kundoku</span><span class="lang-content zh">① 行距絕對整齊（解決 Word 暴增與切字）</span><span class="lang-content ko">① 줄이 정확히 맞음 (Word 줄간격·외자 해결)</span></span>
           <h3><span class="lang-content ja">ルビ・合体返り点（一レ・二レ）・大見出しを混ぜても、行間が広がらず文字も欠けない</span><span class="lang-content en">Ruby, Kanbun Marks &amp; Headings Never Bloat a Line — And Never Clip</span><span class="lang-content zh">混入振假名、合體返點（一レ・二レ）與大標題，行距不暴增且絕不切字</span><span class="lang-content ko">루비·합체 반점(一レ·二レ)·큰 제목을 섞어도 줄간격이 벌어지거나 잘리지 않음</span></h3>
-          <p><span class="lang-content ja">全行のベースラインをノート罫線（6 / 7 / 8mm）の整数行に揃える設計のため、Wordのようにルビで1行だけ広がったり「固定値」でルビが欠けたりしません。縦横混在や2・3段組でも行位置がピタッと揃い、外字フォント不要の3枠クリックで漢文訓読・縦中横も直感的に扱えます。</span><span class="lang-content en">Every line locks to integer multiples of notebook rules (6 / 7 / 8 mm), keeping side-by-side columns and mixed vertical/horizontal blocks aligned without clipping ruby. Includes a 3-box panel for furigana, okurigana, and compound kaeriten marks with no custom fonts needed.</span><span class="lang-content zh">所有行基準線嚴格貼齊筆記罫線（6 / 7 / 8mm）整數倍，直橫混排與多欄左右高度完全一致且不切注音；無須特殊外字字體，透過三框面板即可一鍵輸入送假名、合體返點與直中橫。</span><span class="lang-content ko">모든 줄을 노트 괘선(6 / 7 / 8mm) 정수배에 맞춰 세로·가로 혼용 및 다단에서도 줄 위치가 어긋나지 않고 루비 잘림이 없습니다. 특수 외자 폰트 없이 3칸 패널 클릭만으로 한문 반점과 세로중가로를 입력할 수 있습니다.</span></p>
+          <p><span class="lang-content ja">全行をノート罫線（6 / 7 / 8mm）の整数倍に揃える設計のため、Wordのようにルビで1行だけ広がったり「固定値」でルビが欠けたりしません。2・3段組や囲み枠でも行位置が罫線に揃い、外字フォント不要の3枠パネルでふりがな・送り仮名・返り点も簡単に扱えます。</span><span class="lang-content en">Every line aligns to integer multiples of notebook rules (6 / 7 / 8 mm), keeping side-by-side columns and callout blocks aligned without clipping ruby. Includes a 3-box panel for furigana, okurigana, and compound kaeriten marks with no custom fonts needed.</span><span class="lang-content zh">所有行皆對齊筆記罫線（6 / 7 / 8mm）整數倍，多欄與框線左右高度一致且不裁切注音；無須特殊外字字體，透過三框面板即可輸入送假名与合體返點。</span><span class="lang-content ko">모든 줄을 노트 괘선(6 / 7 / 8mm) 정수배에 맞춰 다단 및 상자 배치에서도 줄 위치가 어긋나지 않고 루비 잘림이 없습니다. 특수 외자 폰트 없이 3칸 패널로 한문 반점을 간편하게 입력할 수 있습니다.</span></p>
         </div>
 
         <div class="merit-card is-highlight">
-          <span class="merit-tag"><span class="lang-content ja">② 崩れず配れる（対 PDF豆粒文字・通常Web崩れ）</span><span class="lang-content en">2. Font-Embedded Single .html + PDF + EPUB 3</span><span class="lang-content zh">② 跨裝置不跑版（內嵌字體 .html ＋ PDF ＋ EPUB）</span><span class="lang-content ko">② 깨짐 없는 배포 (폰트 내장 .html + PDF + EPUB)</span></span>
-          <h3><span class="lang-content ja">相手のスマホや別PCにフォントがなくても書体ごと再現する「単一 .html」＋ PDF・EPUB 3</span><span class="lang-content en">Standalone Single .html with Embedded Fonts — Plus Vector PDF &amp; Kindle EPUB 3</span><span class="lang-content zh">對方手機免裝字體也能原樣開啟的「單一 .html」＋ 向量 PDF・Kindle EPUB 3</span><span class="lang-content ko">상대 스마트폰에 폰트가 없어도 서체 그대로 열리는 「단일 .html」 + PDF · EPUB 3</span></h3>
-          <p><span class="lang-content ja">使用文字だけを切り出したWOFF2フォントを1個の <code>.html</code> に直接封入して出力。Mac・iPad・iPhone・Android・Windowsのどの標準ブラウザで開いても、選んだ書体・縦書き・ルビ・返り点が同一レイアウトで表示されます。紙印刷用のベクターPDF・300dpi PNG・目次付Kindle EPUB 3にも対応。</span><span class="lang-content en">Automatically embeds subset WOFF2 glyphs into one standalone <code>.html</code> file so Mac, iPad, iPhone, Android, and Windows browsers render your exact chosen fonts and ruby layout. Also exports crisp Vector PDF, 300 dpi PNG, and Kindle-ready EPUB 3.</span><span class="lang-content zh">自動擷取所用文字之 WOFF2 字體封入單一 <code>.html</code> 檔，無論在 Mac、iPad、iPhone、Android 或 Windows 瀏覽器開啟皆維持相同書體與排版；同時支援印刷級向量 PDF、300dpi PNG 與自動目錄 Kindle EPUB 3。</span><span class="lang-content ko">사용한 글자만 추출한 WOFF2 폰트를 단일 <code>.html</code> 파일에 직접 내장하여 Mac·iPad·iPhone·Android·Windows 어느 브라우저에서도 선택한 서체와 조판 그대로 표시되며, 벡터 PDF·300dpi PNG·Kindle EPUB 3 출력도 지원합니다.</span></p>
+          <span class="merit-tag"><span class="lang-content ja">② 4つの出力（印刷PDF・画像PNG・フォント内蔵HTML・EPUB）</span><span class="lang-content en">2. Four Practical Exports (PDF / PNG / Font-Embedded HTML / EPUB)</span><span class="lang-content zh">② 4種實用輸出（PDF・PNG・內嵌字體 HTML・EPUB）</span><span class="lang-content ko">② 4가지 출력 (PDF · PNG · 폰트 내장 HTML · EPUB)</span></span>
+          <h3><span class="lang-content ja">お店の印刷・SNS画像（PNG）にも、Webにそのまま設置できるフォント内蔵HTML（1ファイル）にも</span><span class="lang-content en">For Shop Printouts, Social Media PNGs, Font-Embedded HTML Pages &amp; Kindle eBooks</span><span class="lang-content zh">適用於店家列印、社群圖片（PNG）、可直接部署的內嵌字體 HTML 與直書電子書</span><span class="lang-content ko">매장 인쇄물·SNS 이미지(PNG)·웹사이트 설치용 폰트 내장 HTML·전자책(EPUB) 모두 지원</span></h3>
+          <p><span class="lang-content ja">プリントや冊子用の<strong>印刷・PDF</strong>、SNSやLINEにそのまま貼れる<strong>画像（PNG）</strong>、Kindleなどで読める縦書きの<strong>電子書籍（EPUB）</strong>に加えて、使った文字のフォントごと1ファイルにまとめた<strong>フォント内蔵HTML</strong>を出力できます。見る人の端末に同じフォントがなくても書体・行間が変わらず、文字検索・音声読み上げ・（ふりがなを除いた）本文コピーも機能します。</span><span class="lang-content en">Export to <strong>Print / PDF</strong> for handouts and booklets, <strong>PNG images</strong> for social posts, vertical <strong>EPUB eBooks</strong> for Kindle, and a <strong>font-embedded single HTML file</strong> that displays your chosen fonts and line spacing across devices while keeping text searchable, selectable (without mixing furigana), and screen-reader friendly.</span><span class="lang-content zh">支援講義與冊子<strong>列印・PDF</strong>、社群分享用<strong>圖片（PNG）</strong>、Kindle 直書<strong>電子書（EPUB）</strong>，以及將所用文字字體直接封入單一檔案的<strong>內嵌字體 HTML</strong>——跨手機與電腦皆維持相同書體與行距，同時保留文字搜尋、朗讀與不含注音的純本文複製功能。</span><span class="lang-content ko">프린트·소책자용 <strong>인쇄·PDF</strong>, SNS 공유용 <strong>이미지(PNG)</strong>, Kindle 세로쓰기 <strong>전자책(EPUB)</strong>에 더해 사용한 글자 폰트를 한 파일에 담은 <strong>폰트 내장 단일 HTML</strong>을 출력할 수 있습니다. 상대 기기에 폰트가 없어도 서체와 줄간격이 유지되며 텍스트 검색·낭독·루비 제외 본문 복사도 그대로 작동합니다.</span></p>
         </div>
 
         <div class="merit-card">
@@ -1049,7 +1049,7 @@
           </div>
           <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_02_after_md_vertical.png')">
             <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 5px;">
-              ⭕ <span class="lang-content ja">After：「縦罫線」を1クリック（書き直しゼロで右綴じ縦書きへ一発変換）</span>
+              ⭕ <span class="lang-content ja">After：「縦罫線」をクリック（書き直さずに右綴じ縦書きへ切り替え）</span>
               <span class="lang-content en">After: 1 Click to "Vertical Rules" (Instant right-bound vertical layout)</span>
               <span class="lang-content zh">After：一鍵切換「直罫線」（免重打字即刻轉為右裝訂直書版面）</span>
               <span class="lang-content ko">After: 「세로 괘선」 원클릭 (재입력 없이 우철 세로쓰기 지면으로 즉시 변환)</span>
@@ -1266,7 +1266,7 @@
             <img src="../images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦書き段落と横書き囲み枠の空き箱積みとドラッグ並び替え" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            <span class="lang-content ja">短い横書き囲み枠の下にできる「空き段落」をクリックするだけで、その真下に別の縦書き・横書き段落や表をピタッと積めます。入りきらない文章は自動で次のレーンへ回り込み、<code>⠿</code> ハンドルのドラッグで箱の順番入れ替えもワンタッチです。</span>
+            <span class="lang-content ja">短い横書き囲み枠の下にできる「空き段落」をクリックするだけで、その真下に別の縦書き・横書き段落や表をそのまま積めます。入りきらない文章は自動で次の列へ回り込み、<code>⠿</code> ハンドルのドラッグで順番の入れ替えもできます。</span>
             <span class="lang-content en">Click the open space box beneath any short block to stack another vertical/horizontal block or table right underneath; overflow flows cleanly into the next column, and <code>⠿</code> handles let you drag-reorder boxes anytime.</span>
             <span class="lang-content zh">點擊短段落下方自動產生的空位框，即可在正下方堆疊新的直書／橫書段落或表格；超出高度的文字自動延續至下一欄，並可拖曳 <code>⠿</code> 快速調整順序。</span>
             <span class="lang-content ko">짧은 단락 아래의 빈칸을 클릭하면 그 바로 아래에 세로·가로 단락이나 표를 쌓을 수 있으며, <code>⠿</code> 핸들을 드래그해 상자 순서를 자유롭게 바꿀 수 있습니다.</span>
@@ -1409,10 +1409,10 @@
 
     <section class="phase-section" style="margin-top: 1rem; padding: 0.95rem 1.2rem; background: #f8fafc;">
       <div style="font-size: 0.84rem; color: #475569; line-height: 1.65;">
-        <span class="lang-content ja"><strong>📌 旧 Google Workspace アドオン版からの移行案内：</strong>旧アドオン版（<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>）および旧無料変換ツールは提供を終了し、アドオン導入不要・ブラウザ単体で<strong>Googleドキュメント直接読み込み</strong>・Word（<code>.docx</code>）読み込み・縦書き×横書き箱組み・Googleドライブ直接保存ができる現在の Web 組版エディタ<strong>『Line-aligned — 縦書き・横書き混在エディタ』</strong>へ一本化されました。</span>
-        <span class="lang-content en"><strong>📌 Product Consolidation Notice:</strong> The legacy Google Workspace add-on (<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>) has been retired and consolidated into this standalone browser-based layout editor, <strong>Line-aligned</strong>, featuring direct <strong>Google Docs</strong> &amp; Word (<code>.docx</code>) import, vertical/horizontal box layout, and Google Drive saving.</span>
-        <span class="lang-content zh"><strong>📌 舊版附加元件整合說明：</strong>舊版 Google Workspace 附加元件（<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>）已結束提供，並全面整合為免安裝、支援<strong>直接讀取 Google 文件</strong>與 Word（<code>.docx</code>）及雲端硬碟儲存的<strong>『Line-aligned — 直書・橫書混排編輯器』</strong>。</span>
-        <span class="lang-content ko"><strong>📌 구 Google Workspace 부가기능 통합 안내:</strong> 구 부가기능(<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>)은 제공이 종료되었으며, 설치 없이 <strong>Google 문서</strong> 및 Word(<code>.docx</code>) 직접 불러오기와 드라이브 저장을 지원하는 현재의 <strong>『Line-aligned — 세로쓰기·가로쓰기 혼재 에디터』</strong>로 일원화되었습니다.</span>
+        <span class="lang-content ja"><strong>📌 旧 Google Workspace アドオン版からの移行案内：</strong>旧アドオン版（<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>）および旧無料変換ツールは提供を終了し、アドオン導入不要・ブラウザ単体で<strong>Googleドキュメント読み込み</strong>・Word（<code>.docx</code>）読み込み・行間固定の縦書き組版・Googleドライブ保存ができる現在の<strong>『Line-aligned — 行間固定・縦書き組版ソフト』</strong>へ一本化されました。</span>
+        <span class="lang-content en"><strong>📌 Product Consolidation Notice:</strong> The legacy Google Workspace add-on (<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>) has been retired and consolidated into this standalone browser-based layout app, <strong>Line-aligned</strong>, featuring direct <strong>Google Docs</strong> &amp; Word (<code>.docx</code>) import, ruled-grid line spacing, vertical typesetting, and Google Drive saving.</span>
+        <span class="lang-content zh"><strong>📌 舊版附加元件整合說明：</strong>舊版 Google Workspace 附加元件（<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>）已結束提供，並全面整合為免安裝、支援<strong>直接讀取 Google 文件</strong>與 Word（<code>.docx</code>）及固定行距直書排版的<strong>『Line-aligned — 固定行距與直書排版軟體』</strong>。</span>
+        <span class="lang-content ko"><strong>📌 구 Google Workspace 부가기능 통합 안내:</strong> 구 부가기능(<code>Line-aligned - Ruled Note &amp; Vertical PDF</code>)은 제공이 종료되었으며, 설치 없이 <strong>Google 문서</strong> 및 Word(<code>.docx</code>) 불러오기와 줄간격 고정 세로쓰기 조판을 지원하는 현재의 <strong>『Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어』</strong>로 일원화되었습니다.</span>
       </div>
     </section>
 

@@ -16,7 +16,7 @@
   <title>わさびとからし</title>
   <meta name="apple-mobile-web-app-title" content="わさびとからし">
   <meta name="application-name" content="わさびとからし">
-  <meta name="description" content="わさびとからし（wasabikarashi.com）：実用Webツール「Line-aligned（縦書き・横書き混在エディタ）」「Visual Guide Studio（図面・画面連動手順書スタジオ）」「Family Recipe Note（早打ち＆1枚画像レシピ帳）」と、地図・映像で楽しむ古典・世界文学・短詩ライブラリーを公開しています。">
+  <meta name="description" content="わさびとからし（wasabikarashi.com）：GoogleドキュメントやWord（.docx）を読み込み、ルーズリーフのように行間を固定して縦書き・漢文ルビを組めるWebソフト「Line-aligned」と、地図と一緒に読む古典・世界文学シリーズを公開しています。">
   <link rel="canonical" href="https://wasabikarashi.com/">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
@@ -431,7 +431,103 @@
       color: #64748b;
     }
 
-    @media (max-width: 780px) {
+    .la-hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--tool-la);
+      border-radius: 12px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .la-pillars {
+      list-style: none;
+      margin: 0.75rem 0 0.95rem 0;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--tool-la);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .la-pillars li {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 0.25rem;
+    }
+
+    .la-pillars li:last-child {
+      margin-bottom: 0;
+    }
+
+    .la-trust-note {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #064e3b;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 7px;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .btn-buy:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .la-visuals {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .la-ba-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .la-ba-pair img,
+    .la-sample-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+    }
+
+    .la-visual-cap {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-top: 0.3rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 820px) {
+      .la-hero-card,
       .tools-grid,
       .reading-grid {
         grid-template-columns: 1fr;
@@ -464,73 +560,49 @@
   </header>
 
   <main>
-    <section class="intro-bar">
-      <p id="intro-desc">ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。</p>
-    </section>
-
     <section id="dept-tools" class="dept-section">
       <div class="dept-header">
         <h2 class="dept-title" id="tools-heading">🛠 ツール</h2>
-        <span class="dept-sub" id="tools-sub">インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ</span>
+        <span class="dept-sub" id="tools-sub">ブラウザですぐに試せる行間固定・縦書き組版ソフト</span>
       </div>
-      <div class="tools-trust-bar" id="tools-trust">🔒 3製品すべて、無料体験・手元ファイルの入出力・完成書き出し・製品版ライセンスキー有効化まで Googleアカウント・Google権限は一切不要です（Googleドキュメント読込・Googleドライブ保存を使いたい方のみ、その操作時だけGoogle連携を使用します）。</div>
 
-      <div class="tools-grid">
-
-        <article class="tool-card">
-          <div>
-            <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 縦書き・横書き混在エディタ</a></h3>
-            <p class="card-lead" id="la-lead">ふりがなや大見出しを入れてもその行だけ広がらず、ルビも欠けない罫線基準の縦横組版エディタ。相手のスマホにフォントがなくても書体ごと崩れない「単一 .html」・ベクターPDF・Kindle EPUB 3 出力までブラウザ1つで完結します。</p>
-            <ul class="card-points">
-              <li id="la-p1">Markdown（.md）・Word（.docx）・Googleドキュメント・青空文庫 .txt（外字復元）を直接読込</li>
-              <li id="la-p2">3枠入力のルビ・合体返り点（一レ・二レ）、段組・表、書籍5判型からA4封筒・のし紙10種見本まで内蔵</li>
-              <li id="la-p3">インストール＆Googleアカウント不要でMac・Chromebook・Windows即動作（買い切り $7.00）</li>
-            </ul>
-          </div>
+      <article class="la-hero-card">
+        <div>
+          <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 行間固定・縦書き組版ソフト</a></h3>
+          <ul class="la-pillars">
+            <li id="la-s1">Googleドキュメントや Word（.docx）を読み込んで、</li>
+            <li id="la-s2">ルーズリーフのように行間を固定。</li>
+            <li id="la-s3">縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+            <li id="la-s4">印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+          </ul>
+          <p class="card-lead" id="la-lead">見出しやふりがなを入れても特定の行だけ行間が広がらず、罫線の整数倍に揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。</p>
+          <div class="la-trust-note" id="la-trust">インストール不要・Googleアカウント不要で Mac・Chromebook・Windows のブラウザからすぐに試せます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。</div>
           <div class="card-actions">
+            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app">🚀 アプリを試す（無料）</a>
             <a href="/linealigned/" class="btn-detail" id="la-btn-detail">📖 詳しい説明・見本</a>
-            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app">🚀 アプリを開く</a>
+            <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-buy" id="la-btn-buy">🔑 製品版を購入（$7.00）</a>
           </div>
-        </article>
-
-        <article class="tool-card is-vg">
+        </div>
+        <div class="la-visuals">
           <div>
-            <h3 class="card-title"><a href="/visual-guide-studio.html" id="vg-title">Visual Guide Studio — 図面・画面連動手順書スタジオ</a></h3>
-            <p class="card-lead" id="vg-lead">「動画の取説かえってわかりにくい」を解消。操作動画や部品写真から必要な場面を切り出し、説明文のボタン名・部品名に場所を登録して1クリック拡大する手順書を作成できます。</p>
-            <ul class="card-points">
-              <li id="vg-p1">ブラウザ内蔵の画面録画・再生中連続切り出し・上下バー自動カット・個人情報の伏せ枠マスクを搭載</li>
-              <li id="vg-p2">サーバー不要の単体HTML（1ファイル）書き出しと、「左＝解説文・右＝拡大図」のA4印刷 / PDF変換に両対応</li>
-              <li id="vg-p3">Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $9.00・ドライブ／GDoc操作時のみGoogle連携）</li>
-            </ul>
+            <div class="la-ba-pair">
+              <a href="/linealigned/"><img src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordの固定行間で文字が欠ける例" loading="eager"></a>
+              <a href="/linealigned/"><img src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="Line-alignedで罫線に揃えた例" loading="eager"></a>
+            </div>
+            <p class="la-visual-cap" id="la-ba-cap1">左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（罫線の整数倍に揃う）</p>
           </div>
-          <div class="card-actions">
-            <a href="/visual-guide-studio.html" class="btn-detail" id="vg-btn-detail">📖 詳しい説明・見本</a>
-            <a href="https://visualguide.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="vg-btn-app">🚀 アプリを開く</a>
+          <div class="la-sample-shot">
+            <a href="/linealigned/"><img src="/images/paper-editor/showcase_oshinagaki_single_html.png" alt="お品書きの出力例（印刷・PNG画像・フォント内蔵HTML）" loading="lazy"></a>
+            <p class="la-visual-cap" id="la-ba-cap2">出力例：印刷・SNS用画像（PNG）・フォント内蔵HTML（1ファイル）に対応</p>
           </div>
-        </article>
-
-        <article class="tool-card is-fr">
-          <div>
-            <h3 class="card-title"><a href="/recipe/" id="fr-title">Family Recipe Note — 早打ち＆1枚画像レシピ帳</a></h3>
-            <p class="card-lead" id="fr-lead">調理中の撮影は不要。親指タップで手順を書いていくだけで、最初に並べる食器総数・人数換算つきの材料表・並行タイムライン入りの縦長1枚画像（PNG）を作成できます。</p>
-            <ul class="card-points">
-              <li id="fr-p1">6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応</li>
-              <li id="fr-p2">サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載</li>
-              <li id="fr-p3">Googleアカウント・外部クラウド連携一切不要（3品保存まで無料 ／ 無制限保存・控え出力は買い切り $5.00）</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a href="/recipe/" class="btn-detail" id="fr-btn-detail">📖 詳しい説明・見本</a>
-            <a href="/recipe/app.html" target="_blank" rel="noopener" class="btn-app" id="fr-btn-app">🚀 アプリを開く</a>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
     <section id="dept-reading" class="dept-section">
       <div class="dept-header">
-        <h2 class="dept-title" id="reading-heading">📚 よみもの・短詩</h2>
-        <span class="dept-sub" id="reading-sub">歴史地図や縦書き映像と連動して読む古典・世界文学シリーズ</span>
+        <h2 class="dept-title" id="reading-heading">📚 よみもの</h2>
+        <span class="dept-sub" id="reading-sub">歴史地図と連動して読む古典・世界文学シリーズ</span>
       </div>
 
       <div class="reading-grid">
@@ -579,15 +651,6 @@
           </div>
           <a href="/arthur/" class="btn-read" id="ar-btn">開く ➔</a>
         </article>
-
-        <article class="reading-card is-sv">
-          <div>
-            <h3 class="card-title"><a href="/tanka/" id="sv-title">Short Verse Studio — 短歌・俳句・短詩スタジオ</a></h3>
-            <div class="reading-meta" id="sv-meta">短歌・俳句・漢詩・時調・世界短詩の縦型MP4動画＆静止画生成（6言語対応）</div>
-            <p class="reading-desc" id="sv-desc">短い詩歌を入力するだけで、四季の情景や伝統和紙など全16種類の背景の上に1文字ずつ浮かび上がる縦型ショート動画・画像を生成できます。</p>
-          </div>
-          <a href="/tanka/" class="btn-read" id="sv-btn">開く ➔</a>
-        </article>
       </div>
     </section>
   </main>
@@ -611,33 +674,22 @@
         brand: 'わさびとからし',
         jumpTools: '🛠 ツール',
         jumpReading: '📚 よみもの',
-        introDesc: 'ブラウザで使える実用Webツールと、地図や映像と一緒に味わう古典・世界文学・短詩を公開しています。',
         toolsHeading: '🛠 ツール',
-        toolsSub: 'インストール不要・ブラウザで今すぐ試せる組版＆手順書作成Webアプリ',
-        toolsTrust: '🔒 3製品すべて、無料体験・手元ファイルの入出力・完成書き出し・製品版ライセンスキー有効化まで Googleアカウント・Google権限は一切不要です（Googleドキュメント読込・Googleドライブ保存を使いたい方のみ、その操作時だけGoogle連携を使用します）。',
-        laTitle: 'Line-aligned — 縦書き・横書き混在エディタ',
-        laLead: 'ふりがなや大見出しを入れてもその行だけ広がらず、ルビも欠けない罫線基準の縦横組版エディタ。相手のスマホにフォントがなくても書体ごと崩れない「単一 .html」・ベクターPDF・Kindle EPUB 3 出力までブラウザ1つで完結します。',
-        laP1: 'Markdown（.md）・Word（.docx）・Googleドキュメント・青空文庫 .txt（外字復元）を直接読込',
-        laP2: '3枠入力のルビ・合体返り点（一レ・二レ）、段組・表、書籍5判型からA4封筒・のし紙10種見本まで内蔵',
-        laP3: 'インストール＆Googleアカウント不要でMac・Chromebook・Windows即動作（買い切り $7.00）',
+        toolsSub: 'ブラウザですぐに試せる行間固定・縦書き組版ソフト',
+        laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
+        laS1: 'Googleドキュメントや Word（.docx）を読み込んで、',
+        laS2: 'ルーズリーフのように行間を固定。',
+        laS3: '縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。',
+        laS4: '印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。',
+        laLead: '見出しやふりがなを入れても特定の行だけ行間が広がらず、罫線の整数倍に揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。',
+        laTrust: 'インストール不要・Googleアカウント不要で Mac・Chromebook・Windows のブラウザからすぐに試せます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
+        laBtnApp: '🚀 アプリを試す（無料）',
         laBtnDetail: '📖 詳しい説明・見本',
-        laBtnApp: '🚀 アプリを開く',
-        vgTitle: 'Visual Guide Studio — 図面・画面連動手順書スタジオ',
-        vgLead: '「動画の取説かえってわかりにくい」を解消。操作動画や部品写真から必要な場面を切り出し、説明文のボタン名・部品名に場所を登録して1クリック拡大する手順書を作成できます。',
-        vgP1: 'ブラウザ内蔵の画面録画・再生中連続切り出し・上下バー自動カット・個人情報の伏せ枠マスクを搭載',
-        vgP2: 'サーバー不要の単体HTML（1ファイル）書き出しと、「左＝解説文・右＝拡大図」のA4印刷 / PDF変換に両対応',
-        vgP3: 'Googleアカウント不要で無料体験＆製品版キー有効化可（買い切り $9.00・ドライブ／GDoc操作時のみGoogle連携）',
-        vgBtnDetail: '📖 詳しい説明・見本',
-        vgBtnApp: '🚀 アプリを開く',
-        frTitle: 'Family Recipe Note — 早打ち＆1枚画像レシピ帳',
-        frLead: '調理中の撮影は不要。親指タップで手順を書いていくだけで、最初に並べる食器総数・人数換算つきの材料表・並行タイムライン入りの縦長1枚画像（PNG）を作成できます。',
-        frP1: '6分類パッドと2連分量ドラムで二度打ち不要の材料自動抽出・1〜6人前の分量＆盛り皿換算に対応',
-        frP2: 'サーバー送信ゼロの端末内レシピ帳保存（.json控え出力対応）と、LINE等でそのまま読める1枚PNG出力を搭載',
-        frP3: 'Googleアカウント・外部クラウド連携一切不要（3品保存まで無料 ／ 無制限保存・控え出力は買い切り $5.00）',
-        frBtnDetail: '📖 詳しい説明・見本',
-        frBtnApp: '🚀 アプリを開く',
-        readingHeading: '📚 よみもの・短詩',
-        readingSub: '歴史地図や縦書き映像と連動して読む古典・世界文学シリーズ',
+        laBtnBuy: '🔑 製品版を購入（$7.00）',
+        laBaCap1: '左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（罫線の整数倍に揃う）',
+        laBaCap2: '出力例：印刷・SNS用画像（PNG）・フォント内蔵HTML（1ファイル）に対応',
+        readingHeading: '📚 よみもの',
+        readingSub: '歴史地図と連動して読む古典・世界文学シリーズ',
         tkTitle: '地図と一緒によむ三国志',
         tkMeta: '正史『三國志』陳寿本文・裴松之注（全53巻・縦横切替・4言語対照 ／ 試読無料・買い切り $8.00）',
         tkDesc: '原文・書き下し文・現代語訳を1段落ずつ追いながら、登場する州郡・都市・戦場と人物・官職解説を左側の歴史地図上で同時に確認できます。',
@@ -658,44 +710,29 @@
         arMeta: 'ハワード・パイル『アーサー王四部作』（全109章完結・5言語対訳）',
         arDesc: '石の剣とエクスカリバー獲得から円卓の騎士たちの冒険、聖杯成就、アヴァロンへの旅立ちまでをブリテン歴史地図とともに読める長編リーダーです。',
         arBtn: '開く ➔',
-        svTitle: 'Short Verse Studio — 短歌・俳句・短詩スタジオ',
-        svMeta: '短歌・俳句・漢詩・時調・世界短詩の縦型MP4動画＆静止画生成（6言語対応）',
-        svDesc: '短い詩歌を入力するだけで、四季の情景や伝統和紙など全16種類の背景の上に1文字ずつ浮かび上がる縦型ショート動画・画像を生成できます。',
-        svBtn: '開く ➔',
         privacy: 'プライバシーポリシー',
         terms: '利用規約'
       },
       'en': {
         brand: 'Wasabi & Karashi',
-        jumpTools: '🛠 Tools',
-        jumpReading: '📚 Classics & Poetry',
-        introDesc: 'Browser-based document layout and visual manual studios alongside interactive map-linked readers for world and East Asian classics.',
-        toolsHeading: '🛠 Tools',
-        toolsSub: 'Practical browser-based web apps — try instantly with no installation or sign-up',
-        toolsTrust: '🔒 Zero Google account or Google permissions required for free trials, local file I/O, exports, or Pro license key activation across all 3 tools (Google permissions are requested strictly when you choose to open or save via Google Docs / Google Drive).',
-        laTitle: 'Line-aligned — Vertical & Horizontal Mixed Layout Editor',
-        laLead: 'Ruled-grid locked vertical & horizontal editor where furigana and headings never bloat line spacing or clip characters. Exports font-embedded single-file .html (identical on any phone/PC), Vector PDF, and Kindle EPUB 3.',
-        laP1: 'Direct import of Markdown (.md), Word (.docx), Google Docs, and novel .txt manuscripts',
-        laP2: '3-box furigana & Kanbun marks, 2/3 columns, 5 book trim sizes, plus foldable A4 envelopes & 10 gift-wrap templates',
-        laP3: 'Zero install & no Google account required on Mac, Chromebook & Windows ($7.00 one-time)',
+        jumpTools: '🛠 Tool',
+        jumpReading: '📚 Classics',
+        toolsHeading: '🛠 Tool',
+        toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
+        laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
+        laS1: 'Import Google Docs and Word (.docx) files directly,',
+        laS2: 'Lock line spacing like ruled loose-leaf paper.',
+        laS3: 'Typeset vertical text, furigana, and Kanbun marks with ease.',
+        laS4: 'Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file), and eBook (EPUB).',
+        laLead: 'Headings and ruby annotations align to integer multiples of the ruled grid instead of expanding a single line unevenly. Suitable for shop printouts, social media images, font-embedded HTML pages for websites, and vertical eBooks.',
+        laTrust: 'No installation or Google account required on Mac, Chromebook, or Windows ($7.00 one-time purchase; Google authorization is used only when opening Google Docs or saving to Google Drive).',
+        laBtnApp: '🚀 Try the App (Free)',
         laBtnDetail: '📖 Overview & Samples',
-        laBtnApp: '🚀 Open App',
-        vgTitle: 'Visual Guide Studio — Interactive HTML & A4 Manual Builder',
-        vgLead: 'Capture frames from screen recordings or part photos and link button or part names in your text for 1-click pinpoint zoom.',
-        vgP1: 'Built-in screen recorder, continuous frame cutting, auto top/bottom bar crop, and privacy mask boxes',
-        vgP2: 'Exports a single standalone HTML file plus automatic A4 Print / PDF sheets pairing step text with cropped focus visuals',
-        vgP3: 'No Google account needed for free trial or $9.00 license key activation (Google auth used only for Drive/Docs I/O)',
-        vgBtnDetail: '📖 Overview & Samples',
-        vgBtnApp: '🚀 Open App',
-        frTitle: 'Family Recipe Note — 1-Image Recipe Card Builder',
-        frLead: 'No mid-cooking photos needed. Tap words and amounts in cooking order to build a single vertical PNG recipe card with upfront dish counts, scaled ingredients, and parallel cues.',
-        frP1: 'Zero double-entry ingredient extraction & automatic 1–6 serving scaling from 6 organized word tabs',
-        frP2: 'Private on-device IndexedDB Recipe Book (.json backup ready) & instant single-PNG sharing',
-        frP3: 'Zero Google or cloud permissions ever — free up to 3 recipes / $5.00 one-time key for unlimited storage & backup',
-        frBtnDetail: '📖 Overview & Samples',
-        frBtnApp: '🚀 Open App',
-        readingHeading: '📚 Classics & Poetry',
-        readingSub: 'Classical & world literature readers linked with historical maps and vertical calligraphy videos',
+        laBtnBuy: '🔑 Buy License ($7.00)',
+        laBaCap1: 'Left: Fixed line spacing in Word (clipped) / Right: Line-aligned (aligned to ruled grid)',
+        laBaCap2: 'Sample output: Print, PNG image for social media, and font-embedded single HTML',
+        readingHeading: '📚 Classics',
+        readingSub: 'Classical & world literature readers linked with historical maps',
         tkTitle: 'Reading the Three Kingdoms with Maps',
         tkMeta: 'Records of the Three Kingdoms & Pei Songzhi Annotations (53 Vols · 4 Languages · Free Trial / $8.00 Lifetime)',
         tkDesc: 'Read Chen Shou’s classical history paragraph by paragraph alongside an interactive map of provinces, cities, battlefields, and biographical notes.',
@@ -716,44 +753,29 @@
         arMeta: 'Howard Pyle’s Complete Arthurian Tetralogy (All 109 Chapters · 5 Languages)',
         arDesc: 'Experience Excalibur, the Knights of the Round Table, the Holy Grail quest, and Avalon paired with historical maps of Britain.',
         arBtn: 'Open ➔',
-        svTitle: 'Short Verse Studio — Poetry Video & Image Maker',
-        svMeta: 'Haiku, Tanka, Jueju, Sijo, Rubaiyat & Epigram 1080×1920 MP4 Generator (6 Languages)',
-        svDesc: 'Turn short poems in 8 world traditions into vertical stroke-by-stroke videos and still images over 16 seasonal and traditional paper backgrounds.',
-        svBtn: 'Open ➔',
         privacy: 'Privacy Policy',
         terms: 'Terms of Service'
       },
       'zh-CN': {
         brand: '山葵与芥末',
-        jumpTools: '🛠 实用工具',
+        jumpTools: '🛠 排版工具',
         jumpReading: '📚 经典阅读',
-        introDesc: '提供免安装的浏览器排版与操作手册制作工具，以及结合历史地图与竖排影像的古典及世界文学阅读器。',
-        toolsHeading: '🛠 实用工具',
-        toolsSub: '免注册免安装，打开浏览器即可试用的排版与图文手册Web应用',
-        toolsTrust: '🔒 三款工具在免费试用、本地文件读写、成品导出及正式版密钥激活中均完全无需 Google 账号或 Google 权限（仅在您主动选择读取 Google 文档或保存到 Google 云端硬盘时才使用 Google 授权）。',
-        laTitle: 'Line-aligned — 竖排·横排混排编辑器',
-        laLead: '全行对齐笔记罫线设计，加注音或大标题绝不单行暴增也不切字。支持导出对方手机免装字体也不跑版的“内嵌字体单一 .html”、向量 PDF 与 Kindle EPUB 3。',
-        laP1: '支持直接读取 Markdown（.md）、Word（.docx）、Google 文档与小说 .txt 原稿',
-        laP2: '内置三框注音/训读返点、多栏表格、A4至文库本5种书籍开本及A4折叠信封·10款礼签范例',
-        laP3: '免安装·免 Google 账号，Mac·Chromebook·Windows 打开浏览器即用（买断 $7.00）',
+        toolsHeading: '🛠 排版工具',
+        toolsSub: '打开浏览器即可试用的固定行距与竖排排版软件',
+        laTitle: 'Line-aligned — 固定行距与竖排排版软件',
+        laS1: '读取 Google 文档与 Word（.docx）原稿，',
+        laS2: '像活页横线纸一样固定行距。',
+        laS3: '轻松编排竖排文字、注音与汉文训读符号。',
+        laS4: '输出为打印（PDF）、图片（PNG）、内嵌字体 HTML（单文件）与电子书（EPUB）。',
+        laLead: '加入大标题或注音时不会令单行行距失衡，而是对齐网格线整数倍。可用于门店菜单打印、社交平台图片、可直接部署到网站的内嵌字体单文件 HTML 以及竖排电子书。',
+        laTrust: '免安装、无需 Google 账号，在 Mac、Chromebook、Windows 浏览器中即可试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
+        laBtnApp: '🚀 免费试用应用',
         laBtnDetail: '📖 详细介绍与范例',
-        laBtnApp: '🚀 打开应用',
-        vgTitle: 'Visual Guide Studio — 图文联动操作手册工坊',
-        vgLead: '从录屏视频或零件照片中连续截取画面，为说明文中的按钮或零件注册位置，一键生成点击放大的单文件HTML手册。',
-        vgP1: '内置浏览器录屏、边播放边截取、自动裁除上下栏及拖拽隐私遮罩框功能',
-        vgP2: '支持导出免服务器的单文件HTML，并可一键转换为“左文右放大图”成对排版的A4打印 / PDF文档',
-        vgP3: '无需 Google 账号即可免费试用并激活买断密钥（$9.00・仅在使用云端硬盘/Google文档时才请求授权）',
-        vgBtnDetail: '📖 详细介绍与范例',
-        vgBtnApp: '🚀 打开应用',
-        frTitle: 'Family Recipe Note — 速录与单图食谱笔记本',
-        frLead: '做菜途中无需拍照。只需按烹饪顺序点按词汇与分量滚轮，即可自动汇总餐具总数、按人数换算食材表，并导出含并行提示的竖长单张PNG食谱图。',
-        frP1: '免二次输入自动提取食材与调料，支持1～6人份分量与盛盘数量一键换算',
-        frP2: '数据仅保存在本地设备（支持 .json 备份），一键生成便于聊天分享的单张长图（PNG）',
-        frP3: '全程零 Google 账号与云端权限（免费保存3道食谱 ／ 无限保存与备份买断 $5.00）',
-        frBtnDetail: '📖 详细介绍与范例',
-        frBtnApp: '🚀 打开应用',
-        readingHeading: '📚 经典阅读·短诗',
-        readingSub: '结合历史地图与竖排书法影像的古典与世界名著系列',
+        laBtnBuy: '🔑 购买正式版（$7.00）',
+        laBaCap1: '左：Word 固定行距（大字与注音被裁切） ／ 右：Line-aligned（按网格整数行对齐）',
+        laBaCap2: '输出范例：支持打印、社交图片（PNG）与内嵌字体单文件 HTML',
+        readingHeading: '📚 经典阅读',
+        readingSub: '结合历史地图阅读古典与世界名著系列',
         tkTitle: '配图共读三国志',
         tkMeta: '陈寿《三国志》正文与裴松之注（收录53卷·竖横切换·四语对照 ／ 免费试读·买断 $8.00）',
         tkDesc: '逐段对照白文与现代译文，在左侧历史地图上同步查看三国州郡、城池战场及人物官职考据。',
@@ -774,44 +796,29 @@
         arMeta: '霍华德·派尔《亚瑟王四部曲》（全109章完结·五语对照）',
         arDesc: '结合不列颠历史地图阅读石中剑、圆桌骑士冒险、圣杯探索至前往阿瓦隆的完整骑士文学经典。',
         arBtn: '打开 ➔',
-        svTitle: 'Short Verse Studio — 短诗竖屏视频生成工坊',
-        svMeta: '绝句·俳句·短歌·时调·世界短诗 1080×1920 MP4 视频与图片生成（六语支持）',
-        svDesc: '输入绝句、俳句或短诗，即可在16种四季与宣纸和纸背景上生成逐字浮现的高清竖屏视频与静态图像。',
-        svBtn: '打开 ➔',
         privacy: '隐私政策',
         terms: '服务条款'
       },
       'zh-TW': {
         brand: '山葵與芥末',
-        jumpTools: '🛠 實用工具',
+        jumpTools: '🛠 排版工具',
         jumpReading: '📚 經典閱讀',
-        introDesc: '提供免安裝的瀏覽器排版與操作手冊製作工具，以及結合歷史地圖與直書影像的古典及世界文學閱讀器。',
-        toolsHeading: '🛠 實用工具',
-        toolsSub: '免註冊免安裝，開啟瀏覽器即可試用的直橫排版與圖文手冊Web應用',
-        toolsTrust: '🔒 三款工具在免費試用、本機檔案讀寫、成品匯出及正式版金鑰啟用中皆完全無須 Google 帳號或 Google 權限（僅在您主動選擇讀取 Google 文件或儲存至 Google 雲端硬碟時才使用 Google 授權）。',
-        laTitle: 'Line-aligned — 直書・橫書混排編輯器',
-        laLead: '全行貼齊筆記罫線設計，加振假名／注音或大標題絕不單行暴增也不切字。支援匯出對方手機免裝字體也不跑版的「內嵌字體單一 .html」、向量 PDF 與 Kindle EPUB 3。',
-        laP1: '支援直接讀取 Markdown（.md）、Word（.docx）、Google 文件與小說 .txt 原稿',
-        laP2: '支援台灣直書（置中標點・注音）・漢文返點、5種書籍開本，內建 A4 摺疊信封與 10 款熨斗紙範例',
-        laP3: '免安裝・免 Google 帳號，Mac・Chromebook・Windows 開瀏覽器即用（買斷 $7.00）',
+        toolsHeading: '🛠 排版工具',
+        toolsSub: '開啟瀏覽器即可試用的固定行距與直書排版軟體',
+        laTitle: 'Line-aligned — 固定行距與直書排版軟體',
+        laS1: '讀取 Google 文件與 Word（.docx）原稿，',
+        laS2: '像活頁紙罫線一樣固定行距。',
+        laS3: '輕鬆編排直書文字、振假名／注音與漢文訓讀符號。',
+        laS4: '匯出為列印（PDF）、圖片（PNG）、內嵌字體 HTML（單一檔案）與電子書（EPUB）。',
+        laLead: '加入大標題或注音時不會只讓單行行距撐開，而是對齊罫線整數倍。可用於店家菜單列印、社群圖片、可直接嵌入網站的內嵌字體單檔 HTML 以及直書電子書。',
+        laTrust: '免安裝、無須 Google 帳號，在 Mac、Chromebook、Windows 瀏覽器即可試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
+        laBtnApp: '🚀 免費試用應用',
         laBtnDetail: '📖 詳細介紹與範例',
-        laBtnApp: '🚀 開啟應用',
-        vgTitle: 'Visual Guide Studio — 圖文連動操作手冊工坊',
-        vgLead: '從錄影畫面或零件照片連續擷取步驟圖，為說明文中的按鈕或零件註冊位置，一鍵產生點擊放大的單檔HTML手冊。',
-        vgP1: '內建瀏覽器錄影、邊播放邊擷取、自動裁除上下欄及拖曳隱私遮罩框功能',
-        vgP2: '支援匯出免伺服器的單檔HTML，並可一鍵轉換為「左文右放大圖」成對排版的A4列印 / PDF文件',
-        vgP3: '無須 Google 帳號即可免費試用並啟用買斷金鑰（$9.00・僅在使用雲端硬碟/Google文件時才要求授權）',
-        vgBtnDetail: '📖 詳細介紹與範例',
-        vgBtnApp: '🚀 開啟應用',
-        frTitle: 'Family Recipe Note — 速錄與單圖食譜筆記本',
-        frLead: '料理途中無需拍照。只需依烹飪順序點選詞彙與分量滾輪，即可自動統計餐具總數、依人數換算食材表，並匯出含並行提示的直長單張PNG食譜圖。',
-        frP1: '免重複輸入自動擷取食材與調味料，支援1～6人份分量與餐盤數量即時換算',
-        frP2: '食譜與照片僅儲存於本機裝置（支援 .json 備份），一鍵產生適合通訊軟體傳送的單張PNG長圖',
-        frP3: '全程零 Google 帳號與雲端權限（免費儲存3道食譜 ／ 無限儲存與備份買斷 $5.00）',
-        frBtnDetail: '📖 詳細介紹與範例',
-        frBtnApp: '🚀 開啟應用',
-        readingHeading: '📚 經典閱讀・短詩',
-        readingSub: '結合歷史地圖與直書書法影像的古典與世界名著系列',
+        laBtnBuy: '🔑 購買正式版（$7.00）',
+        laBaCap1: '左：Word 固定行距（標題與注音遭裁切） ／ 右：Line-aligned（對齊罫線整數倍）',
+        laBaCap2: '輸出範例：支援列印、社群圖片（PNG）與內嵌字體單一 HTML',
+        readingHeading: '📚 經典閱讀',
+        readingSub: '結合歷史地圖閱讀古典與世界名著系列',
         tkTitle: '配圖共讀三國志',
         tkMeta: '陳壽《三國志》正文與裴松之注（收錄53卷・直橫切換・四語對照 ／ 免費試讀・買斷 $8.00）',
         tkDesc: '逐段對照白文與現代譯文，在左側歷史地圖上同步查看三國州郡、城池戰場及人物官職考據。',
@@ -832,10 +839,6 @@
         arMeta: '霍華德·派爾《亞瑟王四部曲》（全109章完結・五語對照）',
         arDesc: '結合不列顛歷史地圖閱讀石中劍、圓桌騎士冒險、聖杯探索至前往阿瓦隆的完整騎士文學經典。',
         arBtn: '開啟 ➔',
-        svTitle: 'Short Verse Studio — 短詩直式影片生成工坊',
-        svMeta: '絕句・俳句・短歌・時調・世界短詩 1080×1920 MP4 影片與圖片生成（六語支援）',
-        svDesc: '輸入絕句、俳句或短詩，即可在16種四季與傳統和紙背景上生成逐字浮現的高畫質直式短片與靜態圖像。',
-        svBtn: '開啟 ➔',
         privacy: '隱私權政策',
         terms: '服務條款'
       },
@@ -843,33 +846,22 @@
         brand: '와사비와 카라시',
         jumpTools: '🛠 도구',
         jumpReading: '📚 읽을거리',
-        introDesc: '브라우저에서 바로 쓰는 실용 웹 도구와 역사 지도·세로 영상으로 즐기는 고전·세계문학 라이브러리를 공개하고 있습니다.',
         toolsHeading: '🛠 도구',
-        toolsSub: '설치·가입 없이 브라우저에서 바로 체험하는 조판 및 매뉴얼 제작 웹앱',
-        toolsTrust: '🔒 3개 도구 모두 무료 체험·기기 내 파일 입출력·완성본 내보내기·정식 라이선스 키 인증까지 Google 계정이나 Google 권한이 일절 필요하지 않습니다(Google 문서 불러오기·Google 드라이브 저장을 원하는 분만 해당 조작 시에만 Google 연동을 사용합니다).',
-        laTitle: 'Line-aligned — 세로쓰기·가로쓰기 혼용 에디터',
-        laLead: '노트 괘선 기준 설계로 루비나 큰 제목을 넣어도 줄간격이 벌어지거나 글자가 잘리지 않습니다. 상대 스마트폰에 폰트가 없어도 서체 그대로 열리는 「단일 .html」·벡터 PDF·Kindle EPUB 3까지 한 번에 출력합니다.',
-        laP1: 'Markdown(.md), Word(.docx), Google 문서, 소설 .txt 직접 불러오기 지원',
-        laP2: '한국·일본·대만 세로쓰기, 3칸 루비·한문 반점, 5종 서적 판형 및 A4 봉투·노시가미 10종 샘플 내장',
-        laP3: '설치·Google 계정 불필요, Mac·Chromebook·Windows 브라우저 즉시 작동 (일시불 $7.00)',
+        toolsSub: '브라우저에서 바로 체험하는 줄간격 고정·세로쓰기 조판 소프트웨어',
+        laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
+        laS1: 'Google 문서와 Word(.docx) 파일을 불러와,',
+        laS2: '루즈리프 노트처럼 줄간격을 고정.',
+        laS3: '세로쓰기와 루비(후리가나)·한문 반점도 간편하게 조판.',
+        laS4: '인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)으로 출력.',
+        laLead: '큰 제목이나 루비를 넣어도 특정 줄만 벌어지지 않고 괘선의 정수배에 맞춰 정렬됩니다. 매장 인쇄물, SNS 이미지, 웹사이트에 바로 설치할 수 있는 폰트 내장 단일 HTML, 세로쓰기 전자책 제작에 활용할 수 있습니다.',
+        laTrust: '설치 및 Google 계정 없이 Mac·Chromebook·Windows 브라우저에서 바로 체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
+        laBtnApp: '🚀 앱 무료 체험',
         laBtnDetail: '📖 상세 설명·샘플',
-        laBtnApp: '🚀 앱 열기',
-        vgTitle: 'Visual Guide Studio — 화면·도면 연동 매뉴얼 스튜디오',
-        vgLead: '화면 녹화 영상이나 부품 사진에서 필요한 장면을 캡처하고 설명문의 버튼·부품 이름에 위치를 연결해 원클릭 확대 매뉴얼을 제작합니다.',
-        vgP1: '브라우저 내장 화면 녹화, 재생 중 연속 캡처, 상하단 바 자동 제거 및 개인정보 가림 마스크 탑재',
-        vgP2: '서버 불필요 단일 HTML 파일 출력 및 「왼쪽 설명문·오른쪽 확대 이미지」 A4 인쇄 / PDF 자동 변환 지원',
-        vgP3: 'Google 계정 없이 무료 체험 및 영구 라이선스($9.00) 키 인증 가능(드라이브·GDoc 사용 시에만 Google 연동)',
-        vgBtnDetail: '📖 상세 설명·샘플',
-        vgBtnApp: '🚀 앱 열기',
-        frTitle: 'Family Recipe Note — 빠른 입력 & 한 장 이미지 레시피북',
-        frLead: '조리 중 촬영 불필요. 조리 순서대로 단어와 분량 드럼을 탭하기만 하면 필요한 식기 총수·인원별 재료표·동시 작업 타임라인이 담긴 세로형 한 장 이미지(PNG)가 완성됩니다.',
-        frP1: '두 번 입력할 필요 없는 재료 자동 추출 및 1~6인분 분량·접시 수 즉시 환산 지원',
-        frP2: '서버 전송 없는 기기 내 안전한 레시피북 저장(.json 백업 지원) 및 메신저 공유용 단일 PNG 출력',
-        frP3: 'Google 계정 및 외부 클라우드 권한 일절 불필요(3품목 무료 / 무제한 저장·백업 일시불 $5.00)',
-        frBtnDetail: '📖 상세 설명·샘플',
-        frBtnApp: '🚀 앱 열기',
-        readingHeading: '📚 읽을거리·단시',
-        readingSub: '역사 지도 및 세로쓰기 영상과 함께 읽는 고전·세계문학 시리즈',
+        laBtnBuy: '🔑 정식판 구매 ($7.00)',
+        laBaCap1: '왼쪽: Word 고정 줄간격(제목·루비 잘림) / 오른쪽: Line-aligned(괘선 정수배 정렬)',
+        laBaCap2: '출력 예시: 인쇄·SNS 이미지(PNG)·폰트 내장 단일 HTML 지원',
+        readingHeading: '📚 읽을거리',
+        readingSub: '역사 지도와 함께 읽는 고전·세계문학 시리즈',
         tkTitle: '지도와 함께 읽는 삼국지',
         tkMeta: '진수 『정사 삼국지』 본문·배송지주 (53권 수록 · 세로/가로 4개 국어 대조 ／ 무료 체험 · 영구판 $8.00)',
         tkDesc: '원문과 현대어 번역을 한 단락씩 읽으면서 등장하는 주군·전장·인물 해설을 왼쪽 역사 지도에서 동시에 확인할 수 있습니다.',
@@ -890,10 +882,6 @@
         arMeta: '하워드 파일 『아서왕 4부작』 (전109장 완결 · 5개 국어 대조)',
         arDesc: '엑스칼리버 획득부터 원탁의 기사들의 모험, 성배 탐색, 아발론으로의 여정까지 브리튼 역사 지도와 함께 읽는 리더입니다.',
         arBtn: '열기 ➔',
-        svTitle: 'Short Verse Studio — 시조·단가·한시 영상 스튜디오',
-        svMeta: '시조·단가·하이쿠·절구 등 짧은 시 세로형 MP4 영상 & 이미지 생성 (6개 국어 지원)',
-        svDesc: '시조나 짧은 시를 입력하면 한지·고려청자·사계절 등 16종 배경 위에 한 글자씩 나타나는 세로형 영상과 이미지를 즉시 생성합니다.',
-        svBtn: '열기 ➔',
         privacy: '개인정보처리방침',
         terms: '이용약관'
       }
@@ -903,31 +891,20 @@
       'ui-brand': 'brand',
       'jump-tools': 'jumpTools',
       'jump-reading': 'jumpReading',
-      'intro-desc': 'introDesc',
       'tools-heading': 'toolsHeading',
       'tools-sub': 'toolsSub',
-      'tools-trust': 'toolsTrust',
       'la-title': 'laTitle',
+      'la-s1': 'laS1',
+      'la-s2': 'laS2',
+      'la-s3': 'laS3',
+      'la-s4': 'laS4',
       'la-lead': 'laLead',
-      'la-p1': 'laP1',
-      'la-p2': 'laP2',
-      'la-p3': 'laP3',
-      'la-btn-detail': 'laBtnDetail',
+      'la-trust': 'laTrust',
       'la-btn-app': 'laBtnApp',
-      'vg-title': 'vgTitle',
-      'vg-lead': 'vgLead',
-      'vg-p1': 'vgP1',
-      'vg-p2': 'vgP2',
-      'vg-p3': 'vgP3',
-      'vg-btn-detail': 'vgBtnDetail',
-      'vg-btn-app': 'vgBtnApp',
-      'fr-title': 'frTitle',
-      'fr-lead': 'frLead',
-      'fr-p1': 'frP1',
-      'fr-p2': 'frP2',
-      'fr-p3': 'frP3',
-      'fr-btn-detail': 'frBtnDetail',
-      'fr-btn-app': 'frBtnApp',
+      'la-btn-detail': 'laBtnDetail',
+      'la-btn-buy': 'laBtnBuy',
+      'la-ba-cap1': 'laBaCap1',
+      'la-ba-cap2': 'laBaCap2',
       'reading-heading': 'readingHeading',
       'reading-sub': 'readingSub',
       'tk-title': 'tkTitle',
@@ -950,10 +927,6 @@
       'ar-meta': 'arMeta',
       'ar-desc': 'arDesc',
       'ar-btn': 'arBtn',
-      'sv-title': 'svTitle',
-      'sv-meta': 'svMeta',
-      'sv-desc': 'svDesc',
-      'sv-btn': 'svBtn',
       'ft-privacy': 'privacy',
       'ft-terms': 'terms'
     };
@@ -968,15 +941,6 @@
         const el = document.getElementById(domId);
         if (el) el.textContent = d[ID_MAP[domId]];
       });
-
-      const vgSuffix = target === 'ja' ? '' : ('?lang=' + (target.indexOf('zh') === 0 ? 'zh' : target));
-      document.getElementById('vg-btn-app').href = 'https://visualguide.wasabikarashi.com/' + vgSuffix;
-      document.getElementById('vg-btn-detail').href = '/visual-guide-studio.html' + vgSuffix;
-
-      const frSuffix = target === 'ja' ? '' : '?lang=en';
-      document.getElementById('fr-title').href = '/recipe/' + frSuffix;
-      document.getElementById('fr-btn-detail').href = '/recipe/' + frSuffix;
-      document.getElementById('fr-btn-app').href = '/recipe/app.html' + frSuffix;
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.lang === target);

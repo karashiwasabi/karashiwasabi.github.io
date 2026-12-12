@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Googleドキュメント・Word（.docx）縦書き・ルビ・表 取り込みガイド＆対応書式一覧 | Line-aligned</title>
-  <meta name="description" content="GoogleドキュメントやWord（.docx）の原稿を1クリックで直接読み込み、縦書き・横書き混在の美しい紙面（PDF・PNG・Kindle EPUB 3）へ自動整列。ふりがな・送り仮名・合体返り点（一レ）・圏点の記法早見表と、表・写真回り込み・段組・脚注の対応書式〇×一覧表（非対応5項目明記）。">
+  <meta name="description" content="GoogleドキュメントやWord（.docx）の原稿を直接読み込み、ルーズリーフのように行間を固定した縦書き・横罫線の紙面（印刷PDF・画像PNG・フォント内蔵HTML・電子書籍EPUB）へ整列。ふりがな・送り仮名・返り点（一レ）・圏点の記法早見表と、表・写真回り込み・段組・脚注の対応書式〇×一覧表（非対応5項目明記）。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
@@ -566,7 +566,7 @@
         <div class="step-item">
           <div class="step-num">STEP 3</div>
           <strong>縦横切替・微調整して出力</strong>
-          <p>左サイドバーでページ全体を「縦罫線／横罫線／原稿用紙」に切り替えたり、箱ごとに縦書き・横書きを混在させて PDF・PNG・EPUB 3 へ書き出せます。</p>
+          <p>左サイドバーでページ全体を「縦罫線／横罫線／原稿用紙」に切り替えたり、段落枠の向きを調整して PDF・PNG・フォント内蔵HTML・EPUB へ出力できます。</p>
         </div>
       </div>
     </section>
@@ -631,7 +631,7 @@
       <div class="limit-box">
         <div class="limit-title">⚠️ 先にご確認ください：仕様上対応していない 5 項目（できないこと）</div>
         <ol class="limit-list">
-          <li><strong>段落前後の自由なポイント余白・任意の行間倍率（1.15倍など）：</strong>すべての文字・見出し・表をノート罫線（<code>6 / 7 / 8mm</code>）の整数倍グリッドへ1ミリの狂いなく揃える設計のため、微妙な段落前後余白は罫線ピッチ単位へ自動正規化されます（空行での1行あけはそのまま反映されます）。</li>
+          <li><strong>段落前後の自由なポイント余白・任意の行間倍率（1.15倍など）：</strong>すべての文字・見出し・表をノート罫線（<code>6 / 7 / 8mm</code>）の整数倍グリッドに揃える設計のため、微妙な段落前後余白は罫線ピッチ単位へ自動正規化されます（空行での1行あけはそのまま反映されます）。</li>
           <li><strong>表の周囲への本文テキスト回り込み（浮動表）：</strong>表は常に回り込みなしの独立ブロックとして配置されます。Googleドキュメントの「クイック レイアウト」による浮動表ではなく、通常の「表のプロパティ ＞ 表の配置（左・中央・右・左インデント）」をご使用ください。</li>
           <li><strong>ヘッダー・フッター内の表や画像、ページ別（奇偶別・1頁目別）の柱テキスト出し分け：</strong>天地の柱（ヘッダー・フッター）は全ページ共通の1行テキストとして取り込まれます（「1ページ目のページ番号のみ非表示」には対応しています）。</li>
           <li><strong>Googleドキュメントへ変換した際に消えた元 Word の標準ルビ・傍点データ：</strong>Googleドキュメント自体が <code>.docx</code> を開く際に Word 標準ルビ・傍点を消去する仕様のため、Googleドキュメント上では上の <code>{漢字|ルビ}</code>・<code>《《圏点》》</code> 記法をお使いください（<strong>Word <code>.docx</code> ファイルを直接 Line-aligned で開く場合は、Word 標準のルビ・傍点もそのまま取り込めます</strong>）。</li>
