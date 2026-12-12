@@ -501,33 +501,33 @@
     .la-visuals {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.6rem;
     }
 
     .la-vis-block {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 9px;
-      padding: 0.6rem 0.65rem;
+      padding: 0.5rem 0.6rem;
     }
 
     .la-vis-head {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--tool-la);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       line-height: 1.35;
     }
 
     .la-ba-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .la-ba-pair img {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9.5;
       object-fit: contain;
       padding: 2px;
       display: block;
@@ -588,7 +588,7 @@
         <div>
           <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 行間固定・縦書き組版ソフト</a></h3>
           <ul class="la-pillars">
-            <li id="la-s1">１．GoogleドキュメントもWord（.docx）も読み込めて、</li>
+            <li id="la-s1">１．GoogleドキュメントもWord（.docx）もMarkdown（.md）も読み込めて、</li>
             <li id="la-s2">２．ルーズリーフのように行間を固定。</li>
             <li id="la-s3">３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。</li>
             <li id="la-s4">４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。</li>
@@ -602,6 +602,14 @@
           </div>
         </div>
         <div class="la-visuals">
+          <div class="la-vis-block">
+            <div class="la-vis-head" id="la-vis-h0">１．Googleドキュメント・Word（.docx）・Markdown（.md）を読み込み</div>
+            <div class="la-ba-pair">
+              <a href="/linealigned/"><img src="/images/paper-editor/md_raw_source_closeup.png" alt="Markdown（.md）のテキスト原本" loading="eager"></a>
+              <a href="/linealigned/"><img src="/images/paper-editor/md_imported_vertical_closeup.png" alt="Markdown原本を読み込んだ後の縦書き紙面" loading="eager"></a>
+            </div>
+            <p class="la-visual-cap" id="la-ba-cap0">左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）</p>
+          </div>
           <div class="la-vis-block">
             <div class="la-vis-head" id="la-vis-h1">２．ルーズリーフのように行間を固定</div>
             <div class="la-ba-pair">
@@ -700,7 +708,7 @@
         toolsHeading: '🛠 ツール',
         toolsSub: 'ブラウザですぐに試せる行間固定・縦書き組版ソフト',
         laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
-        laS1: '１．GoogleドキュメントもWord（.docx）も読み込めて、',
+        laS1: '１．GoogleドキュメントもWord（.docx）もMarkdown（.md）も読み込めて、',
         laS2: '２．ルーズリーフのように行間を固定。',
         laS3: '３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。',
         laS4: '４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。',
@@ -709,8 +717,10 @@
         laBtnApp: '🚀 アプリを試す（無料）',
         laBtnDetail: '📖 詳しい説明・見本',
         laBtnBuy: '🔑 製品版を購入（$7.00）',
+        laVisH0: '１．Googleドキュメント・Word（.docx）・Markdown（.md）を読み込み',
         laVisH1: '２．ルーズリーフのように行間を固定',
         laVisH2: '３．縦書きとふりがな・漢文（返り点・送り仮名）',
+        laBaCap0: '左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）',
         laBaCap1: '左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（罫線の整数倍に揃う）',
         laBaCap2: '左：漢字を囲む3枠でふりがな・送り仮名・返り点を入力 ／ 右：縦書きで組まれた漢文紙面',
         readingHeading: '📚 よみもの',
@@ -745,7 +755,7 @@
         toolsHeading: '🛠 Tool',
         toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
         laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
-        laS1: '1. Import both Google Docs and Word (.docx) files,',
+        laS1: '1. Import Google Docs, Word (.docx), and Markdown (.md) files,',
         laS2: '2. Lock line spacing like ruled loose-leaf paper.',
         laS3: '3. Typeset vertical text, furigana, and Kanbun marks (return marks & okurigana) easily.',
         laS4: '4. Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file), and eBook (EPUB).',
@@ -754,8 +764,10 @@
         laBtnApp: '🚀 Try the App (Free)',
         laBtnDetail: '📖 Overview & Samples',
         laBtnBuy: '🔑 Buy License ($7.00)',
+        laVisH0: '1. Import Google Docs, Word (.docx) & Markdown (.md)',
         laVisH1: '2. Lock line spacing like ruled loose-leaf paper',
         laVisH2: '3. Vertical text, furigana & Kanbun marks (return marks & okurigana)',
+        laBaCap0: 'Left: Raw Markdown (.md) source / Right: Imported into vertical layout (headings, ruby & list)',
         laBaCap1: 'Left: Fixed line spacing in Word (clipped) / Right: Line-aligned (aligned to ruled grid)',
         laBaCap2: 'Left: 3-box input for furigana, okurigana & return marks / Right: Vertical ruled page',
         readingHeading: '📚 Classics',
@@ -790,7 +802,7 @@
         toolsHeading: '🛠 排版工具',
         toolsSub: '打开浏览器即可试用的固定行距与竖排排版软件',
         laTitle: 'Line-aligned — 固定行距与竖排排版软件',
-        laS1: '1. 支持读取 Google 文档与 Word（.docx），',
+        laS1: '1. 支持读取 Google 文档、Word（.docx）与 Markdown（.md），',
         laS2: '2. 像活页横线纸一样固定行距。',
         laS3: '3. 轻松编排竖排文字、注音与汉文训读（返点·送假名）。',
         laS4: '4. 输出为打印（PDF）、图片（PNG）、内嵌字体 HTML（单文件）与电子书（EPUB）。',
@@ -799,8 +811,10 @@
         laBtnApp: '🚀 免费试用应用',
         laBtnDetail: '📖 详细介绍与范例',
         laBtnBuy: '🔑 购买正式版（$7.00）',
+        laVisH0: '1. 读取 Google 文档、Word（.docx）与 Markdown（.md）',
         laVisH1: '2. 像活页横线纸一样固定行距',
         laVisH2: '3. 竖排文字、注音与汉文训读（返点·送假名）',
+        laBaCap0: '左：Markdown（.md）原始文本 ／ 右：读取后的竖排版面（自动保留标题、注音与列表）',
         laBaCap1: '左：Word 固定行距（大字与注音被裁切） ／ 右：Line-aligned（按网格整数行对齐）',
         laBaCap2: '左：围绕汉字的三框面板输入注音、送假名与返点 ／ 右：竖排训读版面',
         readingHeading: '📚 经典阅读',
@@ -835,7 +849,7 @@
         toolsHeading: '🛠 排版工具',
         toolsSub: '開啟瀏覽器即可試用的固定行距與直書排版軟體',
         laTitle: 'Line-aligned — 固定行距與直書排版軟體',
-        laS1: '1. 支援讀取 Google 文件與 Word（.docx），',
+        laS1: '1. 支援讀取 Google 文件、Word（.docx）與 Markdown（.md），',
         laS2: '2. 像活頁紙罫線一樣固定行距。',
         laS3: '3. 輕鬆編排直書文字、振假名／注音與漢文訓讀（返點・送假名）。',
         laS4: '4. 匯出為列印（PDF）、圖片（PNG）、內嵌字體 HTML（單一檔案）與電子書（EPUB）。',
@@ -844,8 +858,10 @@
         laBtnApp: '🚀 免費試用應用',
         laBtnDetail: '📖 詳細介紹與範例',
         laBtnBuy: '🔑 購買正式版（$7.00）',
+        laVisH0: '1. 讀取 Google 文件、Word（.docx）與 Markdown（.md）',
         laVisH1: '2. 像活頁紙罫線一樣固定行距',
         laVisH2: '3. 直書文字、振假名／注音與漢文訓讀（返點・送假名）',
+        laBaCap0: '左：Markdown（.md）原始文字 ／ 右：讀取後的直書版面（保留標題、注音與清單）',
         laBaCap1: '左：Word 固定行距（標題與注音遭裁切） ／ 右：Line-aligned（對齊罫線整數倍）',
         laBaCap2: '左：圍繞漢字的三框面板輸入注音、送假名與返點 ／ 右：直書訓讀版面',
         readingHeading: '📚 經典閱讀',
@@ -880,7 +896,7 @@
         toolsHeading: '🛠 도구',
         toolsSub: '브라우저에서 바로 체험하는 줄간격 고정·세로쓰기 조판 소프트웨어',
         laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
-        laS1: '1. Google 문서도 Word(.docx)도 불러올 수 있고,',
+        laS1: '1. Google 문서도 Word(.docx)도 Markdown(.md)도 불러올 수 있고,',
         laS2: '2. 루즈리프 노트처럼 줄간격을 고정.',
         laS3: '3. 세로쓰기와 후리가나·한문(반점·오쿠리가나)도 간편하게.',
         laS4: '4. 인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)도 출력.',
@@ -889,8 +905,10 @@
         laBtnApp: '🚀 앱 무료 체험',
         laBtnDetail: '📖 상세 설명·샘플',
         laBtnBuy: '🔑 정식판 구매 ($7.00)',
+        laVisH0: '1. Google 문서·Word(.docx)·Markdown(.md) 불러오기',
         laVisH1: '2. 루즈리프 노트처럼 줄간격을 고정',
         laVisH2: '3. 세로쓰기와 후리가나·한문(반점·오쿠리가나)',
+        laBaCap0: '왼쪽: Markdown(.md) 원본 텍스트 / 오른쪽: 불러온 직후의 세로쓰기 지면(제목·루비·목록 반영)',
         laBaCap1: '왼쪽: Word 고정 줄간격(제목·루비 잘림) / 오른쪽: Line-aligned(괘선 정수배 정렬)',
         laBaCap2: '왼쪽: 한자를 둘러싼 3칸으로 후리가나·오쿠리가나·반점 입력 / 오른쪽: 세로쓰기 한문 지면',
         readingHeading: '📚 읽을거리',
@@ -936,8 +954,10 @@
       'la-btn-app': 'laBtnApp',
       'la-btn-detail': 'laBtnDetail',
       'la-btn-buy': 'laBtnBuy',
+      'la-vis-h0': 'laVisH0',
       'la-vis-h1': 'laVisH1',
       'la-vis-h2': 'laVisH2',
+      'la-ba-cap0': 'laBaCap0',
       'la-ba-cap1': 'laBaCap1',
       'la-ba-cap2': 'laBaCap2',
       'reading-heading': 'readingHeading',

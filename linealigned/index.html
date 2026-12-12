@@ -845,10 +845,10 @@
       </div>
 
       <h1>
-        <span class="lang-content ja">GoogleドキュメントもWord（.docx）も読み込めて、<br>ルーズリーフのように行間を固定。</span>
-        <span class="lang-content en">Import Both Google Docs &amp; Word (.docx),<br>Lock Line Spacing Like Ruled Loose-Leaf Paper.</span>
-        <span class="lang-content zh">支援讀取 Google 文件與 Word（.docx），<br>像活頁紙罫線一樣固定行距。</span>
-        <span class="lang-content ko">Google 문서도 Word(.docx)도 불러올 수 있고,<br>루즈리프 노트처럼 줄간격을 고정.</span>
+        <span class="lang-content ja">GoogleドキュメントもWord（.docx）もMarkdown（.md）も読み込めて、<br>ルーズリーフのように行間を固定。</span>
+        <span class="lang-content en">Import Google Docs, Word (.docx) &amp; Markdown (.md),<br>Lock Line Spacing Like Ruled Loose-Leaf Paper.</span>
+        <span class="lang-content zh">支援讀取 Google 文件、Word（.docx）與 Markdown（.md），<br>像活頁紙罫線一樣固定行距。</span>
+        <span class="lang-content ko">Google 문서도 Word(.docx)도 Markdown(.md)도 불러올 수 있고,<br>루즈리프 노트처럼 줄간격을 고정.</span>
         <span class="hero-subname">
           <span class="lang-content ja">縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。<br>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。</span>
           <span class="lang-content en">Typeset vertical text, furigana &amp; Kanbun marks (return marks &amp; okurigana) easily.<br>Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file) &amp; eBook (EPUB).</span>
@@ -944,6 +944,32 @@
       </div>
 
       <div style="max-width: 960px; margin: 1.35rem auto 0; background: #0f172a; border: 1.5px solid rgba(255,255,255,0.24); border-radius: 14px; padding: 14px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); text-align: left;">
+        <div style="font-size: 0.85rem; font-weight: 800; color: #86efac; margin-bottom: 10px; text-align: center;">
+          📄 <span class="lang-content ja">１．Googleドキュメント・Word（.docx）・Markdown（.md）を読み込み（クリックで拡大）</span>
+          <span class="lang-content en">1. Import Google Docs, Word (.docx) &amp; Markdown (.md) Into Vertical Layout (Click to Enlarge)</span>
+          <span class="lang-content zh">1. 讀取 Google 文件、Word（.docx）與 Markdown（.md）直接轉為直書（點擊放大）</span>
+          <span class="lang-content ko">1. Google 문서·Word(.docx)·Markdown(.md) 불러와 세로쓰기 지면으로 (클릭 시 확대)</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-bottom: 14px;">
+          <div style="background: #1e293b; border: 2px solid #64748b; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/md_raw_source_closeup.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #e2e8f0; margin-bottom: 6px;">
+              📝 <span class="lang-content ja">原本：素の Markdown（.md）テキスト原稿（見出し・ルビ記法・箇条書き）</span>
+              <span class="lang-content en">Source: Raw Markdown (.md) text (headings, ruby syntax &amp; list)</span>
+              <span class="lang-content zh">原本：純文字 Markdown（.md）原稿（標題、注音記法與清單）</span>
+              <span class="lang-content ko">원본: 일반 Markdown(.md) 텍스트 원고 (제목·루비 표기·목록)</span>
+            </div>
+            <img src="../images/paper-editor/md_raw_source_closeup.png" alt="素のMarkdown（.md）テキスト原本" style="width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 6px; display: block; background: #0f172a; border: 1px solid #475569;" />
+          </div>
+          <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/md_imported_vertical_closeup.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 6px;">
+              ⭕ <span class="lang-content ja">読み込み後：縦書きの罫線紙面（見出し・ふりがな・箇条書きをそのまま反映）</span>
+              <span class="lang-content en">Imported: Vertical ruled layout preserving headings, furigana &amp; list</span>
+              <span class="lang-content zh">讀取後：直書罫線版面（完整保留標題、振假名與清單）</span>
+              <span class="lang-content ko">불러온 후: 세로쓰기 괘선 지면 (제목·후리가나·목록 그대로 반영)</span>
+            </div>
+            <img src="../images/paper-editor/md_imported_vertical_closeup.png" alt="Markdown原本を読み込んだ後の縦書き紙面" style="width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 6px; display: block; background: #ffffff; border: 1px solid #6ee7b7;" />
+          </div>
+        </div>
         <div style="font-size: 0.85rem; font-weight: 800; color: #fde68a; margin-bottom: 10px; text-align: center;">
           👀 <span class="lang-content ja">２．ルーズリーフのように行間を固定：同じ Word（.docx）ファイルを7mm行間固定で開いた比較（クリックで拡大）</span>
           <span class="lang-content en">2. Lock Line Spacing Like Ruled Loose-Leaf Paper: Opening the Same 7 mm Word (.docx) File (Click to Enlarge)</span>
