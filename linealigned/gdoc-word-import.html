@@ -11,12 +11,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Googleドキュメント・Word（.docx）縦書き・ルビ・表 取り込みガイド＆対応書式一覧 | Line-aligned</title>
-  <meta name="description" content="GoogleドキュメントやWord（.docx）の原稿を直接読み込み、ルーズリーフのように行間を固定した縦書き・横罫線の紙面（印刷PDF・画像PNG・フォント内蔵HTML・電子書籍EPUB）へ整列。ふりがな・送り仮名・返り点（一レ）・圏点の記法早見表と、表・写真回り込み・段組・脚注の対応書式〇×一覧表（非対応5項目明記）。">
+  <meta name="description" content="GoogleドキュメントやWord（.docx）の原稿を直接読み込み、ルーズリーフのように行間を固定した縦書き・横罫線の紙面（印刷PDF・画像PNG・フォント内蔵HTML・電子書籍EPUB）へ整列。ふりがな・送り仮名・返り点（一レ）・圏点の記法早見表と、表・画像の折り返し配置・段組・脚注の対応書式〇×一覧表（非対応5項目明記）。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/gdoc-word-import.html">
   <meta property="og:title" content="Googleドキュメント・Word（.docx）1クリック取り込み見本＆対応書式〇×一覧 | Line-aligned">
-  <meta property="og:description" content="1つのGoogleドキュメント／Word原稿から見出し・ルビ・漢文返り点・段組・表・写真回り込み・脚注まで自動整列した4ページ実物見本と、対応書式〇×一覧表・ルビ記法早見表。">
+  <meta property="og:description" content="1つのGoogleドキュメント／Word原稿から見出し・ルビ・漢文返り点・段組・表・画像の折り返し配置・脚注まで自動整列した4ページ実物見本と、対応書式〇×一覧表・ルビ記法早見表。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/manual_02_import_4formats_boxes.png">
@@ -37,10 +37,10 @@
       },
       {
         "@type": "Question",
-        "name": "GoogleドキュメントやWord（.docx）の表・セル結合・写真回り込み・2段組はそのまま取り込めますか？",
+        "name": "GoogleドキュメントやWord（.docx）の表・セル結合・画像の折り返し・2段組はそのまま取り込めますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。見出し階層、文字装飾、両端揃え、多階層リスト、チェックリスト、2段組・3段組、表の列幅比率・セル結合・個別罫線・枠線なし透過表、画像の行内配置・左右/両側テキスト回り込み・上下分割・前面/背面配置、文末脚注まで自動で取り込まれます。"
+          "text": "はい。見出し階層、文字装飾、両端揃え、多階層リスト、チェックリスト、2段組・3段組、表の列幅比率・セル結合・個別罫線・枠線なし透過表、画像の行内配置・左右/両側テキスト折り返し・上下分割・前面/背面配置、文末脚注まで自動で取り込まれます。"
         }
       },
       {
@@ -48,7 +48,7 @@
         "name": "取り込みに対応していない書式（できないこと）は何ですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "罫線グリッド（6/7/8mm）へ厳密に揃える設計上、①段落前後の自由なポイント余白・任意行間倍率、②表の周囲へのテキスト回り込み（浮動表）、③ヘッダー・フッター内の表や画像・奇偶ページ別テキスト出し分け、④Googleドキュメントに変換した際に消去された元Wordの標準ルビデータ、⑤Wordのオートシェイプ図形・グラフ・SmartArt（PNG等の画像は対応）の5項目は非対応です。"
+          "text": "罫線グリッド（4.0〜30.0mmのミリ単位指定）へ厳密に揃える設計上、①段落前後の自由なポイント余白・任意行間倍率、②表の周囲へのテキスト折り返し（浮動表）、③ヘッダー・フッター内の表や画像・奇偶ページ別テキスト出し分け、④Googleドキュメントに変換した際に消去された元Wordの標準ルビデータ、⑤Wordのオートシェイプ図形・グラフ・SmartArt（PNG等の画像は対応）の5項目は非対応です。"
         }
       }
     ]
@@ -476,7 +476,7 @@
       <h1>Wordで行間やルビが崩れる原稿・Markdown下書きが、<br>1クリックで「見切れゼロの整った紙面」へ</h1>
       <p class="hero-lead">
         Wordで固定行間にすると見出しやルビが欠ける <code>.docx</code> も、AI出力の <code>.md</code> や Googleドキュメントもそのまま読み込むだけ。<br>
-        見出し・ふりがな・漢文返り点・段組・表・写真回り込み・脚注まで罫線の整数行に自動整列し、<strong>縦書き／横書き切替</strong>や単一 <code>.html</code>・PDF・EPUB 出力へ進めます。
+        見出し・ふりがな・漢文返り点・段組・表・画像の折り返し配置・脚注まで罫線の整数行に自動整列し、<strong>縦書き／横書き切替</strong>や単一 <code>.html</code>・PDF・EPUB 出力へ進めます。
       </p>
 
       <div style="max-width: 960px; margin: 0 auto 1.35rem; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.35); border-radius: 14px; padding: 13px; text-align: left;">
@@ -525,11 +525,11 @@
 
         <div class="page-card">
           <div class="page-thumb-wrap" onclick="openImageModal('../images/paper-editor/gdoc_word_import_p4.svg')">
-            <img src="../images/paper-editor/gdoc_word_import_p4.svg" alt="4ページ目：行内画像・左右テキスト回り込み・上下配置・末尾自動脚注の取り込み結果" />
+            <img src="../images/paper-editor/gdoc_word_import_p4.svg" alt="4ページ目：行内画像・左右テキスト折り返し・上下配置・末尾自動脚注の取り込み結果" />
           </div>
           <span class="page-badge">4 / 4 ページ（クリック拡大）</span>
-          <div class="page-caption-title">写真の左右回り込み・上下分割・末尾脚注</div>
-          <div class="page-caption-desc">行内アイコン、左／右／両側テキスト回り込み（端の1文字こぼれ防止付）、上下分割画像、末尾の自動ぶら下げ脚注。</div>
+          <div class="page-caption-title">写真の左右折り返し・上下分割・末尾脚注</div>
+          <div class="page-caption-desc">行内アイコン、左／右／両側テキスト折り返し（端の1文字こぼれ防止付）、上下分割画像、末尾の自動ぶら下げ脚注。</div>
         </div>
       </div>
 
@@ -556,12 +556,12 @@
         <div class="step-item">
           <div class="step-num">STEP 1</div>
           <strong>原稿を開く</strong>
-          <p>エディタ上部の「<strong>☁ ドライブから開く</strong>」でマイドライブ上の Googleドキュメントまたは <code>.docx</code> を選択（PC内の <code>.docx</code> は「<strong>📂 開く</strong>」から直接選択）。</p>
+          <p>エディタ上部の「<strong>☁ ドライブから開く</strong>」でマイドライブ上の Googleドキュメントまたは <code>.docx</code> を選択（PC内の <code>.docx</code> / <code>.md</code> / <code>.txt</code> は上部「<strong>📂 開く</strong>」または<strong>画面へのドラッグ＆ドロップ</strong>で直接読込）。</p>
         </div>
         <div class="step-item">
           <div class="step-num">STEP 2</div>
           <strong>罫線グリッドへ自動箱割り</strong>
-          <p>見出し・段落・表・画像・脚注が 6 / 7 / 8mm 罫線の箱へ自動整列。縦書き設定の Word 文書は自動で「縦罫線（右綴じ）」モードに切り替わります。</p>
+          <p>見出し・段落・表・画像・脚注が 行間グリッド（既定7.0mm・4.0〜30.0mmでミリ単位変更可）へ自動整列。縦書き設定の Word 文書は自動で「縦罫線（右綴じ）」モードに切り替わります。</p>
         </div>
         <div class="step-item">
           <div class="step-num">STEP 3</div>
@@ -631,8 +631,8 @@
       <div class="limit-box">
         <div class="limit-title">⚠️ 先にご確認ください：仕様上対応していない 5 項目（できないこと）</div>
         <ol class="limit-list">
-          <li><strong>段落前後の自由なポイント余白・任意の行間倍率（1.15倍など）：</strong>すべての文字・見出し・表をノート罫線（<code>6 / 7 / 8mm</code>）の整数倍グリッドに揃える設計のため、微妙な段落前後余白は罫線ピッチ単位へ自動正規化されます（空行での1行あけはそのまま反映されます）。</li>
-          <li><strong>表の周囲への本文テキスト回り込み（浮動表）：</strong>表は常に回り込みなしの独立ブロックとして配置されます。Googleドキュメントの「クイック レイアウト」による浮動表ではなく、通常の「表のプロパティ ＞ 表の配置（左・中央・右・左インデント）」をご使用ください。</li>
+          <li><strong>段落前後の自由なポイント余白・任意の行間倍率（1.15倍など）：</strong>すべての文字・見出し・表をノート罫線（<code>4.0〜30.0mm</code> のミリ単位自由指定）の整数倍グリッドに揃える設計のため、微妙な段落前後余白は罫線ピッチ単位へ自動正規化されます（空行での1行あけはそのまま反映されます）。</li>
+          <li><strong>表の周囲への本文テキスト折り返し（浮動表）：</strong>表は常に折り返しなしの独立ブロックとして配置されます。Googleドキュメントの「クイック レイアウト」による浮動表ではなく、通常の「表のプロパティ ＞ 表の配置（左・中央・右・左インデント）」をご使用ください。</li>
           <li><strong>ヘッダー・フッター内の表や画像、ページ別（奇偶別・1頁目別）の柱テキスト出し分け：</strong>天地の柱（ヘッダー・フッター）は全ページ共通の1行テキストとして取り込まれます（「1ページ目のページ番号のみ非表示」には対応しています）。</li>
           <li><strong>Googleドキュメントへ変換した際に消えた元 Word の標準ルビ・傍点データ：</strong>Googleドキュメント自体が <code>.docx</code> を開く際に Word 標準ルビ・傍点を消去する仕様のため、Googleドキュメント上では上の <code>{漢字|ルビ}</code>・<code>《《圏点》》</code> 記法をお使いください（<strong>Word <code>.docx</code> ファイルを直接 Line-aligned で開く場合は、Word 標準のルビ・傍点もそのまま取り込めます</strong>）。</li>
           <li><strong>Word のオートシェイプ図形・グラフ・SmartArt・Google描画キャンバス：</strong>ベクター描画オブジェクトは直接変換されません。PNG / JPEG 画像として貼り付けた図版・写真はすべて取り込めます（また、Word の数式オブジェクトは2次元画像ではなく <code>x=(-b±√(b²-4ac))/(2a)</code> のような1行の数式テキストとして本文へ復元されます）。</li>
@@ -737,7 +737,7 @@
               <td><strong>段落の囲み枠・下線枠・段落背景色</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
-              <td>囲みコールアウト枠や背景網掛け付き見出しをそのまま再現します。</td>
+              <td>囲みコールアウト枠や背景塗りつぶし付き見出しをそのまま再現します。</td>
             </tr>
             <tr>
               <td><strong>水平線（区切り線）・改ページ・強制改行</strong></td>
@@ -749,7 +749,7 @@
               <td><strong>段落前後の自由なポイント余白・任意行間倍率</strong></td>
               <td class="col-center"><span class="mark-no">×</span></td>
               <td class="col-center"><span class="mark-no">×</span></td>
-              <td>罫線グリッド（<code>6 / 7 / 8mm</code>）の整数倍へ自動整列されます。</td>
+              <td>罫線グリッド（<code>4.0〜30.0mm</code> ミリ単位指定）の整数倍へ自動整列されます。</td>
             </tr>
 
             <tr class="cat-row"><td colspan="4">4. 箇条書き・多階層番号リスト・チェックリスト</td></tr>
@@ -824,13 +824,13 @@
               <td>セル内の複数段落・行揃え・箇条書きにも対応しています。</td>
             </tr>
             <tr>
-              <td><strong>表の周囲へのテキスト回り込み（浮動表）</strong></td>
+              <td><strong>表の周囲へのテキスト折り返し（浮動表）</strong></td>
               <td class="col-center"><span class="mark-no">×</span></td>
               <td class="col-center"><span class="mark-no">×</span></td>
-              <td>表は常に回り込みなしのブロック配置となります。</td>
+              <td>表は常に折り返しなしのブロック配置となります。</td>
             </tr>
 
-            <tr class="cat-row"><td colspan="4">7. 画像・写真テキスト回り込み・前面／背面シール</td></tr>
+            <tr class="cat-row"><td colspan="4">7. 画像の配置（行内・折り返し・上下・前面・背面）</td></tr>
             <tr>
               <td><strong>行内画像（文字と同じ行に並べる画像）</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
@@ -838,7 +838,7 @@
               <td>行高さに合わせてベースライン上に自動配置されます。</td>
             </tr>
             <tr>
-              <td><strong>テキストの折り返し（左回り込み・右回り込み・両側回り込み）</strong></td>
+              <td><strong>テキストの折り返し（左・右・両側テキスト折り返し）</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td>原稿の横位置と四辺余白を反映。紙面端の狭い隙間（12mm未満）に1文字だけこぼれる現象も自動防止します。</td>
@@ -850,7 +850,7 @@
               <td>画像の左右を空白に保ち上下で改行します（※<code>.docx</code> を一度Googleドキュメントへ変換するとGoogle側の仕様で「折り返し」に変わるため、直接開くかGoogle上で設定してください）。</td>
             </tr>
             <tr>
-              <td><strong>テキストの前面・背面画像（印章・透かしシール）</strong></td>
+              <td><strong>テキストの前面・背面画像（印章・背景画像）</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td>本文の文字組を動かさない前面ハンコ・背面透かしレイヤーとして自由移動できる状態で取り込みます。</td>
@@ -879,6 +879,8 @@
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="/linealigned/kanbun-print.html">国語・漢文プリント作成ガイド</a>
       <a href="/linealigned/school-newspaper.html">学級新聞・広報紙ガイド</a>
+      <a href="/linealigned/paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="/linealigned/program-postcard.html">はがき案内状・番組表ガイド</a>
       <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindleガイド</a>
       <a href="/privacy.html">プライバシーポリシー</a>
       <a href="/terms.html">利用規約</a>
