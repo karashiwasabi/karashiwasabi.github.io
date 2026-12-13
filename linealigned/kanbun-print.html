@@ -11,13 +11,13 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>漢文プリント・定期テスト問題の作り方 | 返り点（一レ・二レ）・送り仮名・縦書き箱組みWebエディタ</title>
-  <meta name="description" content="Wordでは位置ズレしやすい漢文訓読（ふりがな・送り仮名・レ点・一二点・合体返り点「一レ」「二レ」）と、横書きの設問枠・解答欄・語釈表を1枚のA4プリントにズレなく箱組みできるブラウザ完結エディタ。Googleドキュメント・Word（.docx）原稿の直接読み込み・Googleドライブ保存・Chromebook対応。登録不要で漢文見本を今すぐ無料体験できます。">
+  <title>漢文プリント・定期テスト問題の作り方 | 返り点（一レ・二レ）・送り仮名・行間固定の縦書き組版ソフト — Line-aligned</title>
+  <meta name="description" content="Wordでは位置ズレしやすい漢文訓読（ふりがな・送り仮名・レ点・一二点・合体返り点「一レ」「二レ」）を漢字を囲む3つの枠で入力し、横書きの設問枠・解答欄・語釈表やスマホで崩れないフォント内蔵HTML（1ファイル）まで出力できる行間固定・縦書き組版ソフト。Googleドキュメント・Word（.docx）読込対応・Googleアカウント不要で今すぐ無料体験できます。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/kanbun-print.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/kanbun-print.html">
-  <meta property="og:title" content="漢文プリント・テスト問題の作り方 | 合体返り点（一レ・二レ）・送り仮名・設問箱組み対応">
-  <meta property="og:description" content="Wordの一レ点ズレ・行間崩れを解消。Googleドキュメント・Word（.docx）原稿を直接読み込み、ふりがな・送り仮名・合体返り点付きの縦書き漢文と横書き設問・解答欄を1枚に箱組みできるWeb紙面エディタ。">
+  <meta property="og:title" content="漢文プリント・テスト問題の作り方 | 漢字を囲む3枠で合体返り点（一レ・二レ）・送り仮名・単一HTML出力対応">
+  <meta property="og:description" content="左右2列（文字列・行・段落の3色枠）の編集画面で、ふりがな・送り仮名・合体返り点付きの縦書き漢文と横書き設問・解答欄を行間固定のまま組版。印刷PDF・PNG・フォント内蔵単一HTMLに出力可能。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/05_ruby_kundoku.png">
@@ -33,7 +33,7 @@
         "name": "Wordで漢文の「一レ点」「二レ点」や送り仮名・ふりがなを同時に入れるとズレる問題は解決できますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。Line-aligned 新聞・紙面エディタでは JIS X 4051 組版規則に基づき、親文字の右側にふりがな、右下に送り仮名、左下に返り点（一レ・二レ・上レ等の合体点も二分枠1マスに自動収容）を自動配置するため、テキストボックスの手作業配置や行間崩れが一切発生しません。"
+          "text": "はい。Line-aligned（行間固定・縦書き組版ソフト）では JIS X 4051 組版規則に基づき、親文字の右側にふりがな、右下に送り仮名、左下に返り点（一レ・二レ・上レ等の合体点も二分枠1マスに自動収容）を配置し、ルーズリーフのように行間（4.0〜30.0mm ミリ単位指定）を固定したまま組版するため、テキストボックスの手作業配置や行間崩れが発生しません。"
         }
       },
       {
@@ -41,7 +41,7 @@
         "name": "縦書きの漢文本文の下に、横書きの設問や解答欄・語句の表を一緒に配置できますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。「空き箱積み」機能により、上段に縦書きの漢文問題文を置き、その下の空きスペースに横書きの設問・書き下し文解答欄・語釈の表を1枚のA4用紙内で自在に組み合わせることができます。"
+          "text": "はい。「同じ列の下に続ける」配置により、上段に縦書きの漢文問題文を置き、その下の空きスペースに横書きの設問・書き下し文解答欄・語釈の表を1枚のA4用紙内で自在に組み合わせることができます。さらに印刷（PDF）だけでなく、スマホやタブレットで書体・返り点が崩れない「フォント内蔵HTML（1ファイル）」としても配布できます。"
         }
       },
       {
@@ -622,14 +622,14 @@
   <header>
     <div style="display: flex; align-items: center; gap: 0.7rem;">
       <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 トップ</a>
-      <a href="paper-editor.html" class="brand">
+      <a href="/linealigned/" class="brand">
         <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
-        <div class="logo-text">Line-aligned 紙面エディタ</div>
+        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
       </a>
     </div>
     <div class="nav-group">
-      <a href="paper-editor.html" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📰 紙面エディタ総合案内</a>
-      <a href="/linealigned/" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">🚀 無料版スタジオ</a>
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📘 公式紹介トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">🚀 漢文見本を開く（無料）</a>
     </div>
   </header>
 
@@ -776,24 +776,36 @@
           </a>
         </div>
         <div style="margin-top: 10px; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #064e3b; border-radius: 10px; padding: 9px 12px; font-size: 0.83rem; font-weight: 700; text-align: left; line-height: 1.55;">
-          🔒 <strong>校務PC・個人PCでも安心（Googleアカウント・Google権限は不要）：</strong>無料体験・パソコン内の Word（<code>.docx</code>）／<code>.txt</code>／<code>.json</code> の読み書き・印刷／PDF／PNG出力・製品版ライセンスキーの有効化まで、Googleログインなしで完結します。Googleの権限（<code>drive.file</code>）を使うのは「Googleドキュメント読込」「Googleドライブ保存」を選んだ先生・利用者だけです。
+          🔒 <strong>校務PC・個人PCでも安心（Googleアカウント・Google権限は不要）：</strong>無料体験・パソコン内の Word（<code>.docx</code>）／Markdown（<code>.md</code>）／<code>.txt</code>／<code>.json</code> の読み書き・印刷（PDF）／PNG／フォント内蔵 <code>.html</code>（1ファイル）／EPUB出力・製品版ライセンスキーの有効化まで、Googleログインなしで完結します。Googleの権限（<code>drive.file</code>）を使うのは「Googleドキュメント読込」「Googleドライブ保存」を選んだ先生・利用者だけです。
         </div>
       </div>
 
       <div style="max-width: 960px; margin: 1.2rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch;">
-        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: center;">
-          <img src="../images/paper-editor/05_ruby_kundoku.png" alt="ふりがな・送り仮名・合体返り点（一レ・二レ）の漢文訓読プリント作成画面" onclick="openImageModal('../images/paper-editor/05_ruby_kundoku.png')" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; cursor: zoom-in;">
-          <div style="font-size: 0.8rem; color: #475569; margin-top: 8px; font-weight: 700;">
-            ▲ 実際の漢文訓読エディタ画面（<code>?sample=kundoku</code>：クリックで原寸拡大）
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.84rem; font-weight: 800; color: #1e3a8a; margin-bottom: 6px;">▶ 新UI（左右2列・3色枠モーダル）横長実演動画（LA_20_ja）</div>
+            <div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; border: 1px solid #cbd5e1; background: #000000; margin-bottom: 10px;">
+              <iframe
+                src="https://www.youtube.com/embed/fJ-6qW9rJ-M?rel=0"
+                title="漢字を囲む3枠で漢文の返り点・送り仮名を組版｜LA_20_ja"
+                style="width: 100%; height: 100%; border: 0;"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+            <img src="../images/paper-editor/05_ruby_kundoku.png" alt="ふりがな・送り仮名・合体返り点（一レ・二レ）の漢文訓読プリント作成画面" onclick="openImageModal('../images/paper-editor/05_ruby_kundoku.png')" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; cursor: zoom-in;">
+            <div style="font-size: 0.8rem; color: #475569; margin-top: 6px; font-weight: 700;">
+              ▲ 実際の漢文訓読紙面（<code>?sample=kundoku</code>：クリックで原寸拡大）
+            </div>
           </div>
-          <img src="../images/paper-editor/04_modal_editor.png" alt="縦文字を囲む3枠のルビ・訓読パネル画面" onclick="openImageModal('../images/paper-editor/04_modal_editor.png')" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; cursor: zoom-in; margin-top: 10px;">
-          <div style="font-size: 0.8rem; color: #475569; margin-top: 6px; font-weight: 700;">
-            ▲ 漢字を囲む3枠パネル（右上＝読み仮名・右下＝送り仮名・左下＝返り点1クリック）
+          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 0.81rem; color: #334155; text-align: left;">
+            🌐 スマホ・Chromebook配布には <a href="/linealigned/vertical-html.html" style="color: #1d4ed8; font-weight: 800;">フォント内蔵の単一 .html 出力（実物見本あり）</a> もそのまま使えます。
           </div>
         </div>
         <div style="background: #0f172a; color: #f8fafc; border: 1.5px solid #334155; border-radius: 14px; padding: 14px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
           <div style="font-size: 0.88rem; font-weight: 800; color: #93c5fd; margin-bottom: 8px; text-align: center;">
-            ▶ 23秒でわかる実演動画（3つの枠に入れるだけ）
+            ▶ ショート動画でわかる実演（3つの枠に入れるだけ）
           </div>
           <div style="width: 100%; max-width: 270px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; border: 1px solid #475569; background: #000000;">
             <iframe
@@ -805,9 +817,11 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen></iframe>
           </div>
-          <a href="https://youtube.com/shorts/fkBrp-Ks3UI" target="_blank" rel="noopener" style="margin-top: 10px; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; text-decoration: underline;">
-            YouTube ショートで直接開く ↗
-          </a>
+          <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 0.79rem; font-weight: 700;">
+            <a href="https://youtube.com/shorts/fkBrp-Ks3UI" target="_blank" rel="noopener" style="color: #cbd5e1; text-decoration: underline;">定番ショート ↗</a>
+            <a href="https://youtube.com/shorts/31GK_wHdWqw" target="_blank" rel="noopener" style="color: #5eead4; text-decoration: underline;">新2列UIショート（LA_20）↗</a>
+            <a href="https://youtube.com/shorts/i8SxOAq175k" target="_blank" rel="noopener" style="color: #7dd3fc; text-decoration: underline;">単一HTML出力ショート（LA_16）↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -843,7 +857,7 @@
         <div><h2 class="phase-title">紙面の位置そのままの「縦書き3枠パネル」で迷わず直感入力</h2></div>
       </div>
       <p class="phase-desc">
-        複雑な記号や縦棒区切りを覚える必要はありません。文字のそばをクリックして<strong>「ルビ・訓読」ボタン</strong>を押すだけで、中央の親文字（縦書き）の周りに紙面と同じ配置で<strong>「右上＝読み仮名」「右下＝送り仮名」「左下＝返り点（1クリック選択ボタン付）」</strong>の3枠が開きます（「次の字 ▶」での連続移動・最大500%拡大対応）。
+        複雑な記号や縦棒区切りを覚える必要はありません。段落をクリックすると開く<strong>左右2列（左＝横書き入力欄、右＝「文字列・行・段落」の3色枠）の編集画面</strong>で、文字を選んで右ペイン「文字列」枠の<strong>「ルビ・訓読」ボタン</strong>を押すだけで、中央の親文字（縦書き）の周りに紙面と同じ配置で<strong>「右上＝読み仮名」「右下＝送り仮名」「左下＝返り点（1クリック選択ボタン付）」</strong>の3枠が開きます（「次の字 ▶」での連続移動・文字表示拡大対応）。
       </p>
 
       <div style="max-width: 860px; margin: 0 auto 1.2rem; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/04_modal_editor.png')">
@@ -900,7 +914,7 @@
             <img src="../images/paper-editor/02_vertical_horizontal_stack.png" alt="縦書き本文の下に横書き設問枠を積む箱組みレイアウト" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            縦書きの漢文ブロックの高さを調整すると、その下に赤い「空き段落」が現れます。そこをクリックするだけで横書きの設問文や解答記入枠を揃えて配置できます。
+            縦書きの漢文ブロックの高さを調整すると、その下に赤い「空き段落」が現れます。そこをクリックする（または「段落・箱」枠の<strong>「同じ列の下に続ける」</strong>にチェックを入れる）だけで、横書きの設問文や解答記入枠を揃えて配置できます。
           </div>
         </div>
 
@@ -913,7 +927,7 @@
             <img src="../images/paper-editor/11_tables.png" alt="解答欄や句形整理に使える縦書き・横書き表エディタ" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            再読文字・疑問反語の一覧表や、生徒が書き込むテスト解答欄（横書き表・縦書き転置表、セル結合・網掛け対応）も同じ盤面上でそのまま作れます。
+            再読文字・疑問反語の一覧表や、生徒が書き込むテスト解答欄（横書き表・縦書き転置表、セル結合・塗りつぶし・<code>▢ 枠線</code> ON/OFF・セル内直接装飾対応）も同じ盤面上でそのまま作れます。
           </div>
         </div>
       </div>
@@ -943,9 +957,9 @@
           <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
           <div class="price-tag">0<small> 円（期限なし）</small></div>
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
-            <li><span class="lang-content ja">全編集機能（箱組み・ルビ・訓読・段組・表・画像・シール）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, image, and sticker editing tools</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片、印章）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지·스티커 편집 기능 무제한 체험</span></li>
-            <li><span class="lang-content ja">完成見本 6種類のワンクリック読み込み・編集（日本・台湾直書・韓国縦書モード対応）</span><span class="lang-content en">One-click loading and editing of all 6 built-in sample pages (JP / TW / KR vertical modes)</span><span class="lang-content zh">內建 6 種完成範例一鍵載入與修改（支援日本・台灣直書・韓國縱書模式）</span><span class="lang-content ko">완성 샘플 6종 원클릭 불러오기 및 편집 (일본·대만·한국 세로쓰기 모드 지원)</span></li>
-            <li><span class="lang-content ja"><strong>Googleドキュメント・Word（.docx）の直接読み込み ＆ 1枚以内の原稿データ（.json）の手元・Googleドライブ保存</strong></span><span class="lang-content en">Direct Google Docs &amp; Word (.docx) import + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援 Google 文件・Word（.docx）直接讀取，以及 1 頁以內原稿（.json）本機與雲端硬碟儲存</span><span class="lang-content ko">Google 문서 · Word(.docx) 직접 불러오기 및 1페이지 이내 원고(.json) PC·드라이브 저장</span></li>
+            <li><span class="lang-content ja">全編集機能（縦横混在・ルビ・訓読・段組・表・画像配置［行内／折り返し／上下／背面／前面］・行間 4.0〜30.0mm 指定）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, and image placement tools (4.0–30.0 mm pitch)</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片配置）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지 배치 편집 기능 무제한 체험</span></li>
+            <li><span class="lang-content ja">各種完成見本（漢文訓読・論文2段組・はがき番組表・封筒・のし紙・小説等）のワンクリック読み込み・編集</span><span class="lang-content en">One-click loading and editing of all built-in sample pages (JP / TW / KR vertical modes)</span><span class="lang-content zh">內建多種完成範例一鍵載入與修改（支援日本・台灣直書・韓國縱書模式）</span><span class="lang-content ko">다양한 완성 샘플 원클릭 불러오기 및 편집 (일본·대만·한국 세로쓰기 모드 지원)</span></li>
+            <li><span class="lang-content ja"><strong>Googleドキュメント・Word（.docx）・Markdown（.md）の直接読み込み ＆ 1枚以内の原稿データ（.json）の手元・Googleドライブ保存</strong></span><span class="lang-content en">Direct Google Docs, Word (.docx) &amp; Markdown (.md) import + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援 Google 文件・Word（.docx）・Markdown（.md）直接讀取，以及 1 頁以內原稿（.json）本機與雲端硬碟儲存</span><span class="lang-content ko">Google 문서 · Word(.docx) · Markdown(.md) 직접 불러오기 및 1페이지 이내 원고(.json) PC·드라이브 저장</span></li>
           </ul>
           <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
             📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
@@ -957,7 +971,7 @@
           <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・日本語決済・Apple Pay / Google Pay / カード対応）</small></div>
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
             <li><span class="lang-content ja"><strong>印刷用ベクター PDF 出力</strong>（文字が拡大してもぼやけないくっきり品質）</span><span class="lang-content en"><strong>Crisp Vector PDF Export</strong> ready for home, school, or print-shop printing</span><span class="lang-content zh">解鎖<strong>印刷級向量 PDF 匯出</strong>（文字放大依然銳利清晰）</span><span class="lang-content ko"><strong>인쇄용 벡터 PDF 출력</strong> (확대해도 깨지지 않는 선명한 품질)</span></li>
-            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力</strong>（A4実寸 3508×2480px・Web配布やSNS掲載にもそのまま使える高精細画像）</span><span class="lang-content en"><strong>High-Resolution 300 dpi PNG Export</strong> (3508×2480 px per A4 sheet)</span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG 圖片匯出</strong>（每頁 3508×2480px）</span><span class="lang-content ko"><strong>고해상도 300dpi PNG 이미지 출력</strong> (A4 3508×2480px)</span></li>
+            <li><span class="lang-content ja"><strong>高解像度 300dpi PNG 画像出力 ＆ <a href="/linealigned/vertical-html.html" style="color: #047857;">フォント内蔵の単一 .html 出力</a> ＆ 縦書き EPUB 3 電子書籍出力</strong>（スマホやタブレットへ崩れずWeb配布・電子教材化が可能）</span><span class="lang-content en"><strong>High-Resolution 300 dpi PNG, Font-Embedded Single .html &amp; EPUB 3 Export</strong></span><span class="lang-content zh">解鎖<strong>高解析 300dpi PNG、內嵌字體單一 .html 與直書 EPUB 3 匯出</strong></span><span class="lang-content ko"><strong>고해상도 300dpi PNG, 폰트 내장 단일 .html 및 EPUB 3 출력</strong></span></li>
             <li><span class="lang-content ja"><strong>2枚以上の複数ページ原稿（.json）の無制限保存</strong></span><span class="lang-content en"><strong>Unlimited Multi-Page JSON Saving</strong></span><span class="lang-content zh">解鎖<strong>多頁原稿（.json）無頁數限制儲存</strong></span><span class="lang-content ko"><strong>다페이지 원고(.json) 무제한 저장</strong></span></li>
             <li><span class="lang-content ja"><strong>Google アカウント不要・キー入力のみで即有効化（同時1台・切替自由）：</strong>職場PC・自宅PC・Mac・Chromebook 間で同じキーを入力すると自動で新しい端末へ切り替わります。</span><span class="lang-content en"><strong>No Google Account Required (1 Active Device · Free Switching):</strong> Activate with your license key alone; entering the key on another PC, Mac, or Chromebook transfers activation automatically.</span><span class="lang-content zh"><strong>無須 Google 帳號・輸入金鑰即啟用（同時1台・自由切換）：</strong>跨辦公室電腦、家用電腦、Mac 或 Chromebook 輸入同一金鑰即可自動切換裝置。</span><span class="lang-content ko"><strong>Google 계정 불필요 · 키 입력만으로 즉시 인증 (동시 1대 · 자유 전환):</strong> 직장 PC·집 PC·Mac·Chromebook 어디서든 같은 키를 입력하면 자동으로 전환됩니다.</span></li>
           </ul>
@@ -985,16 +999,17 @@
   <footer>
     <div class="footer-links">
       <a href="/">わさびとからし 総合トップ</a>
-      <a href="paper-editor.html">Line-aligned 新聞・紙面エディタ総合案内</a>
-      <a href="school-newspaper.html">学級新聞・PTA広報紙作成ガイド</a>
-      <a href="/linealigned/">Line-aligned Studio（無料版）</a>
-      <a href="guide.html">Line-aligned 総合機能ガイド</a>
-      <a href="novel-kindle.html">小説・同人誌・Kindle出版ガイド</a>
-      <a href="vertical-html.html">フォント埋込 縦書き・漢文HTML出力</a>
-      <a href="terms.html">利用規約</a>
-      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="/linealigned/">Line-aligned 公式紹介トップ</a>
+      <a href="/linealigned/vertical-html.html">フォント内蔵 縦書き・漢文HTML出力</a>
+      <a href="/linealigned/program-postcard.html">はがき縦書き案内状・番組表ガイド</a>
+      <a href="/linealigned/paper-layout.html">論文・特許2段組レイアウトガイド</a>
+      <a href="/linealigned/school-newspaper.html">学級新聞・PTA広報紙作成ガイド</a>
+      <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindle出版ガイド</a>
+      <a href="/linealigned/gdoc-word-import.html">Googleドキュメント・Word取込対応表</a>
+      <a href="/linealigned/terms.html">利用規約</a>
+      <a href="/linealigned/privacy.html">プライバシーポリシー</a>
     </div>
-    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+    <p>&copy; 2026 Line-aligned — わさびとからし (Wasabi &amp; Karashi). All rights reserved.</p>
   </footer>
 
   <script>
