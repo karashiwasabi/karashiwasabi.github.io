@@ -612,9 +612,6 @@
       color: #451a03;
       line-height: 1.55;
     }
-    .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; }
-    .amz-btn:hover { background: #ffefc7; }
-    .amz-pr { font-size: 0.65rem; color: #8c7b65; }
   </style>
 </head>
 <body class="lang-ja">
@@ -757,9 +754,9 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">📜 国語科・古典授業プリント・定期考査・塾教材の作成に（インストール不要）</div>
-      <h1>漢文訓読プリント・テスト問題の作り方<br><span style="font-size: 0.7em; color: #1e3a8a;">合体返り点（一レ・二レ）・送り仮名・ふりがな＋横書き設問を1枚に箱組み</span></h1>
+      <h1>漢文訓読プリント・テスト問題の作り方<br><span style="font-size: 0.7em; color: #1e3a8a;">合体返り点（一レ・二レ）・傍線①〜⑩・波線・空欄枠［ア］＋設問をB4／A4に箱組み</span></h1>
       <p class="hero-lead">
-        Word のルビ機能や下付き文字ではズレてしまう<strong>「ふりがな＋送り仮名＋返り点（一レ・二レ・上レ等）」</strong>を、3枠パネルで簡単に縦書き組版へ配置。<strong>Googleドキュメントや Word（.docx）原稿の読み込み・Googleドライブ保存</strong>にも対応し、<strong>漢文本文の下に「横書きの設問・解答欄・語句表」を揃えて積める</strong>国語教材・試験問題作成用の組版ソフトです。
+        Word のルビ機能や下付き文字ではズレてしまう<strong>「ふりがな＋送り仮名＋返り点（一レ・二レ・上レ等）」</strong>を、3枠パネルで簡単に縦書き組版へ配置。<strong>B4横・B5縦・A4・A3</strong>の試験用紙サイズや、送り仮名の外側を自動で避ける<strong>「傍線（実線・二重線・波線・破線）・空欄枠［ ア ］・問題番号①〜⑩」</strong>、<strong>Googleドキュメント・Word（.docx）読込</strong>にも対応した国語教材・試験問題作成用の組版ソフトです。
       </p>
 
       <div class="quick-launch-card">
@@ -897,9 +894,9 @@
             <td>右にひらがなルビ、右下に送り仮名、左下に返り点を重なりゼロで自動整列</td>
           </tr>
           <tr>
-            <td><strong>傍線部問題・脚注番号</strong></td>
-            <td>ツールバーの<strong>「U 傍線」</strong>（右傍線）＋<strong>「※ 脚注」</strong>ボタン</td>
-            <td>問一「傍線部[1]の読みを答えよ」等の試験問題用右傍線と末尾脚注を自動付与</td>
+            <td><strong>試験用の傍線・波線・空欄枠・番号</strong></td>
+            <td>傍線メニューから<strong>「実線（ルビ外）／二重線／波線／破線／空欄枠［ ］」</strong>と番号<strong>「①〜⑩・問一等」</strong>を選択（＋<strong>「※ 脚注」</strong>対応）</td>
+            <td>ふりがな・送り仮名の外側を通る傍線①、波線②、中央記号入り空欄枠［ア］を重なりなく描画</td>
           </tr>
         </tbody>
       </table>
@@ -908,6 +905,32 @@
         <div class="feature-shot-card">
           <div class="phone-step-head">
             <span class="phone-step-num">A</span>
+            <div class="phone-step-title">B4横テスト紙面：送り仮名の外を通る傍線①・波線②・空欄枠［ア］</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/v121311_b4_exam_sidelines.png')">
+            <img src="../images/paper-editor/v121311_b4_exam_sidelines.png" alt="B4横の2段組テスト問題（ルビ外実線①・波線②・空欄枠［ア］・二重線③）" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            定期考査や模試で使われる<strong>B4横・B5縦・A4</strong>用紙に対応。送り仮名やルビが付いた漢文でも<strong>傍線が自動でその外側を通り</strong>、波線・二重線・空欄補充枠<code>［ ア ］</code>や下段の設問（問一・問二）まで1枚で組めます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">B</span>
+            <div class="phone-step-title">範囲を選んで線種（実線・波線・空欄枠）と番号①〜⑩を選ぶだけ</div>
+          </div>
+          <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/v121311_exam_sideline_modal.png')">
+            <img src="../images/paper-editor/v121311_exam_sideline_modal.png" alt="傍線の種類（実線・二重線・波線・破線・空欄枠）と先頭番号ラベルの設定画面" loading="lazy" />
+          </div>
+          <div class="phone-step-caption">
+            編集画面で本文をドラッグ選択し、右側のプルダウンから<strong>線種（実線・二重線・波線・破線・空欄枠）</strong>と<strong>先頭番号（①〜⑩・Ａ〜Ｅ・ア〜オ・問一〜問五・自由入力）</strong>を選ぶだけで設定できます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">C</span>
             <div class="phone-step-title">上段に縦書き漢文 ＋ 下の空き箱に横書き設問・解答欄</div>
           </div>
           <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/02_vertical_horizontal_stack.png')">
@@ -920,14 +943,14 @@
 
         <div class="feature-shot-card">
           <div class="phone-step-head">
-            <span class="phone-step-num">B</span>
+            <span class="phone-step-num">D</span>
             <div class="phone-step-title">重要句形・再読文字のまとめ表や解答枠もセル結合で作成</div>
           </div>
           <div class="feature-shot-wrap" onclick="openImageModal('../images/paper-editor/11_tables.png')">
             <img src="../images/paper-editor/11_tables.png" alt="解答欄や句形整理に使える縦書き・横書き表エディタ" loading="lazy" />
           </div>
           <div class="phone-step-caption">
-            再読文字・疑問反語の一覧表や、生徒が書き込むテスト解答欄（横書き表・縦書き転置表、セル結合・塗りつぶし・<code>▢ 枠線</code> ON/OFF・セル内直接装飾対応）も同じ盤面上でそのまま作れます。
+            再読文字・疑問反語の一覧表や、生徒が書き込むテスト解答欄（横書き表・右から左の縦書き表エディタ、セル結合・塗りつぶし・<code>▢ 枠線</code> ON/OFF対応）も同じ盤面上でそのまま作れます。
           </div>
         </div>
       </div>
