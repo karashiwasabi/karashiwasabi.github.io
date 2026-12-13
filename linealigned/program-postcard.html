@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>はがき縦書き案内状・多段番組表の作り方｜能・日本舞踊・邦楽・茶会・発表会｜Line-aligned</title>
+  <meta name="description" content="はがき縦（100×148mm）の縦書き案内状と、演目・出演者・囃子・地謡が横一線に揃う多段番組表をブラウザだけで作成。テキストボックスを使わず「枠線なしの縦書き表＋セル結合＋上余白(pt)」で組む手順を、無料の3面見本つきで解説します。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/program-postcard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/program-postcard.html">
+  <meta property="og:title" content="はがき縦書き案内状・多段番組表の作り方｜能・日本舞踊・邦楽・茶会・発表会｜Line-aligned">
+  <meta property="og:description" content="テキストボックス微調整は不要。はがき縦（100×148mm）のご挨拶状と、枠線なしの縦書き表で演目・主役・地謡が横一線に揃う3面番組表の作り方を実寸見本つきで紹介。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/showcase_noshi_4types.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "はがき縦向き（100×148mm）で縦書きの案内状や番組表を印刷できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。用紙設定で「はがき縦（100×148mm）」と行間（例：4.0mm・22列）を選ぶと、原寸のはがき縦向きで作成・PDF保存・PNG画像出力ができます。3面見本（?sample=postcard）を開いて文字を書き換えるだけですぐ使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能や日本舞踊・邦楽の番組表のように、演目・主役・囃子・地謡の高さを横一線に揃えられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。縦書きの「表」を追加して「▢ 枠線」のチェックを外すと、印刷時に枠線の出ない多段グリッドになります。表の行が右から左の縦列、表の列が上から下の高さ区画になり、セル結合（下結合・右結合）と「上余白(pt)」を使うことで、大きな演目名の真下に地謡を2列並べたり、氏名の書き出し位置を横一線に揃えたりできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料お試しや購入後の利用に Google アカウントは必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要です。見本の読み込み・編集・手元ファイル（.docx / .txt / .md / .json）の開閉・製品版ライセンスキーの有効化まで、Google アカウントなしでそのまま使えます（Google ドキュメント直接読込と Google ドライブ保存を使う場合のみログインします）。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  
+
+    .notation-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .notation-table th, .notation-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .notation-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notation-table code {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 1rem 0 1.2rem;
+    }
+    .pain-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .pain-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .pain-card p {
+      font-size: 0.87rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+    .amz-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; line-height: 1.4; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-decoration: none; border: 1px solid #d5c7a9; background: #fffbf2; color: #5c3d10; }
+    .amz-btn:hover { background: #ffefc7; }
+    .amz-pr { font-size: 0.65rem; color: #8c7b65; }
+  
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  
+    .postcard-trio-grid {
+      max-width: 980px;
+      margin: 1.25rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .postcard-panel-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .postcard-panel-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .postcard-panel-label {
+      font-size: 0.82rem;
+      color: #1e293b;
+      margin-top: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .transpose-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 1.1rem 0;
+    }
+    .transpose-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .transpose-box.is-after {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .transpose-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .transpose-arrow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #2563eb;
+      text-align: center;
+    }
+    .mini-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: #ffffff;
+    }
+    .mini-grid-table th, .mini-grid-table td {
+      border: 1px dashed #94a3b8;
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .mini-grid-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #1e293b;
+      border-style: solid;
+    }
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.8rem;
+    }
+    .usecase-chip {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #1e293b;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    @media (max-width: 780px) {
+      .postcard-trio-grid { grid-template-columns: 1fr; max-width: 380px; }
+      .transpose-diagram { grid-template-columns: 1fr; }
+      .transpose-arrow { transform: rotate(90deg); }
+    }
+</style>
+</head>
+<body class="lang-ja">
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 総合トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📋 Line-aligned 機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">📮 3面はがき見本を開く</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📮 古典芸能・日本舞踊・邦楽・茶会・書道展・落語会・各種発表会に（インストール・登録不要）</div>
+      <h1>はがき縦書き案内状・多段番組表の作り方<br><span style="font-size: 0.68em; color: #1e3a8a;">枠線なしの縦書き表で、演目・主役・囃子・地謡を横一線に揃える</span></h1>
+      <p class="hero-lead">
+        お稽古事や伝統芸能の案内はがき・三つ折り番組表を Word で作ろうとすると、<strong>何十個ものテキストボックスを手動で並べたり、全角スペースを連打して高さがズレたり</strong>しがちです。<br>
+        <code>Line-aligned</code> なら、<strong>はがき縦（100×148mm）・行間4.0mm（22列）</strong>のグリッド上で<strong>「枠線なしの縦書き表」</strong>を使うことで、大きな演目の真下に地謡を2列並べたり、種目・小書き・後見を階段状に下げたりする組版を画面操作だけで整然と作れます。
+      </p>
+
+      <div class="usecase-chips" style="justify-content: center; margin-bottom: 1.1rem;">
+        <span class="usecase-chip">能・狂言・仕舞・素謡の番組表</span>
+        <span class="usecase-chip">日本舞踊・三味線・箏曲・尺八の温習会</span>
+        <span class="usecase-chip">落語会・講談・浪曲の演目表</span>
+        <span class="usecase-chip">お茶会（会記）・華道展・書道展・句会案内はがき</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 Googleアカウント・登録不要！クリックすると実寸3面見本が開き、そのまま名前や演目を書き換えられます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            📮 はがき縦書き案内状・番組表（3面）を開く（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📂 手元の .docx / .txt 原稿を開く（無料）
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+          </a>
+        </div>
+      </div>
+
+      <div class="postcard-trio-grid">
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/postcard_invitation.svg" alt="はがき縦1枚目：縦書きご挨拶状と左端の対称菱形飾り縦罫" onclick="openImageModal('../images/paper-editor/postcard_invitation.svg')" />
+          <div class="postcard-panel-label">▲ 1枚目：縦書きご挨拶状（100×148mm・クリックで拡大）</div>
+        </div>
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/postcard_program_p2.svg" alt="はがき縦2枚目：番組前半（紀州・駿河・近江・信濃・播磨・出雲の多段縦書き番組表）" onclick="openImageModal('../images/paper-editor/postcard_program_p2.svg')" />
+          <div class="postcard-panel-label">▲ 2枚目：番組表 前半（演目2列幅＋真下に地謡2列整列）</div>
+        </div>
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/postcard_program_p3.svg" alt="はがき縦3枚目：番組後半（加賀・肥後・陸奥の階段下げ・地謡2段＋案内事項・主催署名）" onclick="openImageModal('../images/paper-editor/postcard_program_p3.svg')" />
+          <div class="postcard-panel-label">▲ 3枚目：番組表 後半（ワキ・間・後見の階段下げ＋案内）</div>
+        </div>
+      </div>
+      <p style="max-width: 980px; margin: 0.75rem auto 0; font-size: 0.8rem; color: #475569; text-align: left;">
+        ※ 見本では演目名に旧国名（『紀州』『駿河』『近江』『信濃』『播磨』『出雲』『加賀』『肥後』『陸奥』）、出演者名に正立全角英字の見本名（『Ａ山 Ｂ太』『Ｉ村 Ｊ子』等）を入れています。そのままご自身の演目・お名前に打ち替えてお使いいただけます。
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">仕組み</span>
+        <div><h2 class="phase-title">テキストボックス不要！「縦書きの表」は時計回りに90度回転して並びます</h2></div>
+      </div>
+      <p class="phase-desc">
+        <code>Line-aligned</code> で縦書き段落として<strong>「＋表」</strong>を作り、<strong>「▢ 枠線」</strong>のチェックを外すと、印刷時に線が出ない透明な段組みグリッドになります。入力画面では読み書きしやすい横書きの表として編集し、紙面上ではそのまま時計回りに90度回転して配置されます。
+      </p>
+
+      <div class="transpose-diagram">
+        <div class="transpose-box">
+          <h3>📝 編集モーダルでの表（横書き入力）</h3>
+          <table class="mini-grid-table">
+            <thead>
+              <tr>
+                <th>行（右→左の列になる）</th>
+                <th>列1・列2（右結合：上2段）</th>
+                <th>列3（3段目：主役・囃子）</th>
+                <th>列4（4段目：地謡・囃子）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1行目</strong>（1列幅）</td>
+                <td>小　舞<br><small>上余白 104pt</small></td>
+                <td>（空欄）</td>
+                <td>（空欄）</td>
+              </tr>
+              <tr>
+                <td><strong>2行目</strong>（下結合で2列幅）</td>
+                <td rowspan="2"><strong>駿　河</strong>（9.5pt太字）<br><small>上余白 48pt・下結合</small></td>
+                <td rowspan="2">Ｓ木 Ｔ和（7.5pt）<br><small>上余白 8pt・下結合</small></td>
+                <td>（地謡）Ｓ木 Ｕ真<br><small>上余白 4pt（氏名28pt〜）</small></td>
+              </tr>
+              <tr>
+                <td><strong>3行目</strong>（地謡2人目）</td>
+                <td>Ｓ木Ｗ五郎<br><small>上余白 28pt（頭が一致！）</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="transpose-arrow">➡</div>
+
+        <div class="transpose-box is-after">
+          <h3>📮 はがき紙面での結果（時計回り90度転置）</h3>
+          <ul style="padding-left: 1.15rem; font-size: 0.88rem; color: #1e293b; line-height: 1.65;">
+            <li><strong>表の「行（上から下）」</strong> ➔ はがきの<strong>右から左へ並ぶ縦列</strong>になります（行間 <code>4.0mm</code> の整数列に吸着）。</li>
+            <li><strong>表の「列（左から右 4列）」</strong> ➔ はがきの<strong>上から下へ4等分された高さの段</strong>（1段あたり <code>34.5mm</code>）になります。</li>
+            <li><strong>「下結合」と未結合の組み合わせ</strong> ➔ 上の演目『駿河』（9.5pt＝2列幅 8.0mm）と主役『Ｓ木 Ｔ和』を2行ぶん<strong>下結合</strong>にし、一番下の地謡段だけ結合せず2行に分けることで、<strong>大きな演目の真下に6.0pt（1列幅 4.0mm）の地謡が2人きれいに並びます</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">手順</span>
+        <div><h2 class="phase-title">ゼロから作る・見本を編集する 4つのステップ</h2></div>
+      </div>
+      <p class="phase-desc">
+        もっとも簡単なのは <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" style="font-weight:800; color:var(--primary);">3面はがき見本（?sample=postcard）</a> を開いて演目とお名前を書き換える方法です。ご自身で行・列を増減するときの手順は以下のとおりです。
+      </p>
+
+      <div class="feature-shot-grid" style="margin-top: 1.1rem;">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">1</span>
+            <div class="phone-step-title">用紙を「はがき縦」・行間を「4mm」にする</div>
+          </div>
+          <div class="phone-step-caption">
+            上部バーの用紙メニューを開き、用紙サイズを<strong>「はがき縦（100×148mm）」</strong>、余白を<strong>「最小（5mm）」</strong>、行間を<strong>「4.0 mm」</strong>、罫線表示を<strong>「罫線なし」</strong>にします。<br>
+            有効幅 90mm のなかに 4.0mm 幅の縦列が <strong>22列</strong> 作られます（<code>6.0pt</code> 以下の文字は 1列＝4mm、<code>6.5pt〜11.5pt</code> の文字は 2列＝8mm を使います）。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">2</span>
+            <div class="phone-step-title">縦書きの表を作り「▢ 枠線」を外す</div>
+          </div>
+          <div class="phone-step-caption">
+            上部バーの<strong>「＋表」</strong>を押して表の段落を開き、表ツールバーの<strong>「▢ 枠線」</strong>ボタンを押して枠線をオフにします（編集画面では薄い点線ガイドが見え、印刷やPDF・PNGには線が出ません）。<br>
+            列数を <strong>4列</strong> にし、各行の左2セルを<strong>「右結合」</strong>すると、「上半分＝種目・演目・小書き／3段目＝シテ・囃子上段／4段目＝地謡・囃子下段」の骨格ができます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">3</span>
+            <div class="phone-step-title">「下結合」と「上余白(pt)」で階段下げ・頭揃え</div>
+          </div>
+          <div class="phone-step-caption">
+            各セルをクリックして表ツールバーの<strong>「上余白(pt)」</strong>に数値を入れるだけで、全角スペースを使わずに縦の書き出し位置を揃えられます。<br>
+            ・種目（舞囃子・仕舞など）：<code>104 pt</code><br>
+            ・通常演目名（駿河・信濃など）：<code>48 pt</code>（小書きは <code>56〜76 pt</code>）<br>
+            ・地謡1列目（『（地謡）』6pt×4字＝24pt つき）：<code>4 pt</code> ➔ 氏名が <code>28 pt</code> から始まるため、2列目以降の <code>上余白 28 pt</code> と書き出し位置が横一線に揃います。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">4</span>
+            <div class="phone-step-title">ご挨拶面の「下揃え」と飾り縦罫・原寸出力</div>
+          </div>
+          <div class="phone-step-caption">
+            1枚目のご挨拶面では、会場住所・会場名・主催署名の段落を<strong>「↓ 下」揃え</strong>にすると、文字数が違っても下端がきれいに揃います。<br>
+            1枚目左端と2枚目右端の菱形飾り縦罫は、<strong>「背面・ページ上で位置を固定」</strong>の画像として配置しています。完成したら<strong>「印刷・PDF保存」</strong>（余白なし・倍率100%）または<strong>「PNG画像出力（300dpi）」</strong>でそのまま印刷・入稿できます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">比較</span>
+        <div><h2 class="phase-title">Word のテキストボックス作成との違い</h2></div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の Word（テキストボックス＋スペース調整）</h3>
+          <ul>
+            <li>演目・シテ・囃子・地謡ごとにテキストボックスを何十個も置くと、出演者が1人増減するたびに全体の箱を手動でずらす必要がある</li>
+            <li>全角スペースで頭を下げようとしても、演目（9.5pt）と小書き・地謡（6pt）で1文字の高さが違うため横一線に揃わない</li>
+            <li>ふりがな（ルビ）を振るとその列だけ幅や行間が広がり、隣の列との間隔が不揃いになる</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned（行間固定グリッド＋枠線なし縦書き表）</h3>
+          <ul>
+            <li><strong>「＋行」「－行」</strong>だけで演目や地謡の列を差し込め、右から左へ4.0mm刻みの列グリッドに沿って自動で詰め直される</li>
+            <li>セルごとの<strong>「上余白(pt)」</strong>で天からの距離を数値指定できるため、文字サイズが違っても氏名の頭が横一線に揃う</li>
+            <li>珍しい曲名や難読姓に<strong>ふりがな</strong>を振っても、列ピッチが固定されているため隣の列が押し出されない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">基本機能</span>
+        <div><h2 class="phase-title">Line-aligned でできる 4つのこと</h2></div>
+      </div>
+      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #1e293b; line-height: 1.85; font-weight: 700;">
+        <li>Googleドキュメントや Word（<code>.docx</code>）、Markdown（<code>.md</code>）・テキスト（<code>.txt</code>）を読み込んで、</li>
+        <li>ルーズリーフのように行間を固定（<code>4.0〜30.0mm</code> のミリ単位指定に対応）。</li>
+        <li>縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+        <li>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+      </ol>
+      <div class="sample-grid" style="margin-top: 1.1rem;">
+        <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">📮 はがき縦書き案内状・番組表（3面）</span>
+          <span class="sample-launch-sub">はがき縦 100×148mm・4.0mmピッチ・枠線なし多段番組表</span>
+        </a>
+        <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">🎁 のし紙・掛け紙 10種セット</span>
+          <span class="sample-launch-sub">A4横・表書きと氏名を別枠で編集・連名対応</span>
+        </a>
+        <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">✉️ A4で折って作る定形封筒（縦書き宛名）</span>
+          <span class="sample-launch-sub">郵便番号枠＋縦書き宛名＋折り線・切り取り目印つき</span>
+        </a>
+        <a href="vertical-html.html" class="sample-launch-btn">
+          <span class="sample-launch-title">🌐 フォント内蔵 縦書き単一HTML出力</span>
+          <span class="sample-launch-sub">お品書きや案内ページをどのスマホ・PCでも同じ書体でWeb公開</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div><h2 class="phase-title">無料お試し範囲と製品版ライセンス（先着特別価格 $7.00 ／ 通常 $19・買い切り）</h2></div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 無料お試し版（Googleアカウント・登録不要）</h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li>全編集機能（はがき縦横・書籍判型・縦書き表・ふりがな・訓読・画像配置）の制限なし体験</li>
+            <li>3面はがき案内状・番組表を含む全収録見本のワンクリック読み込み・編集</li>
+            <li><strong>Word（.docx）・Markdown（.md）・テキスト（.txt）の直接読み込み ＆ 1枚以内の原稿データ（.json）保存</strong></li>
+          </ul>
+          <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📮 まずは3面はがき見本を無料で触ってみる
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ 製品版永久ライセンス（買い切り）</h3>
+          <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・日本語決済・Apple Pay / Google Pay / カード対応）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><strong>原寸印刷・ベクター PDF 出力</strong>（自宅プリンタや印刷所入稿に使えるくっきり品質）</li>
+            <li><strong>高解像度 300dpi PNG 画像出力</strong>（SNS告知画像や案内ページ掲載にそのまま使える高精細画像）</li>
+            <li><strong>フォント内蔵 単一HTML出力・EPUB 3 電子書籍出力・2枚以上の複数ページ原稿（.json）無制限保存</strong></li>
+            <li><strong>Google アカウント不要・キー入力のみで即有効化（同時1台・切替自由）：</strong>職場PC・自宅PC・Mac・Chromebook 間で同じキーを入力すると自動で新しい端末へ切り替わります。</li>
+          </ul>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            🔑 ライセンスキーを購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned 代表ページ</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">フォント内蔵HTML出力</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
