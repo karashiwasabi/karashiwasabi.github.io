@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4用紙で折って作る定形封筒・のし紙10種の縦書き印刷ガイド｜連名・表書き独立枠｜Line-aligned</title>
+  <meta name="description" content="手元に封筒やのし紙がないとき、A4コピー用紙1枚に縦書き宛名・7桁郵便番号枠・折り線入りで印刷して作れる定形郵便封筒（192×108mm）と、表書き・氏名・3名連名を別枠で編集できる慶弔のし紙（掛け紙）10種セットの作り方を解説します。Googleアカウント不要で今すぐ無料体験。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/envelope-noshi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/envelope-noshi.html">
+  <meta property="og:title" content="A4用紙で折って作る定形封筒・のし紙10種の縦書き印刷ガイド｜Line-aligned">
+  <meta property="og:description" content="A4白紙1枚から折って郵送できる縦書き定形封筒（郵便番号7桁赤枠・切り取り線つき）と、表書きを変えても氏名がズレない慶弔のし紙10種セットをブラウザで編集・原寸印刷。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/showcase_a4_envelope_layout.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/showcase_a4_envelope_layout.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "自宅のA4コピー用紙1枚から、切手を貼って郵送できる定形封筒を印刷して作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Line-aligned の「A4で折って作る定形封筒」見本（?sample=envelope）は、切り取って折ると 192×108mm になり、日本郵便の定形郵便物サイズ（140×90mm 〜 235×120mm）に収まります。7桁の赤枠郵便番号欄、縦書き宛名、裏面の差出人欄、切り取り線・折り線の目印があらかじめ6.0mmグリッド上に配置されています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "のし紙（掛け紙）の「表書き」を書き換えたとき、水引の下にある氏名や連名がズレませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ズレません。水引・熨斗の図案を「背面・ページ上で位置を固定」に配置したうえで、水引より上の表書き（御祝・内祝・寿・御霊前など）と、水引より下の氏名・3名連名を別々の縦書き枠に分けています。表書きの文字数や文字サイズを変更しても下段の氏名位置が押し出されない構造です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料お試しや購入後の利用に Google アカウントは必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要です。封筒・のし紙見本の読み込み、宛名や連名の書き換え、手元ファイル（.docx / .md / .txt / .json）の開閉、ライセンスキーの有効化まで、すべて Google アカウントなしで動作します（Googleドキュメント読込・Googleドライブ保存を使う場合のみログインします）。"
+      }
+    }
+  ]
+}</script>
+<style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  
+
+    .notation-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .notation-table th, .notation-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .notation-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notation-table code {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 1rem 0 1.2rem;
+    }
+    .pain-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .pain-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .pain-card p {
+      font-size: 0.87rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+    
+  
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  
+    .postcard-trio-grid {
+      max-width: 980px;
+      margin: 1.25rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .postcard-panel-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .postcard-panel-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .postcard-panel-label {
+      font-size: 0.82rem;
+      color: #1e293b;
+      margin-top: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .transpose-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 1.1rem 0;
+    }
+    .transpose-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .transpose-box.is-after {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .transpose-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .transpose-arrow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #2563eb;
+      text-align: center;
+    }
+    .mini-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: #ffffff;
+    }
+    .mini-grid-table th, .mini-grid-table td {
+      border: 1px dashed #94a3b8;
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .mini-grid-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #1e293b;
+      border-style: solid;
+    }
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.8rem;
+    }
+    .usecase-chip {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #1e293b;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    @media (max-width: 780px) {
+      .postcard-trio-grid { grid-template-columns: 1fr; max-width: 380px; }
+      .transpose-diagram { grid-template-columns: 1fr; }
+      .transpose-arrow { transform: rotate(90deg); }
+    }
+</style>
+</head>
+<body class="lang-ja">
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 総合トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📋 Line-aligned 機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">✉️ 定形封筒見本を開く</a>
+      <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="nav-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">🎁 のし紙10種を開く</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">✉️ 急な郵送・贈答・慶弔・町内会や職場の配りものに（インストール・Google登録不要）</div>
+      <h1>A4用紙で折って作る縦書き定形封筒 ＆<br>表書き・連名がズレない「のし紙・掛け紙 10種」印刷ガイド</h1>
+      <p class="hero-lead">
+        「夜間に手紙を出したいのに定形封筒がない」「A4で掛け紙を印刷したいが、Word だと水引の上で表書きと連名のテキストボックスがズレる」——そんな場面向けに、<strong>A4白紙1枚（6.0mm固定グリッド）で原寸印刷できる封筒展開図と慶弔のし紙10種</strong>を収録しています。<br>
+        ブラウザで見本を開き、宛名や表書き・氏名を打ち替えるだけでそのまま整った縦書き紙面になります。
+      </p>
+
+      <div class="usecase-chips" style="justify-content: center; margin-bottom: 1.1rem;">
+        <span class="usecase-chip">A4白紙1枚で作る定形郵便封筒（192×108mm）</span>
+        <span class="usecase-chip">紅白蝶結び（御祝・内祝・御礼・粗品・寸志）</span>
+        <span class="usecase-chip">結び切り10本・5本（寿・御結婚御祝・御見舞・快気祝）</span>
+        <span class="usecase-chip">弔事 黒白結び切り（御霊前・御仏前・志）・3名連名対応</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 Googleアカウント不要・クリックすると実寸見本が開き、そのまま宛名や氏名を書き換えられます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            ✉️ A4定形封筒（縦書き宛名）見本を開く（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            🎁 のし紙・掛け紙 10種セットを開く（無料）
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+          </a>
+        </div>
+      </div>
+
+      <div class="feature-shot-grid" style="max-width: 960px; margin: 1.25rem auto 0; text-align: left;">
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/showcase_a4_envelope_layout.png" alt="A4白紙1枚から折って作る定形郵便封筒（7桁郵便番号枠・縦書き宛名・切り取り線・折り線）" onclick="openImageModal('../images/paper-editor/showcase_a4_envelope_layout.png')" />
+          <div class="postcard-panel-label">▲ A4定形郵便封筒の展開図見本（仕上がり 192×108mm・クリックで拡大）</div>
+        </div>
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/showcase_noshi_4types.png" alt="A4横で印刷して使える慶弔のし紙・掛け紙10種セット（表書きと氏名の独立枠・連名対応）" onclick="openImageModal('../images/paper-editor/showcase_noshi_4types.png')" />
+          <div class="postcard-panel-label">▲ のし紙・掛け紙 10種セット（慶事・結婚・見舞い・弔事の水引4種・クリックで拡大）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">封筒</span>
+        <div><h2 class="phase-title">A4コピー用紙1枚から折って郵送できる「縦書き定形封筒」の仕組みと手順</h2></div>
+      </div>
+      <p class="phase-desc">
+        <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" style="font-weight:800; color:var(--primary);">A4定形封筒サンプル（?sample=envelope）</a> は、A4縦（210×297mm）の用紙上に<strong>行間 6.0mm グリッド</strong>で展開図・切り取り目印・山折り線・7桁郵便番号赤枠・縦書き宛名・裏面差出人欄を配置したテンプレートです。組み立てると <strong>192×108mm</strong> になり、定形郵便物（最小 140×90mm 〜 最大 235×120mm）としてそのまま切手を貼って投函できます。
+      </p>
+
+      <div class="feature-shot-grid" style="margin-top: 1.1rem;">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">1</span>
+            <div class="phone-step-title">7桁の郵便番号と縦書き宛名を打ち替える</div>
+          </div>
+          <div class="phone-step-caption">
+            宛名面右上の赤枠7マスに郵便番号を入力し、縦書き段落の<strong>お届け先住所・受取人氏名（大字）・敬称</strong>をクリックして書き換えます。<br>
+            6.0mm の列グリッドに固定されているため、マンション名で住所が2列になっても隣の氏名列が押し出されず、難読地名に<strong>ふりがな</strong>を振っても列幅が保たれます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">2</span>
+            <div class="phone-step-title">折り返し側（裏面）の差出人住所・氏名を入力</div>
+          </div>
+          <div class="phone-step-caption">
+            展開図の下段（折り畳むと裏面に回る区画）に、<strong>差出人の郵便番号・住所・氏名</strong>枠があらかじめ配置されています。<br>
+            手書きで裏面に書き直す手間がなく、封かん日や「親展」「重要書類在中」などの添え字枠も必要に応じて追加できます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">3</span>
+            <div class="phone-step-title">倍率「100%（実際のサイズ）」でA4白紙に印刷</div>
+          </div>
+          <div class="phone-step-caption">
+            右上の<strong>「🖨️ 印刷 / PDF」</strong>を押し、プリンタ設定で用紙サイズを<strong>「A4」</strong>、倍率を<strong>「100%（実際のサイズ／ページサイズに合わせない）」</strong>にして印刷します。<br>
+            自宅にプリンタがない場合は PDF で保存し、コンビニのマルチコピー機（A4白黒／カラー・ちょっと小さめオフ）で出力できます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">4</span>
+            <div class="phone-step-title">外周の目印で切り取り、山折り線でのり付け</div>
+          </div>
+          <div class="phone-step-caption">
+            四隅の切り取り線に沿って不要な余白を切り落とし、点線の山折り目印に沿って左右ののりしろと底面・フラップを折ります。<br>
+            A4三つ折り（長形3号相当の横三つ折り・四つ折り便箋やL判写真、はがきサイズ案内状）がすっきり収まる 192×108mm の定形封筒が完成します。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">のし紙10種</span>
+        <div><h2 class="phase-title">水引の上下で「表書き」と「氏名・連名」を分離した のし紙・掛け紙 10種セット</h2></div>
+      </div>
+      <p class="phase-desc">
+        <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" style="font-weight:800; color:var(--primary);">のし紙・掛け紙 10種サンプル（?sample=noshi）</a> は、A4横（297×210mm）全10ページに慶事・結婚・見舞い・弔事の代表的な水引4種類と表書き10パターンを収録しています。水引画像は<strong>「背面・ページ上で位置を固定」</strong>に設定され、水引の上（表書き枠）と水引の下（氏名・連名枠）が独立しているため、表書きを書き換えても下の名前が動きません。
+      </p>
+
+      <table class="notation-table">
+        <thead>
+          <tr>
+            <th>ページ</th>
+            <th>水引・熨斗の種類</th>
+            <th>初期の表書き（書き換え自由）</th>
+            <th>主な用途・氏名枠の構成</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1〜4枚目</strong></td>
+            <td>紅白 蝶結び（花結び・熨斗あり）</td>
+            <td><code>御祝</code> ／ <code>内祝</code> ／ <code>御礼</code> ／ <code>粗品</code></td>
+            <td>出産・入学・昇進・お中元・お歳暮・記念品など何度あってもよいお祝い（個人名・会社名＋肩書き・3名連名見本つき）</td>
+          </tr>
+          <tr>
+            <td><strong>5〜6枚目</strong></td>
+            <td>紅白 結び切り 10本（熨斗あり）</td>
+            <td><code>寿</code> ／ <code>御結婚御祝</code></td>
+            <td>婚礼・結婚祝い・引き出物（両家連名・夫婦連名見本つき）</td>
+          </tr>
+          <tr>
+            <td><strong>7〜8枚目</strong></td>
+            <td>紅白 結び切り 5本（熨斗なし）</td>
+            <td><code>御見舞</code> ／ <code>快気祝</code></td>
+            <td>病気・災害のお見舞い、退院・快気内祝い（生ものを象徴する熨斗を外した正式図案）</td>
+          </tr>
+          <tr>
+            <td><strong>9〜10枚目</strong></td>
+            <td>黒白 結び切り（熨斗なし）</td>
+            <td><code>御霊前</code> ／ <code>志</code>（<code>御仏前</code>・<code>御香典</code>へ変更可）</td>
+            <td>通夜・葬儀・法要の供物や香典返し（薄墨風の文字色変更や団体・連名にも対応）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert-box alert-emerald" style="margin-top: 1rem; margin-bottom: 0;">
+        <strong>💡 必要な1枚だけを印刷するには：</strong>10種セットの中から使いたいページ（例：3枚目の「御礼」）の氏名だけを書き換え、印刷ダイアログの「ページ指定」でそのページ番号（例：<code>3</code>）を指定すると、必要な1枚だけをA4用紙に印刷できます。
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">比較</span>
+        <div><h2 class="phase-title">Word テンプレートでの封筒・のし紙作成との違い</h2></div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の Word のし紙・封筒テンプレート</h3>
+          <ul>
+            <li>水引画像をクリックしてしまい背景ごとズレたり、表書きを「御祝」から「御出産御祝」に変えると下の氏名テキストボックスが押し出されたりする</li>
+            <li>2名・3名の連名にする際、文字サイズと全角スペースの手動調整で姓の頭が横一線に揃いにくい</li>
+            <li>珍しいお名前や地名にふりがな（ルビ）を振ると、その1列だけ行間が広がって中心軸から外れる</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned（固定グリッド＋上下独立枠）</h3>
+          <ul>
+            <li>水引図案は<strong>背面固定</strong>、上段の表書き枠と下段の氏名枠は独立配置のため、どちらを編集しても水引や他方の位置が動かない</li>
+            <li>連名も 6.0mm 刻みの列グリッドと段落の上余白に沿って並ぶため、3名連名や「会社名＋肩書き＋氏名」でも頭が横一線に揃う</li>
+            <li><strong>「ルビ・訓読」3枠パネル</strong>でふりがなを入れても列ピッチが固定されたまま中央バランスが維持される</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">基本機能</span>
+        <div><h2 class="phase-title">Line-aligned でできる 4つのこと</h2></div>
+      </div>
+      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #1e293b; line-height: 1.85; font-weight: 700;">
+        <li>Googleドキュメントや Word（<code>.docx</code>）、Markdown（<code>.md</code>）・テキスト（<code>.txt</code>）を読み込んで、</li>
+        <li>ルーズリーフのように行間を固定（<code>4.0〜30.0mm</code> のミリ単位指定に対応）。</li>
+        <li>縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+        <li>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+      </ol>
+      <div class="sample-grid" style="margin-top: 1.1rem;">
+        <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">✉️ A4で折って作る定形封筒（縦書き宛名）</span>
+          <span class="sample-launch-sub">7桁郵便番号赤枠＋縦書き宛名＋裏面差出人＋切り取り・折り線</span>
+        </a>
+        <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">🎁 のし紙・掛け紙 10種セット</span>
+          <span class="sample-launch-sub">慶事・婚礼・見舞い・弔事の水引4種、表書き・連名を別枠編集</span>
+        </a>
+        <a href="program-postcard.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📮 はがき縦書き案内状・番組表（3面）ガイド</span>
+          <span class="sample-launch-sub">はがき縦 100×148mm・ご挨拶状と枠線なし多段番組表</span>
+        </a>
+        <a href="vertical-html.html" class="sample-launch-btn">
+          <span class="sample-launch-title">🌐 フォント内蔵 縦書き単一HTML出力</span>
+          <span class="sample-launch-sub">お品書きや案内ページをどのスマホ・PCでも同じ書体でWeb公開</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div><h2 class="phase-title">無料お試し範囲と製品版ライセンス（先着特別価格 $7.00 ／ 通常 $19・買い切り）</h2></div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 無料お試し版（Googleアカウント・登録不要）</h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li>全編集機能（行間ミリ自由指定・縦書き／横罫線・400字原稿用紙・表・ふりがな・訓読・画像5配置）の制限なし体験</li>
+            <li>A4定形封筒・のし紙10種・はがき3面番組表・小説B6判など全収録見本のワンクリック読み込み・編集</li>
+            <li><strong>Word（.docx）・Markdown（.md）・テキスト（.txt）の直接読み込み ＆ 1枚以内の原稿データ（.json）保存</strong></li>
+          </ul>
+          <a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            🎁 まずは のし紙10種・封筒見本を無料で触ってみる
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ 製品版永久ライセンス（買い切り）</h3>
+          <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・日本語決済・Apple Pay / Google Pay / カード対応）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><strong>原寸印刷・ベクター PDF 出力</strong>（自宅プリンタでの封筒・のし紙・原稿用紙印刷や冊子入稿にくっきり対応）</li>
+            <li><strong>高解像度 300dpi PNG 画像出力</strong>（SNS投稿や配布資料にそのまま使える高精細画像）</li>
+            <li><strong>フォント内蔵 単一HTML出力・EPUB 3 電子書籍出力・2枚以上の複数ページ原稿（.json）無制限保存</strong></li>
+            <li><strong>Google アカウント不要・キー入力のみで即有効化（同時1台・切替自由）：</strong>職場PC・自宅PC・Mac・Chromebook 間で同じキーを入力すると自動で新しい端末へ切り替わります。</li>
+          </ul>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            🔑 ライセンスキーを購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned 代表ページ</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">フォント内蔵HTML出力</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

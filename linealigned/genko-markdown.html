@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>400字詰め原稿用紙（ブラウザ縦書き・ルビ欄・3色）＆ Markdown（.md）縦書き清書ガイド｜Line-aligned</title>
+  <meta name="description" content="縦20字×20行の400字詰め原稿用紙（緑・茶・グレー3色、二重外枠・魚尾・ルビ欄つき）をブラウザで作成・PDF印刷。Obsidian・Zenn・VS Codeで書いたMarkdown（.md）や青空文庫テキスト（.txt）を直接読み込んで縦書き原稿用紙や書籍判型・EPUB 3へ清書できます。Googleアカウント不要。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/genko-markdown.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/genko-markdown.html">
+  <meta property="og:title" content="400字詰め原稿用紙（緑・茶・グレー3色）＆ Markdown（.md）縦書き清書ガイド｜Line-aligned">
+  <meta property="og:description" content="普段のテキストエディタで書いた Markdown（.md）や .txt をそのまま読み込み、縦20×20マスの400字詰め原稿用紙（ルビ欄つき）や縦書き書籍PDF・Kindle EPUB 3へ出力。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/showcase_genko_400_green.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/showcase_genko_400_green.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ブラウザだけで400字詰め原稿用紙（縦20字×20行）にふりがな付きで縦書き清書・印刷できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。用紙の罫線メニューから「400字詰め原稿用紙（緑・茶・グレーの3色）」を選ぶだけで、二重外枠・中央の魚尾（ぎょび）・各列右側のルビ欄を備えた縦20字×20行の原稿用紙に切り替わります。句読点や閉じ括弧の行頭禁則も自動で処理され、そのままA4印刷・PDF保存・300dpi PNG画像に出力できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Obsidian や VS Code、Zenn で書いた Markdown（.md）ファイルを直接読み込んで縦書きにできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。画面上部の「📂 開く」またはファイルのドラッグ＆ドロップで .md ファイルを読み込むと、見出し（#）・太字・箇条書き・表に加え、小説のルビ記法（｜漢字《かんじ》や <ruby>）、Obsidian のコールアウト囲み枠（> [!NOTE]）、改ページ記法（===）まで解釈して縦書き紙面へ変換します。編集後に再び .md 形式で書き出すことも可能です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手元の .md や .txt、.docx ファイルを読み込むのに Google ログインは必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要です。パソコン内のファイル読み込みはすべてブラウザ内で処理されるため、Googleアカウントへのログインや会員登録なしで今すぐ無料で試せます。"
+      }
+    }
+  ]
+}</script>
+<style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lang-content { display: none; }
+    body.lang-ja .lang-content.ja { display: block; }
+    body.lang-en .lang-content.en { display: block; }
+    body.lang-zh .lang-content.zh { display: block; }
+    body.lang-ko .lang-content.ko { display: block; }
+
+    span.lang-content { display: none; }
+    body.lang-ja span.lang-content.ja { display: inline; }
+    body.lang-en span.lang-content.en { display: inline; }
+    body.lang-zh span.lang-content.zh { display: inline; }
+    body.lang-ko span.lang-content.ko { display: inline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: #475569;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .step-jump-link {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .step-jump-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.18rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.2rem;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .phone-card.highlight-critical {
+      background: #fff1f2;
+      border: 2px solid #ef4444;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-card.highlight-critical .phone-step-num {
+      background: #dc2626;
+    }
+
+    .phone-step-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .phone-img-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-img-wrap img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .phone-step-caption {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .phone-step-caption code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step3-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .recipe-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-card p {
+      font-size: 0.89rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step3-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-img-wrap img {
+        max-width: 260px;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  
+
+    .notation-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .notation-table th, .notation-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .notation-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notation-table code {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 1rem 0 1.2rem;
+    }
+    .pain-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .pain-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .pain-card p {
+      font-size: 0.87rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+    
+  
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.8rem;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+    .compare-box.is-editor {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .compare-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      color: #334155;
+      margin-bottom: 0.9rem;
+    }
+    .compare-box li { margin-bottom: 0.35rem; }
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-shot-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin: 8px 0 10px;
+    }
+    .feature-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    @media (max-width: 760px) {
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+  
+    .postcard-trio-grid {
+      max-width: 980px;
+      margin: 1.25rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .postcard-panel-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .postcard-panel-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .postcard-panel-label {
+      font-size: 0.82rem;
+      color: #1e293b;
+      margin-top: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .transpose-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 1.1rem 0;
+    }
+    .transpose-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .transpose-box.is-after {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .transpose-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .transpose-arrow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #2563eb;
+      text-align: center;
+    }
+    .mini-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: #ffffff;
+    }
+    .mini-grid-table th, .mini-grid-table td {
+      border: 1px dashed #94a3b8;
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .mini-grid-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #1e293b;
+      border-style: solid;
+    }
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.8rem;
+    }
+    .usecase-chip {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #1e293b;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    @media (max-width: 780px) {
+      .postcard-trio-grid { grid-template-columns: 1fr; max-width: 380px; }
+      .transpose-diagram { grid-template-columns: 1fr; }
+      .transpose-arrow { transform: rotate(90deg); }
+    }
+</style>
+</head>
+<body class="lang-ja">
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 総合トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📋 Line-aligned 機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">📂 .md / .txt を無料で開く</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📝 読書感想文・作文・小論文・文学賞下書き・Obsidian / VS Code 執筆者の縦書き推敲に（登録不要）</div>
+      <h1>400字詰め原稿用紙（緑・茶・グレー3色・ルビ欄）＆<br>Markdown（<code>.md</code>）からの縦書き清書ガイド</h1>
+      <p class="hero-lead">
+        普段は Obsidian や VS Code、メモ帳などの横書きエディタで軽快に執筆し、推敲や提出・印刷の段階で<strong>「縦20字×20行の400字詰め原稿用紙」や「縦書き書籍紙面」</strong>に切り替えたい——<code>Line-aligned</code> は手元の <code>.md</code> / <code>.txt</code> / <code>.docx</code> をブラウザへドロップするだけで、見出し・ふりがな・囲み枠を保ったまま1文字1マスの原稿用紙や縦書き冊子へ組版します。
+      </p>
+
+      <div class="usecase-chips" style="justify-content: center; margin-bottom: 1.1rem;">
+        <span class="usecase-chip">縦20字×20行＝400字詰め原稿用紙（二重外枠・魚尾・ルビ欄）</span>
+        <span class="usecase-chip">緑・セピア茶・モノクロ印刷用グレーの3色切替</span>
+        <span class="usecase-chip">Obsidian コールアウト・青空文庫ルビ・表の直接読込</span>
+        <span class="usecase-chip">原稿用紙 ⇔ 通常縦書き ⇔ PDF / PNG / EPUB 3 / .md 往復</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 Googleアカウント不要・手元の .md / .txt ファイルを読み込んで400字詰め原稿用紙表示を無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            📂 エディタを開いて .md / .txt を読み込む（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📖 縦書き小説サンプルを開いて原稿用紙に切替
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+          </a>
+        </div>
+      </div>
+
+      <div class="postcard-trio-grid">
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/md_raw_source_closeup.png" alt="読み込み前のMarkdown（.md）原稿（見出し・青空文庫ルビ・リスト）" onclick="openImageModal('../images/paper-editor/md_raw_source_closeup.png')" />
+          <div class="postcard-panel-label">▲ 1. 普段のエディタで書いた Markdown（.md）原稿</div>
+        </div>
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/showcase_genko_400_green.png" alt="400字詰め原稿用紙モード（緑罫線・縦20字×20行・ルビ欄・コールアウト囲み枠）" onclick="openImageModal('../images/paper-editor/showcase_genko_400_green.png')" />
+          <div class="postcard-panel-label">▲ 2. 400字詰め原稿用紙モード（緑・20×20マス・ルビ欄つき）</div>
+        </div>
+        <div class="postcard-panel-card">
+          <img src="../images/paper-editor/md_imported_vertical_closeup.png" alt="同じ原稿を縦書き罫線・書籍判型に切り替えた紙面" onclick="openImageModal('../images/paper-editor/md_imported_vertical_closeup.png')" />
+          <div class="postcard-panel-label">▲ 3. ワンクリックで通常縦書き罫線・書籍判型（B6等）へ切替</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">原稿用紙</span>
+        <div><h2 class="phase-title">二重外枠・魚尾・専用ルビ欄を備えた「400字詰め原稿用紙モード（3色）」</h2></div>
+      </div>
+      <p class="phase-desc">
+        画面上部の用紙・罫線設定から<strong>「400字詰め原稿用紙」</strong>を選ぶと、A4横向き紙面に<strong>縦20マス × 20行（計400字）</strong>の伝統的な原稿用紙グリッドが描画されます。各列の右隣には専用の<strong>ルビ（ふりがな）欄</strong>が設けられているため、ふりがなを振っても隣のマス目がズレません。
+      </p>
+
+      <div class="feature-shot-grid" style="margin-top: 1.1rem;">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">1</span>
+            <div class="phone-step-title">用途で選べる「緑・茶・グレー」の3色罫線</div>
+          </div>
+          <div class="phone-step-caption">
+            ・<strong>原稿用紙（緑）</strong>：定番のコクヨ・文具風グリーン罫線。画面での縦書き推敲やカラーPDF提出に。<br>
+            ・<strong>原稿用紙（茶）</strong>：目に優しいセピア・茶罫線。小説や随筆・古典の清書・SNS画像出力に。<br>
+            ・<strong>原稿用紙（グレー）</strong>：学校やコンクール提出など、白黒コピー機・モノクロレーザープリンタでもマス目が濃くなりすぎず文字が読みやすい配色。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">2</span>
+            <div class="phone-step-title">JIS X 4051 準拠の句読点・括弧の禁則処理</div>
+          </div>
+          <div class="phone-step-caption">
+            20マス目の直後に句読点（<code>、</code> <code>。</code>）や閉じ括弧（<code>」</code> <code>』</code> <code>）</code>）が来た場合、次の行の1マス目へ送らず行末で適切に処理します。<br>
+            全角英数字や縦中横（2桁数字など）、段落先頭の1マス字下げ・会話文（<code>「</code>）の行頭配置にも対応しています。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">3</span>
+            <div class="phone-step-title">「📂 開く」またはドロップで .md / .txt / .docx を流し込み</div>
+          </div>
+          <div class="phone-step-caption">
+            あらかじめ用紙を<strong>「A4横・縦書き」</strong>にしてから上部の<strong>「📂 開く」</strong>（または画面へのドラッグ＆ドロップ）で原稿ファイルを選ぶと、複数ページにわたる長文も400字ごとの原稿用紙へ順番に割り付けられます。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">4</span>
+            <div class="phone-step-title">推敲後はそのまま PDF・PNG・単一HTML・EPUB 3 へ</div>
+          </div>
+          <div class="phone-step-caption">
+            原稿用紙のまま<strong>「印刷 / PDF」</strong>や<strong>「PNG画像（300dpi）」</strong>に出力できるほか、罫線を「罫線なし」や「B6書籍判型」に切り替えて<strong>「電子書籍（EPUB 3）」</strong>や<strong>「フォント内蔵HTML（1ファイル）」</strong>として作品を公開することもできます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">Markdown記法</span>
+        <div><h2 class="phase-title">Obsidian・Zenn・青空文庫記法に対応した Markdown（<code>.md</code>）変換一覧</h2></div>
+      </div>
+      <p class="phase-desc">
+        一般的な Markdown パーサーでは無視されがちな日本語組版向けの拡張記法を標準で解釈し、編集後に<strong>「Markdown（.md）書き出し」</strong>を選ぶと元の記法を保ってテキストエディタ側へ戻せます。
+      </p>
+
+      <table class="notation-table">
+        <thead>
+          <tr>
+            <th>書きたい要素</th>
+            <th>対応している Markdown / テキスト記法</th>
+            <th>Line-aligned 紙面での変換結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>見出し（章・節・項）</strong></td>
+            <td><code># 第一章 旅立ち</code> ／ <code>## 一、朝の駅</code> ／ <code>### 補足</code></td>
+            <td>大見出し・中見出し・小見出しサイズに変換（複数マス幅を自動確保し、EPUB 3 出力時の目次にも自動登録）</td>
+          </tr>
+          <tr>
+            <td><strong>ふりがな（ルビ）</strong></td>
+            <td><code>｜吾輩《わがはい》</code> ／ <code>漢字《かんじ》</code> ／ <code>&lt;ruby&gt;漢字&lt;rt&gt;かんじ&lt;/rt&gt;&lt;/ruby&gt;</code></td>
+            <td>縦書き右横のルビ欄にふりがなとして配置（青空文庫の縦棒あり・漢字境界自動判定・HTMLタグの3形式すべてに対応）</td>
+          </tr>
+          <tr>
+            <td><strong>コールアウト・囲み枠</strong></td>
+            <td><code>&gt; [!NOTE]</code> <code>&gt; [!TIP]</code> <code>&gt; [!WARNING]</code> ／ Zenn <code>:::message</code></td>
+            <td>背景色と枠線つきの囲み段落に変換（原稿用紙上でも注釈コラムや引用枠として整列）</td>
+          </tr>
+          <tr>
+            <td><strong>表（パイプテーブル）</strong></td>
+            <td><code>| 項目 | 内容 |</code>（標準GFMテーブル記法）</td>
+            <td>罫線グリッドに揃った表段落へ変換（縦書き紙面では時計回り90度転置テーブルとして配置）</td>
+          </tr>
+          <tr>
+            <td><strong>太字・取消線・コード</strong></td>
+            <td><code>**太字**</code> ／ <code>~~取消線~~</code> ／ <code>`インライン`</code></td>
+            <td>文字装飾（太字・打ち消し線・等幅ハイライト）として文字列単位で反映</td>
+          </tr>
+          <tr>
+            <td><strong>明示的な改ページ</strong></td>
+            <td>単独行の <code>===</code> または <code>&lt;div style="page-break-after: always;"&gt;&lt;/div&gt;</code></td>
+            <td>次の原稿用紙（次ページ）の先頭行へ改ページ（<code>.md</code> 再書き出し時も改ページ位置を保持）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">比較</span>
+        <div><h2 class="phase-title">Word の「原稿用紙設定」との違い</h2></div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の Word「原稿用紙設定」</h3>
+          <ul>
+            <li>原稿用紙モードを有効にすると、通常の見出し装飾・囲み枠・表・段組・画像の配置が制限される</li>
+            <li>Markdown（<code>.md</code>）や青空文庫ルビ（<code>｜漢字《かんじ》</code>）をそのまま開けず、手作業でルビを振り直す必要がある</li>
+            <li>Mac 版や Web 版・Chromebook では原稿用紙アドインの挙動やフォントが異なり、同じマス目にならないことがある</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned（ブラウザ完結・原稿用紙3色＋Markdown直読）</h3>
+          <ul>
+            <li>原稿用紙モードのまま<strong>見出し・ふりがな・コールアウト囲み枠・表・画像</strong>を併用でき、いつでも通常罫線や書籍判型へ切り替えられる</li>
+            <li><code>.md</code> / <code>.txt</code> / <code>.docx</code> を直接読み込め、青空文庫ルビや HTML <code>&lt;ruby&gt;</code> も自動でふりがな欄へ入る</li>
+            <li>Windows・Mac・Chromebook のブラウザで同じ20×20マス目に組まれ、PDF・300dpi PNG・フォント内蔵単一HTML・EPUB 3 まで出力できる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">基本機能</span>
+        <div><h2 class="phase-title">Line-aligned でできる 4つのこと</h2></div>
+      </div>
+      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #1e293b; line-height: 1.85; font-weight: 700;">
+        <li>Googleドキュメントや Word（<code>.docx</code>）、Markdown（<code>.md</code>）・テキスト（<code>.txt</code>）を読み込んで、</li>
+        <li>ルーズリーフのように行間を固定（<code>4.0〜30.0mm</code> のミリ単位指定に対応）。</li>
+        <li>縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+        <li>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+      </ol>
+      <div class="sample-grid" style="margin-top: 1.1rem;">
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">📂 手元の .md / .txt / .docx を読み込む</span>
+          <span class="sample-launch-sub">登録・Googleログイン不要でそのまま400字原稿用紙や縦書きへ</span>
+        </a>
+        <a href="novel-kindle.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📖 縦書き小説・同人誌・Kindle EPUB 3 ガイド</span>
+          <span class="sample-launch-sub">文庫〜A5の書籍5判型・奇偶のど余白・目次奥付つきEPUB書き出し</span>
+        </a>
+        <a href="gdoc-word-import.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📄 Googleドキュメント・Word（.docx）読込ガイド</span>
+          <span class="sample-launch-sub">見出し・ルビ・表・画像・脚注など対応書式タグの早見一覧</span>
+        </a>
+        <a href="kanbun-print.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📜 漢文プリント・返り点（3枠入力）ガイド</span>
+          <span class="sample-launch-sub">ふりがな・送り仮名・合体返り点（一レ・二レ）と単一HTML配布</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div><h2 class="phase-title">無料お試し範囲と製品版ライセンス（先着特別価格 $7.00 ／ 通常 $19・買い切り）</h2></div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 無料お試し版（Googleアカウント・登録不要）</h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li>全編集機能（行間ミリ自由指定・縦書き／横罫線・400字原稿用紙・表・ふりがな・訓読・画像5配置）の制限なし体験</li>
+            <li>A4定形封筒・のし紙10種・はがき3面番組表・小説B6判など全収録見本のワンクリック読み込み・編集</li>
+            <li><strong>Word（.docx）・Markdown（.md）・テキスト（.txt）の直接読み込み ＆ 1枚以内の原稿データ（.json）保存</strong></li>
+          </ul>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📂 まずは無料で .md / .txt 原稿を読み込んで試す
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ 製品版永久ライセンス（買い切り）</h3>
+          <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・日本語決済・Apple Pay / Google Pay / カード対応）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><strong>原寸印刷・ベクター PDF 出力</strong>（自宅プリンタでの封筒・のし紙・原稿用紙印刷や冊子入稿にくっきり対応）</li>
+            <li><strong>高解像度 300dpi PNG 画像出力</strong>（SNS投稿や配布資料にそのまま使える高精細画像）</li>
+            <li><strong>フォント内蔵 単一HTML出力・EPUB 3 電子書籍出力・2枚以上の複数ページ原稿（.json）無制限保存</strong></li>
+            <li><strong>Google アカウント不要・キー入力のみで即有効化（同時1台・切替自由）：</strong>職場PC・自宅PC・Mac・Chromebook 間で同じキーを入力すると自動で新しい端末へ切り替わります。</li>
+          </ul>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            🔑 ライセンスキーを購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned 代表ページ</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">フォント内蔵HTML出力</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
