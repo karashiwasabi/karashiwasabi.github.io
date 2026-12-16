@@ -895,6 +895,9 @@
       toastEl.style.display = "block";
       const closeBtn = document.getElementById("closeToastBtn");
       if (closeBtn) closeBtn.onclick = () => { toastEl.style.display = "none"; };
+    } else {
+      const toastEl = document.getElementById("mapToast");
+      if (toastEl) toastEl.style.display = "none";
     }
   }
 
@@ -1114,6 +1117,30 @@
     }
   }
 
+  // 段落初期表示時、具体地点・河川・個別地域がある場合は超広域王朝語（中国・魏・漢等）へのフォーカス奪取を防ぐセット
+  const BroadEmpireFallbackKeys = new Set([
+    "天下", "中国", "中原", "中夏", "九州", "四海",
+    "漢", "魏", "蜀", "呉", "晋", "秦", "周", "殷", "商_殷", "夏"
+  ]);
+
+  function pickInitialParagraphPlaceKey(placeKeys) {
+    if (!Array.isArray(placeKeys) || placeKeys.length === 0) return "";
+    const pointKey = placeKeys.find((k) => {
+      const p = state.placeCache.get(k);
+      return p && typeof p.lat === "number" && !p.isArea && !p.isRiver;
+    });
+    if (pointKey) return pointKey;
+
+    const riverKey = placeKeys.find((k) => {
+      const p = state.placeCache.get(k);
+      return p && p.isRiver;
+    });
+    if (riverKey) return riverKey;
+
+    const specificAreaKey = placeKeys.find((k) => !BroadEmpireFallbackKeys.has(k));
+    return specificAreaKey || placeKeys[0];
+  }
+
   function activateReadingRecord(recId, syncMapPins = true) {
     const rec = state.recordById.get(recId);
     if (!rec) return;
@@ -1128,16 +1155,22 @@
     }
     saveBookmark(rec.volId, rec.paraIndex, rec.id);
 
-    if (syncMapPins && Array.isArray(rec.placeKeys) && rec.placeKeys.length > 0) {
-      state.currentParaPlaceKeys = rec.placeKeys.slice();
-      const firstPin = rec.placeKeys.find((k) => {
-        const p = state.placeCache.get(k);
-        return p && typeof p.lat === "number" && !p.isArea;
-      }) || rec.placeKeys[0];
-      if (firstPin && state.modalMode === "closed") {
-        focusPlaceOnMap(firstPin, false);
+    if (syncMapPins) {
+      if (Array.isArray(rec.placeKeys) && rec.placeKeys.length > 0) {
+        state.currentParaPlaceKeys = rec.placeKeys.slice();
+        const firstPin = pickInitialParagraphPlaceKey(rec.placeKeys);
+        if (firstPin && state.modalMode === "closed") {
+          focusPlaceOnMap(firstPin, false);
+        } else {
+          drawParagraphPins();
+        }
       } else {
+        state.currentParaPlaceKeys = [];
+        state.focusedPlaceKey = "";
+        activeAreaGroup.clearLayers();
         drawParagraphPins();
+        const toastEl = document.getElementById("mapToast");
+        if (toastEl) toastEl.style.display = "none";
       }
     }
   }
