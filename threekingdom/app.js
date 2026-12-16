@@ -39,6 +39,24 @@
   const SpotPinRadiusPx = 5.0;
   const TierLocalSpotValue = 5;
 
+  // 密集地名の名札衝突回避定数（単位：px、選択中ピンを最優先し重なる非選択ラベルをホバー表示へ切り替える）
+  const PinLabelCharWidthPx = 12;
+  const PinLabelHorizontalPadPx = 14;
+  const PinLabelHeightPx = 21;
+  const PinLabelVerticalOffsetPx = 8;
+  const PinLabelCollisionGapPx = 4;
+  const PinDotCollisionRadiusPx = 8;
+
+  // 十三州外4方角・海域の4言語表示辞書
+  const OuterRegionI18n = {
+    "東夷": { ja: "東夷", zh_tw: "東夷", zh_cn: "东夷", ko: "동이" },
+    "西域": { ja: "西域", zh_tw: "西域", zh_cn: "西域", ko: "서역" },
+    "北狄・塞外": { ja: "北狄・塞外", zh_tw: "北狄・塞外", zh_cn: "北狄·塞外", ko: "북적·새외" },
+    "南蛮・南海": { ja: "南蛮・南海", zh_tw: "南蠻・南海", zh_cn: "南蛮·南海", ko: "남만·남해" },
+    "東海・外洋": { ja: "東海", zh_tw: "東海", zh_cn: "东海", ko: "동해" },
+    "広域": { ja: "", zh_tw: "", zh_cn: "", ko: "" }
+  };
+
   const PinSelectedFillColor = "#d32f2f";
   const PinSelectedBorderColor = "#ffe082";
   const PinCityFillColor = "#1e293b";
@@ -665,13 +683,62 @@
     return p.moderns[state.lang] || p.moderns.ja || "";
   }
 
+  function boxesOverlap(a, b, gapPx) {
+    return !(
+      a.right + gapPx < b.left ||
+      a.left - gapPx > b.right ||
+      a.bottom + gapPx < b.top ||
+      a.top - gapPx > b.bottom
+    );
+  }
+
+  function translateRegionLabel(rawRegion) {
+    if (!rawRegion) return "";
+    const hit = OuterRegionI18n[rawRegion];
+    if (hit) return hit[state.lang] !== undefined ? hit[state.lang] : hit.ja;
+    const cached = state.placeCache.get(rawRegion);
+    return cached ? getPlaceDisplayName(cached) : rawRegion;
+  }
+
   function drawParagraphPins() {
     paraPinsGroup.clearLayers();
-    const keys = Array.from(new Set(state.currentParaPlaceKeys.concat(state.focusedPlaceKey ? [state.focusedPlaceKey] : [])));
-    for (const k of keys) {
+    const rawKeys = Array.from(new Set(state.currentParaPlaceKeys.concat(state.focusedPlaceKey ? [state.focusedPlaceKey] : [])));
+    const validItems = [];
+    for (const k of rawKeys) {
       const p = state.placeCache.get(k);
-      if (!p || typeof p.lat !== "number" || p.isArea || p.isRiver) continue;
-      const isSel = k === state.focusedPlaceKey;
+      if (!p || typeof p.lat !== "number" || typeof p.lng !== "number" || p.isArea || p.isRiver) continue;
+      validItems.push({ key: k, place: p, isSel: k === state.focusedPlaceKey });
+    }
+
+    // 選択中ピンを絶対最優先（先頭）、残りは階層順（tier昇順）に並べて名札の配置枠を確保する
+    validItems.sort((a, b) => {
+      if (a.isSel !== b.isSel) return a.isSel ? -1 : 1;
+      const ta = typeof a.place.tier === "number" ? a.place.tier : 4;
+      const tb = typeof b.place.tier === "number" ? b.place.tier : 4;
+      return ta - tb;
+    });
+
+    // 全ピンの丸印座標を先に控え、他のピンの丸印自体を名札が覆い隠さないようにする
+    const pinDotBoxes = validItems.map((it) => {
+      const pt = map.latLngToContainerPoint([it.place.lat, it.place.lng]);
+      return {
+        key: it.key,
+        pt,
+        box: {
+          left: pt.x - PinDotCollisionRadiusPx,
+          right: pt.x + PinDotCollisionRadiusPx,
+          top: pt.y - PinDotCollisionRadiusPx,
+          bottom: pt.y + PinDotCollisionRadiusPx
+        }
+      };
+    });
+    const ptByKey = new Map(pinDotBoxes.map((d) => [d.key, d.pt]));
+    const occupiedBoxes = [];
+
+    for (const it of validItems) {
+      const k = it.key;
+      const p = it.place;
+      const isSel = it.isSel;
       const isSpot = p.tier === TierLocalSpotValue;
       const fill = isSel ? PinSelectedFillColor : (isSpot ? PinSpotFillColor : PinCityFillColor);
       const border = isSel ? PinSelectedBorderColor : (isSpot ? PinSpotBorderColor : PinCityBorderColor);
@@ -685,13 +752,40 @@
         fillOpacity: 0.97
       }).addTo(paraPinsGroup);
 
+      const dispName = getPlaceDisplayName(p);
+      const pt = ptByKey.get(k);
+      const halfW = Math.round((dispName.length * PinLabelCharWidthPx + PinLabelHorizontalPadPx) * 0.5);
+      const candBox = isSel
+        ? {
+            left: pt.x - halfW,
+            right: pt.x + halfW,
+            top: pt.y - PinLabelVerticalOffsetPx - PinLabelHeightPx,
+            bottom: pt.y - PinLabelVerticalOffsetPx
+          }
+        : {
+            left: pt.x - halfW,
+            right: pt.x + halfW,
+            top: pt.y + PinLabelVerticalOffsetPx,
+            bottom: pt.y + PinLabelVerticalOffsetPx + PinLabelHeightPx
+          };
+
+      let showPermanent = isSel;
+      if (!isSel) {
+        const hitsPlacedLabel = occupiedBoxes.some((ob) => boxesOverlap(candBox, ob, PinLabelCollisionGapPx));
+        const hitsOtherPinDot = pinDotBoxes.some((db) => db.key !== k && boxesOverlap(candBox, db.box, 1));
+        showPermanent = !hitsPlacedLabel && !hitsOtherPinDot;
+      }
+      if (showPermanent) {
+        occupiedBoxes.push(candBox);
+      }
+
       const cls = ["pin-tag"];
       if (isSpot) cls.push("spot-tier5");
       if (isSel) cls.push("selected");
-      marker.bindTooltip(`<span class="${cls.join(" ")}">${escapeHtml(getPlaceDisplayName(p))}</span>`, {
-        permanent: true,
-        direction: isSel ? "top" : "bottom",
-        offset: [0, isSel ? -7 : 7],
+      marker.bindTooltip(`<span class="${cls.join(" ")}">${escapeHtml(dispName)}</span>`, {
+        permanent: showPermanent,
+        direction: isSel || !showPermanent ? "top" : "bottom",
+        offset: [0, isSel || !showPermanent ? -7 : 7],
         className: "transparent-tooltip",
         pane: isSel ? "selectedLabelPane" : "pinPane"
       });
@@ -787,7 +881,7 @@
       const selfDisp = getPlaceDisplayName(p);
       const showParentSuffix = typeof p.tier === "number" ? p.tier >= MinTierForParentSuffix : !p.isArea;
       const parentObj = (showParentSuffix && parentKey) ? state.placeCache.get(parentKey) : null;
-      const parentDisp = parentObj ? getPlaceDisplayName(parentObj) : (showParentSuffix && p.province ? p.province : "");
+      const parentDisp = parentObj ? getPlaceDisplayName(parentObj) : (showParentSuffix && p.province ? translateRegionLabel(p.province) : "");
       const provStr = (parentDisp && parentDisp !== selfDisp && parentDisp !== p.key)
         ? `（${escapeHtml(parentDisp)}）`
         : "";
@@ -804,7 +898,10 @@
     }
   }
 
-  map.on("zoomend", renderBaseWater);
+  map.on("zoomend", () => {
+    renderBaseWater();
+    drawParagraphPins();
+  });
   window.addEventListener("resize", () => map.invalidateSize());
 
   // ==========================================================================
