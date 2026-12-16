@@ -380,6 +380,32 @@
 
     .detail-media-grid.one-col { grid-template-columns: 1fr; }
     .detail-media-grid.two-cols { grid-template-columns: repeat(2, 1fr); }
+    .detail-media-grid.three-cols { grid-template-columns: repeat(3, 1fr); }
+
+    .mobile-showcase-wrap {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      margin-bottom: 1.25rem;
+    }
+    .mobile-showcase-head {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 5px solid var(--vivid-green);
+      line-height: 1.4;
+    }
+    .mobile-showcase-wrap .detail-img-box {
+      background: #0f172a;
+      padding: 6px;
+    }
+    .mobile-showcase-wrap .detail-img-box img {
+      max-height: 390px;
+      border-radius: 6px;
+    }
 
     .detail-figure {
       background: var(--box-gray);
@@ -791,6 +817,7 @@
       header { padding: 0.6rem 0.85rem; }
       .overview-grid,
       .detail-media-grid.two-cols,
+      .detail-media-grid.three-cols,
       .sample-grid,
       .cta-grid,
       .pricing-grid {
@@ -1414,6 +1441,34 @@
           </div>
         </div>
 
+      </div>
+
+      <div class="mobile-showcase-wrap">
+        <div class="mobile-showcase-head">
+          📱 <span class="lang-content ja">スマートフォンのブラウザでもそのまま縦書き原稿を書けます（専用アプリ不要）</span><span class="lang-content en">Write &amp; Edit Vertical Manuscripts Directly in Your Smartphone Browser (No App Install)</span><span class="lang-content zh">手機瀏覽器亦可直接撰寫與編排直書原稿（免安裝專用 App）</span><span class="lang-content ko">스마트폰 브라우저에서도 그대로 세로쓰기 원고를 집필할 수 있습니다 (전용 앱 불필요)</span>
+        </div>
+        <div class="detail-media-grid three-cols" style="margin-bottom: 0;">
+          <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/mobile_write_01_genko_board.png')">
+            <div class="detail-img-box">
+              <img src="../images/paper-editor/mobile_write_01_genko_board.png" alt="スマホブラウザでの縦書き原稿用紙表示画面" loading="lazy" />
+            </div>
+            <figcaption class="detail-caption"><span class="lang-content ja">① 縦書き紙面・原稿用紙の表示（2本指ピンチで拡大縮小、段落タップで編集）</span><span class="lang-content en">1. Vertical page &amp; manuscript grid view (pinch to zoom, tap any block to edit)</span><span class="lang-content zh">① 直書紙面與稿紙預覽（支援雙指縮放，點選段落即可編輯）</span><span class="lang-content ko">① 세로 지면·원고지 표시 (두 손가락 핀치 확대·축소, 단락 탭으로 편집)</span></figcaption>
+          </figure>
+
+          <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/mobile_write_02_flick_editor.png')">
+            <div class="detail-img-box">
+              <img src="../images/paper-editor/mobile_write_02_flick_editor.png" alt="スマホのフリックキーボード表示中も広く書ける執筆画面" loading="lazy" />
+            </div>
+            <figcaption class="detail-caption"><span class="lang-content ja">② キーボード表示中も入力欄が広く保たれ、「反映する」が隠れず執筆可能</span><span class="lang-content en">2. Clean writing area above the mobile keyboard with always-visible Apply controls</span><span class="lang-content zh">② 彈出手機鍵盤時仍保留寬敞輸入區，「套用」按鈕不遭遮擋</span><span class="lang-content ko">② 키보드가 올라와도 넓은 입력창이 유지되며 「반영」 버튼이 가려지지 않음</span></figcaption>
+          </figure>
+
+          <figure class="detail-figure" onclick="openImageModal('../images/paper-editor/mobile_write_03_format_panel.png')">
+            <div class="detail-img-box">
+              <img src="../images/paper-editor/mobile_write_03_format_panel.png" alt="スマホ画面で書式ボタンを開いて文字サイズ・ルビ・字下げを設定する画面" loading="lazy" />
+            </div>
+            <figcaption class="detail-caption"><span class="lang-content ja">③ 上部の「書式」を押せば、ふりがな・漢文返り点・字下げ・傍線もスマホで設定</span><span class="lang-content en">3. Tap Format to set furigana, Kanbun marks, indents, and side-lines on mobile</span><span class="lang-content zh">③ 點選上方「格式」即可在手機設定注音、返點、縮排與旁線</span><span class="lang-content ko">③ 상단의 「서식」을 누르면 루비·반점·들여쓰기·방선도 스마트폰에서 설정</span></figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="cta-grid">
