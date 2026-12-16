@@ -19,8 +19,10 @@
   const MobileBreakpointPx = 860;
   const InitialMapCenterLatLng = [34.2, 113.5];
   const InitialMapZoomLevel = 6.0;
-  const MinMapZoomLevel = 4.5;
+  const MinMapZoomLevel = 3.5;
   const MaxMapZoomLevel = 10.0;
+  const DefaultWideMapBoundsLatLng = [[-16.6362, 22.5], [62.9152, 157.5]];
+  const MapMaxBoundsViscosity = 0.92;
   const AutoFocusCityZoomLevel = 6.6;      // 第4段階（県・都市）クリック時の標準ズーム
   const AutoFocusSpotZoomLevel = 7.1;      // 第5段階（関・亭・局地）クリック時の標準ズーム
   const AutoFocusAreaMaxZoomLevel = 6.4;   // 第1〜3段階（大地域・州・郡）クリック時の最大ズーム
@@ -494,11 +496,14 @@
   // 1. 大陸カラー歴史白地図（Leaflet + Natural Earth CC0 + SRTM PD）
   // ==========================================================================
   const VEC = window.PD_EAST_ASIA_VECTORS;
+  const wideMapBounds = (VEC && VEC.wide_image_bounds) ? VEC.wide_image_bounds : DefaultWideMapBoundsLatLng;
   const map = L.map("map", {
     center: InitialMapCenterLatLng,
     zoom: InitialMapZoomLevel,
     minZoom: MinMapZoomLevel,
     maxZoom: MaxMapZoomLevel,
+    maxBounds: wideMapBounds,
+    maxBoundsViscosity: MapMaxBoundsViscosity,
     zoomSnap: 0.25,
     preferCanvas: true,
     zoomControl: false
@@ -516,6 +521,12 @@
   map.createPane("selectedLabelPane").style.zIndex = PaneZIndexSelectedLabel;
 
   const waterCanvas = L.canvas({ pane: "waterVectorPane", padding: 0.5 });
+  if (VEC && VEC.wide_image_bounds) {
+    L.imageOverlay(`${AssetBasePath}/map_assets/terrain_eurasia_wide.jpg`, VEC.wide_image_bounds, {
+      pane: "rasterTerrainPane",
+      interactive: false
+    }).addTo(map);
+  }
   if (VEC && VEC.image_bounds) {
     L.imageOverlay(`${AssetBasePath}/map_assets/terrain_strategic_color.jpg`, VEC.image_bounds, {
       pane: "rasterTerrainPane",
