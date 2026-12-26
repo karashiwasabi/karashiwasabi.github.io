@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Androidタブレットで縦書き原稿・小説を書く方法｜iPadやSurface不要・ブラウザ完結｜Line-aligned</title>
+  <meta name="description" content="iPadやSurfaceなど高価な端末がなくても、手元のAndroidタブレットやスマホ・Chromebookのブラウザだけで本格的な縦書き原稿・小説・原稿用紙が書けます。ふりがな・行間固定・滑らかなピンチ拡大に対応し、PDF・PNG・単一HTML・Kindle EPUB 3へ出力。登録・Googleアカウント不要で無料お試し。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/android-tablet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/android-tablet.html">
+  <meta property="og:title" content="Androidタブレットで縦書き原稿・小説を書く方法｜iPadやSurface不要｜Line-aligned">
+  <meta property="og:description" content="iPadやSurfaceがなくても、Androidタブレットのブラウザだけで縦書き原稿・原稿用紙・ふりがな執筆からPDF・HTML・EPUB 3出力まで完結。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/mobile_write_01_genko_board.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/mobile_write_01_genko_board.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "iPadやWindows PC（Surfaceなど）がなくても、Androidタブレットだけで縦書き原稿を書けますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Line-aligned はアプリのインストールが不要なブラウザ完結型の縦書き組版ソフトです。Androidタブレットの Chrome などのブラウザから開くだけで、400字詰め・200字詰め原稿用紙やB6・文庫判の縦書き小説、ふりがな・見出し付きの原稿をそのまま執筆できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AndroidタブレットにBluetoothキーボードを繋いで長文を書くことはできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。外付けのBluetoothキーボードを接続してそのまま長文入力でき、画面キーボード使用時も入力枠と「反映する」ボタンが隠れないレイアウトに自動調整されます。2本指のピンチ操作では上部メニューバーを固定したまま紙面だけを滑らかに拡大・縮小できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Androidタブレットで書いた原稿の続きを、自宅のパソコンで編集したり印刷したりできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。原稿データ（.json）や Markdown（.md）・テキスト（.txt）を手元に保存して移す方法のほか、Googleドライブへの直接保存・読み込みにも対応しています。また、買い切り製品版ライセンスキー（同時1台）は別の端末でキーを入力するだけで自動的に切り替わるため、Androidタブレットと自宅PCを行き来して使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "利用を始めるのにGoogleアカウントへのログインや会員登録は必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要です。無料お試し、手元ファイル（.docx / .md / .txt / .json）の読み書き、1ページ以内の出力、製品版ライセンスキーの有効化までGoogleアカウント不要で使えます（Googleドキュメント読込・Googleドライブ保存を使いたい場合のみ、その操作時に連携します）。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-light: #ecfdf5;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #1e293b;
+      --text-muted: #5f6368;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #dbe2ea;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.4rem 1.2rem 2rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+      color: #475569;
+      max-width: 800px;
+      margin: 0 auto 1.3rem;
+    }
+
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .usecase-chip {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #1e293b;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .quick-launch-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto 1.35rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-launch-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: var(--transition);
+    }
+
+    .cta-btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .cta-btn-emerald:hover { background: var(--emerald-hover); }
+
+    .cta-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .cta-btn-primary:hover { background: var(--primary-hover); }
+
+    .cta-btn-outline {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+    }
+    .cta-btn-outline:hover { background: #f1f5f9; border-color: #64748b; }
+
+    .shot-trio-grid {
+      max-width: 960px;
+      margin: 1.25rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .shot-panel-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shot-panel-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      background: #0f172a;
+    }
+
+    .shot-panel-label {
+      font-size: 0.82rem;
+      color: #1e293b;
+      margin-top: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+
+    .phase-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .phase-badge.step2 { background: #dc2626; }
+    .phase-badge.step3 { background: #059669; }
+
+    .phase-title {
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phase-desc {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 1.15rem;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 0.6rem;
+    }
+
+    .compare-box {
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      border: 2px solid #dbe2ea;
+      background: #f8fafc;
+    }
+
+    .compare-box.is-editor {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .compare-box h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+      color: #0f172a;
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .compare-box li { margin-bottom: 0.4rem; }
+
+    .feature-shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feature-shot-card {
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .phone-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .phone-step-num {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .phone-step-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .phone-step-caption {
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .device-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .device-table th, .device-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .device-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-top: 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin-top: 1rem;
+    }
+
+    .sample-launch-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: var(--transition);
+    }
+
+    .sample-launch-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .sample-launch-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .sample-launch-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 1rem;
+    }
+
+    .pricing-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .pricing-card.is-pro {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+    }
+
+    .price-tag small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: #ffffff;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 780px) {
+      .shot-trio-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .feature-shot-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      header {
+        flex-direction: column;
+        padding: 0.65rem 0.9rem;
+      }
+      .phase-section {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.7rem;">
+      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 総合トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
+        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📋 Line-aligned 機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">✏️ ブラウザで無料お試し</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📱 Androidタブレット・スマホ・Chromebook対応 ／ アプリ不要・登録不要</div>
+      <h1>iPad や Surface がなくても、<br>Androidタブレットのブラウザだけで縦書き原稿が書ける</h1>
+      <p class="hero-lead">
+        小説・エッセイ・同人誌・読書感想文などの縦書き執筆は、これまで Windows 専用ソフトや iPad（iOS）専用アプリが前提になりがちでした。<code>Line-aligned</code> はブラウザだけで動く縦書き組版ソフトのため、手元の <strong>Androidタブレットやスマートフォン、Chromebook</strong> でそのまま開いて、原稿用紙・ふりがな・書籍判型の執筆から出力まで完結します。
+      </p>
+
+      <div class="usecase-chips">
+        <span class="usecase-chip">iPad・Surface不要（手頃なAndroidタブレットで動作）</span>
+        <span class="usecase-chip">Bluetoothキーボード＆タッチ両対応</span>
+        <span class="usecase-chip">メニュー固定の滑らかピンチ拡大縮小</span>
+        <span class="usecase-chip">Googleログイン不要で無料お試し</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">👇 Androidタブレット・スマホのブラウザからそのまま開いて操作感を無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            📝 原稿用紙（200字詰め）を開いて試す（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            📖 縦書き小説（B6判）を開いて試す（無料）
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+          </a>
+        </div>
+      </div>
+
+      <div class="shot-trio-grid">
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/mobile_write_01_genko_board.png" alt="ブラウザ上で原稿用紙を表示しピンチ拡大・段落タップで編集できる画面" onclick="openImageModal('../images/paper-editor/mobile_write_01_genko_board.png')" />
+          <div class="shot-panel-label">▲ 1. 縦書き紙面・原稿用紙をそのまま表示＆滑らかピンチ拡大</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/mobile_write_02_flick_editor.png" alt="キーボード表示中でも入力枠と反映するボタンが隠れない執筆画面" onclick="openImageModal('../images/paper-editor/mobile_write_02_flick_editor.png')" />
+          <div class="shot-panel-label">▲ 2. キーボードに隠れない集中入力欄（外付けキーボードも快適）</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/mobile_write_03_format_panel.png" alt="上部の書式ボタンからふりがな・返り点・字下げ・傍線を設定できる画面" onclick="openImageModal('../images/paper-editor/mobile_write_03_format_panel.png')" />
+          <div class="shot-panel-label">▲ 3. 書式パネルでふりがな・字下げ・傍線・見出しもその場で設定</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">比較</span>
+        <div><h2 class="phase-title">なぜ「Androidタブレットで縦書き執筆」が難しいと言われてきたのか</h2></div>
+      </div>
+      <p class="phase-desc">
+        「外出先やリビングで気軽に縦書き原稿を書きたいだけなのに、高額な iPad や Surface を買わなければならない」——そんな端末の壁をなくすために、ブラウザ標準技術だけで組版できる構成にしています。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の縦書き執筆環境</h3>
+          <ul>
+            <li>一太郎や Word のフル機能版は Windows PC / Surface が前提で、端末代とソフト代の負担が大きい</li>
+            <li>人気の縦書き小説アプリ（縦式など）は iPad / iPhone（iOS）専用が多く、Androidタブレットでは使えない</li>
+            <li>Android向けの汎用メモアプリは横書き中心で、ふりがな・原稿用紙マス目・書籍PDFやEPUB 3出力まで一貫して扱えない</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned（ブラウザ完結・OS不問）</h3>
+          <ul>
+            <li><strong>1〜3万円台の手頃な Androidタブレット</strong>でも Chrome ブラウザを開くだけでそのまま縦書き組版が動く</li>
+            <li>アプリのインストールや OS ごとの買い直しが不要。<strong>Android・Chromebook・iPad・Windows・Mac すべて同じ画面・同じデータ</strong>で編集できる</li>
+            <li>執筆から、ふりがな・400字/200字原稿用紙・段組・PDF・PNG・フォント内蔵HTML・Kindle EPUB 3 出力まで1か所で完結する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">操作性</span>
+        <div><h2 class="phase-title">Androidタブレット・スマホでの執筆に向けた 4つの工夫</h2></div>
+      </div>
+
+      <div class="feature-shot-grid">
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">1</span>
+            <div class="phone-step-title">上部メニュー固定のまま、紙面だけ滑らかにピンチ拡大縮小</div>
+          </div>
+          <div class="phone-step-caption">
+            2本指のピンチ操作中は紙面だけを GPU 合成で滑らかに拡大・縮小し、指を離した瞬間に高精細で再描画します。上部メニューバーが一緒に拡大されて画面外へ消えるストレスがなく、大判の B4・A3 紙面も画面幅へ自動で収まります。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">2</span>
+            <div class="phone-step-title">Bluetoothキーボードも画面キーボードも扱いやすい入力欄</div>
+          </div>
+          <div class="phone-step-caption">
+            段落をタップして開く編集画面では、画面サイズに合わせて書式パネルを折りたたんで入力枠を広く確保します。外付けの Bluetooth キーボードを繋いで長文を打ち込む使い方にも、手持ちのフリック入力にもそのまま対応します。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">3</span>
+            <div class="phone-step-title">手元の .txt / .md / .docx と Googleドライブの両方に対応</div>
+          </div>
+          <div class="phone-step-caption">
+            タブレット内に保存したテキスト・Markdown・Wordファイルをそのまま開いて縦書きに変換できます。外出先は Androidタブレットで書き、帰宅後はパソコンで Googleドライブから続きを開いて印刷入稿する、といった使い分けもスムーズです。
+          </div>
+        </div>
+
+        <div class="feature-shot-card">
+          <div class="phone-step-head">
+            <span class="phone-step-num">4</span>
+            <div class="phone-step-title">買い切りキー1本で、タブレットとPCを自由に行き来</div>
+          </div>
+          <div class="phone-step-caption">
+            製品版ライセンスは同時1台利用ですが、別の端末でライセンスキーを入力するだけで自動的に新しい端末へ切り替わります。Androidタブレット用・Windows PC用と別々に買い直す必要はありません。
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-emerald">
+        <strong>💡 使い分けの目安：</strong> 執筆・ふりがな・原稿用紙チェック・PNG画像出力・単一HTML（Googleサイト公開）・電子書籍（EPUB 3）書き出しは Androidタブレットやスマホのブラウザ上で完結します。最終的な原寸サイズでの紙印刷や印刷所向けPDF保存を行う場合は、パソコン版 Chrome / Edge から同じ原稿を開いて出力すると確実です。
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">対応端末</span>
+        <div><h2 class="phase-title">手持ちの端末別・おすすめの始め方</h2></div>
+      </div>
+
+      <table class="device-table">
+        <thead>
+          <tr>
+            <th>お使いの端末</th>
+            <th>おすすめの使い方</th>
+            <th>相性のよい見本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Androidタブレット（8〜12インチ）</strong></td>
+            <td>横向き画面＋Bluetoothキーボードで長文執筆。Chrome の「ホーム画面に追加」をしておくとアプリ感覚で1タップ起動できます。</td>
+            <td>400字原稿用紙・小説B6判・台本・漢文プリント</td>
+          </tr>
+          <tr>
+            <td><strong>スマートフォン（Android / iPhone）</strong></td>
+            <td>移動中やすき間時間の執筆・誤字修正・試し読みHTMLのプレビュー確認に。</td>
+            <td>200字詰め原稿用紙（スマホ幅）・小説試し読み</td>
+          </tr>
+          <tr>
+            <td><strong>Chromebook / Windows / Mac</strong></td>
+            <td>タブレットで書いた原稿の仕上げ・複数ページの原寸PDF印刷・印刷所入稿データの作成に。</td>
+            <td>全20種すべての見本・大判B4/A3・冊子PDF</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">基本機能</span>
+        <div><h2 class="phase-title">Line-aligned でできる 4つのこと</h2></div>
+      </div>
+      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #1e293b; line-height: 1.85; font-weight: 700;">
+        <li>Googleドキュメントや Word（<code>.docx</code>）、Markdown（<code>.md</code>）・テキスト（<code>.txt</code>）を読み込んで、</li>
+        <li>ルーズリーフのように行間を固定（<code>4.0〜30.0mm</code> のミリ単位指定に対応）。</li>
+        <li>縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
+        <li>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+      </ol>
+      <div class="sample-grid">
+        <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="sample-launch-btn">
+          <span class="sample-launch-title">📝 200字詰め原稿用紙（スマホ・タブレット幅）</span>
+          <span class="sample-launch-sub">緑マス目・ルビ欄つきで開いてすぐ執筆体験</span>
+        </a>
+        <a href="genko-markdown.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📄 400字詰め原稿用紙・Markdown縦書きガイド</span>
+          <span class="sample-launch-sub">緑・茶・グレー3色の20×20原稿用紙と .md 直接読込</span>
+        </a>
+        <a href="novel-kindle.html" class="sample-launch-btn">
+          <span class="sample-launch-title">📖 縦書き小説・同人誌・Kindle EPUB 3 ガイド</span>
+          <span class="sample-launch-sub">文庫〜A5書籍判型・のど余白・目次奥付つきEPUB出力</span>
+        </a>
+        <a href="vertical-html.html" class="sample-launch-btn">
+          <span class="sample-launch-title">🌐 フォント内蔵HTML・Googleサイト無料公開ガイド</span>
+          <span class="sample-launch-sub">書いた作品を広告なし・無料で縦書きWeb公開</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <div><h2 class="phase-title">無料お試し範囲と製品版ライセンス（先着特別価格 $7.00 ／ 通常 $19・買い切り）</h2></div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 無料お試し版（Googleアカウント・登録不要）</h3>
+          <div class="price-tag">0<small> 円（期限なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li>全編集機能（行間ミリ固定・縦書き／横罫線・原稿用紙・ふりがな・漢文・表・透かし）を期限なしで体験</li>
+            <li>全収録見本のワンクリック読み込み・編集</li>
+            <li><strong>手元ファイル（.docx / .md / .txt）の読み込み ＆ 1ページ以内の保存・全形式出力</strong></li>
+          </ul>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            ✏️ まずは手元の端末から無料で開く
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <h3>✨ 製品版永久ライセンス（買い切り）</h3>
+          <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
+            <li><strong>2ページ以上の文書全体の保存・全形式出力（PDF / 300dpi PNG / フォント内蔵HTML / EPUB 3）</strong></li>
+            <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（Apple Pay / Google Pay / カード対応）</li>
+            <li><strong>端末切替自由（同時1台）：</strong> Androidタブレット・スマホ・Windows・Mac・Chromebook の間でキーを入力するだけで切り替えて使えます</li>
+          </ul>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            🔑 ライセンスキーを購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/linealigned/">Line-aligned 代表ページ</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">フォント内蔵HTML出力</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
