@@ -1184,11 +1184,16 @@
     (function () {
       'use strict';
 
-      /* 本番公開ドメイン判定・GA4計測イベント名・ローカル保存キー・対応言語定数 */
+      /* 本番公開ドメイン判定・GA4計測イベント名・アフィリエイトID・ローカル保存キー定数 */
       const PRODUCTION_HOSTNAME = 'wasabikarashi.com';
       const GA4_AFFILIATE_EVENT_NAME = 'affiliate_click';
+      const AFFILIATE_CONFIG = Object.freeze({
+        AMAZON_TAG: 'wasabikaras00-22',
+        RAKUTEN_ID: '5903aff8.5da70048.5903aff9.ac983a56',
+        RAKUTEN_HGC_BASE: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/'
+      });
       const STORAGE_KEYS = Object.freeze({
-        ITEMS: 'wasabikarashi_study_single_items_v1',
+        ITEMS: 'wasabikarashi_study_single_items_v2',
         LANG: 'wasabikarashi_study_lang_v1'
       });
       const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
@@ -1236,9 +1241,8 @@
           imageUrl: '',
           illustrationType: 'thinkpad-x12',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://search.rakuten.co.jp/search/mall/ThinkPad+X12+Detachable+16GB/' },
-            { shop: 'yahoo', labelJa: 'Yahoo!で16GB在庫を探す', url: 'https://shopping.yahoo.co.jp/search?p=ThinkPad+X12+Detachable+16GB' },
-            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=ThinkPad+X12+Detachable+16GB' }
+            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FThinkPad%2BX12%2BDetachable%2B16GB%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FThinkPad%2BX12%2BDetachable%2B16GB%2F' },
+            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=ThinkPad+X12+Detachable+16GB&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1253,9 +1257,8 @@
           imageUrl: '',
           illustrationType: 'surface-pro',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://search.rakuten.co.jp/search/mall/Surface+Pro+7%2B+16GB/' },
-            { shop: 'yahoo', labelJa: 'Yahoo!で16GB在庫を探す', url: 'https://shopping.yahoo.co.jp/search?p=Surface+Pro+7%2B+16GB' },
-            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=Surface+Pro+7%2B+16GB' }
+            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSurface%2BPro%2B7%252B%2B16GB%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSurface%2BPro%2B7%252B%2B16GB%2F' },
+            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=Surface+Pro+7%2B+16GB&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1270,8 +1273,8 @@
           imageUrl: '',
           illustrationType: 'mx-keys-bolt',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場（MX Keys Mini / LBUSBC）', url: 'https://search.rakuten.co.jp/search/mall/MX+Keys+Mini+Logi+Bolt/' },
-            { shop: 'amazon', labelJa: 'Amazon（MX Keys Mini / LBUSBC）', url: 'https://www.amazon.co.jp/s?k=MX+Keys+Mini+LBUSBC' }
+            { shop: 'rakuten', labelJa: '楽天市場（MX Keys Mini / LBUSBC）', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FMX%2BKeys%2BMini%2BLogi%2BBolt%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FMX%2BKeys%2BMini%2BLogi%2BBolt%2F' },
+            { shop: 'amazon', labelJa: 'Amazon（MX Keys Mini / LBUSBC）', url: 'https://www.amazon.co.jp/s?k=MX+Keys+Mini+LBUSBC&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1286,8 +1289,8 @@
           imageUrl: '',
           illustrationType: 'sanwa-combo',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場でSKB-WL32SETBKを探す', url: 'https://search.rakuten.co.jp/search/mall/SKB-WL32SETBK/' },
-            { shop: 'amazon', labelJa: 'AmazonでSKB-WL32SETBKを探す', url: 'https://www.amazon.co.jp/s?k=SKB-WL32SETBK' }
+            { shop: 'rakuten', labelJa: '楽天市場でSKB-WL32SETBKを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSKB-WL32SETBK%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSKB-WL32SETBK%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでSKB-WL32SETBKを探す', url: 'https://www.amazon.co.jp/s?k=SKB-WL32SETBK&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1302,8 +1305,8 @@
           imageUrl: '',
           illustrationType: 'tenkey-pad',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場でTK-TDP019BKを探す', url: 'https://search.rakuten.co.jp/search/mall/TK-TDP019BK/' },
-            { shop: 'amazon', labelJa: 'AmazonでTK-TDP019BKを探す', url: 'https://www.amazon.co.jp/s?k=TK-TDP019BK' }
+            { shop: 'rakuten', labelJa: '楽天市場でTK-TDP019BKを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTK-TDP019BK%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTK-TDP019BK%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでTK-TDP019BKを探す', url: 'https://www.amazon.co.jp/s?k=TK-TDP019BK&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1318,8 +1321,8 @@
           imageUrl: '',
           illustrationType: 'tenkey-mouse-set',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場でNT-WL23を探す', url: 'https://search.rakuten.co.jp/search/mall/NT-WL23/' },
-            { shop: 'amazon', labelJa: 'AmazonでNT-WL23を探す', url: 'https://www.amazon.co.jp/s?k=NT-WL23SETBK' }
+            { shop: 'rakuten', labelJa: '楽天市場でNT-WL23を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FNT-WL23%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FNT-WL23%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでNT-WL23を探す', url: 'https://www.amazon.co.jp/s?k=NT-WL23SETBK&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1334,8 +1337,8 @@
           imageUrl: '',
           illustrationType: 'wacom-display',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場でWacom Oneを探す', url: 'https://search.rakuten.co.jp/search/mall/Wacom+One+12+13+14/' },
-            { shop: 'amazon', labelJa: 'AmazonでWacom Oneを探す', url: 'https://www.amazon.co.jp/s?k=Wacom+One+14+12' }
+            { shop: 'rakuten', labelJa: '楽天市場でWacom Oneを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FWacom%2BOne%2B12%2B13%2B14%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FWacom%2BOne%2B12%2B13%2B14%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでWacom Oneを探す', url: 'https://www.amazon.co.jp/s?k=Wacom+One+14+12&tag=wasabikaras00-22' }
           ]
         },
         {
@@ -1350,8 +1353,8 @@
           imageUrl: '',
           illustrationType: 'pd-hub',
           links: [
-            { shop: 'rakuten', labelJa: '楽天市場でPD 100W USB-Cハブを探す', url: 'https://search.rakuten.co.jp/search/mall/USB-C+%E3%83%8F%E3%83%96+PD+100W+USB-A/' },
-            { shop: 'amazon', labelJa: 'AmazonでPD 100W USB-Cハブを探す', url: 'https://www.amazon.co.jp/s?k=USB-C+%E3%83%8F%E3%83%96+PD+100W+USB-A' }
+            { shop: 'rakuten', labelJa: '楽天市場でPD 100W USB-Cハブを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2B%25E3%2583%258F%25E3%2583%2596%2BPD%2B100W%2BUSB-A%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2B%25E3%2583%258F%25E3%2583%2596%2BPD%2B100W%2BUSB-A%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでPD 100W USB-Cハブを探す', url: 'https://www.amazon.co.jp/s?k=USB-C+%E3%83%8F%E3%83%96+PD+100W+USB-A&tag=wasabikaras00-22' }
           ]
         }
       ];
@@ -1367,6 +1370,37 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * 通常のAmazon・楽天市場URLが入力された場合でも自動的にアフィリエイトID付きURLへ変換する
+       */
+      function ensureAffiliateUrl(rawUrl, shopKey) {
+        const clean = sanitizeHttpUrl(rawUrl);
+        if (clean === '#') {
+          return '#';
+        }
+        try {
+          const parsed = new URL(clean);
+          const host = parsed.hostname.toLowerCase();
+          if ((shopKey === 'amazon' || host.indexOf('amazon.co.jp') >= 0) && host.indexOf('amzn.to') < 0) {
+            if (!parsed.searchParams.get('tag')) {
+              parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
+            }
+            return parsed.toString();
+          }
+          if (
+            (shopKey === 'rakuten' || host.indexOf('rakuten.co.jp') >= 0) &&
+            host.indexOf('hb.afl.rakuten.co.jp') < 0 &&
+            host.indexOf('a.r10.to') < 0
+          ) {
+            const encoded = encodeURIComponent(clean);
+            return AFFILIATE_CONFIG.RAKUTEN_HGC_BASE + '?pc=' + encoded + '&m=' + encoded;
+          }
+        } catch (_err) {
+          /* URL解析不能時はサニタイズ済みの文字列をそのまま返す */
+        }
+        return clean;
       }
 
       function sanitizeHttpUrl(rawUrl) {
@@ -1656,7 +1690,7 @@
           const shopKey = String(lnk.shop || 'rakuten').toLowerCase();
           const meta = SHOP_BUTTON_META[shopKey] || SHOP_BUTTON_META.rakuten;
           const label = escapeHtml(lnk.labelJa || meta.defaultLabel);
-          const safeUrl = escapeHtml(sanitizeHttpUrl(lnk.url));
+          const safeUrl = escapeHtml(ensureAffiliateUrl(lnk.url, shopKey));
           const safeId = escapeHtml(item.id || '');
           const safeSlot = escapeHtml(item.slotId || '');
           return `<a href="${safeUrl}" target="_blank" rel="nofollow sponsored noopener" class="study-shop-btn ${meta.className}" data-aff-shop="${escapeHtml(shopKey)}" data-aff-id="${safeId}" data-aff-name="${titleText}" data-aff-slot="${safeSlot}">${label}</a>`;
@@ -1711,11 +1745,10 @@
             <summary style="cursor:pointer; font-size:0.85rem; font-weight:700; color:#d4a853;">＋ この棚に好きな商品を追加する</summary>
             <div class="shelf-add-form">
               <input type="text" id="add-name-${slotId}" placeholder="商品名（必須）">
-              <input type="url" id="add-url-${slotId}" placeholder="アフィリエイトリンクURL（必須）">
+              <input type="url" id="add-url-${slotId}" placeholder="商品URL（普通の楽天・Amazon URLでも自動でID付与）">
               <select id="add-shop-${slotId}">
                 <option value="rakuten">楽天市場ボタン</option>
                 <option value="amazon">Amazonボタン</option>
-                <option value="yahoo">Yahoo!ボタン</option>
               </select>
               <input type="text" id="add-price-${slotId}" placeholder="価格目安（例: 3,480円）">
               <input type="url" id="add-img-${slotId}" placeholder="商品画像URL（空欄でも可）">
@@ -1771,6 +1804,7 @@
         }
         const shop = shopSelect ? shopSelect.value : 'rakuten';
         const meta = SHOP_BUTTON_META[shop] || SHOP_BUTTON_META.rakuten;
+        const affiliateUrl = ensureAffiliateUrl(url, shop);
 
         currentItems.push({
           id: 'item-' + Date.now(),
@@ -1783,7 +1817,7 @@
           commentJa: commentInput ? commentInput.value.trim() : '',
           imageUrl: imgInput ? imgInput.value.trim() : '',
           illustrationType: 'pd-hub',
-          links: [{ shop: shop, labelJa: meta.defaultLabel, url: url }]
+          links: [{ shop: shop, labelJa: meta.defaultLabel, url: affiliateUrl }]
         });
 
         saveItemsState();
