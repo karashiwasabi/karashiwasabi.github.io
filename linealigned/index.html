@@ -74,25 +74,27 @@
     <link rel="stylesheet" href="common.css">
   <style>
     /* ==========================================================================
-       Line-aligned 代表LP — A4紙面（210mm ／ スマホ 100×140mm 基準）組版スタイルシート
-       総合トップと完全同一の「机（#e4e8ee）＋上質白紙（#ffffff）＋角丸ゼロ＋ビビッド特色刷り」へ統一
+       Line-aligned 代表LP — A4縦紙面（画面最大860px＝スマホ最大430px×2列 ／ スマホ width: 100%）
+       トップページと同一の「机（#e4e8ee）＋上質白紙（#ffffff）＋角丸ゼロ＋ビビッド特色」へ統一
        ========================================================================== */
     @page {
       size: A4 portrait;
-      margin: 10mm 0;
+      margin: 10mm;
     }
 
     :root {
-      --screen-sheet-max-width-px: 1360px;
-      --screen-edge-gutter-px: 32px;
-      --sheet-a4-width-mm: 210mm;
-      --sheet-pad-y-mm: 28px;
-      --sheet-pad-x-mm: 36px;
-      --sheet-gap-mm: 24px;
-      --sheet-mobile-width-mm: 100mm;
-      --sheet-mobile-pad-y-mm: 7mm;
-      --sheet-mobile-pad-x-mm: 5.5mm;
-      --mobile-screen-gutter-px: 12px;
+      --sheet-a4-screen-max-width-px: 860px;
+      --sheet-pad-y-px: 24px;
+      --sheet-pad-x-px: 30px;
+      --sheet-gap-px: 22px;
+      --desk-pad-top-px: 18px;
+      --desk-pad-x-px: 16px;
+      --desk-pad-bottom-px: 44px;
+      --desk-mobile-pad-top-px: 10px;
+      --desk-mobile-pad-x-px: 6px;
+      --desk-mobile-pad-bottom-px: 28px;
+      --mobile-sheet-pad-y-px: 16px;
+      --mobile-sheet-pad-x-px: 14px;
 
       --overview-cols-pc: 2;
       --overview-thumb-width-px: 112px;
@@ -136,18 +138,18 @@
       color: var(--ink-main) !important;
       font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif;
       line-height: 1.65;
-      padding: 18px 12px 44px !important;
+      padding: var(--desk-pad-top-px) var(--desk-pad-x-px) var(--desk-pad-bottom-px) !important;
       max-width: 100%;
       overflow-x: clip;
     }
 
-    /* A4用紙内統合型の固定ナビゲーションバー（全幅ヘッダー・4色グラデ・丸ピルを廃止） */
+    /* A4横用紙内統合型の固定ナビゲーションバー */
     header.la-site-header {
       position: sticky !important;
       top: 0 !important;
       z-index: 120 !important;
-      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px))) !important;
-      max-width: 100% !important;
+      width: 100% !important;
+      max-width: var(--sheet-a4-screen-max-width-px) !important;
       margin: 0 auto !important;
       background: rgba(255, 255, 255, 0.96) !important;
       backdrop-filter: blur(4px);
@@ -157,7 +159,7 @@
       border-right: var(--rule-thin-px) solid #bfc8d4 !important;
       border-bottom: var(--rule-thin-px) solid var(--rule-light) !important;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-      padding: 7px var(--sheet-pad-x-mm) !important;
+      padding: 7px var(--sheet-pad-x-px) !important;
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
@@ -229,32 +231,30 @@
       color: #ffffff !important;
     }
 
-    .lang-switcher {
-      border-radius: 0 !important;
-      background: #ffffff !important;
-      border: var(--rule-thin-px) solid var(--rule-mid) !important;
-      padding: 1px !important;
-      gap: 1px !important;
+    .lang-select {
+      appearance: auto;
+      background: var(--paper-bg);
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 3px 8px;
+      border-radius: 0;
+      cursor: pointer;
     }
 
-    .lang-btn {
-      border-radius: 0 !important;
-      font-size: 0.72rem !important;
-      padding: 2px 6px !important;
-    }
-
-    /* A4用紙スタックコンテナ */
+    /* A4横用紙スタックコンテナ */
     .container {
-      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
-      max-width: 100%;
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
       margin: 0 auto;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: var(--sheet-gap-mm);
+      gap: var(--sheet-gap-px);
     }
 
-    /* 共通A4紙面シート（1段目・2段目各詳細・3段目サンプル＆料金すべて同一A4幅の角丸ゼロ上質紙） */
+    /* 共通A4横紙面シート */
     .overview-box,
     .detail-section,
     .bottom-section,
@@ -265,7 +265,7 @@
       border: var(--rule-thin-px) solid #bfc8d4 !important;
       border-radius: 0 !important;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.09) !important;
-      padding: var(--sheet-pad-y-mm) var(--sheet-pad-x-mm) !important;
+      padding: var(--sheet-pad-y-px) var(--sheet-pad-x-px) !important;
       margin: 0 !important;
       scroll-margin-top: 56px;
     }
@@ -806,19 +806,19 @@
       font-size: 0.78rem;
       color: var(--ink-muted);
       line-height: 1.55;
-      padding: 8mm var(--sheet-pad-x-mm) !important;
+      padding: 16px var(--sheet-pad-x-px) !important;
     }
 
-    /* フッターもA4用紙幅の奥付シートとして統合 */
+    /* フッターもA4横用紙幅の奥付シートとして統合 */
     footer {
-      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px))) !important;
-      max-width: 100% !important;
-      margin: var(--sheet-gap-mm) auto 0 !important;
+      width: 100% !important;
+      max-width: var(--sheet-a4-screen-max-width-px) !important;
+      margin: var(--sheet-gap-px) auto 0 !important;
       background: var(--paper-bg) !important;
       border: var(--rule-thin-px) solid #bfc8d4 !important;
       border-top: var(--rule-thick-px) solid var(--rule-strong) !important;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08) !important;
-      padding: 10mm var(--sheet-pad-x-mm) !important;
+      padding: 18px var(--sheet-pad-x-px) !important;
       text-align: left !important;
       font-size: 0.78rem !important;
     }
@@ -865,7 +865,8 @@
         display: none !important;
       }
       .container, footer {
-        width: var(--sheet-a4-width-mm) !important;
+        width: 100% !important;
+        max-width: none !important;
         margin: 0 auto !important;
         gap: 0 !important;
       }
@@ -877,7 +878,7 @@
       }
     }
 
-    /* スマホ表示（100×140mm 紙面基準：横100mm ≒ 378px 等倍レイアウト） */
+    /* スマホ・狭幅表示（1列縦積み・width: 100%＋左右わずかな机余白） */
     @media screen and (max-width: 794px) {
       .overview-grid,
       .detail-media-grid.two-cols,
@@ -899,25 +900,30 @@
 
     @media screen and (max-width: 680px) {
       body {
-        padding: 10px 6px 28px !important;
+        padding: var(--desk-mobile-pad-top-px) var(--desk-mobile-pad-x-px) var(--desk-mobile-pad-bottom-px) !important;
       }
       header.la-site-header,
       .container,
       footer {
-        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px))) !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
       header.la-site-header {
-        padding: 6px var(--sheet-mobile-pad-x-mm) !important;
+        padding: 7px var(--mobile-sheet-pad-x-px) !important;
       }
       .brand-tag {
         display: none !important;
+      }
+      .lang-select {
+        font-size: 0.76rem;
+        padding: 2px 6px;
       }
       .overview-box,
       .detail-section,
       .bottom-section,
       .legacy-note,
       footer {
-        padding: var(--sheet-mobile-pad-y-mm) var(--sheet-mobile-pad-x-mm) !important;
+        padding: var(--mobile-sheet-pad-y-px) var(--mobile-sheet-pad-x-px) !important;
       }
       .overview-grid,
       .detail-media-grid.two-cols,
@@ -940,7 +946,7 @@
   <header class="la-site-header">
     <div class="brand-wrap">
       <a href="/" class="nav-pill">
-        <span class="lang-content ja">総合トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">綜合首頁</span><span class="lang-content ko">종합 홈</span>
+        <span class="lang-content ja">トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">首頁</span><span class="lang-content ko">홈</span>
       </a>
       <a href="/linealigned/" class="brand">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0; display: block;">
@@ -967,12 +973,12 @@
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">
         <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
       </a>
-      <div class="lang-switcher">
-        <button type="button" class="lang-btn active" onclick="setLang('ja')">日本語</button>
-        <button type="button" class="lang-btn" onclick="setLang('en')">English</button>
-        <button type="button" class="lang-btn" onclick="setLang('zh')">中文</button>
-        <button type="button" class="lang-btn" onclick="setLang('ko')">한국어</button>
-      </div>
+      <select id="laLangSelect" class="lang-select" aria-label="Language" onchange="setLang(this.value)">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+      </select>
     </div>
   </header>
 
@@ -1691,7 +1697,7 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/">わさびとからし</a>
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
@@ -1715,10 +1721,8 @@
   <script>
     function setLang(lang) {
       document.body.className = 'lang-' + lang;
-      var langs = ['ja', 'en', 'zh', 'ko'];
-      document.querySelectorAll('.lang-btn').forEach(function(btn, idx) {
-        btn.classList.toggle('active', langs[idx] === lang);
-      });
+      var sel = document.getElementById('laLangSelect');
+      if (sel) sel.value = lang;
     }
 
     function openImageModal(src) {

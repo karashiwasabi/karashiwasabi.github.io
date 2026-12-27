@@ -25,6 +25,11 @@
      * - スマホ幅（360px〜412px）での横はみ出し 0px 厳守・スリム2段ヘッダー（ドロップダウン言語切替）
      * - 灰色〜茶色（ウォームグレージュ×ウォールナット）のシックな書斎トーン＋白台紙商品窓
      */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
     :root {
       --g-blue: #1a73e8;
       --g-green: #1e8e3e;
@@ -52,8 +57,8 @@
       --card-shadow: 0 3px 12px rgba(36, 28, 21, 0.08);
       --transition: all 0.18s ease;
 
-      /* レイアウト寸法定数（単位明記） */
-      --layout-max-width-px: 1060px;
+      /* レイアウト寸法定数（単位明記・PCはA4縦最大860px＝スマホ最大430px×2列、スマホは width: 100%） */
+      --layout-max-width-px: 860px;
       --layout-pad-x-px: 18px;
       --layout-pad-y-px: 28px;
       --section-gap-px: 26px;
@@ -899,7 +904,7 @@
 
     .cable-check-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
@@ -961,7 +966,7 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 794px) {
       .study-slot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .study-product-grid, .study-compare-grid, .cable-check-grid { grid-template-columns: 1fr; }
     }
@@ -1064,7 +1069,7 @@
       </h1>
 
       <p class="study-hero-lead">
-        <span class="lang-content ja">部屋の中でパソコンやタブレットを移動させるたびに、あの重たい黒いACアダプタの塊と硬い電源コードをコンセントから抜いて持ち歩くのは面倒です。自宅の壁や机自体に60W〜65W出力のType-C差込口を作ってしまえば、家の中はやわらかいType-Cケーブル1本だけでどこでも充電でき、外へ出る日だけ小さな2口Type-C充電器を1個カバンに入れれば済みます。あわせて、ディスプレイ付属の太くて長いケーブルが邪魔で手元の充電・データ用ケーブルを挿したら画面が映らなかった失敗から、用途別のケーブル切り分けも整理しました。</span>
+        <span class="lang-content ja">部屋の中でパソコンやタブレットを移動させるたびに、あの重たい黒いACアダプタの塊と硬い電源コードをコンセントから抜いて持ち歩くのは面倒です。自宅の壁や机自体に60W〜65W出力のType-C差込口を作ってしまえば、家の中はやわらかいType-Cケーブル1本だけでどこでも充電でき、外へ出る日だけ小さな2口Type-C充電器を1個カバンに入れれば済みます。あわせて、ディスプレイ付属の太くて長いケーブルが邪魔で手持ちの充電・データ用ケーブルを挿したら画面が映らなかった失敗から、用途別のケーブル切り分けも整理しました。</span>
         <span class="lang-content en">Unplugging a heavy AC power brick and stiff cord just to move between rooms is tedious. Installing 60W–65W USB-C outlets in your wall or clamped to your desk lets you carry nothing more than a soft USB-C cable at home, packing a tiny 2-port GaN charger only when heading out—while separating soft charging cables from short video-capable DisplayPort Alt Mode cables.</span>
         <span class="lang-content zh">每次在書房與客廳之間移動電腦，都得拔下笨重的黑磚變壓器與粗硬電源線實在太累。只要把家裡的牆面插座或桌邊改為 60W〜65W Type-C 插孔，在家只需拿一條柔軟的 Type-C 線就能隨插即充，出門時再帶一顆摺疊雙埠充電器即可；同時釐清為何拿充電數據線接副螢幕會完全沒畫面。</span>
         <span class="lang-content ko">방마다 노트북이나 태블릿을 옮길 때마다 무거운 벽돌 어댑터와 뻣뻣한 전원 코드를 뽑아 들고 다니는 불편함을 없앱니다. 집에서는 벽 매립형이나 책상 클램프형 60W~65W Type-C 포트에 부드러운 케이블 한 줄만 꽂고, 외출할 때만 소형 2포트 충전기를 챙기는 구성과 영상 출력용 케이블 구분법을 정리했습니다.</span>
@@ -1113,7 +1118,7 @@
           <ul>
             <li>PC純正のACアダプタは重くてかさばり、付属の電源コードも硬くて机の上や足元で邪魔になる</li>
             <li>小型の65W GaN充電器は便利だが、高出力で長時間PCを充電し続けると本体がかなりアツアツになる</li>
-            <li>サブディスプレイや液タブ付属のType-Cケーブルが太くて長すぎるため、手元の細い充電・データ用Type-Cケーブルを挿してみたら画面が真っ暗で映らなかった</li>
+            <li>サブディスプレイや液タブ付属のType-Cケーブルが太くて長すぎるため、手持ちの細い充電・データ用Type-Cケーブルを挿してみたら画面が真っ暗で映らなかった</li>
           </ul>
         </div>
         <div class="compare-box is-after">
@@ -1197,7 +1202,7 @@
         <span class="study-shelf-budget">目安：1,200〜2,200円前後</span>
       </div>
       <p class="study-shelf-rationale">
-        壁や机のType-C穴から手元のPC・スマホへ伸ばす「充電専用」のケーブルです。ここは映像線を省いたUSB 2.0規格のシリコン被覆モデル（60W〜100W PD対応）を選ぶことで、驚くほど細くてやわらかく、机の上で引っかからない取り回しになります（※映像用と混ざらないよう白やグレーなど色を変えておくと迷いません）。
+        壁や机のType-C穴からPC・スマホへ伸ばす「充電専用」のケーブルです。ここは映像線を省いたUSB 2.0規格のシリコン被覆モデル（60W〜100W PD対応）を選ぶことで、驚くほど細くてやわらかく、机の上で引っかからない取り回しになります（※映像用と混ざらないよう白やグレーなど色を変えておくと迷いません）。
       </p>
       <div class="study-product-grid" data-study-slot="slot-03-charge-cable"></div>
       <div class="shelf-add-wrap" data-add-slot="slot-03-charge-cable"></div>
@@ -1213,7 +1218,7 @@
         <span class="study-shelf-budget">目安：1,800〜3,400円前後</span>
       </div>
       <p class="study-shelf-rationale">
-        サブディスプレイやワコム液タブ（Wacom One）に付属する1.5m〜2mの太くて硬いケーブルが邪魔な場合、手元の充電用ケーブルを挿しても映像線が入っていないため映りません。必ず「DisplayPort Alt Mode（映像出力）」または「USB4」に対応した0.8m〜1.0mの短め・やわらかめモデルを指名して置き換えます。
+        サブディスプレイやワコム液タブ（Wacom One）に付属する1.5m〜2mの太くて硬いケーブルが邪魔な場合、充電用ケーブルを挿しても映像線が入っていないため映りません。必ず「DisplayPort Alt Mode（映像出力）」または「USB4」に対応した0.8m〜1.0mの短め・やわらかめモデルを指名して置き換えます。
       </p>
       <div class="study-product-grid" data-study-slot="slot-04-video-cable"></div>
       <div class="shelf-add-wrap" data-add-slot="slot-04-video-cable"></div>
@@ -1226,7 +1231,7 @@
         <h2 class="study-sec-title">真っ黒で見分けがつかない手持ちType-Cケーブルの判別と仕分け術</h2>
       </div>
       <p class="study-sec-desc">
-        Type-Cコネクタ内部には最大24本の接点（ピン）がありますが、ロゴ印字はメーカー任意のため、引き出しに転がっている無印ケーブルを外見だけで完璧に見分けるのは困難です。内部構造の違いと、専用テスターを買わずに手元のPCだけで仕分ける現実的な手順をまとめました。
+        Type-Cコネクタ内部には最大24本の接点（ピン）がありますが、ロゴ印字はメーカー任意のため、引き出しに転がっている無印ケーブルを外見だけで完璧に見分けるのは困難です。内部構造の違いと、専用テスターを買わずに自分のPCだけで仕分ける現実的な手順をまとめました。
       </p>
 
       <table class="study-budget-table">
@@ -1298,7 +1303,7 @@
         <span class="study-shelf-budget">目安：4,500〜8,800円前後</span>
       </div>
       <p class="study-shelf-rationale">
-        手元の1〜2本ならモニターに挿して試せば十分ですが、「引き出しに真っ黒な正体不明ケーブルが何十本も溜まっていて一気に断捨離したい」「24ピンのどこが導通しているか、eMarkerチップに何ワット・何Gbpsと記録されているかまで正確に丸裸にしたい」という場合は専用チェッカーが威力を発揮します。ケーブルの両端を基板に挿すだけで中身が画面とランプに出ます。
+        1〜2本ならモニターに挿して試せば十分ですが、「引き出しに真っ黒な正体不明ケーブルが何十本も溜まっていて一気に断捨離したい」「24ピンのどこが導通しているか、eMarkerチップに何ワット・何Gbpsと記録されているかまで正確に丸裸にしたい」という場合は専用チェッカーが威力を発揮します。ケーブルの両端を基板に挿すだけで中身が画面とランプに出ます。
       </p>
       <div class="study-product-grid" data-study-slot="slot-05-checker"></div>
       <div class="shelf-add-wrap" data-add-slot="slot-05-checker"></div>
@@ -1308,7 +1313,7 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/">わさびとからし</a>
       <a href="/study/">わさびの書斎（第1回）</a>
       <a href="/study/usb-c-wiring.html">わさびの書斎（第2回）</a>
       <a href="/privacy.html">プライバシーポリシー</a>
@@ -1783,7 +1788,7 @@
         return {
           svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="充電用Type-Cと映像対応Type-Cの内部結線の違い">
             <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
-            <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">端子は同じType-Cでも中身が別物：手元の充電・データ線でサブ画面が映らない理由</text>
+            <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">端子は同じType-Cでも中身が別物：充電・データ線でサブ画面が映らない理由</text>
 
             <!-- 上段：充電・USB2.0線 -->
             <rect x="34" y="64" width="772" height="88" rx="8" fill="#2c2520" stroke="#c47d74"/>

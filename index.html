@@ -26,8 +26,10 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <style>
     /* ==========================================================================
-       画面表示（PCワイド紙面・A4幅未満縦積み・スマホ100mm）と
-       印刷出力（JIS A4 210×297mm 厳密4枚固定）を明確に分離した定数定義
+       A4縦（210×297mm ／ 画面最大860px＝スマホ最大430px×2列）基準スタイルシート
+       - PC（795px〜）：width: 100% / max-width: 860px の2列紙面（高さ可変・100vw廃止）
+       - スマホ（〜794px）：1列縦積み・width: 100%（左右わずかな机余白のみ）
+       - 印刷：JIS A4縦（@page size: A4 portrait）・文字切れ防止の可変高
        ========================================================================== */
     @page {
       size: A4 portrait;
@@ -35,51 +37,49 @@
     }
 
     :root {
-      /* 画面表示用 紙面幅定数（A4幅 794px より広い環境では最大1360pxのワイド紙面として表示） */
-      --screen-sheet-max-width-px: 1360px;
-      --screen-edge-gutter-px: 32px;
-      --screen-pad-y-px: 28px;
-      --screen-pad-x-px: 36px;
-      --screen-sheet-gap-px: 26px;
-
-      /* 印刷用 JIS A4 物理寸法（210×297mm 厳密固定） */
+      /* A4縦 基準寸法（画面最大860px＝スマホ最大430px×2列 ／ 印刷物理幅 210mm） */
+      --sheet-a4-screen-max-width-px: 860px;
       --sheet-a4-width-mm: 210mm;
-      --sheet-a4-height-mm: 297mm;
-      --sheet-a4-print-safe-height-mm: 296.6mm;
-      --sheet-pad-top-mm: 10.5mm;
-      --sheet-pad-bottom-mm: 10mm;
-      --sheet-pad-side-mm: 14mm;
+      --screen-pad-y-px: 24px;
+      --screen-pad-x-px: 28px;
+      --screen-sheet-gap-px: 24px;
 
-      /* スマホ用物理寸法（Line-aligned Googleサイト用と同一の 100×140mm 基準 ≒ 横378px） */
-      --sheet-mobile-width-mm: 100mm;
-      --sheet-mobile-min-height-mm: 140mm;
-      --sheet-mobile-pad-y-mm: 7mm;
-      --sheet-mobile-pad-x-mm: 5.5mm;
-      --mobile-screen-gutter-px: 12px;
+      /* 机（余白）の定数（PC / スマホ） */
+      --desk-pad-top-px: 18px;
+      --desk-pad-x-px: 16px;
+      --desk-pad-bottom-px: 44px;
+      --desk-mobile-pad-top-px: 10px;
+      --desk-mobile-pad-x-px: 6px;
+      --desk-mobile-pad-bottom-px: 28px;
+      --mobile-sheet-pad-y-px: 16px;
+      --mobile-sheet-pad-x-px: 14px;
+      --mobile-sheet-gap-px: 14px;
 
-      /* 縦書き実演枠の固定列ピッチ・高さ（画面用ゆったり寸法 / 印刷・スマホ用寸法） */
-      --v-col-pitch-screen-px: 38px;
-      --v-box-height-screen-px: 264px;
-      --v-col-pitch-mm: 8.8mm;
+      /* 印刷用余白定数（A4縦・他ブラウザ余白差を見込んだ安全設計） */
+      --sheet-print-pad-y-mm: 10mm;
+      --sheet-print-pad-x-mm: 13mm;
+
+      /* 縦書き実演枠の固定列ピッチ・高さ（画面 / スマホ / 印刷） */
+      --v-col-pitch-screen-px: 34px;
+      --v-box-height-screen-px: 256px;
+      --v-col-pitch-mm: 8.6mm;
       --v-col-pitch-mobile-mm: 8.5mm;
-      --v-box-height-pc-mm: 63mm;
+      --v-box-height-pc-mm: 62mm;
       --v-box-height-mobile-mm: 63mm;
-      --h-ruled-pitch-screen-px: 28px;
-      --h-ruled-pitch-mm: 6.8mm;
-      --en-specimen-width-screen-px: 320px;
+      --h-ruled-pitch-screen-px: 27px;
+      --h-ruled-pitch-mm: 6.6mm;
+      --en-specimen-width-screen-px: 272px;
       --en-specimen-width-mm: 64mm;
 
-      /* ナビゲーション・罫線・グリッド定数 */
+      /* ナビゲーション・罫線・グリッド定数（PC 2列 ⇔ スマホ 1列の1本ルール） */
       --topbar-height-px: 42px;
-      --desk-pad-top-px: 18px;
-      --desk-pad-bottom-px: 44px;
       --grid-cols-two: 2;
       --rule-accent-px: 3px;
       --rule-thick-px: 2px;
       --rule-thin-px: 1px;
-      --thumb-pair-gap-px: 10px;
-      --figure-grid-gap-y-px: 20px;
-      --figure-grid-gap-x-px: 22px;
+      --thumb-pair-gap-px: 8px;
+      --figure-grid-gap-y-px: 18px;
+      --figure-grid-gap-x-px: 18px;
 
       /* ビビッド印刷カラーパレット（澄んだ上質白紙＋高彩度インク発色） */
       --desk-bg: #e4e8ee;
@@ -135,10 +135,10 @@
     }
 
     /* ==========================================================================
-       机の上の用紙スタック ＆ 紙面内統合型の固定ナビゲーションバー（PC画面は最大1360pxワイド表示）
+       机の上のA4縦用紙スタック ＆ 紙面内統合型の固定ナビゲーションバー
        ========================================================================== */
     .desk-stage {
-      padding: var(--desk-pad-top-px) 16px var(--desk-pad-bottom-px);
+      padding: var(--desk-pad-top-px) var(--desk-pad-x-px) var(--desk-pad-bottom-px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -149,8 +149,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
-      max-width: 100%;
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
       min-height: var(--topbar-height-px);
       background: var(--topbar-bg);
       backdrop-filter: blur(4px);
@@ -164,7 +164,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
     }
 
     .topbar-nav {
@@ -206,10 +207,10 @@
       cursor: pointer;
     }
 
-    /* 画面表示用シート：横幅はPCワイド画面へ解放（最大1360px）、高さは自動で文字・図版をゆったり見せる */
+    /* 画面表示用A4縦シート：幅は最大860px（スマホ最大430px×2列）・高さは可変（文字切れ防止） */
     .paper-sheet {
-      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
-      max-width: 100%;
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
       height: auto;
       background-color: var(--paper-bg);
       border: var(--rule-thin-px) solid #bfc8d4;
@@ -224,28 +225,22 @@
     .paper-sheet.is-first-sheet {
       border-top: none;
       padding-top: 20px;
+      scroll-margin-top: 56px;
     }
 
-    .sheet-running-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding-bottom: 5px;
-      margin-bottom: 14px;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
+    #dept-tools {
+      scroll-margin-top: 56px;
     }
 
+    /* ノンブル（ページ番号）は印刷時のみ表示し、画面上では余分なスペースを取らない */
     .sheet-folio {
-      margin-top: 20px;
-      padding-top: 8px;
+      display: none;
+      margin-top: 10px;
+      padding-top: 5px;
       border-top: var(--rule-thin-px) solid var(--rule-light);
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       flex-shrink: 0;
@@ -308,6 +303,8 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .vertical-specimen-body {
@@ -597,7 +594,7 @@
       flex-direction: column;
       justify-content: center;
       gap: 2px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       text-decoration: none;
       color: var(--ink-main);
       background: #ffffff;
@@ -978,7 +975,7 @@
     }
 
     /* ==========================================================================
-       A4幅未満（794px以下）：左右2段・2列を解除して縦に積む（スマホ680px以下は100mm紙面基準）
+       A4縦幅未満（794px以下）：2列を解除して1列縦積み（スマホ width: 100%）へ
        ========================================================================== */
     @media screen and (max-width: 794px) {
       .paper-sticky-nav {
@@ -1030,6 +1027,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .editorial-cell.is-span-two {
+        grid-column: 1 / -1;
         grid-template-columns: minmax(0, 1fr);
         gap: 6px;
       }
@@ -1041,20 +1039,21 @@
 
     @media screen and (max-width: 680px) {
       .desk-stage {
-        padding: 10px 6px 28px;
-        gap: 14px;
+        padding: var(--desk-mobile-pad-top-px) var(--desk-mobile-pad-x-px) var(--desk-mobile-pad-bottom-px);
+        gap: var(--mobile-sheet-gap-px);
       }
       .paper-sticky-nav {
-        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
-        padding: 5px var(--sheet-mobile-pad-x-mm);
-        margin-bottom: -14px;
+        width: 100%;
+        max-width: 100%;
+        padding: 6px var(--mobile-sheet-pad-x-px);
+        margin-bottom: calc(-1 * var(--mobile-sheet-gap-px));
       }
       .topbar-nav {
-        gap: 2px 7px;
-        flex-wrap: nowrap;
+        gap: 4px 10px;
+        flex-wrap: wrap;
       }
       .topbar-link {
-        font-size: 0.71rem;
+        font-size: 0.78rem;
         letter-spacing: 0;
         white-space: nowrap;
       }
@@ -1062,23 +1061,16 @@
         display: none;
       }
       .lang-select {
-        font-size: 0.71rem;
-        padding: 1px 4px;
+        font-size: 0.76rem;
+        padding: 2px 6px;
       }
       .paper-sheet {
-        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
-        min-height: var(--sheet-mobile-min-height-mm);
-        padding: var(--sheet-mobile-pad-y-mm) var(--sheet-mobile-pad-x-mm);
+        width: 100%;
+        max-width: 100%;
+        padding: var(--mobile-sheet-pad-y-px) var(--mobile-sheet-pad-x-px);
       }
       .paper-sheet.is-first-sheet {
-        padding-top: 10px;
-      }
-      .sheet-running-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1px;
-        margin-bottom: 8px;
-        font-size: 0.7rem;
+        padding-top: 12px;
       }
       .masthead {
         flex-direction: column;
@@ -1104,7 +1096,7 @@
     }
 
     /* ==========================================================================
-       印刷（Ctrl+P / PDF保存）専用ルール：全5言語で厳密な A4縦 4枚（210×297mm）に収める
+       印刷（Ctrl+P / PDF保存）専用ルール：JIS A4縦（210×297mm）で文字切れなく出力
        ========================================================================== */
     @media print {
       html, body {
@@ -1112,7 +1104,7 @@
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
-        line-height: 1.58 !important;
+        line-height: 1.56 !important;
         overflow: visible !important;
       }
       .paper-sticky-nav,
@@ -1127,15 +1119,13 @@
       .paper-sheet,
       .paper-sheet.is-first-sheet {
         width: var(--sheet-a4-width-mm) !important;
-        height: var(--sheet-a4-print-safe-height-mm) !important;
-        max-height: var(--sheet-a4-print-safe-height-mm) !important;
-        padding: var(--sheet-pad-top-mm) var(--sheet-pad-side-mm) var(--sheet-pad-bottom-mm) !important;
+        max-width: var(--sheet-a4-width-mm) !important;
+        height: auto !important;
+        padding: var(--sheet-print-pad-y-mm) var(--sheet-print-pad-x-mm) !important;
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
-        overflow: hidden !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        overflow: visible !important;
         break-after: page;
         page-break-after: always;
       }
@@ -1143,12 +1133,11 @@
         break-after: auto;
         page-break-after: auto;
       }
-      .sheet-running-head { font-size: 0.7rem; padding-bottom: 3px; margin-bottom: 10px; }
-      .sheet-folio { font-size: 0.7rem; margin-top: 10px; padding-top: 5px; }
-      .masthead { padding: 6px 0 5px; margin-bottom: 12px; }
-      .masthead-brand { font-size: 1.42rem; }
+      .sheet-folio { display: flex; font-size: 0.68rem; margin-top: 8px; padding-top: 4px; }
+      .masthead { padding: 5px 0 4px; margin-bottom: 10px; }
+      .masthead-brand { font-size: 1.38rem; }
       .masthead-domain { font-size: 0.74rem; }
-      .mixed-hero-layout { gap: 15px; padding-bottom: 12px; margin-bottom: 12px; }
+      .mixed-hero-layout { gap: 14px; padding-bottom: 11px; margin-bottom: 11px; }
       .vertical-specimen-frame { padding: 8px 9px 7px; }
       .vertical-specimen-body {
         height: var(--v-box-height-pc-mm);
@@ -1160,10 +1149,10 @@
           var(--rule-grid) var(--v-col-pitch-mm)
         );
       }
-      .v-col { width: var(--v-col-pitch-mm); font-size: 0.82rem; letter-spacing: 0.04em; }
-      .v-col.is-lead-title { font-size: 0.94rem; }
-      .vertical-specimen-caption { font-size: 0.66rem; margin-top: 6px; padding-top: 4px; }
-      .specimen-spec-dl { font-size: 0.67rem; margin-top: 5px; padding-top: 5px; line-height: 1.48; }
+      .v-col { width: var(--v-col-pitch-mm); font-size: 0.8rem; letter-spacing: 0.04em; }
+      .v-col.is-lead-title { font-size: 0.92rem; }
+      .vertical-specimen-caption { font-size: 0.65rem; margin-top: 5px; padding-top: 3px; }
+      .specimen-spec-dl { font-size: 0.66rem; margin-top: 4px; padding-top: 4px; line-height: 1.46; }
       html[lang="en"] .vertical-specimen-frame { width: var(--en-specimen-width-mm); }
       html[lang="en"] .vertical-specimen-body {
         background-image: repeating-linear-gradient(
@@ -1174,39 +1163,40 @@
           var(--rule-grid) var(--h-ruled-pitch-mm)
         );
       }
-      html[lang="en"] .v-col { width: 100%; height: var(--h-ruled-pitch-mm); font-size: 0.74rem; }
-      html[lang="en"] .v-col.is-lead-title { font-size: 0.8rem; }
-      .kicker-tag { font-size: 0.7rem; padding: 1px 7px; }
-      .kicker-sub { font-size: 0.75rem; }
-      .product-headline { font-size: 1.08rem; margin-bottom: 6px; }
-      .ruled-points { margin-bottom: 7px; }
-      .ruled-points li { font-size: 0.8rem; line-height: 1.46; padding: 3px 0 3px 1.45em; }
-      .product-lead { font-size: 0.77rem; line-height: 1.54; margin-bottom: 7px; }
-      .editorial-note { font-size: 0.73rem; line-height: 1.48; padding: 5px 8px; margin-bottom: 8px; }
+      html[lang="en"] .v-col { width: 100%; height: var(--h-ruled-pitch-mm); font-size: 0.72rem; }
+      html[lang="en"] .v-col.is-lead-title { font-size: 0.78rem; }
+      .kicker-tag { font-size: 0.68rem; padding: 1px 7px; }
+      .kicker-sub { font-size: 0.74rem; }
+      .product-headline { font-size: 1.06rem; margin-bottom: 5px; }
+      .ruled-points { margin-bottom: 6px; }
+      .ruled-points li { font-size: 0.78rem; line-height: 1.42; padding: 2.5px 0 2.5px 1.4em; }
+      .product-lead { font-size: 0.75rem; line-height: 1.5; margin-bottom: 6px; }
+      .editorial-note { font-size: 0.71rem; line-height: 1.44; padding: 4px 8px; margin-bottom: 7px; }
       .ink-actions { gap: 5px; }
-      .btn-ink-primary { font-size: 0.83rem; padding: 6px 10px; }
-      .btn-ink-green, .btn-ink-outline { font-size: 0.79rem; padding: 6px 8px; }
-      .section-rule-head { padding: 4px 0; margin-bottom: 8px; }
-      .section-rule-head.is-blue-rule { margin-bottom: 12px; }
-      .section-rule-title { font-size: 0.9rem; }
-      .section-rule-note { font-size: 0.72rem; }
-      .sample-index-item { padding: 5px 8px; gap: 1px; }
-      .sample-index-title { font-size: 0.78rem; line-height: 1.32; }
-      .sample-index-sub { font-size: 0.7rem; line-height: 1.32; }
-      html[lang="en"] .ruled-points li { font-size: 0.76rem; line-height: 1.38; padding: 2px 0 2px 1.35em; }
-      html[lang="en"] .product-lead { font-size: 0.74rem; line-height: 1.44; margin-bottom: 5px; }
-      html[lang="en"] .editorial-note { font-size: 0.71rem; line-height: 1.42; padding: 4px 7px; margin-bottom: 6px; }
+      .btn-ink-primary { font-size: 0.82rem; padding: 5px 10px; }
+      .btn-ink-green, .btn-ink-outline { font-size: 0.77rem; padding: 5px 8px; }
+      .section-rule-head { padding: 3px 0; margin-bottom: 7px; }
+      .section-rule-head.is-blue-rule { margin-bottom: 10px; }
+      .section-rule-title { font-size: 0.88rem; }
+      .section-rule-note { font-size: 0.71rem; }
+      .sample-index-table { grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr)); }
+      .sample-index-item { padding: 4.5px 8px; gap: 1px; }
+      .sample-index-title { font-size: 0.76rem; line-height: 1.3; }
+      .sample-index-sub { font-size: 0.68rem; line-height: 1.3; }
+      html[lang="en"] .ruled-points li { font-size: 0.74rem; line-height: 1.36; padding: 2px 0 2px 1.35em; }
+      html[lang="en"] .product-lead { font-size: 0.72rem; line-height: 1.42; margin-bottom: 5px; }
+      html[lang="en"] .editorial-note { font-size: 0.69rem; line-height: 1.4; padding: 3.5px 7px; margin-bottom: 5px; }
       html[lang="en"] .sample-index-item { padding: 3.5px 7px; }
-      html[lang="en"] .sample-index-title { font-size: 0.73rem; line-height: 1.26; }
-      html[lang="en"] .sample-index-sub { font-size: 0.67rem; line-height: 1.26; }
-      .figure-catalog-grid { gap: 14px; }
-      .figure-plate { padding-bottom: 10px; }
-      .figure-plate-head { font-size: 0.82rem; margin-bottom: 6px; }
-      .figure-pair { gap: 8px; }
-      .figure-caption { font-size: 0.73rem; margin-top: 5px; }
-      .license-summary-box { margin-top: 16px; padding: 10px 0 12px; }
-      .license-cols { gap: 12px; margin-bottom: 12px; }
-      .license-pane { padding: 9px 11px; }
+      html[lang="en"] .sample-index-title { font-size: 0.72rem; line-height: 1.24; }
+      html[lang="en"] .sample-index-sub { font-size: 0.66rem; line-height: 1.24; }
+      .figure-catalog-grid { gap: 12px 14px; }
+      .figure-plate { padding-bottom: 9px; }
+      .figure-plate-head { font-size: 0.8rem; margin-bottom: 5px; }
+      .figure-pair { gap: 7px; }
+      .figure-caption { font-size: 0.71rem; margin-top: 4px; line-height: 1.38; }
+      .license-summary-box { margin-top: 12px; padding: 9px 0 10px; }
+      .license-cols { gap: 10px; margin-bottom: 10px; }
+      .license-pane { padding: 8px 10px; }
       .license-pane-title { font-size: 0.82rem; }
       .license-price-badge { font-size: 0.86rem; }
       .license-pane-desc { font-size: 0.74rem; }
@@ -1255,11 +1245,6 @@
          ====================================================================== -->
     <article class="paper-sheet is-first-sheet" id="sheet-p1">
       <div>
-        <div class="sheet-running-head">
-          <span id="run-head-p1">わさびとからし — 総合案内（第1面）</span>
-          <span id="run-size-p1">紙面基準：A4 (210×297mm) ／ スマホ 100×140mm</span>
-        </div>
-
         <div class="masthead">
           <h1 class="masthead-brand serif-face" id="ui-brand">わさびとからし</h1>
           <span class="masthead-domain">wasabikarashi.com</span>
@@ -1302,11 +1287,11 @@
                 <p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがなを</span></p>
                 <p class="v-col"><span><ruby>入<rt>い</rt></ruby>れても、<ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが</span></p>
                 <p class="v-col"><span><ruby>広<rt>ひろ</rt></ruby>がることはありません。</span></p>
-                <p class="v-col"><span><ruby>手元<rt>てもと</rt></ruby>の<ruby>原稿<rt>げんこう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>
+                <p class="v-col"><span><ruby>書<rt>か</rt></ruby>いた<ruby>文章<rt>ぶんしょう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>
                 <p class="v-col"><span><ruby>印刷<rt>いんさつ</rt></ruby>・<ruby>画像<rt>がぞう</rt></ruby>・ＨＴＭＬ・</span></p>
                 <p class="v-col"><span><ruby>縦書<rt>たてが</rt></ruby>き<ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>
               </div>
-              <div class="vertical-specimen-caption" id="v-specimen-cap">実寸罫線ピッチ固定・縦横混在組版見本</div>
+              <div class="vertical-specimen-caption" id="v-specimen-cap">縦書きの表示例（行間固定・ルビ付き）</div>
               <div class="specimen-spec-dl">
                 <div class="specimen-spec-row"><span class="specimen-spec-label" id="spec-lbl-pitch">行間指定</span><span>4.0〜30.0 mm</span></div>
                 <div class="specimen-spec-row"><span class="specimen-spec-label" id="spec-lbl-in">読込形式</span><span>.docx / GDoc / .md / .txt</span></div>
@@ -1363,7 +1348,7 @@
 
       <div class="sheet-folio">
         <span>wasabikarashi.com</span>
-        <span>— 1 / 4 —</span>
+        <span>1 / 4</span>
       </div>
     </article>
 
@@ -1372,13 +1357,8 @@
          ====================================================================== -->
     <article class="paper-sheet" id="sheet-p2">
       <div>
-        <div class="sheet-running-head">
-          <span id="run-head-p2">Line-aligned — 組版図版・機能一覧 Ⅰ（第2面）</span>
-          <span>wasabikarashi.com/linealigned/</span>
-        </div>
-
         <div class="section-rule-head is-blue-rule">
-          <h2 class="section-rule-title serif-face" id="la-feat-heading">10の主な特徴 Ⅰ：原稿インポートと行間固定・縦横組版（1〜6）</h2>
+          <h2 class="section-rule-title serif-face" id="la-feat-heading">主な特徴（1〜6）：読み込みと行間固定・縦書き</h2>
           <span class="section-rule-note" id="la-feat-note">画像クリックで拡大・見出しクリックで詳細へ移動</span>
         </div>
 
@@ -1440,8 +1420,8 @@
       </div>
 
       <div class="sheet-folio">
-        <span>Line-aligned Typesetting System</span>
-        <span>— 2 / 4 —</span>
+        <span>wasabikarashi.com</span>
+        <span>2 / 4</span>
       </div>
     </article>
 
@@ -1450,13 +1430,8 @@
          ====================================================================== -->
     <article class="paper-sheet" id="sheet-p3">
       <div>
-        <div class="sheet-running-head">
-          <span id="run-head-p3">Line-aligned — 組版図版・機能一覧 Ⅱ（第3面）</span>
-          <span>wasabikarashi.com/linealigned/</span>
-        </div>
-
         <div class="section-rule-head is-blue-rule">
-          <h2 class="section-rule-title serif-face" id="la-feat-heading2">10の主な特徴 Ⅱ：4形式出力とモバイル直接執筆（7〜10）</h2>
+          <h2 class="section-rule-title serif-face" id="la-feat-heading2">主な特徴（7〜10）：印刷・HTML・電子書籍とスマホ執筆</h2>
           <span class="section-rule-note" id="la-feat-note2">印刷・単一HTML・EPUB 3・Android／スマホ対応</span>
         </div>
 
@@ -1505,7 +1480,7 @@
                 <span id="lic-free-title">無料お試し版（登録・ログイン不要）</span>
                 <span class="license-price-badge" id="lic-free-price">$0</span>
               </div>
-              <p class="license-pane-desc" id="lic-free-desc">全編集機能・全20サンプル・手元ファイル（.docx / .md / .txt）読込・1ページ分の保存と印刷を回数制限なく試せます。</p>
+              <p class="license-pane-desc" id="lic-free-desc">全編集機能・全20サンプル・Word / Markdown / テキストの読み込み・1ページ分の保存と印刷を回数制限なく試せます。</p>
             </div>
             <div class="license-pane is-paid">
               <div class="license-pane-title">
@@ -1525,8 +1500,8 @@
       </div>
 
       <div class="sheet-folio">
-        <span>Line-aligned Typesetting System</span>
-        <span>— 3 / 4 —</span>
+        <span>wasabikarashi.com</span>
+        <span>3 / 4</span>
       </div>
     </article>
 
@@ -1535,11 +1510,6 @@
          ====================================================================== -->
     <article class="paper-sheet" id="sheet-p4">
       <div>
-        <div class="sheet-running-head">
-          <span id="run-head-p4">わさびとからし — 収録作品・書斎・インテリア目録（第4面）</span>
-          <span>wasabikarashi.com</span>
-        </div>
-
         <section id="dept-reading" class="catalog-dept-block">
           <div class="catalog-dept-head">
             <h2 class="catalog-dept-title serif-face" id="reading-heading">よみもの</h2>
@@ -1661,7 +1631,7 @@
         </footer>
         <div class="sheet-folio">
           <span>wasabikarashi.com</span>
-          <span>— 4 / 4 —</span>
+          <span>4 / 4</span>
         </div>
       </div>
     </article>
@@ -1677,55 +1647,55 @@
 
     const VERTICAL_SPECIMEN_BY_LANG = {
       'ja': {
-        cap: '実寸罫線ピッチ固定・縦横混在組版見本',
+        cap: '縦書きの表示例（行間固定・ルビ付き）',
         lines: [
           '<p class="v-col is-lead-title"><span><ruby>行間<rt>ぎょうかん</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>え、<ruby>縦<rt>たて</rt></ruby>に<ruby>組<rt>く</rt></ruby>む。</span></p>',
           '<p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがなを</span></p>',
           '<p class="v-col"><span><ruby>入<rt>い</rt></ruby>れても、<ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが</span></p>',
           '<p class="v-col"><span><ruby>広<rt>ひろ</rt></ruby>がることはありません。</span></p>',
-          '<p class="v-col"><span><ruby>手元<rt>てもと</rt></ruby>の<ruby>原稿<rt>げんこう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>',
+          '<p class="v-col"><span><ruby>書<rt>か</rt></ruby>いた<ruby>文章<rt>ぶんしょう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>',
           '<p class="v-col"><span><ruby>印刷<rt>いんさつ</rt></ruby>・<ruby>画像<rt>がぞう</rt></ruby>・ＨＴＭＬ・</span></p>',
           '<p class="v-col"><span><ruby>縦書<rt>たてが</rt></ruby>き<ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>'
         ]
       },
       'zh-TW': {
-        cap: '實寸罫線行距固定・直橫混排組版樣本',
+        cap: '直書顯示範例（固定行距・注音）',
         lines: [
           '<p class="v-col is-lead-title"><span>對齊行距，端正直書。</span></p>',
           '<p class="v-col"><span>即使加入標題或漢字注音，</span></p>',
           '<p class="v-col"><span>亦不會只讓單行行距撐開，</span></p>',
           '<p class="v-col"><span>整頁行位始終保持整齊。</span></p>',
-          '<p class="v-col"><span>直接匯入既有文件原稿，</span></p>',
+          '<p class="v-col"><span>直接匯入寫好的文件，</span></p>',
           '<p class="v-col"><span>輸出列印、圖片、單檔網頁</span></p>',
           '<p class="v-col"><span>與直書電子書。</span></p>'
         ]
       },
       'zh-CN': {
-        cap: '实寸网格行距固定·竖横混排组版样本',
+        cap: '竖排显示示例（固定行距・注音）',
         lines: [
           '<p class="v-col is-lead-title"><span>对齐行距，端正竖排。</span></p>',
           '<p class="v-col"><span>即使加入标题或汉字注音，</span></p>',
           '<p class="v-col"><span>也不会令单行行距失衡，</span></p>',
           '<p class="v-col"><span>整页行位始终保持整齐。</span></p>',
-          '<p class="v-col"><span>直接导入手头文档原稿，</span></p>',
+          '<p class="v-col"><span>直接导入写好的文档，</span></p>',
           '<p class="v-col"><span>输出打印、图片、单文件网页</span></p>',
           '<p class="v-col"><span>与竖排电子书。</span></p>'
         ]
       },
       'ko': {
-        cap: '실측 괘선 줄간격 고정 · 세로·가로 혼합 조판 견본',
+        cap: '세로쓰기 표시 예 (줄간격 고정)',
         lines: [
           '<p class="v-col is-lead-title"><span>줄간격을 맞추어 세로로 조판하다.</span></p>',
           '<p class="v-col"><span>제목이나 한자 독음을 넣어도</span></p>',
           '<p class="v-col"><span>특정 줄만 벌어지지 않고</span></p>',
           '<p class="v-col"><span>지면 전체의 줄 위치가 정렬됩니다.</span></p>',
-          '<p class="v-col"><span>작성한 원고를 그대로 불러와</span></p>',
+          '<p class="v-col"><span>작성한 글을 그대로 불러와</span></p>',
           '<p class="v-col"><span>인쇄·이미지·단일 HTML·</span></p>',
           '<p class="v-col"><span>세로쓰기 전자책으로 출력합니다.</span></p>'
         ]
       },
       'en': {
-        cap: 'Fixed Ruled-Grid Specimen (6.8 mm Pitch)',
+        cap: 'Fixed Line-Spacing Layout Example',
         lines: [
           '<p class="v-col is-lead-title"><span>Ruled-Grid Typesetting.</span></p>',
           '<p class="v-col"><span>Every line locks to a fixed mm</span></p>',
@@ -1745,11 +1715,6 @@
         jumpReading: 'よみもの',
         jumpStudy: '書斎',
         jumpInterior: 'インテリア',
-        runHeadP1: 'わさびとからし — 総合案内（第1面）',
-        runSizeP1: '紙面基準：A4 (210×297mm) ／ スマホ 100×140mm',
-        runHeadP2: 'Line-aligned — 組版図版・機能一覧 Ⅰ（第2面）',
-        runHeadP3: 'Line-aligned — 組版図版・機能一覧 Ⅱ（第3面）',
-        runHeadP4: 'わさびとからし — 収録作品・書斎・インテリア目録（第4面）',
         specLblPitch: '行間指定',
         specLblIn: '読込形式',
         specLblOut: '出力形式',
@@ -1786,12 +1751,12 @@
         laBaCap7: '左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体を埋め込んだHTMLエクスポートのWeb表示',
         laBaCap8: '左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3 書き出し設定',
         laBaCap9: '左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面',
-        laFeatHeading: '10の主な特徴 Ⅰ：原稿インポートと行間固定・縦横組版（1〜6）',
+        laFeatHeading: '主な特徴（1〜6）：読み込みと行間固定・縦書き',
         laFeatNote: '画像クリックで拡大・見出しクリックで詳細へ移動',
-        laFeatHeading2: '10の主な特徴 Ⅱ：4形式出力とモバイル直接執筆（7〜10）',
+        laFeatHeading2: '主な特徴（7〜10）：印刷・HTML・電子書籍とスマホ執筆',
         laFeatNote2: '印刷・単一HTML・EPUB 3・Android／スマホ対応',
         licFreeTitle: '無料お試し版（登録・ログイン不要）',
-        licFreeDesc: '全編集機能・全20サンプル・手元ファイル（.docx / .md / .txt）読込・1ページ分の保存と印刷を回数制限なく試せます。',
+        licFreeDesc: '全編集機能・全20サンプル・Word / Markdown / テキストの読み込み・1ページ分の保存と印刷を回数制限なく試せます。',
         licPaidTitle: '製品版永久ライセンス（買い切り）',
         licPaidDesc: '複数ページ制限を解除し、冊子印刷（PDF）・全ページPNG・HTMLエクスポート・縦書きEPUB 3出力が無制限になります。',
         laSmpHeading: 'ブラウザですぐ開ける代表サンプル（登録・Googleログイン不要）',
@@ -1865,11 +1830,6 @@
         jumpReading: 'Classics',
         jumpStudy: 'Study',
         jumpInterior: 'Interior',
-        runHeadP1: 'Wasabi & Karashi — General Catalog (Sheet 1)',
-        runSizeP1: 'Sheet Spec: ISO A4 (210×297 mm) / Mobile 100×140 mm',
-        runHeadP2: 'Line-aligned — Feature Plates I (Sheet 2)',
-        runHeadP3: 'Line-aligned — Feature Plates II & Licensing (Sheet 3)',
-        runHeadP4: 'Wasabi & Karashi — Classics, Study & Interior Index (Sheet 4)',
         specLblPitch: 'Line Pitch',
         specLblIn: 'Import',
         specLblOut: 'Export',
@@ -1985,11 +1945,6 @@
         jumpReading: '阅读',
         jumpStudy: '书斋',
         jumpInterior: '家居',
-        runHeadP1: '山葵与芥末 — 综合导览（第1页）',
-        runSizeP1: '版面基准：A4 (210×297mm) ／ 手机 100×140mm',
-        runHeadP2: 'Line-aligned — 组版图版与功能一览 Ⅰ（第2页）',
-        runHeadP3: 'Line-aligned — 组版图版与功能一览 Ⅱ（第3页）',
-        runHeadP4: '山葵与芥末 — 经典阅读·书斋·家居目录（第4页）',
         specLblPitch: '行距范围',
         specLblIn: '导入格式',
         specLblOut: '输出格式',
@@ -2105,11 +2060,6 @@
         jumpReading: '閱讀',
         jumpStudy: '書齋',
         jumpInterior: '家居',
-        runHeadP1: '山葵與芥末 — 綜合導覽（第1頁）',
-        runSizeP1: '版面基準：A4 (210×297mm) ／ 手機 100×140mm',
-        runHeadP2: 'Line-aligned — 組版圖版與功能一覽 Ⅰ（第2頁）',
-        runHeadP3: 'Line-aligned — 組版圖版與功能一覽 Ⅱ（第3頁）',
-        runHeadP4: '山葵與芥末 — 經典閱讀・書齋・家居目錄（第4頁）',
         specLblPitch: '行距範圍',
         specLblIn: '匯入格式',
         specLblOut: '匯出格式',
@@ -2225,11 +2175,6 @@
         jumpReading: '읽을거리',
         jumpStudy: '서재',
         jumpInterior: '인테리어',
-        runHeadP1: '와사비와 카라시 — 종합 안내 (제1면)',
-        runSizeP1: '지면 기준: A4 (210×297mm) ／ 모바일 100×140mm',
-        runHeadP2: 'Line-aligned — 조판 도판·기능 일람 Ⅰ (제2면)',
-        runHeadP3: 'Line-aligned — 조판 도판·기능 일람 Ⅱ (제3면)',
-        runHeadP4: '와사비와 카라시 — 수록 작품·서재·인테리어 목록 (제4면)',
         specLblPitch: '줄간격 지정',
         specLblIn: '가져오기',
         specLblOut: '내보내기',
@@ -2301,7 +2246,7 @@
         readingSub: '역사 지도와 함께 읽는 고전·세계문학 시리즈',
         tkTitle: '지도와 함께 읽는 삼국지',
         tkMeta: '진수 『정사 삼국지』 본문·배송지주 (전65권 완결 · 세로/가로 4개 국어 대조 ／ 무료 체험 · 영구판 $8.00)',
-        tkDesc: '원문과 현대어 번역을 한 단락씩 읽으면서 등장する 주군·전장·인물 해설을 왼쪽 역사 지도에서 동시에 확인할 수 있습니다.',
+        tkDesc: '원문과 현대어 번역을 한 단락씩 읽으면서 등장하는 주군·전장·인물 해설을 왼쪽 역사 지도에서 동시에 확인할 수 있습니다.',
         tkBtn: '열기 →',
         utTitle: '지도와 함께 읽는 우타마쿠라',
         utMeta: '오쿠노 호소미치 전40단 · 백인일수 100수 · 만엽집 460수 · 전국 264개 명소',
@@ -2347,11 +2292,6 @@
       'jump-reading': 'jumpReading',
       'jump-study': 'jumpStudy',
       'jump-interior': 'jumpInterior',
-      'run-head-p1': 'runHeadP1',
-      'run-size-p1': 'runSizeP1',
-      'run-head-p2': 'runHeadP2',
-      'run-head-p3': 'runHeadP3',
-      'run-head-p4': 'runHeadP4',
       'spec-lbl-pitch': 'specLblPitch',
       'spec-lbl-in': 'specLblIn',
       'spec-lbl-out': 'specLblOut',

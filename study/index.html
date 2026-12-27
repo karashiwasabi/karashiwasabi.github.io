@@ -26,6 +26,11 @@
      * - 内蔵プレビューやローカル直接閲覧でも外部CSS読込失敗による崩れが起きない設計
      * - 商品展示棚は重厚なエスプレッソ・チャコールブラウン面＋白台紙窓とし、白抜き商品画像の輪郭を際立たせる
      */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
     :root {
       /* 共通ヘッダー用 Google 4色ライン（SITE_DESIGN_POLICY.md 共通ヘッダー印） */
       --g-blue: #1a73e8;
@@ -56,8 +61,8 @@
       --card-shadow: 0 3px 12px rgba(36, 28, 21, 0.08);
       --transition: all 0.18s ease;
 
-      /* レイアウト寸法定数（単位明記） */
-      --layout-max-width-px: 1060px;
+      /* レイアウト寸法定数（単位明記・PCはA4縦最大860px＝スマホ最大430px×2列、スマホは width: 100%） */
+      --layout-max-width-px: 860px;
       --layout-pad-x-px: 18px;
       --layout-pad-y-px: 28px;
       --section-gap-px: 26px;
@@ -886,7 +891,7 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 794px) {
       .study-slot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .study-product-grid, .study-compare-grid { grid-template-columns: 1fr; }
     }
@@ -1195,7 +1200,7 @@
   <!-- 共通フッター（Line-aligned審査領域と分離したポータル共通リンク＋Amazon適格販売表記） -->
   <footer>
     <div class="footer-links">
-      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/">わさびとからし</a>
       <a href="/study/">わさびの書斎</a>
       <a href="/privacy.html">プライバシーポリシー</a>
       <a href="/terms.html">利用規約</a>

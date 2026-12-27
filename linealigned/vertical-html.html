@@ -250,7 +250,7 @@
   <header class="la-site-header">
     <div class="brand-wrap">
       <a href="/" class="nav-pill">
-        <span class="lang-content ja">総合トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">綜合首頁</span><span class="lang-content ko">종합 홈</span>
+        <span class="lang-content ja">トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">首頁</span><span class="lang-content ko">홈</span>
       </a>
       <a href="/linealigned/" class="brand">
         <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="28" height="28" style="border-radius: 6px;" />
@@ -264,12 +264,12 @@
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">
         <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
       </a>
-      <div class="lang-switcher">
-        <button type="button" class="lang-btn active" onclick="setLang('ja')">日本語</button>
-        <button type="button" class="lang-btn" onclick="setLang('en')">English</button>
-        <button type="button" class="lang-btn" onclick="setLang('zh')">中文</button>
-        <button type="button" class="lang-btn" onclick="setLang('ko')">한국어</button>
-      </div>
+      <select id="laLangSelect" class="lang-select" aria-label="Language" onchange="setLang(this.value)">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+      </select>
     </div>
   </header>
 
@@ -467,7 +467,7 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/">わさびとからし</a>
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
@@ -493,11 +493,8 @@
       var valid = ['ja', 'en', 'zh', 'ko'];
       var target = valid.indexOf(lang) >= 0 ? lang : 'ja';
       document.body.className = 'lang-' + target;
-      var btns = document.querySelectorAll('.lang-btn');
-      var map = ['ja', 'en', 'zh', 'ko'];
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.toggle('active', map[i] === target);
-      }
+      var sel = document.getElementById('laLangSelect');
+      if (sel) sel.value = target;
     }
     (function initLangFromQuery() {
       var params = new URLSearchParams(window.location.search);
