@@ -56,6 +56,8 @@
       --read-80: #1a73e8;
       --read-ar: #1a73e8;
       --read-sv: #f9ab00;
+      --study-brown: #6b4c35;
+      --interior-mustard: #b47b18;
     }
 
     * {
@@ -377,6 +379,8 @@
     .reading-card.is-80 { border-left-color: var(--read-80); }
     .reading-card.is-ar { border-left-color: var(--read-ar); }
     .reading-card.is-sv { border-left-color: var(--read-sv); }
+    .reading-card.is-study { border-left-color: var(--study-brown); }
+    .reading-card.is-interior { border-left-color: var(--interior-mustard); background: #fafafa; }
 
     .reading-card .card-title {
       font-size: 1.08rem;
@@ -415,6 +419,19 @@
     .reading-card.is-80 .btn-read { background: var(--read-80); }
     .reading-card.is-ar .btn-read { background: var(--read-ar); }
     .reading-card.is-sv .btn-read { background: var(--read-sv); }
+    .reading-card.is-study .btn-read { background: var(--study-brown); }
+    .badge-coming-soon {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: #f1f3f4;
+      border: 1px solid var(--border-soft);
+      padding: 0.36rem 0.85rem;
+      border-radius: 6px;
+    }
 
     .btn-read:hover {
       opacity: 0.92;
@@ -839,6 +856,8 @@
         <nav class="section-jump" aria-label="Sections">
           <a href="#dept-tools" class="jump-link" id="jump-tools">ツール</a>
           <a href="#dept-reading" class="jump-link" id="jump-reading">よみもの</a>
+          <a href="#dept-study" class="jump-link" id="jump-study">わさびの書斎</a>
+          <a href="#dept-interior" class="jump-link" id="jump-interior">からしのインテリア</a>
         </nav>
       </div>
       <div class="lang-bar" role="group" aria-label="Language">
@@ -1075,6 +1094,42 @@
         </article>
       </div>
     </section>
+
+    <section id="dept-study" class="dept-section">
+      <div class="dept-header">
+        <h2 class="dept-title" id="study-heading">わさびの書斎</h2>
+        <span class="dept-sub" id="study-sub">実寸と使い勝手で選ぶPC周り・デスク仕事道具</span>
+      </div>
+
+      <div class="reading-grid">
+        <article class="reading-card is-study">
+          <div>
+            <h3 class="card-title"><a href="/study/" id="st1-title">自立する16GB板PC＋分離デバイスで作る、5万円台からの壊れない制作・仕事環境</a></h3>
+            <div class="reading-meta" id="st1-meta">PC周り・デスク環境構成 第1回（ポート配線図・幅29cm実寸比較つき）</div>
+            <p class="reading-desc" id="st1-desc">純正ドックとBluetoothの復帰遅延を手放し、自立型16GBタブレットと幅29cm・19mmピッチの2.4GHz無線デバイス、USB-C直結液タブで組む保守性の高い仕事環境です。</p>
+          </div>
+          <a href="/study/" class="btn-read" id="st1-btn">開く ➔</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="dept-interior" class="dept-section">
+      <div class="dept-header">
+        <h2 class="dept-title" id="interior-heading">からしのインテリア</h2>
+        <span class="dept-sub" id="interior-sub">部屋と暮らしを整える家具・収納・便利グッズ</span>
+      </div>
+
+      <div class="reading-grid">
+        <article class="reading-card is-interior">
+          <div>
+            <h3 class="card-title" id="in1-title">家具・収納・暮らしの便利グッズ（順次公開）</h3>
+            <div class="reading-meta" id="in1-meta">インテリア・日用品セレクト</div>
+            <p class="reading-desc" id="in1-desc">部屋の寸法への収まりや手入れのしやすさを基準に選んだ家具・収納用品・日用便利グッズを順次掲載していきます。</p>
+          </div>
+          <span class="badge-coming-soon" id="in1-badge">公開準備中</span>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1100,6 +1155,8 @@
         brand: 'わさびとからし',
         jumpTools: 'ツール',
         jumpReading: 'よみもの',
+        jumpStudy: 'わさびの書斎',
+        jumpInterior: 'からしのインテリア',
         toolsHeading: 'ツール',
         toolsSub: 'ブラウザですぐ使える行間固定・縦書き組版ソフト',
         laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
@@ -1180,6 +1237,18 @@
         arMeta: 'ハワード・パイル『アーサー王四部作』（全109章完結・5言語対訳）',
         arDesc: '石の剣とエクスカリバー獲得から円卓の騎士たちの冒険、聖杯成就、アヴァロンへの旅立ちまでをブリテン歴史地図とともに読める長編リーダーです。',
         arBtn: '開く ➔',
+        studyHeading: 'わさびの書斎',
+        studySub: '実寸と使い勝手で選ぶPC周り・デスク仕事道具',
+        st1Title: '自立する16GB板PC＋分離デバイスで作る、5万円台からの壊れない制作・仕事環境',
+        st1Meta: 'PC周り・デスク環境構成 第1回（ポート配線図・幅29cm実寸比較つき）',
+        st1Desc: '純正ドックとBluetoothの復帰遅延を手放し、自立型16GBタブレットと幅29cm・19mmピッチの2.4GHz無線デバイス、USB-C直結液タブで組む保守性の高い仕事環境です。',
+        st1Btn: '開く ➔',
+        interiorHeading: 'からしのインテリア',
+        interiorSub: '部屋と暮らしを整える家具・収納・便利グッズ',
+        in1Title: '家具・収納・暮らしの便利グッズ（順次公開）',
+        in1Meta: 'インテリア・日用品セレクト',
+        in1Desc: '部屋の寸法への収まりや手入れのしやすさを基準に選んだ家具・収納用品・日用便利グッズを順次掲載していきます。',
+        in1Badge: '公開準備中',
         privacy: 'プライバシーポリシー',
         terms: '利用規約'
       },
@@ -1187,6 +1256,8 @@
         brand: 'Wasabi & Karashi',
         jumpTools: 'Tools',
         jumpReading: 'Classics',
+        jumpStudy: 'Wasabi’s Study',
+        jumpInterior: 'Karashi’s Interior',
         toolsHeading: 'Tools',
         toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
         laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
@@ -1267,6 +1338,18 @@
         arMeta: 'Howard Pyle’s Complete Arthurian Tetralogy (All 109 Chapters · 5 Languages)',
         arDesc: 'Experience Excalibur, the Knights of the Round Table, the Holy Grail quest, and Avalon paired with historical maps of Britain.',
         arBtn: 'Open ➔',
+        studyHeading: 'Wasabi’s Study',
+        studySub: 'PC & Desk Work Gear Chosen by Exact Dimensions and Usability',
+        st1Title: 'A Serviceable Work & Creative Desk Built Around a Standalone 16GB Tablet PC and 2.4GHz Split Peripherals',
+        st1Meta: 'PC & Study Desk Architecture Vol. 01 (With Port Wiring & 29cm Size Diagrams)',
+        st1Desc: 'Drop proprietary docks and Bluetooth wake lag: pair a standalone 16GB Windows tablet with 29cm 19mm-pitch 2.4GHz peripherals and a single-cable USB-C pen display.',
+        st1Btn: 'Open ➔',
+        interiorHeading: 'Karashi’s Interior',
+        interiorSub: 'Furniture, Storage & Everyday Goods for a Well-Ordered Home',
+        in1Title: 'Furniture, Storage & Everyday Home Goods (Coming Soon)',
+        in1Meta: 'Interior & Daily Essentials',
+        in1Desc: 'Selected furniture, storage solutions, and practical household tools chosen for clean fit and easy upkeep.',
+        in1Badge: 'Coming Soon',
         privacy: 'Privacy Policy',
         terms: 'Terms of Service'
       },
@@ -1274,6 +1357,8 @@
         brand: '山葵与芥末',
         jumpTools: '排版工具',
         jumpReading: '经典阅读',
+        jumpStudy: '山葵的书斋',
+        jumpInterior: '芥末的家居',
         toolsHeading: '排版工具',
         toolsSub: '打开浏览器即可使用的固定行距与竖排排版软件',
         laTitle: 'Line-aligned — 固定行距与竖排排版软件',
@@ -1354,6 +1439,18 @@
         arMeta: '霍华德·派尔《亚瑟王四部曲》（全109章完结·五语对照）',
         arDesc: '结合不列颠历史地图阅读石中剑、圆桌骑士冒险、圣杯探索至前往阿瓦隆的完整骑士文学经典。',
         arBtn: '打开 ➔',
+        studyHeading: '山葵的书斋',
+        studySub: '以实寸与顺手度挑选的电脑周边与书斋工作器具',
+        st1Title: '以自立式 16GB 平板主机＋2.4GHz 分离式设备打造好维修的制作与工作环境',
+        st1Meta: '电脑桌面与书斋构成 第1回（附接口配线图与 29cm 实寸对比）',
+        st1Desc: '摆脱原厂键盘套与蓝牙唤醒延迟，以自立式 16GB 平板搭配 29cm 全键距 2.4GHz 无线输入与单线 USB-C 手绘屏。',
+        st1Btn: '打开 ➔',
+        interiorHeading: '芥末的家居',
+        interiorSub: '整理房间与日常生活的家具·收纳·实用好物',
+        in1Title: '家具·收纳与居家实用好物（陆续公开）',
+        in1Meta: '家居与日用品选物',
+        in1Desc: '按空间尺寸契合度与日常易维护性挑选的家具、收纳用品与居家便利工具。',
+        in1Badge: '准备中',
         privacy: '隐私政策',
         terms: '服务条款'
       },
@@ -1361,6 +1458,8 @@
         brand: '山葵與芥末',
         jumpTools: '排版工具',
         jumpReading: '經典閱讀',
+        jumpStudy: '山葵的書齋',
+        jumpInterior: '芥末的家居',
         toolsHeading: '排版工具',
         toolsSub: '開啟瀏覽器即可使用的固定行距與直書排版軟體',
         laTitle: 'Line-aligned — 固定行距與直書排版軟體',
@@ -1441,6 +1540,18 @@
         arMeta: '霍華德·派爾《亞瑟王四部曲》（全109章完結・五語對照）',
         arDesc: '結合不列顛歷史地圖閱讀石中劍、圓桌騎士冒險、聖杯探索至前往阿瓦隆的完整騎士文學經典。',
         arBtn: '開啟 ➔',
+        studyHeading: '山葵的書齋',
+        studySub: '以實寸與順手度挑選的電腦周邊與書齋工作器具',
+        st1Title: '以自立式 16GB 平板主機＋2.4GHz 分離式設備打造好維修的製作與工作環境',
+        st1Meta: '電腦桌面與書齋構成 第1回（附連接埠配線圖與 29cm 實寸對比）',
+        st1Desc: '擺脫原廠鍵盤套與藍牙喚醒延遲，以自立式 16GB 平板搭配 29cm 全鍵距 2.4GHz 無線輸入與單線 USB-C 繪圖螢幕。',
+        st1Btn: '開啟 ➔',
+        interiorHeading: '芥末的家居',
+        interiorSub: '整理房間與日常生活的家具・收納・實用好物',
+        in1Title: '家具・收納與居家實用好物（陸續公開）',
+        in1Meta: '家居與日用品選物',
+        in1Desc: '依空間尺寸契合度與日常好整理為基準挑選的家具、收納用品與生活便利工具。',
+        in1Badge: '準備中',
         privacy: '隱私權政策',
         terms: '服務條款'
       },
@@ -1448,6 +1559,8 @@
         brand: '와사비와 카라시',
         jumpTools: '도구',
         jumpReading: '읽을거리',
+        jumpStudy: '와사비의 서재',
+        jumpInterior: '카라시의 인테리어',
         toolsHeading: '도구',
         toolsSub: '브라우저에서 바로 사용하는 줄간격 고정·세로쓰기 조판 소프트웨어',
         laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
@@ -1528,6 +1641,18 @@
         arMeta: '하워드 파일 『아서왕 4부작』 (전109장 완결 · 5개 국어 대조)',
         arDesc: '엑스칼리버 획득부터 원탁의 기사들의 모험, 성배 탐색, 아발론으로의 여정까지 브리튼 역사 지도와 함께 읽는 리더입니다.',
         arBtn: '열기 ➔',
+        studyHeading: '와사비의 서재',
+        studySub: '실측 치수와 사용성으로 고르는 PC 주변기기·데스크 작업 도구',
+        st1Title: '자립형 16GB 태블릿 PC + 분리형 입력기기로 만드는 견고한 제작·작업 환경',
+        st1Meta: 'PC·데스크 환경 구성 제1회 (포트 배선도·폭 29cm 실측 비교 수록)',
+        st1Desc: '순정 독과 블루투스 복귀 지연에서 벗어나 자립형 16GB 태블릿과 폭 29cm 19mm 피치 2.4GHz 무선 기기, USB-C 직결 액정 타블렛으로 구성한 작업 환경입니다.',
+        st1Btn: '열기 ➔',
+        interiorHeading: '카라시의 인테리어',
+        interiorSub: '방과 일상을 정돈하는 가구·수납·생활 편리 도구',
+        in1Title: '가구·수납·생활 편리 도구 (순차 공개)',
+        in1Meta: '인테리어·생활용품 셀렉트',
+        in1Desc: '공간 치수에 맞는 수납감과 관리 편의성을 기준으로 고른 가구·수납용품·생활 도구를 순차적으로 소개합니다.',
+        in1Badge: '공개 준비 중',
         privacy: '개인정보처리방침',
         terms: '이용약관'
       }
@@ -1537,6 +1662,8 @@
       'ui-brand': 'brand',
       'jump-tools': 'jumpTools',
       'jump-reading': 'jumpReading',
+      'jump-study': 'jumpStudy',
+      'jump-interior': 'jumpInterior',
       'tools-heading': 'toolsHeading',
       'tools-sub': 'toolsSub',
       'la-title': 'laTitle',
@@ -1617,6 +1744,18 @@
       'ar-meta': 'arMeta',
       'ar-desc': 'arDesc',
       'ar-btn': 'arBtn',
+      'study-heading': 'studyHeading',
+      'study-sub': 'studySub',
+      'st1-title': 'st1Title',
+      'st1-meta': 'st1Meta',
+      'st1-desc': 'st1Desc',
+      'st1-btn': 'st1Btn',
+      'interior-heading': 'interiorHeading',
+      'interior-sub': 'interiorSub',
+      'in1-title': 'in1Title',
+      'in1-meta': 'in1Meta',
+      'in1-desc': 'in1Desc',
+      'in1-badge': 'in1Badge',
       'ft-privacy': 'privacy',
       'ft-terms': 'terms'
     };

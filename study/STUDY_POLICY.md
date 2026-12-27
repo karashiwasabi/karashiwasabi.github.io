@@ -1,7 +1,8 @@
-# 書斎・セレクト領域（`/study/`）作成・運用ルール（`STUDY_POLICY.md`）
+# わさびの書斎（`/study/`）・からしのインテリア（`/interior/`）作成・運用ルール（`STUDY_POLICY.md`）
 
 - **制定日**: 2026年12月27日
-- **対象ディレクトリ**: `C:\work\karashiwasabi.github.io\study\`
+- **対象ディレクトリ**: `C:\work\karashiwasabi.github.io\study\`（および将来の `interior\`）
+- **階層ルール**: ルートの `/index.html`（第1階層）から先は、`study/index.html` や `study/〇〇.html`（第2階層）までに固定し、第3階層以降のサブフォルダは作成しない（`gas-analytics` の第2階層PV集計と統一するため）。
 - **目的**: 同一リポジトリ内で並行開発している `Line-aligned`（`/linealigned/`）の審査・ブランド領域および共通ファイルと競合・混線させず、安全にアフィリエイト企画ページを作成・運用する。
 
 ---
