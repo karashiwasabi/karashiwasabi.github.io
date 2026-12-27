@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重いACアダプタと硬いコードを捨てる。「壁60W Type-C＋外出用2口GaN」と、サブ画面が映らないケーブルの罠｜わさびの書斎｜わさびとからし</title>
+  <meta name="description" content="家の中で重たいACアダプタと硬い電源コードを持ち歩くのをやめ、自宅はパナソニック埋込60W USB-Cコンセント（WTL1488）やクランプ式65Wタップにやわらかいケーブル1本を直挿し、外出時はバッファローの小型65W 2ポート充電器（BSACPD6505C2BK）1個に絞る構成。サブ画面に充電用Type-Cを挿しても映らない落とし穴も整理。">
+  <link rel="canonical" href="https://wasabikarashi.com/study/usb-c-wiring.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/study/usb-c-wiring.html">
+  <meta property="og:title" content="重いACアダプタと硬いコードを捨てる。「壁60W Type-C＋外出用2口GaN」と、サブ画面が映らないケーブルの罠">
+  <meta property="og:description" content="自宅は壁・机の60W/65W Type-C穴にやわらかいケーブルを直挿しし、外出時だけ小型2ポート充電器を持ち出す電源整理と、映像対応Type-Cケーブルの見分け方。">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <style>
+    /**
+     * 1ファイル完結スタイルシート（わさびの書斎 第2回）
+     * - スマホ幅（360px〜412px）での横はみ出し 0px 厳守・スリム2段ヘッダー（ドロップダウン言語切替）
+     * - 灰色〜茶色（ウォームグレージュ×ウォールナット）のシックな書斎トーン＋白台紙商品窓
+     */
+    :root {
+      --g-blue: #1a73e8;
+      --g-green: #1e8e3e;
+      --g-red: #d93025;
+      --g-yellow: #fbbc04;
+
+      --study-accent: #6b4c35;
+      --study-accent-hover: #523927;
+      --study-accent-light: #e5dbd0;
+      --study-accent-border: #bfa995;
+      --study-sage: #3d6647;
+      --study-sage-light: #dde4db;
+      --study-sage-border: #96ad94;
+      --study-terracotta: #8c3b32;
+      --study-terracotta-light: #eaded9;
+      --study-terracotta-border: #c49c94;
+
+      --text: #241f1b;
+      --text-muted: #5c5249;
+      --bg: #e2dbd2;
+      --surface-card: #efeae3;
+      --bg-subtle: #d7cfc5;
+      --header-bg: #f4f0ea;
+      --border: #c2b7aa;
+      --card-shadow: 0 3px 12px rgba(36, 28, 21, 0.08);
+      --transition: all 0.18s ease;
+
+      /* レイアウト寸法定数（単位明記） */
+      --layout-max-width-px: 1060px;
+      --layout-pad-x-px: 18px;
+      --layout-pad-y-px: 28px;
+      --section-gap-px: 26px;
+      --grid-gap-px: 18px;
+      --outer-radius-px: 14px;
+      --inner-radius-px: 10px;
+      --header-top-stripe-px: 3px;
+      --photo-window-height-px: 192px;
+      --photo-window-pad-px: 14px;
+
+      /* ダークショーケース色定数（ウォールナット〜チャコールブラウン） */
+      --shelf-bg-start: #28211d;
+      --shelf-bg-end: #1e1916;
+      --shelf-card-bg: #342c27;
+      --shelf-card-hover: #3d332d;
+      --shelf-border: #4d4139;
+      --shelf-border-strong: #69594e;
+      --shelf-brass: #d6ab58;
+      --shelf-brass-soft: rgba(214, 171, 88, 0.16);
+      --shelf-text: #f3efe9;
+      --shelf-sub: #cdc4b9;
+      --photo-mat-bg: #ffffff;
+
+      /* ショップボタン色定数 */
+      --shop-rakuten-bg: #9e2a25;
+      --shop-rakuten-hover: #80201c;
+      --shop-amazon-bg: #b86b19;
+      --shop-amazon-hover: #965612;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", Roboto, Meiryo, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .lang-content,
+    span.lang-content {
+      display: none !important;
+    }
+    body.lang-ja .lang-content.ja { display: block !important; }
+    body.lang-en .lang-content.en { display: block !important; }
+    body.lang-zh .lang-content.zh { display: block !important; }
+    body.lang-ko .lang-content.ko { display: block !important; }
+
+    body.lang-ja span.lang-content.ja { display: inline !important; }
+    body.lang-en span.lang-content.en { display: inline !important; }
+    body.lang-zh span.lang-content.zh { display: inline !important; }
+    body.lang-ko span.lang-content.ko { display: inline !important; }
+
+    /* スリム共通ヘッダー（スマホ幅でも絶対にはみ出さない2段設計） */
+    header.la-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--header-bg);
+      color: var(--text);
+      border-top: var(--header-top-stripe-px) solid transparent;
+      border-image: linear-gradient(
+        90deg,
+        var(--g-blue) 0%, var(--g-blue) 25%,
+        var(--g-red) 25%, var(--g-red) 50%,
+        var(--g-yellow) 50%, var(--g-yellow) 75%,
+        var(--g-green) 75%, var(--g-green) 100%
+      ) 1;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(36, 28, 21, 0.08);
+      padding: 8px 16px;
+    }
+
+    .study-header-inner {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .study-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .header-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: end;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-subtle);
+      border-color: #a89b8d;
+    }
+
+    .nav-pill.is-blue {
+      background: var(--study-accent);
+      color: #f8f5f0;
+      border-color: var(--study-accent);
+    }
+    .nav-pill.is-blue:hover {
+      background: var(--study-accent-hover);
+    }
+
+    .nav-pill.is-edit-toggle {
+      background: #2c241f;
+      color: #f3efe9;
+      border-color: #2c241f;
+    }
+    .nav-pill.is-edit-toggle.is-active {
+      background: var(--study-sage);
+      border-color: var(--study-sage);
+      color: #ffffff;
+    }
+
+    .lang-select {
+      appearance: auto;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      max-width: 112px;
+    }
+
+    @media (max-width: 720px) {
+      header.la-site-header {
+        padding: 7px 12px;
+      }
+      .study-header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 6px 8px;
+      }
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .header-right-tools {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .study-nav-row {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .study-nav-row .nav-pill {
+        font-size: 0.76rem;
+        padding: 4px 3px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .edit-mode-bar {
+      display: none;
+      background: var(--study-sage-light);
+      border-bottom: 2px solid var(--study-sage);
+      padding: 12px var(--layout-pad-x-px);
+    }
+
+    body.is-edit-mode .edit-mode-bar {
+      display: block;
+    }
+
+    .edit-mode-inner {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 0.88rem;
+    }
+
+    .edit-mode-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .study-hero {
+      background: linear-gradient(180deg, #d8d0c5 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px var(--layout-pad-x-px) 24px;
+    }
+
+    .study-hero-inner {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+    }
+
+    .study-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .study-category-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--study-accent-light);
+      color: var(--study-accent-hover);
+      border: 1px solid var(--study-accent-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .study-pr-disclosure {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .study-hero h1 {
+      font-size: clamp(1.32rem, 3vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .study-hero-lead {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 920px;
+      margin-bottom: 16px;
+    }
+
+    .study-slot-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .study-slot-jump {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--study-accent);
+      border-radius: 8px;
+      padding: 9px 12px;
+      transition: var(--transition);
+    }
+
+    .study-slot-jump:nth-child(2) { border-left-color: #8a6534; }
+    .study-slot-jump:nth-child(3) { border-left-color: var(--study-sage); }
+    .study-slot-jump:nth-child(4) { border-left-color: var(--study-terracotta); }
+
+    .study-slot-jump:hover {
+      background: #f6f2ec;
+      transform: translateY(-1px);
+    }
+
+    .study-slot-jump-num {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .study-slot-jump-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .study-main {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+      padding: var(--layout-pad-y-px) var(--layout-pad-x-px) 56px;
+    }
+
+    .study-paper-section {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--outer-radius-px);
+      padding: 22px 20px;
+      margin-bottom: var(--section-gap-px);
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 80px;
+    }
+
+    .study-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .study-sec-tag {
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--study-accent);
+      color: #ffffff;
+    }
+    .study-sec-tag.is-red { background: var(--study-terracotta); }
+    .study-sec-tag.is-green { background: var(--study-sage); }
+
+    .study-sec-title {
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .study-sec-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .study-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare-box {
+      background: var(--study-terracotta-light);
+      border: 1.5px solid var(--study-terracotta-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .compare-box.is-after {
+      background: var(--study-sage-light);
+      border-color: var(--study-sage-border);
+    }
+
+    .compare-box h3 {
+      font-size: 0.97rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      line-height: 1.68;
+    }
+
+    .compare-box li {
+      margin-bottom: 5px;
+    }
+
+    .diagram-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .diagram-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .diagram-tab-btn.is-active {
+      background: var(--study-accent);
+      border-color: var(--study-accent);
+      color: #ffffff;
+    }
+
+    .diagram-stage {
+      background: var(--shelf-bg-start);
+      border: 1px solid var(--shelf-border);
+      border-radius: var(--inner-radius-px);
+      padding: 14px;
+      color: var(--shelf-text);
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #1b1613;
+      border: 1px solid var(--shelf-border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .diagram-svg-wrap svg {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--shelf-sub);
+      line-height: 1.65;
+    }
+
+    .study-shelf-section {
+      background: linear-gradient(180deg, var(--shelf-bg-start) 0%, var(--shelf-bg-end) 100%);
+      border: 1px solid var(--shelf-border);
+      border-radius: var(--outer-radius-px);
+      padding: 24px 20px;
+      margin-bottom: var(--section-gap-px);
+      color: var(--shelf-text);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      scroll-margin-top: 80px;
+    }
+
+    .study-shelf-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--shelf-border);
+    }
+
+    .study-shelf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-slot-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--shelf-brass);
+      background: var(--shelf-brass-soft);
+      border: 1px solid rgba(212, 168, 83, 0.42);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .study-shelf-title {
+      font-size: clamp(1.08rem, 2.1vw, 1.28rem);
+      font-weight: 800;
+      color: var(--shelf-text);
+    }
+
+    .study-shelf-budget {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--shelf-brass);
+    }
+
+    .study-shelf-rationale {
+      font-size: 0.89rem;
+      color: var(--shelf-sub);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .study-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-gap-px);
+    }
+
+    .study-product-card {
+      background: var(--shelf-card-bg);
+      border: 1.5px solid var(--shelf-border);
+      border-radius: var(--inner-radius-px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .study-product-card:hover {
+      background: var(--shelf-card-hover);
+      border-color: var(--shelf-border-strong);
+    }
+
+    .card-edit-check-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 142, 62, 0.22);
+      border: 1px solid #81c995;
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+    }
+
+    body.is-edit-mode .card-edit-check-bar {
+      display: flex;
+    }
+
+    .study-product-card.is-hidden-item {
+      opacity: 0.48;
+      border-style: dashed;
+    }
+
+    .study-product-card.is-hidden-item .card-edit-check-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--shelf-border);
+    }
+
+    .card-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .card-check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+    }
+
+    .card-delete-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--shelf-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .study-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-role-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .study-role-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--shelf-brass);
+      background: var(--shelf-brass-soft);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .study-price-note {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--shelf-text);
+    }
+
+    .study-photo-mat {
+      width: 100%;
+      height: var(--photo-window-height-px);
+      background: var(--photo-mat-bg);
+      border-radius: 8px;
+      padding: var(--photo-window-pad-px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .study-photo-mat img,
+    .study-photo-mat svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .study-item-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--shelf-text);
+      line-height: 1.42;
+    }
+
+    .study-spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .study-spec-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--shelf-sub);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--shelf-border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .study-item-comment {
+      font-size: 0.86rem;
+      color: var(--shelf-sub);
+      line-height: 1.68;
+    }
+
+    .study-shop-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--shelf-border);
+    }
+
+    .study-shop-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 7px;
+      color: #ffffff;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .study-shop-btn:hover { transform: translateY(-1px); }
+    .study-shop-btn.is-rakuten { background: var(--shop-rakuten-bg); }
+    .study-shop-btn.is-rakuten:hover { background: var(--shop-rakuten-hover); }
+    .study-shop-btn.is-amazon { background: var(--shop-amazon-bg); }
+    .study-shop-btn.is-amazon:hover { background: var(--shop-amazon-hover); }
+
+    .shelf-add-wrap {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--shelf-border-strong);
+    }
+
+    body.is-edit-mode .shelf-add-wrap {
+      display: block;
+    }
+
+    .shelf-add-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .shelf-add-form input,
+    .shelf-add-form select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--shelf-border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-family: inherit;
+    }
+
+    .study-budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .study-budget-table th,
+    .study-budget-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .study-budget-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    .related-study-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      color: var(--study-accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .study-slot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .study-product-grid, .study-compare-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .study-slot-nav { grid-template-columns: 1fr; }
+      .study-shelf-section, .study-paper-section { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- スリム共通ヘッダー（1段目：わさびの書斎＋言語セレクト ／ 2段目：短い4項目・スマホ横はみ出しゼロ） -->
+  <header class="la-site-header">
+    <div class="study-header-inner">
+      <a href="/study/usb-c-wiring.html" class="brand">
+        <span class="logo-text">
+          <span class="lang-content ja">わさびの書斎</span>
+          <span class="lang-content en">Wasabi's Study</span>
+          <span class="lang-content zh">山葵的書齋</span>
+          <span class="lang-content ko">와사비의 서재</span>
+        </span>
+      </a>
+      <nav class="study-nav-row" aria-label="ナビゲーション">
+        <a href="/#dept-study" class="nav-pill">
+          <span class="lang-content ja">トップ</span>
+          <span class="lang-content en">Home</span>
+          <span class="lang-content zh">首頁</span>
+          <span class="lang-content ko">홈</span>
+        </a>
+        <a href="#cable-trap" class="nav-pill">
+          <span class="lang-content ja">図解</span>
+          <span class="lang-content en">Diagram</span>
+          <span class="lang-content zh">圖解</span>
+          <span class="lang-content ko">도해</span>
+        </a>
+        <a href="#shelf-01" class="nav-pill is-blue">
+          <span class="lang-content ja">道具一覧</span>
+          <span class="lang-content en">Gear</span>
+          <span class="lang-content zh">選物</span>
+          <span class="lang-content ko">도구</span>
+        </a>
+        <a href="/study/" class="nav-pill">
+          <span class="lang-content ja">第1回記事</span>
+          <span class="lang-content en">Vol.01</span>
+          <span class="lang-content zh">第1回</span>
+          <span class="lang-content ko">제1회</span>
+        </a>
+      </nav>
+      <div class="header-right-tools">
+        <button type="button" id="editModeToggleBtn" class="nav-pill is-edit-toggle" onclick="toggleEditMode()" style="display: none;">
+          編集
+        </button>
+        <select id="studyLangSelect" class="lang-select" aria-label="Language" onchange="setStudyLang(this.value)">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="edit-mode-bar">
+    <div class="edit-mode-inner">
+      <div>
+        <strong>チェック編集モード：</strong>各カードのチェック（☑）を外すとページから隠せます。追加するURLには自動で楽天・Amazon IDが付与されます。
+      </div>
+      <div class="edit-mode-actions">
+        <button type="button" class="nav-pill" onclick="resetItemsToDefault()">初期の8商品に戻す</button>
+        <button type="button" class="nav-pill is-blue" onclick="downloadSelfContainedHtml()">この状態の HTML を保存</button>
+        <button type="button" class="nav-pill is-edit-toggle is-active" onclick="toggleEditMode()">完了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ファーストビュー -->
+  <section class="study-hero">
+    <div class="study-hero-inner">
+      <div class="study-meta-row">
+        <span class="study-category-badge">
+          <span class="lang-content ja">PC周り・電源と配線 ／ 第2回</span>
+          <span class="lang-content en">PC Power &amp; USB-C Wiring / Vol. 02</span>
+          <span class="lang-content zh">電源與 USB-C 配線整理 ／ 第2回</span>
+          <span class="lang-content ko">PC 전원·USB-C 배선 정리 / 제2회</span>
+        </span>
+        <span class="study-pr-disclosure">
+          <span class="lang-content ja">広告表記：本ページの各ショップリンクにはアフィリエイトプログラムが含まれます</span>
+          <span class="lang-content en">Disclosure: Shop links on this page may include affiliate referrals.</span>
+          <span class="lang-content zh">廣告標示：本頁各商店連結包含聯盟行銷計畫</span>
+          <span class="lang-content ko">광고 표기: 본 페이지의 상점 링크에는 제휴 마케팅이 포함됩니다</span>
+        </span>
+      </div>
+
+      <h1>
+        <span class="lang-content ja">重いACアダプタと硬いコードを家の中で持ち歩かない。<br>「壁・机の60W Type-C化＋外出用2口GaN」と、サブ画面が映らないケーブルの罠</span>
+        <span class="lang-content en">Stop Carrying Heavy Power Bricks at Home:<br>60W Wall/Desk USB-C Outlets, Compact 2-Port GaN Chargers, and Why Charging Cables Show No Video</span>
+        <span class="lang-content zh">在家不再拖著笨重變壓器與硬線：<br>「牆面／桌邊 60W Type-C 直插＋外出雙埠充電器」與副螢幕點不亮的線材陷阱</span>
+        <span class="lang-content ko">집 안에서 무거운 어댑터와 뻣뻣한 전원선 들고 다니지 않기:<br>‘벽·책상 60W Type-C 직결 + 외출용 2포트 충전기’와 보조 모니터가 안 나오는 케이블 함정</span>
+      </h1>
+
+      <p class="study-hero-lead">
+        <span class="lang-content ja">部屋の中でパソコンやタブレットを移動させるたびに、あの重たい黒いACアダプタの塊と硬い電源コードをコンセントから抜いて持ち歩くのは面倒です。自宅の壁や机自体に60W〜65W出力のType-C差込口を作ってしまえば、家の中はやわらかいType-Cケーブル1本だけでどこでも充電でき、外へ出る日だけ小さな2口Type-C充電器を1個カバンに入れれば済みます。あわせて、ディスプレイ付属の太くて長いケーブルが邪魔で手元の充電・データ用ケーブルを挿したら画面が映らなかった失敗から、用途別のケーブル切り分けも整理しました。</span>
+        <span class="lang-content en">Unplugging a heavy AC power brick and stiff cord just to move between rooms is tedious. Installing 60W–65W USB-C outlets in your wall or clamped to your desk lets you carry nothing more than a soft USB-C cable at home, packing a tiny 2-port GaN charger only when heading out—while separating soft charging cables from short video-capable DisplayPort Alt Mode cables.</span>
+        <span class="lang-content zh">每次在書房與客廳之間移動電腦，都得拔下笨重的黑磚變壓器與粗硬電源線實在太累。只要把家裡的牆面插座或桌邊改為 60W〜65W Type-C 插孔，在家只需拿一條柔軟的 Type-C 線就能隨插即充，出門時再帶一顆摺疊雙埠充電器即可；同時釐清為何拿充電數據線接副螢幕會完全沒畫面。</span>
+        <span class="lang-content ko">방마다 노트북이나 태블릿을 옮길 때마다 무거운 벽돌 어댑터와 뻣뻣한 전원 코드를 뽑아 들고 다니는 불편함을 없앱니다. 집에서는 벽 매립형이나 책상 클램프형 60W~65W Type-C 포트에 부드러운 케이블 한 줄만 꽂고, 외출할 때만 소형 2포트 충전기를 챙기는 구성과 영상 출력용 케이블 구분법을 정리했습니다.</span>
+      </p>
+
+      <nav class="study-slot-nav" aria-label="構成カテゴリ目次">
+        <a href="#shelf-01" class="study-slot-jump">
+          <span class="study-slot-jump-num">01 / 自宅の壁・机</span>
+          <span class="study-slot-jump-label">アダプタ不要の60W〜65W差込口</span>
+        </a>
+        <a href="#shelf-02" class="study-slot-jump">
+          <span class="study-slot-jump-num">02 / 外出時の電源</span>
+          <span class="study-slot-jump-label">実使用の65W 2口GaNと小型タップ</span>
+        </a>
+        <a href="#shelf-03" class="study-slot-jump">
+          <span class="study-slot-jump-num">03 / 充電ケーブル</span>
+          <span class="study-slot-jump-label">硬い線を捨てるやわらかシリコン線</span>
+        </a>
+        <a href="#shelf-04" class="study-slot-jump">
+          <span class="study-slot-jump-num">04 / 映像ケーブル</span>
+          <span class="study-slot-jump-label">サブ画面が映る短めスリムAlt Mode線</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <main class="study-main">
+
+    <!-- 1. 経緯と切り分け -->
+    <section class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag is-red">経緯</span>
+        <h2 class="study-sec-title">重たいアダプタを引きずり回す生活と、同じType-Cなのに映らない罠</h2>
+      </div>
+      <p class="study-sec-desc">
+        電源アダプタとケーブルを「自宅用」「外出用」「サブディスプレイ映像用」の3つに役割分担するだけで、机の上もカバンの中も一気に軽くなります。
+      </p>
+
+      <div class="study-compare-grid">
+        <div class="compare-box">
+          <h3>これまでの電源・Type-C配線のストレス</h3>
+          <ul>
+            <li>PC純正のACアダプタは重くてかさばり、付属の電源コードも硬くて机の上や足元で邪魔になる</li>
+            <li>小型の65W GaN充電器は便利だが、高出力で長時間PCを充電し続けると本体がかなりアツアツになる</li>
+            <li>サブディスプレイや液タブ付属のType-Cケーブルが太くて長すぎるため、手元の細い充電・データ用Type-Cケーブルを挿してみたら画面が真っ暗で映らなかった</li>
+          </ul>
+        </div>
+        <div class="compare-box is-after">
+          <h3>今回の切り分け（自宅直挿し ＋ 外出2口GaN ＋ 線種の分離）</h3>
+          <ul>
+            <li>自宅は壁埋込コンセント（パナソニック60W / 神保65W）または机フチ固定のクランプ式65Wタップにし、やわらかいType-Cケーブル1本だけで部屋を移動できるようにする</li>
+            <li>アツアツになる小型65W 2ポート充電器（バッファロー製・折りたたみプラグ）は「外出時だけカバンに入れる持ち歩き専用」と割り切る</li>
+            <li>充電用には絡まないシリコンケーブルを使い、サブ画面・液タブ用だけは短め（0.8〜1.0m）の「映像出力対応（Alt Mode / USB4）」ケーブルを別色で分けて迷わないようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 図解セクション -->
+    <section id="cable-trap" class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag">図解</span>
+        <h2 class="study-sec-title">見た目が同じType-Cでも映らない理由と、自宅・外出の電源配置</h2>
+      </div>
+      <p class="study-sec-desc">
+        下のボタンを押すと、「充電ケーブルでサブ画面が映らない内部の違い」「自宅と外出の電源切り分け」「壁埋込と机クランプの違い」を切り替えられます。
+      </p>
+
+      <div class="diagram-tabs" role="tablist">
+        <button type="button" class="diagram-tab-btn is-active" data-diagram-mode="cable">
+          図解1：なぜ充電・データ用Type-Cではサブ画面が映らないのか
+        </button>
+        <button type="button" class="diagram-tab-btn" data-diagram-mode="homeaway">
+          図解2：自宅（壁・机直挿し）と外出（2口GaN 1個）の切り分け
+        </button>
+        <button type="button" class="diagram-tab-btn" data-diagram-mode="outlet">
+          図解3：壁埋込（パナソニック・神保）vs 工事不要の机クランプ
+        </button>
+      </div>
+
+      <div class="diagram-stage">
+        <div id="studyDiagramSvgWrap" class="diagram-svg-wrap"></div>
+        <p id="studyDiagramCaption" class="diagram-caption"></p>
+      </div>
+    </section>
+
+    <!-- 3. 棚 ① 自宅の壁・デスク電源 -->
+    <section id="shelf-01" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">01 / 自宅の壁・机</span>
+          <h2 class="study-shelf-title">重たいACアダプタを机から消す、60W〜65W Type-C差込口</h2>
+        </div>
+        <span class="study-shelf-budget">目安：5,500〜11,000円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        従来のスマホ用USBコンセント（5W〜18W）ではパソコンの充電が追いつきませんが、最新の60W〜65W USB PD対応モデルなら壁や机のフチにType-Cケーブルを挿すだけでノートPCや16GBタブレットをそのまま駆動・急速充電できます。持ち家・リフォームならパナソニック（または角型マット意匠の神保電器NKシリーズ）の壁埋込、工事なしで今すぐ机に付けるならクランプ式タップを選びます。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-01-outlet"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-01-outlet"></div>
+    </section>
+
+    <!-- 4. 棚 ② 外出時の電源 -->
+    <section id="shelf-02" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">02 / 外出時の電源</span>
+          <h2 class="study-shelf-title">外へ出る日だけカバンに入れる、65W 2口GaN充電器と小型タップ</h2>
+        </div>
+        <span class="study-shelf-budget">目安：3,400〜5,900円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        自宅がType-C直挿しになれば、普段持ち歩く電源は小さな1個だけで足ります。実際に使っているバッファローの65W 2ポート折りたたみ式（BSACPD6505C2BK）と、出先で通常のACコンセント穴も同時に使いたい人向けのAC口付き小型PDタップの2種類です。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-02-portable"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-02-portable"></div>
+    </section>
+
+    <!-- 5. 棚 ③ 充電用やわらかケーブル -->
+    <section id="shelf-03" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">03 / 充電ケーブル</span>
+          <h2 class="study-shelf-title">硬い電源コードを捨てる、やわらかシリコン製PD充電ケーブル</h2>
+        </div>
+        <span class="study-shelf-budget">目安：1,200〜2,200円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        壁や机のType-C穴から手元のPC・スマホへ伸ばす「充電専用」のケーブルです。ここは映像線を省いたUSB 2.0規格のシリコン被覆モデル（60W〜100W PD対応）を選ぶことで、驚くほど細くてやわらかく、机の上で引っかからない取り回しになります（※映像用と混ざらないよう白やグレーなど色を変えておくと迷いません）。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-03-charge-cable"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-03-charge-cable"></div>
+    </section>
+
+    <!-- 6. 棚 ④ サブ画面・液タブ用の映像対応ケーブル -->
+    <section id="shelf-04" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">04 / 映像ケーブル</span>
+          <h2 class="study-shelf-title">太くて長すぎる付属線を置き換える、短め・映像対応Type-Cケーブル</h2>
+        </div>
+        <span class="study-shelf-budget">目安：1,800〜3,400円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        サブディスプレイやワコム液タブ（Wacom One）に付属する1.5m〜2mの太くて硬いケーブルが邪魔な場合、手元の充電用ケーブルを挿しても映像線が入っていないため映りません。必ず「DisplayPort Alt Mode（映像出力）」または「USB4」に対応した0.8m〜1.0mの短め・やわらかめモデルを指名して置き換えます。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-04-video-cable"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-04-video-cable"></div>
+    </section>
+
+    <!-- 7. 早見表＆第1回記事への回遊 -->
+    <section class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag is-green">早見表</span>
+        <h2 class="study-sec-title">見た目ではわからないType-Cケーブル2種類の使い分け</h2>
+      </div>
+      <p class="study-sec-desc">
+        すべて高価な映像用ケーブルに統一しようとすると太くて硬くなり、逆にすべて細い充電ケーブルにするとモニターが映らなくなります。適材適所で2種類に分けるのが正解です。
+      </p>
+
+      <table class="study-budget-table">
+        <thead>
+          <tr>
+            <th>用途</th>
+            <th>選ぶ規格</th>
+            <th>特徴と注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>壁コンセント・充電器からの給電</strong><br>（PC・タブレット・スマホ充電）</td>
+            <td>USB 2.0 ＋ USB PD 60W〜100W対応<br>（シリコン被覆やわらかタイプ）</td>
+            <td>映像用の芯線が入っていないぶん細くてしなやか。<strong>サブ画面や液タブに挿しても映像は映らない</strong>ため充電専用として使う。</td>
+          </tr>
+          <tr>
+            <td><strong>サブディスプレイ・液タブ接続</strong><br>（映像＋ペンデータ＋給電を1本伝送）</td>
+            <td>USB 3.2 Gen2 / USB4<br><strong>DisplayPort Alt Mode 対応</strong></td>
+            <td>全芯線が結線されておりモニターが映る。机の上で余らないよう<strong>0.8m〜1.0mの短め</strong>を選ぶと付属ケーブルよりすっきり収まる。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="related-study-box">
+        <div>
+          <strong>あわせて読む（わさびの書斎 第1回）：</strong>
+          <div style="font-size: 0.87rem; color: var(--text-muted);">ノートPCのキーボード故障とファン音を避ける。「自立する16GB板PC＋分離キーボード＋ワコム液タブ」構成</div>
+        </div>
+        <a href="/study/" class="nav-pill is-blue">第1回の記事を開く ➔</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/study/">わさびの書斎（第1回）</a>
+      <a href="/study/usb-c-wiring.html">わさびの書斎（第2回）</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/terms.html">利用規約</a>
+    </div>
+    <p style="margin-bottom: 6px; font-size: 0.8rem;">
+      <span class="lang-content ja">Amazonのアソシエイトとして、わさびとからしは適格販売により収入を得ています。</span>
+      <span class="lang-content en">As an Amazon Associate, Wasabi &amp; Karashi earns from qualifying purchases.</span>
+      <span class="lang-content zh">作為 Amazon 聯盟夥伴，わさびとからし（Wasabi &amp; Karashi）透過符合條件的購買獲得收入。</span>
+      <span class="lang-content ko">Amazon 어소시에이트로서 わさびとからし(Wasabi &amp; Karashi)는 적격 판매를 통해 수익을 얻습니다.</span>
+    </p>
+    <p>&copy; 2026 Wasabi &amp; Karashi (wasabikarashi.com). All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ドメイン・GA4イベント・アフィリエイトID・ストレージ定数 */
+      const PRODUCTION_HOSTNAME = 'wasabikarashi.com';
+      const GA4_AFFILIATE_EVENT_NAME = 'affiliate_click';
+      const AFFILIATE_CONFIG = Object.freeze({
+        AMAZON_TAG: 'wasabikaras00-22',
+        RAKUTEN_ID: '5903aff8.5da70048.5903aff9.ac983a56',
+        RAKUTEN_HGC_BASE: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/'
+      });
+      const STORAGE_KEYS = Object.freeze({
+        ITEMS: 'wasabikarashi_study_vol2_items_v1',
+        LANG: 'wasabikarashi_study_lang_v1'
+      });
+      const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
+      const DEFAULT_LANG = 'ja';
+
+      /* 出力電力およびケーブル長の実寸定数（単位明記） */
+      const POWER_SPEC = Object.freeze({
+        PANA_WALL_PD_WATTS: 60,
+        CLAMP_TAP_PD_WATTS: 65,
+        BUFFALO_GAN_PD_WATTS: 65,
+        CABLE_PD_WATTS: 100,
+        SHORT_VIDEO_CABLE_M: 0.8
+      });
+
+      const SVG_VIEWPORT = Object.freeze({
+        THUMB_WIDTH_PX: 280,
+        THUMB_HEIGHT_PX: 164,
+        DIAGRAM_WIDTH_PX: 840,
+        DIAGRAM_HEIGHT_PX: 290
+      });
+
+      const SHOP_BUTTON_META = Object.freeze({
+        rakuten: { className: 'is-rakuten', defaultLabel: '楽天市場で見る' },
+        amazon: { className: 'is-amazon', defaultLabel: 'Amazonで見る' }
+      });
+
+      /*__STUDY_ITEMS_START__*/
+      const DEFAULT_STUDY_ITEMS = [
+        {
+          id: 'outlet-panasonic-wtl1488',
+          slotId: 'slot-01-outlet',
+          checked: true,
+          badgeJa: '壁から直接60W・アダプタ不要の本命設備',
+          nameJa: 'パナソニック アドバンスシリーズ 埋込［充電用］USBコンセント 60W（WTL1488W ホワイト ／ WTL1488B マットブラック）',
+          priceRangeJa: '部材目安 8,500〜11,000円前後',
+          specs: ['USB PD 最大60W出力', 'USB Type-C 1口埋込', 'ACアダプタ不要でPC充電', '※要電気工事士施工（施主支給可）'],
+          commentJa: '壁のコンセントプレート自体に60W出力のType-C電源を内蔵させるパナソニックの電設器具です。これを入れておけば家の中では重たいACアダプタを一切持ち歩かず、やわらかいType-Cケーブル1本を壁に挿すだけで16GBタブレットやノートPCを急速充電できます（※交換には電気工事士資格が必要です。角型意匠が好みなら神保電器NKシリーズの65Wモデルも選べます）。',
+          imageUrl: '',
+          illustrationType: 'wall-usb-c',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でWTL1488を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2BWTL1488%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2BWTL1488%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでWTL1488を探す', url: 'https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%8A%E3%82%BD%E3%83%8B%E3%83%83%E3%82%AF+WTL1488&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'outlet-sanwa-clamp-pd65',
+          slotId: 'slot-01-outlet',
+          checked: true,
+          badgeJa: '電気工事なし・机のフチに固定する65W口',
+          nameJa: 'サンワサプライ クランプ固定式 USB PD 65W対応電源タップ（TAP-B114UC-2BK ／ AC口＋Type-C搭載）',
+          priceRangeJa: '目安 6,200〜7,800円前後',
+          specs: ['工事不要クランプ固定', 'USB PD 最大65W出力', 'ACコンセント差込口併設', '片手で抜き差し可能'],
+          commentJa: '賃貸や既存の書斎デスクで壁の電気工事ができない場合に一番手軽な解決策です。机の天板のフチにクランプでガッチリ固定できるため、タップが床に落ちたり動いたりせず、壁埋込コンセントと同じ感覚で手元からType-Cケーブル1本だけでPCへ65W給電できます。',
+          imageUrl: '',
+          illustrationType: 'clamp-tap',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でクランプ65Wタップを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTAP-B114UC%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTAP-B114UC%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでTAP-B114UCを探す', url: 'https://www.amazon.co.jp/s?k=TAP-B114UC&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'portable-buffalo-bsacpd6505c2bk',
+          slotId: 'slot-02-portable',
+          checked: true,
+          badgeJa: '実使用中の外出用本命・小型2ポートGaN',
+          nameJa: 'バッファロー 充電器 65W 2ポート Type-C USB PD対応 GaN 折りたたみ式 PSE適合（BSACPD6505C2BK）',
+          priceRangeJa: '目安 3,400〜4,400円前後',
+          specs: ['単ポート最大65W出力', 'USB Type-C × 2口分岐', '折りたたみプラグ内蔵', 'GaN（窒化ガリウム）小型筐体'],
+          commentJa: '実際に外出用として使っている国内メーカー（バッファロー）の折りたたみ式2ポート充電器です。純正の重たいACアダプタと硬いメガネコードを持ち歩かずに済み、コンセント1口からPCとスマホへType-Cを2本出せます。高負荷で充電し続けると小さいぶん本体はかなりアツアツになりますが、外出用と割り切れば非常に軽快です。',
+          imageUrl: '',
+          illustrationType: 'buffalo-gan',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でBSACPD6505C2BKを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FBSACPD6505C2BK%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FBSACPD6505C2BK%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでBSACPD6505C2BKを探す', url: 'https://www.amazon.co.jp/s?k=BSACPD6505C2BK&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'portable-ac-pd65-tap',
+          slotId: 'slot-02-portable',
+          checked: true,
+          badgeJa: 'ACコンセント穴も同時に増やせる小型たこ足',
+          nameJa: 'USB PD 65W〜67W対応 AC差込口付き 小型電源タップ（Anker Nano Charging Station ／ エレコム 65W PDタップ）',
+          priceRangeJa: '目安 4,900〜6,900円前後',
+          specs: ['ACコンセント穴 × 2〜3口', 'USB Type-C 最大65W〜67W', 'ホテルやカフェの1口分岐に好適'],
+          commentJa: '出先や出張先のホテルで壁のコンセントが遠かったり、通常のACプラグ機器（液タブの電源アダプタ等）も同時に挿したい場合に便利な「AC穴＋65W Type-C穴」一体型の小型たこ足タップです。机の隅にこれ1つ置くだけで電源ハブとしても使えます。',
+          imageUrl: '',
+          illustrationType: 'pd-power-strip',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場で65W AC付きタップを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%259B%25BB%25E6%25BA%2590%25E3%2582%25BF%25E3%2583%2583%25E3%2583%2597%2BUSB%2BPD%2B65W%2BAC%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%259B%25BB%25E6%25BA%2590%25E3%2582%25BF%25E3%2583%2583%25E3%2583%2597%2BUSB%2BPD%2B65W%2BAC%2F' },
+            { shop: 'amazon', labelJa: 'Amazonで65W AC付きタップを探す', url: 'https://www.amazon.co.jp/s?k=%E9%9B%BB%E6%BA%90%E3%82%BF%E3%83%83%E3%83%97+USB+PD+65W&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'cable-silicone-pd100w',
+          slotId: 'slot-03-charge-cable',
+          checked: true,
+          badgeJa: '巻き癖ゼロ・家の中を1本で歩く充電専用線',
+          nameJa: 'シリコン素材 やわらかUSB Type-C 充電ケーブル 100W PD対応（エレコム なめらかUSB-C ／ Anker PowerLine III Flow）',
+          priceRangeJa: '目安 1,300〜2,200円前後',
+          specs: ['100W USB PD急速充電対応', 'シリコン被覆（絡まない）', '※充電・USB2.0データ用（映像非対応）'],
+          commentJa: '従来の硬いビニール線を置き換える、しっとりとやわらかいシリコン被覆の充電用ケーブルです。60W壁コンセントやバッファロー65W充電器と組み合わせるとカバンの中でも一切絡みません。映像用の芯線は入っていないため、モニター用ケーブルとは別の色を選んで見分けられるようにしておきます。',
+          imageUrl: '',
+          illustrationType: 'soft-charge-cable',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でシリコン100W USB-C線を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB-C%2B100W%2B%25E3%2582%2584%25E3%2582%258F%25E3%2582%2589%25E3%2581%258B%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB-C%2B100W%2B%25E3%2582%2584%25E3%2582%258F%25E3%2582%2589%25E3%2581%258B%2F' },
+            { shop: 'amazon', labelJa: 'Amazonでシリコン100W USB-C線を探す', url: 'https://www.amazon.co.jp/s?k=%E3%82%B7%E3%83%AA%E3%82%B3%E3%83%B3+USB-C+%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB+100W&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'cable-l-shape-pd100w',
+          slotId: 'slot-03-charge-cable',
+          checked: true,
+          badgeJa: '壁面やタブレット横の出っ張りを抑えるL字型',
+          nameJa: 'L字コネクタ仕様 100W USB PD対応 Type-C充電ケーブル（エレコム ／ サンワサプライ ／ UGREEN）',
+          priceRangeJa: '目安 1,200〜1,900円前後',
+          specs: ['L字型プラグ（横飛び出し防止）', '100W PD急速充電対応', '※充電・USB2.0データ用'],
+          commentJa: '壁の埋込USB-Cコンセントに挿したとき通路側へプラグが出っ張らないL字型コネクタです。自立させたタブレットPCの側面ポートに挿してもケーブルが真下へ自然に垂れるため、端子部分に無理な力がかかってバカになるのを防げます。',
+          imageUrl: '',
+          illustrationType: 'l-shape-cable',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でL字100W USB-C線を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2BL%25E5%25AD%2597%2B100W%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2BL%25E5%25AD%2597%2B100W%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでL字100W USB-C線を探す', url: 'https://www.amazon.co.jp/s?k=USB-C+L%E5%AD%97+100W+%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'video-cable-short-altmode',
+          slotId: 'slot-04-video-cable',
+          checked: true,
+          badgeJa: '付属の太くて長い線を置き換える0.8m〜1m映像線',
+          nameJa: '映像出力対応（DisplayPort Alt Mode / USB 3.2 Gen2 / USB4）短尺0.8m〜1.0m Type-Cケーブル（エレコム ／ サンワサプライ）',
+          priceRangeJa: '目安 1,800〜2,900円前後',
+          specs: ['DisplayPort Alt Mode 映像出力対応', '短尺 0.8m〜1.0m（机で余らない）', '100W PD給電＋ペン通信同時対応'],
+          commentJa: 'モニターや液タブ付属のケーブルが太くて長すぎる場合、充電用ケーブルでは映らないため必ずこの「映像出力（Alt Mode / USB4）対応」の短尺0.8m〜1.0mモデルに置き換えます。タブレットの真横にサブ画面やワコム液タブを置くなら0.8m〜1mで十分届き、机の上のとぐろ巻きが消えます。',
+          imageUrl: '',
+          illustrationType: 'video-short-cable',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場で映像対応 短尺USB-C線を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2B%25E6%2598%25A0%25E5%2583%258F%25E5%2587%25BA%25E5%258A%259B%2B0.8m%2B1m%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FUSB-C%2B%25E6%2598%25A0%25E5%2583%258F%25E5%2587%25BA%25E5%258A%259B%2B0.8m%2B1m%2F' },
+            { shop: 'amazon', labelJa: 'Amazonで映像対応 短尺USB-C線を探す', url: 'https://www.amazon.co.jp/s?k=USB-C+%E6%98%A0%E5%83%8F%E5%87%BA%E5%8A%9B+0.8m+1m&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'video-cable-silicone-usb4',
+          slotId: 'slot-04-video-cable',
+          checked: true,
+          badgeJa: '映像が映るのにゴワゴワしないシリコンUSB4線',
+          nameJa: 'やわらかシリコン被覆 USB4 映像出力（4K/8K Alt Mode）＋ 100W/240W対応 Type-Cケーブル（1.0m）',
+          priceRangeJa: '目安 2,200〜3,400円前後',
+          specs: ['USB4 フル結線（映像出力対応）', 'シリコン外皮でゴワつき軽減', '最大100W〜240W給電両立'],
+          commentJa: '映像信号を通すフル結線ケーブルはどうしても硬くなりがちですが、外皮にシリコン素材を採用して曲げやすくしたUSB4ケーブルです。「サブ画面や液タブにも確実に映り、かつ付属ケーブルのような針金っぽい硬さを減らしたい」という場合の1本に向いています。',
+          imageUrl: '',
+          illustrationType: 'usb4-soft-cable',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でシリコンUSB4映像線を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB4%2B%25E6%2598%25A0%25E5%2583%258F%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB4%2B%25E6%2598%25A0%25E5%2583%258F%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでシリコンUSB4映像線を探す', url: 'https://www.amazon.co.jp/s?k=%E3%82%B7%E3%83%AA%E3%82%B3%E3%83%B3+USB4+%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB+%E6%98%A0%E5%83%8F&tag=wasabikaras00-22' }
+          ]
+        }
+      ];
+      /*__STUDY_ITEMS_END__*/
+
+      let currentItems = [];
+      let isEditMode = false;
+
+      function escapeHtml(raw) {
+        return String(raw == null ? '' : raw)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeHttpUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+      }
+
+      function ensureAffiliateUrl(rawUrl, shopKey) {
+        const clean = sanitizeHttpUrl(rawUrl);
+        if (clean === '#') {
+          return '#';
+        }
+        try {
+          const parsed = new URL(clean);
+          const host = parsed.hostname.toLowerCase();
+          if ((shopKey === 'amazon' || host.indexOf('amazon.co.jp') >= 0) && host.indexOf('amzn.to') < 0) {
+            if (!parsed.searchParams.get('tag')) {
+              parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
+            }
+            return parsed.toString();
+          }
+          if (
+            (shopKey === 'rakuten' || host.indexOf('rakuten.co.jp') >= 0) &&
+            host.indexOf('hb.afl.rakuten.co.jp') < 0 &&
+            host.indexOf('a.r10.to') < 0
+          ) {
+            const encoded = encodeURIComponent(clean);
+            return AFFILIATE_CONFIG.RAKUTEN_HGC_BASE + '?pc=' + encoded + '&m=' + encoded;
+          }
+        } catch (_err) {
+          /* ignore */
+        }
+        return clean;
+      }
+
+      function cloneData(data) {
+        return JSON.parse(JSON.stringify(data));
+      }
+
+      function loadItemsState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.ITEMS);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              currentItems = parsed;
+              return;
+            }
+          }
+        } catch (_err) {
+          /* ignore */
+        }
+        currentItems = cloneData(DEFAULT_STUDY_ITEMS);
+      }
+
+      function saveItemsState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(currentItems));
+        } catch (_err) {
+          /* ignore */
+        }
+      }
+
+      function buildIllustrationSvg(type) {
+        const w = SVG_VIEWPORT.THUMB_WIDTH_PX;
+        const h = SVG_VIEWPORT.THUMB_HEIGHT_PX;
+
+        switch (type) {
+          case 'wall-usb-c':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Panasonic 60W Wall USB-C Outlet">
+              <rect x="92" y="14" width="96" height="122" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+              <rect x="112" y="34" width="56" height="82" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <rect x="130" y="68" width="20" height="8" rx="4" fill="#1f2937"/>
+              <text x="140" y="56" text-anchor="middle" fill="#3d6647" font-size="10" font-weight="700" font-family="sans-serif">USB PD ${POWER_SPEC.PANA_WALL_PD_WATTS}W</text>
+              <text x="140" y="96" text-anchor="middle" fill="#6b7280" font-size="9" font-family="sans-serif">WTL1488 Series</text>
+              <text x="140" y="153" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">壁埋込 Type-C 直挿し（アダプタ不要）</text>
+            </svg>`;
+
+          case 'clamp-tap':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Desk Clamp 65W USB-C Power Tap">
+              <rect x="30" y="84" width="220" height="14" fill="#8b6b4c"/>
+              <rect x="74" y="42" width="132" height="42" rx="6" fill="#272c35" stroke="#111827" stroke-width="2"/>
+              <rect x="118" y="98" width="44" height="26" rx="3" fill="#4b5563"/>
+              <circle cx="140" cy="130" r="6" fill="#1f2937"/>
+              <rect x="92" y="58" width="18" height="14" rx="2" fill="#9ca3af"/>
+              <rect x="122" y="58" width="18" height="14" rx="2" fill="#9ca3af"/>
+              <rect x="160" y="61" width="16" height="8" rx="4" fill="#5e946b"/>
+              <text x="140" y="32" text-anchor="middle" fill="#3d6647" font-size="10.5" font-weight="700" font-family="sans-serif">工事不要クランプ固定 ・ PD ${POWER_SPEC.CLAMP_TAP_PD_WATTS}W ＋ AC口</text>
+              <text x="140" y="153" text-anchor="middle" fill="#374151" font-size="10" font-weight="700" font-family="sans-serif">机のフチに挟んで片手でType-C抜き差し</text>
+            </svg>`;
+
+          case 'buffalo-gan':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Buffalo 65W 2-Port GaN Charger">
+              <rect x="96" y="34" width="76" height="76" rx="10" fill="#23272f" stroke="#111827" stroke-width="2"/>
+              <rect x="82" y="54" width="14" height="6" rx="1" fill="#9ca3af"/>
+              <rect x="82" y="76" width="14" height="6" rx="1" fill="#9ca3af"/>
+              <rect x="156" y="54" width="8" height="12" rx="3" fill="#d6ab58"/>
+              <rect x="156" y="76" width="8" height="12" rx="3" fill="#d6ab58"/>
+              <text x="130" y="70" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700" font-family="sans-serif">${POWER_SPEC.BUFFALO_GAN_PD_WATTS}W GaN</text>
+              <text x="130" y="86" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-family="sans-serif">2-Port Type-C</text>
+              <path d="M172 60 L224 46" stroke="#3d6647" stroke-width="3" stroke-linecap="round"/>
+              <path d="M172 82 L224 96" stroke="#3d6647" stroke-width="3" stroke-linecap="round"/>
+              <text x="140" y="134" text-anchor="middle" fill="#8c3b32" font-size="10" font-weight="700" font-family="sans-serif">高負荷時は熱くなるが外出1個持ちに最適</text>
+              <text x="140" y="151" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">折りたたみプラグ（BSACPD6505C2BK）</text>
+            </svg>`;
+
+          case 'pd-power-strip':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Compact AC + 65W USB-C Power Strip">
+              <rect x="64" y="48" width="152" height="58" rx="10" fill="#2d333d" stroke="#111827" stroke-width="2"/>
+              <path d="M64 77 L28 77" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+              <rect x="82" y="64" width="24" height="26" rx="3" fill="#4b5563"/>
+              <rect x="116" y="64" width="24" height="26" rx="3" fill="#4b5563"/>
+              <rect x="158" y="68" width="16" height="7" rx="3.5" fill="#d6ab58"/>
+              <rect x="158" y="81" width="16" height="7" rx="3.5" fill="#d6ab58"/>
+              <text x="140" y="138" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">ACコンセント穴 ＋ 65W Type-C 一体たこ足</text>
+            </svg>`;
+
+          case 'soft-charge-cable':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Soft Silicone 100W Charging Cable">
+              <path d="M46 88 C76 32, 126 128, 162 66 C188 26, 212 110, 234 68" fill="none" stroke="#6b93b8" stroke-width="6" stroke-linecap="round"/>
+              <rect x="30" y="82" width="18" height="12" rx="3" fill="#374151"/>
+              <rect x="230" y="62" width="18" height="12" rx="3" fill="#374151"/>
+              <text x="140" y="132" text-anchor="middle" fill="#3d6647" font-size="10.5" font-weight="700" font-family="sans-serif">シリコン被覆 ${POWER_SPEC.CABLE_PD_WATTS}W 充電専用（細くてしなやか）</text>
+              <text x="140" y="150" text-anchor="middle" fill="#8c3b32" font-size="10" font-weight="700" font-family="sans-serif">※映像非対応（モニター用とは色を分ける）</text>
+            </svg>`;
+
+          case 'l-shape-cable':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="L-Shape 100W USB-C Charging Cable">
+              <rect x="54" y="28" width="14" height="84" rx="3" fill="#4b5563"/>
+              <rect x="68" y="54" width="18" height="14" rx="3" fill="#1f2937"/>
+              <path d="M80 68 L80 106 C80 116, 94 118, 198 118" fill="none" stroke="#6b4c35" stroke-width="6" stroke-linecap="round"/>
+              <rect x="198" y="112" width="22" height="12" rx="3" fill="#1f2937"/>
+              <text x="140" y="148" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">横に出っ張らないL字プラグ ${POWER_SPEC.CABLE_PD_WATTS}W充電線</text>
+            </svg>`;
+
+          case 'video-short-cable':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Short 0.8m DisplayPort Alt Mode Video USB-C Cable">
+              <path d="M56 76 C102 44, 178 44, 224 76" fill="none" stroke="#241f1b" stroke-width="8" stroke-linecap="round"/>
+              <rect x="34" y="69" width="24" height="14" rx="3" fill="#3d6647"/>
+              <rect x="222" y="69" width="24" height="14" rx="3" fill="#3d6647"/>
+              <text x="140" y="114" text-anchor="middle" fill="#3d6647" font-size="11" font-weight="700" font-family="sans-serif">DisplayPort Alt Mode 映像出力対応</text>
+              <text x="140" y="134" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">机で余らない短尺 ${POWER_SPEC.SHORT_VIDEO_CABLE_M}m〜1.0m（サブ画面・液タブ用）</text>
+            </svg>`;
+
+          case 'usb4-soft-cable':
+          default:
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Silicone USB4 Video and 100W Cable">
+              <path d="M52 82 C92 38, 148 118, 226 66" fill="none" stroke="#3d6647" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="32" y="76" width="22" height="14" rx="3" fill="#1f2937"/>
+              <rect x="224" y="60" width="22" height="14" rx="3" fill="#1f2937"/>
+              <text x="140" y="128" text-anchor="middle" fill="#3d6647" font-size="11" font-weight="700" font-family="sans-serif">USB4 フル結線（映像4K ＋ ${POWER_SPEC.CABLE_PD_WATTS}W給電）</text>
+              <text x="140" y="148" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">シリコン外皮で付属線より取り回しやすい1.0m</text>
+            </svg>`;
+        }
+      }
+
+      function getDiagramContent(mode) {
+        const w = SVG_VIEWPORT.DIAGRAM_WIDTH_PX;
+        const h = SVG_VIEWPORT.DIAGRAM_HEIGHT_PX;
+
+        if (mode === 'homeaway') {
+          return {
+            svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="自宅と外出の電源切り分け図">
+              <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+              <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">電源の切り分け：家の中は「壁・机からやわらかい線1本」、外は「折りたたみ2口GaN 1個」</text>
+              <rect x="34" y="64" width="376" height="192" rx="8" fill="#2c2520" stroke="#5e946b" stroke-width="1.5"/>
+              <text x="54" y="90" fill="#a8d5b3" font-size="13" font-weight="700" font-family="sans-serif">【自宅】ACアダプタの塊を廃止</text>
+              <text x="54" y="118" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・壁：パナソニック 60W 埋込Type-C（WTL1488）</text>
+              <text x="54" y="140" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・机：またはクランプ式 65W Type-Cタップ</text>
+              <text x="54" y="172" fill="#ebd096" font-size="12" font-weight="700" font-family="sans-serif">→ 持ち歩くのは「やわらかシリコン線1本」だけ</text>
+              <text x="54" y="194" fill="#cdc4b9" font-size="11" font-family="sans-serif">書斎・リビング・寝室どこでも壁に挿すだけでPC充電</text>
+
+              <rect x="430" y="64" width="376" height="192" rx="8" fill="#2c2520" stroke="#d6ab58" stroke-width="1.5"/>
+              <text x="450" y="90" fill="#ebd096" font-size="13" font-weight="700" font-family="sans-serif">【外出時】小型2ポートGaNを1個だけカバンへ</text>
+              <text x="450" y="118" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・バッファロー 65W 2口GaN（BSACPD6505C2BK）</text>
+              <text x="450" y="140" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・コンセント1穴からPC＋スマホの2本に分岐</text>
+              <text x="450" y="172" fill="#e0a8a2" font-size="11.5" font-weight="700" font-family="sans-serif">※高負荷時は本体がアツアツになるため外出専用に</text>
+              <text x="450" y="194" fill="#cdc4b9" font-size="11" font-family="sans-serif">家では壁・机直挿しを使うことで熱も抜き差しも回避</text>
+            </svg>`,
+            caption: '小型のGaN急速充電器は持ち歩きには非常に優秀ですが、小さな筐体から65Wを出し続けるとかなり熱くなります。自宅は壁埋込コンセントや机固定タップにしてアダプタレスにし、小型2ポート充電器は外出カバン専用にするのが快適です。'
+          };
+        }
+
+        if (mode === 'outlet') {
+          return {
+            svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="壁埋込USBコンセントと机クランプ式タップの比較">
+              <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+              <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">自宅の60W〜65W Type-C化：壁埋込（パナソニック・神保）と机クランプ固定の選び分け</text>
+              <rect x="34" y="66" width="376" height="188" rx="8" fill="#2c2520" stroke="#4d4139"/>
+              <text x="54" y="92" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">A. 壁面・家具への埋込（出っ張り完全ゼロ）</text>
+              <text x="54" y="118" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・パナソニック WTL1488（最大60W・4色展開）</text>
+              <text x="54" y="140" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・神保電器 NKシリーズ等（家具機器用65W設定あり）</text>
+              <text x="54" y="170" fill="#ebd096" font-size="11" font-weight="700" font-family="sans-serif">向いている人：持ち家・リフォーム・新築時の施主支給</text>
+              <text x="54" y="192" fill="#e0a8a2" font-size="10.5" font-family="sans-serif">※100V屋内配線の交換には電気工事士資格が必要</text>
+
+              <rect x="430" y="66" width="376" height="188" rx="8" fill="#2c2520" stroke="#5e946b"/>
+              <text x="450" y="92" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">B. デスク天板へクランプ固定（工事不要・即日設置）</text>
+              <text x="450" y="118" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・サンワサプライ TAP-B114UC（最大65W＋AC口）</text>
+              <text x="450" y="140" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・天板のフチにネジ万力で挟むため片手で抜き差し可</text>
+              <text x="450" y="170" fill="#a8d5b3" font-size="11" font-weight="700" font-family="sans-serif">向いている人：賃貸・今の書斎机を傷つけず65W化したい場合</text>
+              <text x="450" y="192" fill="#cdc4b9" font-size="10.5" font-family="sans-serif">資格・工事不要でその日のうちに手元Type-C口が完成</text>
+            </svg>`,
+            caption: 'パナソニック（60W）や神保電器（65W）の埋込器具は壁と完全にフラットになるのが最大の魅力です。一方、工事ができない環境でもクランプ固定式の65W PDタップを机の縁に挟めば、アダプタ不要の直挿し環境をすぐ作れます。'
+          };
+        }
+
+        return {
+          svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="充電用Type-Cと映像対応Type-Cの内部結線の違い">
+            <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+            <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">端子は同じType-Cでも中身が別物：手元の充電・データ線でサブ画面が映らない理由</text>
+
+            <!-- 上段：充電・USB2.0線 -->
+            <rect x="34" y="64" width="772" height="88" rx="8" fill="#2c2520" stroke="#c47d74"/>
+            <text x="52" y="88" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">1. 細くてやわらかい「充電・データ用 Type-Cケーブル」（USB 2.0 ＋ PD 60W/100W）</text>
+            <line x1="52" y1="108" x2="430" y2="108" stroke="#d6ab58" stroke-width="3"/>
+            <text x="442" y="112" fill="#ebd096" font-size="11" font-family="sans-serif">電力線（PD 60〜100W）＋ 低速データ線のみ → 細くてしなやか</text>
+            <text x="52" y="136" fill="#e0a8a2" font-size="11.5" font-weight="700" font-family="sans-serif">× 映像用の高速信号線（TX/RX 4レーン）がそもそも入っていないため、サブ画面や液タブに挿しても絶対に映らない</text>
+
+            <!-- 下段：映像Alt Mode線 -->
+            <rect x="34" y="168" width="772" height="92" rx="8" fill="#2c2520" stroke="#5e946b"/>
+            <text x="52" y="192" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">2. サブ画面・液タブが映る「DisplayPort Alt Mode / USB4 映像対応ケーブル」</text>
+            <line x1="52" y1="210" x2="430" y2="210" stroke="#d6ab58" stroke-width="2.5"/>
+            <line x1="52" y1="218" x2="430" y2="218" stroke="#5e946b" stroke-width="4"/>
+            <text x="442" y="217" fill="#a8d5b3" font-size="11" font-family="sans-serif">電力線 ＋ 映像4K高速線フル結線（だから付属線は太くて硬くなる）</text>
+            <text x="52" y="244" fill="#a8d5b3" font-size="11.5" font-weight="700" font-family="sans-serif">○ 解決策：モニター付属の1.5〜2m長尺線をやめ、「0.8m〜1mの短尺モデル」または「シリコン被覆USB4線」に替える</text>
+          </svg>`,
+          caption: 'ディスプレイ付属のType-Cケーブルが太くて硬いのは、電力線に加えて高速映像用のシールド線がぎっしり入っているためです。細い充電用ケーブルでは物理的に映像線が欠けているため映りません。邪魔な付属線は「0.8m〜1.0mの短い映像対応（Alt Mode / USB4）ケーブル」へ置き換えるのが確実です。'
+        };
+      }
+
+      function renderCardHtml(item, itemIndex) {
+        const isChecked = item.checked !== false;
+        const badgeText = escapeHtml(item.badgeJa || '選定アイテム');
+        const priceText = escapeHtml(item.priceRangeJa || '');
+        const titleText = escapeHtml(item.nameJa || '');
+        const commentText = escapeHtml(item.commentJa || '');
+        const specs = Array.isArray(item.specs) ? item.specs : [];
+        const links = Array.isArray(item.links) ? item.links : [];
+
+        const hasImage = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim());
+        const visualHtml = hasImage
+          ? `<img src="${escapeHtml(item.imageUrl.trim())}" alt="${titleText}" loading="lazy">`
+          : buildIllustrationSvg(item.illustrationType || 'usb4-soft-cable');
+
+        const specsHtml = specs.length > 0
+          ? `<div class="study-spec-chips">${specs.map(function (s) {
+              return `<span class="study-spec-chip">${escapeHtml(s)}</span>`;
+            }).join('')}</div>`
+          : '';
+
+        const linksHtml = links.map(function (lnk) {
+          const shopKey = String(lnk.shop || 'rakuten').toLowerCase();
+          const meta = SHOP_BUTTON_META[shopKey] || SHOP_BUTTON_META.rakuten;
+          const label = escapeHtml(lnk.labelJa || meta.defaultLabel);
+          const safeUrl = escapeHtml(ensureAffiliateUrl(lnk.url, shopKey));
+          const safeId = escapeHtml(item.id || '');
+          const safeSlot = escapeHtml(item.slotId || '');
+          return `<a href="${safeUrl}" target="_blank" rel="nofollow sponsored noopener" class="study-shop-btn ${meta.className}" data-aff-shop="${escapeHtml(shopKey)}" data-aff-id="${safeId}" data-aff-name="${titleText}" data-aff-slot="${safeSlot}">${label}</a>`;
+        }).join('');
+
+        return `<article class="study-product-card ${isChecked ? '' : 'is-hidden-item'}">
+          <div class="study-card-top">
+            <div class="card-edit-check-bar">
+              <label class="card-check-label">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleItemChecked(${itemIndex}, this.checked)">
+                <span>${isChecked ? 'この商品をページに載せる（掲示中）' : '非表示中（チェックで掲示）'}</span>
+              </label>
+              <button type="button" class="card-delete-btn" onclick="deleteItem(${itemIndex})">削除</button>
+            </div>
+            <div class="study-role-badge-row">
+              <span class="study-role-badge">${badgeText}</span>
+              ${priceText ? `<span class="study-price-note">${priceText}</span>` : ''}
+            </div>
+            <div class="study-photo-mat">${visualHtml}</div>
+            <h3 class="study-item-name">${titleText}</h3>
+            ${specsHtml}
+            ${commentText ? `<p class="study-item-comment">${commentText}</p>` : ''}
+          </div>
+          ${linksHtml ? `<div class="study-shop-links">${linksHtml}</div>` : ''}
+        </article>`;
+      }
+
+      function renderShelves() {
+        document.querySelectorAll('[data-study-slot]').forEach(function (container) {
+          const slotId = container.getAttribute('data-study-slot');
+          const cardsHtml = [];
+          currentItems.forEach(function (item, idx) {
+            if (item.slotId !== slotId) {
+              return;
+            }
+            if (!isEditMode && item.checked === false) {
+              return;
+            }
+            cardsHtml.push(renderCardHtml(item, idx));
+          });
+          container.innerHTML = cardsHtml.join('');
+        });
+
+        document.querySelectorAll('[data-add-slot]').forEach(function (wrap) {
+          const slotId = wrap.getAttribute('data-add-slot');
+          wrap.innerHTML = `<details>
+            <summary style="cursor:pointer; font-size:0.85rem; font-weight:700; color:#d6ab58;">＋ この棚に好きな商品を追加する</summary>
+            <div class="shelf-add-form">
+              <input type="text" id="add-name-${slotId}" placeholder="商品名（必須）">
+              <input type="url" id="add-url-${slotId}" placeholder="商品URL（普通の楽天・Amazon URLでも自動でID付与）">
+              <select id="add-shop-${slotId}">
+                <option value="rakuten">楽天市場ボタン</option>
+                <option value="amazon">Amazonボタン</option>
+              </select>
+              <input type="text" id="add-price-${slotId}" placeholder="価格目安（例: 3,480円）">
+              <input type="url" id="add-img-${slotId}" placeholder="商品画像URL（空欄でも可）">
+              <input type="text" id="add-comment-${slotId}" placeholder="ひとこと紹介文">
+              <button type="button" class="nav-pill is-blue" onclick="addNewItemToSlot('${slotId}')">追加して掲示</button>
+            </div>
+          </details>`;
+        });
+      }
+
+      window.toggleEditMode = function () {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('is-edit-mode', isEditMode);
+        const btn = document.getElementById('editModeToggleBtn');
+        if (btn) {
+          btn.classList.toggle('is-active', isEditMode);
+          btn.textContent = isEditMode ? '完了' : '編集';
+        }
+        renderShelves();
+      };
+
+      window.toggleItemChecked = function (index, checked) {
+        if (!currentItems[index]) {
+          return;
+        }
+        currentItems[index].checked = Boolean(checked);
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.deleteItem = function (index) {
+        if (!currentItems[index]) {
+          return;
+        }
+        currentItems.splice(index, 1);
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.addNewItemToSlot = function (slotId) {
+        const nameInput = document.getElementById('add-name-' + slotId);
+        const urlInput = document.getElementById('add-url-' + slotId);
+        const shopSelect = document.getElementById('add-shop-' + slotId);
+        const priceInput = document.getElementById('add-price-' + slotId);
+        const imgInput = document.getElementById('add-img-' + slotId);
+        const commentInput = document.getElementById('add-comment-' + slotId);
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const url = urlInput ? urlInput.value.trim() : '';
+        if (!name || !url) {
+          alert('商品名とリンクURLを入力してください。');
+          return;
+        }
+        const shop = shopSelect ? shopSelect.value : 'rakuten';
+        const meta = SHOP_BUTTON_META[shop] || SHOP_BUTTON_META.rakuten;
+        const affiliateUrl = ensureAffiliateUrl(url, shop);
+
+        currentItems.push({
+          id: 'item-' + Date.now(),
+          slotId: slotId,
+          checked: true,
+          badgeJa: '追加セレクト',
+          nameJa: name,
+          priceRangeJa: priceInput ? priceInput.value.trim() : '',
+          specs: [],
+          commentJa: commentInput ? commentInput.value.trim() : '',
+          imageUrl: imgInput ? imgInput.value.trim() : '',
+          illustrationType: 'usb4-soft-cable',
+          links: [{ shop: shop, labelJa: meta.defaultLabel, url: affiliateUrl }]
+        });
+
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.resetItemsToDefault = function () {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.ITEMS);
+        } catch (_err) {
+          /* ignore */
+        }
+        currentItems = cloneData(DEFAULT_STUDY_ITEMS);
+        renderShelves();
+      };
+
+      window.downloadSelfContainedHtml = function () {
+        const startMarker = '/*__STUDY_ITEMS_START__*/';
+        const endMarker = '/*__STUDY_ITEMS_END__*/';
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const startPos = fullHtml.indexOf(startMarker);
+        const endPos = fullHtml.indexOf(endMarker);
+        if (startPos < 0 || endPos < 0) {
+          return;
+        }
+        const replacement = startMarker + '\n      const DEFAULT_STUDY_ITEMS = ' +
+          JSON.stringify(currentItems, null, 2) + ';\n      ';
+        const updatedHtml = (
+          fullHtml.slice(0, startPos) +
+          replacement +
+          fullHtml.slice(endPos)
+        ).replace('is-edit-mode', '');
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = 'usb-c-wiring.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(dlUrl);
+      };
+
+      window.setStudyLang = function (lang) {
+        const target = SUPPORTED_LANGS.indexOf(lang) >= 0 ? lang : DEFAULT_LANG;
+        SUPPORTED_LANGS.forEach(function (code) {
+          document.body.classList.remove('lang-' + code);
+        });
+        document.body.classList.add('lang-' + target);
+        document.documentElement.lang = target === 'zh' ? 'zh-Hant' : target;
+
+        const langSelect = document.getElementById('studyLangSelect');
+        if (langSelect) {
+          langSelect.value = target;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.LANG, target);
+        } catch (_err) {
+          /* ignore */
+        }
+      };
+
+      function initDiagrams() {
+        const wrap = document.getElementById('studyDiagramSvgWrap');
+        const cap = document.getElementById('studyDiagramCaption');
+        const btns = document.querySelectorAll('[data-diagram-mode]');
+        if (!wrap || !cap) {
+          return;
+        }
+        function applyMode(mode) {
+          btns.forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-diagram-mode') === mode);
+          });
+          const content = getDiagramContent(mode);
+          wrap.innerHTML = content.svg;
+          cap.textContent = content.caption;
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            applyMode(b.getAttribute('data-diagram-mode'));
+          });
+        });
+        applyMode('cable');
+      }
+
+      function initEditButtonVisibility() {
+        const btn = document.getElementById('editModeToggleBtn');
+        if (!btn) {
+          return;
+        }
+        const host = String(window.location.hostname || '').toLowerCase();
+        const isForceEdit = window.location.search.indexOf('edit=1') >= 0;
+        const isProduction = host === PRODUCTION_HOSTNAME || host.endsWith('.' + PRODUCTION_HOSTNAME);
+        if (!isProduction || isForceEdit) {
+          btn.style.display = 'inline-flex';
+        }
+      }
+
+      function initAffiliateClickTracking() {
+        document.addEventListener('click', function (ev) {
+          const target = ev.target && ev.target.closest ? ev.target.closest('.study-shop-btn') : null;
+          if (!target || typeof window.gtag !== 'function') {
+            return;
+          }
+          window.gtag('event', GA4_AFFILIATE_EVENT_NAME, {
+            shop: target.getAttribute('data-aff-shop') || '',
+            item_id: target.getAttribute('data-aff-id') || '',
+            item_name: target.getAttribute('data-aff-name') || '',
+            slot_id: target.getAttribute('data-aff-slot') || '',
+            page_location: window.location.pathname
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadItemsState();
+        initEditButtonVisibility();
+        initDiagrams();
+        initAffiliateClickTracking();
+        renderShelves();
+        try {
+          const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+          if (savedLang && SUPPORTED_LANGS.indexOf(savedLang) >= 0) {
+            window.setStudyLang(savedLang);
+          }
+        } catch (_err) {
+          /* ignore */
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
