@@ -71,115 +71,325 @@
     ]
   }
   </script>
+    <link rel="stylesheet" href="common.css">
   <style>
+    /* ==========================================================================
+       Line-aligned 代表LP — A4紙面（210mm ／ スマホ 100×140mm 基準）組版スタイルシート
+       総合トップと完全同一の「机（#e4e8ee）＋上質白紙（#ffffff）＋角丸ゼロ＋ビビッド特色刷り」へ統一
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 0;
+    }
+
     :root {
+      --sheet-a4-width-mm: 210mm;
+      --sheet-pad-y-mm: 12mm;
+      --sheet-pad-x-mm: 14mm;
+      --sheet-gap-mm: 7mm;
+      --sheet-mobile-width-mm: 100mm;
+      --sheet-mobile-pad-y-mm: 7mm;
+      --sheet-mobile-pad-x-mm: 5.5mm;
+      --mobile-screen-gutter-px: 12px;
+
       --overview-cols-pc: 2;
-      --overview-thumb-width-px: 132px;
-      --sample-cols-pc: 3;
+      --overview-thumb-width-px: 112px;
+      --sample-cols-pc: 2;
+      --rule-accent-px: 3px;
+      --rule-thick-px: 2px;
+      --rule-thin-px: 1px;
+
+      --desk-bg: #e4e8ee;
+      --paper-bg: #ffffff;
+      --paper-tint: #f0f6ff;
+      --paper-green-tint: #eefaf2;
+      --paper-yellow-tint: #fffbeb;
+      --paper-red-tint: #fef2f2;
+      --ink-main: #111827;
+      --ink-body: #1f2937;
+      --ink-muted: #4b5563;
+      --vivid-blue: #1a73e8;
+      --vivid-blue-dark: #1557b0;
+      --vivid-green: #1e8e3e;
+      --vivid-green-dark: #137333;
+      --vivid-red: #d93025;
+      --vivid-yellow: #fbbc04;
+      --vivid-amber-border: #d97706;
+      --rule-strong: #111827;
+      --rule-mid: #94a3b8;
+      --rule-light: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
 
+    body {
+      background: var(--desk-bg) !important;
+      color: var(--ink-main) !important;
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      padding: 18px 12px 44px !important;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* A4用紙内統合型の固定ナビゲーションバー（全幅ヘッダー・4色グラデ・丸ピルを廃止） */
+    header.la-site-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 120 !important;
+      width: var(--sheet-a4-width-mm) !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(4px);
+      border-image: none !important;
+      border-top: var(--rule-accent-px) solid var(--vivid-blue) !important;
+      border-left: var(--rule-thin-px) solid #bfc8d4 !important;
+      border-right: var(--rule-thin-px) solid #bfc8d4 !important;
+      border-bottom: var(--rule-thin-px) solid var(--rule-light) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+      padding: 7px var(--sheet-pad-x-mm) !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 8px 12px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .brand-wrap {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .brand svg {
+      display: none !important;
+    }
+
+    .logo-text {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif !important;
+      font-size: 1.08rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.03em !important;
+      color: var(--ink-main) !important;
+    }
+
+    .brand-tag {
+      border-radius: 0 !important;
+      background: var(--paper-tint) !important;
+      border: var(--rule-thin-px) solid #93c5fd !important;
+      color: var(--vivid-blue-dark) !important;
+      font-size: 0.72rem !important;
+      padding: 1px 6px !important;
+    }
+
+    .nav-group {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px 10px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .nav-pill {
+      border-radius: 0 !important;
+      border: none !important;
+      border-bottom: var(--rule-thick-px) solid transparent !important;
+      background: transparent !important;
+      color: var(--ink-body) !important;
+      font-size: 0.77rem !important;
+      font-weight: 700 !important;
+      padding: 2px 0 !important;
+    }
+
+    .nav-pill:hover {
+      background: transparent !important;
+      color: var(--vivid-blue) !important;
+      border-bottom-color: var(--vivid-blue) !important;
+    }
+
+    .nav-pill.is-green {
+      background: var(--vivid-green) !important;
+      color: #ffffff !important;
+      border: var(--rule-thin-px) solid var(--vivid-green-dark) !important;
+      padding: 3px 9px !important;
+    }
+
+    .nav-pill.is-green:hover {
+      background: var(--vivid-green-dark) !important;
+      color: #ffffff !important;
+    }
+
+    .lang-switcher {
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      border: var(--rule-thin-px) solid var(--rule-mid) !important;
+      padding: 1px !important;
+      gap: 1px !important;
+    }
+
+    .lang-btn {
+      border-radius: 0 !important;
+      font-size: 0.72rem !important;
+      padding: 2px 6px !important;
+    }
+
+    /* A4用紙スタックコンテナ */
     .container {
-      max-width: 1080px;
+      width: var(--sheet-a4-width-mm);
+      max-width: 100%;
       margin: 0 auto;
-      padding: 2rem 1.1rem 3.2rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sheet-gap-mm);
     }
 
-    /* 【1段目】全10特徴 早見一覧ボックス（白紙＋Google 4色トーン） */
-    .overview-box {
+    /* 共通A4紙面シート（1段目・2段目各詳細・3段目サンプル＆料金すべて同一A4幅の角丸ゼロ上質紙） */
+    .overview-box,
+    .detail-section,
+    .bottom-section,
+    .legacy-note {
       position: relative;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.2rem 1.3rem 1.4rem;
-      margin-bottom: 2.4rem;
-      box-shadow: var(--card-shadow);
+      width: 100%;
+      background: var(--paper-bg) !important;
+      border: var(--rule-thin-px) solid #bfc8d4 !important;
+      border-radius: 0 !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.09) !important;
+      padding: var(--sheet-pad-y-mm) var(--sheet-pad-x-mm) !important;
+      margin: 0 !important;
+      scroll-margin-top: 56px;
     }
 
+    /* 第1シートは上の固定ナビゲーションバーと直結して1枚のA4紙面に見せる */
+    .overview-box {
+      border-top: none !important;
+      padding-top: 10mm !important;
+    }
+
+    .detail-section {
+      border-top: var(--rule-accent-px) solid var(--sec-accent, var(--vivid-blue)) !important;
+    }
+
+    .bottom-section {
+      border-top: var(--rule-accent-px) solid var(--vivid-green) !important;
+    }
+
+    /* 旧浮き出しカプセル帯（.pill-Floating-head）を廃し、印刷物の二重罫線・特色見出し帯へ変換 */
     .pill-Floating-head {
-      position: absolute;
-      top: -17px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--g-blue);
-      color: #ffffff;
-      font-size: clamp(0.9rem, 1.9vw, 1.04rem);
-      font-weight: 800;
-      padding: 6px 22px;
-      border-radius: 999px;
-      white-space: nowrap;
-      max-width: calc(100% - 24px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      box-shadow: 0 3px 10px rgba(26, 115, 232, 0.22);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.01em;
+      position: static !important;
+      transform: none !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      background: transparent !important;
+      color: var(--ink-main) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border-top: var(--rule-thick-px) solid var(--vivid-blue) !important;
+      border-bottom: var(--rule-thin-px) solid var(--rule-strong) !important;
+      padding: 6px 0 !important;
+      margin-bottom: 10px !important;
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em;
+    }
+
+    .overview-box .pill-Floating-head {
+      border-top: var(--rule-accent-px) solid var(--vivid-blue) !important;
+      box-shadow: inset 0 2px 0 var(--vivid-yellow) !important;
+      padding-top: 8px !important;
+      font-size: 1.26rem !important;
     }
 
     .pill-num {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 1px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
+      background: var(--vivid-blue) !important;
+      color: #ffffff !important;
+      font-family: "BIZ UDPGothic", sans-serif;
+      font-size: 0.74rem !important;
+      font-weight: 700 !important;
+      padding: 2px 7px !important;
+      border-radius: 0 !important;
+      letter-spacing: 0.05em;
     }
 
+    #merit-02 .pill-num, #merit-06 .pill-num, #merit-10 .pill-num {
+      background: var(--vivid-green) !important;
+    }
+    #merit-03 .pill-num, #merit-07 .pill-num {
+      background: var(--vivid-red) !important;
+    }
+    #merit-02 .pill-Floating-head, #merit-06 .pill-Floating-head, #merit-10 .pill-Floating-head {
+      border-top-color: var(--vivid-green) !important;
+    }
+    #merit-03 .pill-Floating-head, #merit-07 .pill-Floating-head {
+      border-top-color: var(--vivid-red) !important;
+    }
+
+    /* 【1段目】全10特徴 組版目録表（角丸カードと丸数字を廃止し細罫線グリッドへ） */
     .overview-subnote {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      text-align: left;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
       font-weight: 600;
-      margin-bottom: 1rem;
-      line-height: 1.6;
+      margin-bottom: 12px;
+      line-height: 1.58;
     }
 
     .overview-subnote a {
-      color: var(--g-blue);
+      color: var(--vivid-blue);
       font-weight: 700;
-      text-decoration: underline;
+      text-decoration: none;
+      border-bottom: var(--rule-thin-px) solid var(--vivid-blue);
       margin-left: 6px;
     }
 
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(var(--overview-cols-pc), minmax(0, 1fr));
-      gap: 12px;
+      gap: 0;
+      border-top: var(--rule-thin-px) solid var(--rule-mid);
+      border-left: var(--rule-thin-px) solid var(--rule-mid);
     }
 
     .overview-card {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--card-accent, var(--g-blue));
-      border-radius: 10px;
-      padding: 9px 11px;
+      border: none;
+      border-right: var(--rule-thin-px) solid var(--rule-mid);
+      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
+      border-radius: 0;
+      padding: 8px 10px;
       text-decoration: none;
-      color: var(--text);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      color: var(--ink-main);
+      transition: background 0.12s ease;
     }
 
     .overview-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(60, 64, 67, 0.12);
-      border-color: var(--card-accent, var(--g-blue));
+      background: var(--paper-tint);
     }
 
     .overview-thumb {
       flex: 0 0 var(--overview-thumb-width-px);
       width: var(--overview-thumb-width-px);
       aspect-ratio: 16 / 10;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      background: #ffffff;
+      border: var(--rule-thin-px) solid var(--rule-light);
+      border-radius: 0;
       overflow: hidden;
     }
 
@@ -194,105 +404,95 @@
     .overview-card-head {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
       min-width: 0;
     }
 
     .circle-num {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--card-accent, var(--g-blue));
+      min-width: 22px;
+      height: 20px;
+      border-radius: 0;
+      background: var(--card-accent, var(--vivid-blue));
       color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.73rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
       margin-top: 2px;
+      padding: 0 4px;
     }
 
     .overview-card-title {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      line-height: 1.42;
-      color: var(--text);
+      line-height: 1.4;
+      color: var(--ink-main);
     }
 
-    /* 【2段目】01〜10 詳細ブロック */
-    .detail-section {
-      position: relative;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--sec-accent, var(--g-blue));
-      border-radius: 14px;
-      padding: 2.2rem 1.45rem 1.45rem;
-      margin-bottom: 2.2rem;
-      box-shadow: var(--card-shadow);
-      scroll-margin-top: 86px;
-    }
-
+    /* 【2段目】01〜10 詳細シート */
     .detail-title {
-      font-size: clamp(1.08rem, 2.2vw, 1.3rem);
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.48;
-      margin-bottom: 0.7rem;
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.5;
+      margin-bottom: 8px;
     }
 
     .detail-desc {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-      line-height: 1.75;
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+      line-height: 1.7;
     }
 
     .detail-desc code, .bottom-section code {
-      background: var(--g-blue-light);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.86rem;
+      background: var(--paper-tint);
+      border: var(--rule-thin-px) solid #bfdbfe;
+      padding: 0 5px;
+      border-radius: 0;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--g-blue);
+      color: var(--vivid-blue-dark);
     }
 
     .detail-media-grid {
       display: grid;
-      gap: 14px;
-      margin-bottom: 1rem;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-
     .detail-media-grid.one-col { grid-template-columns: 1fr; }
     .detail-media-grid.two-cols { grid-template-columns: repeat(2, 1fr); }
     .detail-media-grid.three-cols { grid-template-columns: repeat(3, 1fr); }
 
     .detail-figure {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      background: #ffffff;
+      border: var(--rule-thin-px) solid var(--rule-light);
+      border-radius: 0;
+      padding: 8px;
       cursor: zoom-in;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.14s ease;
     }
+
     .detail-figure:hover {
-      border-color: var(--g-blue);
+      border-color: var(--vivid-blue);
     }
 
     .detail-figure.is-warn {
-      background: var(--g-red-light);
-      border-color: #f6aea9;
+      background: var(--paper-red-tint);
+      border-color: #fca5a5;
     }
 
     .detail-img-box {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 7px;
+      border: var(--rule-thin-px) solid #e2e8f0;
+      border-radius: 0;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -301,316 +501,336 @@
 
     .detail-img-box img {
       width: 100%;
-      max-height: 420px;
+      max-height: 360px;
       object-fit: contain;
       display: block;
     }
 
     .detail-figure.is-phone-shot .detail-img-box {
-      background: #202124;
+      background: #1e293b;
       padding: 6px;
     }
     .detail-figure.is-phone-shot .detail-img-box img {
-      max-height: 380px;
-      border-radius: 5px;
+      max-height: 330px;
+      border-radius: 0;
     }
 
     .detail-caption {
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      color: var(--text);
-      margin-top: 8px;
+      color: var(--ink-body);
+      margin-top: 6px;
       line-height: 1.45;
     }
 
     .detail-figure.is-warn .detail-caption {
-      color: var(--g-red);
+      color: var(--vivid-red);
     }
 
     .svg-thumb-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 1.05rem;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .svg-thumb-btn {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px;
+      background: #ffffff;
+      border: var(--rule-thin-px) solid var(--rule-light);
+      border-radius: 0;
+      padding: 6px;
       cursor: zoom-in;
       text-align: left;
       font: inherit;
-      color: var(--text);
-      transition: border-color 0.14s ease, transform 0.14s ease;
+      color: var(--ink-main);
     }
-    .svg-thumb-btn:hover { border-color: var(--g-blue); transform: translateY(-2px); background: #ffffff; }
+    .svg-thumb-btn:hover {
+      border-color: var(--vivid-blue);
+      background: var(--paper-tint);
+    }
     .svg-thumb-btn img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: contain;
       background: #ffffff;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      border-radius: 0;
+      border: var(--rule-thin-px) solid #e2e8f0;
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .svg-thumb-label {
       display: block;
-      font-size: 0.77rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      color: var(--text);
-      line-height: 1.38;
+      color: var(--ink-main);
+      line-height: 1.35;
     }
 
+    /* シャープな矩形アクションボタン（角丸ゼロ） */
     .detail-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 0.25rem;
+      gap: 7px;
+      padding-top: 6px;
+      border-top: var(--rule-thin-px) dotted var(--rule-light);
     }
 
     .detail-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 7px 13px;
+      border-radius: 0 !important;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
       line-height: 1.35;
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
-    .detail-btn:hover { transform: translateY(-1px); }
 
     .detail-btn-blue {
-      background: var(--g-blue);
-      color: #ffffff;
-      border: 1px solid var(--g-blue);
+      background: var(--vivid-blue) !important;
+      color: #ffffff !important;
+      border: var(--rule-thin-px) solid var(--vivid-blue-dark) !important;
     }
-    .detail-btn-blue:hover { background: var(--g-blue-hover); }
+    .detail-btn-blue:hover { background: var(--vivid-blue-dark) !important; }
 
     .detail-btn-green {
-      background: var(--g-green);
-      color: #ffffff;
-      border: 1px solid var(--g-green);
+      background: var(--vivid-green) !important;
+      color: #ffffff !important;
+      border: var(--rule-thin-px) solid var(--vivid-green-dark) !important;
     }
-    .detail-btn-green:hover { background: var(--g-green-hover); }
+    .detail-btn-green:hover { background: var(--vivid-green-dark) !important; }
 
     .detail-btn-sub {
-      background: #ffffff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
+      background: #ffffff !important;
+      color: var(--ink-main) !important;
+      border: var(--rule-thin-px) solid var(--rule-mid) !important;
     }
     .detail-btn-sub:hover {
-      background: var(--g-blue-light);
-      border-color: var(--g-blue);
-      color: var(--g-blue);
+      background: var(--paper-tint) !important;
+      border-color: var(--vivid-blue) !important;
+      color: var(--vivid-blue) !important;
     }
 
-    /* 【3段目】下部サンプル一覧（全20種）・料金表 */
-    .bottom-section {
-      position: relative;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.3rem 1.4rem 1.5rem;
-      margin-bottom: 2.2rem;
-      box-shadow: var(--card-shadow);
-      scroll-margin-top: 86px;
-    }
-
+    /* 【3段目】全20サンプル一覧・料金表シート */
     .bottom-title {
-      font-size: clamp(1.12rem, 2.3vw, 1.34rem);
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-      text-align: center;
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+      text-align: left;
     }
 
     .bottom-lead {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 1.15rem;
-      text-align: center;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      text-align: left;
     }
 
     .sample-cat-stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 1.3rem;
+      margin-bottom: 16px;
     }
 
     .sample-cat-block {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px 14px;
+      border: none;
+      border-radius: 0;
+      padding: 0;
     }
 
     .sample-cat-heading {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.93rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 10px;
-      padding-left: 10px;
-      border-left: 4px solid var(--cat-color, var(--g-blue));
-      line-height: 1.35;
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+      padding: 3px 0;
+      border-left: none;
+      border-top: var(--rule-thick-px) solid var(--cat-color, var(--vivid-blue));
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
     }
 
     .sample-grid {
       display: grid;
       grid-template-columns: repeat(var(--sample-cols-pc), minmax(0, 1fr));
-      gap: 10px;
+      gap: 0;
+      border-top: var(--rule-thin-px) solid var(--rule-mid);
+      border-left: var(--rule-thin-px) solid var(--rule-mid);
     }
 
     .sample-launch-btn {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--g-blue);
-      border-radius: 9px;
-      padding: 10px 12px;
+      border: none;
+      border-right: var(--rule-thin-px) solid var(--rule-mid);
+      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
+      border-radius: 0;
+      padding: 7px 10px;
       text-decoration: none;
-      color: var(--text);
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      color: var(--ink-main);
     }
 
     .sample-launch-btn:hover {
-      background: var(--g-blue-light);
-      border-color: var(--g-blue);
-      transform: translateY(-2px);
+      background: var(--paper-tint);
     }
 
     .sample-launch-title {
-      font-size: 0.87rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.38;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--vivid-blue-dark);
+      line-height: 1.36;
     }
 
     .sample-launch-sub {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      line-height: 1.45;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     .cta-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin-bottom: 1.05rem;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .cta-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 13px 16px;
-      border-radius: 9px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      font-size: 0.86rem;
+      font-weight: 700;
       text-decoration: none;
       text-align: center;
       line-height: 1.35;
-      transition: transform 0.12s ease, background 0.12s ease;
     }
-    .cta-btn:hover { transform: translateY(-1px); }
 
     .no-google-note {
-      background: var(--g-green-light);
-      border: 1px solid #81c995;
-      color: #137333;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.86rem;
+      background: var(--paper-green-tint);
+      border: var(--rule-thin-px) solid #6ee7b7;
+      border-left: var(--rule-accent-px) solid var(--vivid-green);
+      color: var(--vivid-green-dark);
+      border-radius: 0;
+      padding: 8px 11px;
+      font-size: 0.8rem;
       font-weight: 600;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 1rem;
+      gap: 12px;
+      margin-top: 10px;
     }
 
     .pricing-card {
-      padding: 1.35rem;
+      padding: 14px !important;
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      border: var(--rule-thin-px) solid var(--rule-mid) !important;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    .pricing-card.is-pro {
+      background: var(--paper-tint) !important;
+      border: var(--rule-thick-px) solid var(--vivid-blue) !important;
+    }
+
     .pricing-card h3 {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--text);
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-main);
     }
 
     .price-tag {
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      color: var(--text);
-      margin: 0.4rem 0 0.7rem;
+      color: var(--ink-main);
+      margin: 6px 0 10px;
     }
 
     .price-highlight {
-      background: var(--g-yellow-light);
-      border-bottom: 3px solid var(--g-yellow);
+      background: var(--paper-yellow-tint);
+      border-bottom: var(--rule-accent-px) solid var(--vivid-yellow);
       padding: 0 6px;
-      border-radius: 4px;
+      border-radius: 0;
     }
 
     .price-tag small {
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
     .pricing-list {
-      padding-left: 1.2rem;
-      font-size: 0.88rem;
-      color: var(--text);
-      margin-bottom: 1.15rem;
+      padding-left: 1.15rem;
+      font-size: 0.82rem;
+      color: var(--ink-body);
+      margin-bottom: 14px;
     }
 
     .pricing-list li {
-      margin-bottom: 0.48rem;
-      line-height: 1.58;
+      margin-bottom: 6px;
+      line-height: 1.54;
     }
 
     .activation-box {
-      margin-top: 1.15rem;
-      background: #ffffff;
-      border: 1px solid #c2e7ff;
-      border-left: 4px solid var(--g-blue);
-      border-radius: 10px;
-      padding: 0.95rem 1.15rem;
-      font-size: 0.86rem;
-      color: var(--text);
-      line-height: 1.65;
+      margin-top: 12px;
+      background: var(--paper-yellow-tint);
+      border: var(--rule-thin-px) solid var(--vivid-yellow);
+      border-left: var(--rule-accent-px) solid var(--vivid-amber-border);
+      border-radius: 0;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      color: var(--ink-body);
+      line-height: 1.6;
     }
 
     .legacy-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1.1rem;
-      line-height: 1.6;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      padding: 8mm var(--sheet-pad-x-mm) !important;
+    }
+
+    /* フッターもA4用紙幅の奥付シートとして統合 */
+    footer {
+      width: var(--sheet-a4-width-mm) !important;
+      max-width: 100% !important;
+      margin: var(--sheet-gap-mm) auto 0 !important;
+      background: var(--paper-bg) !important;
+      border: var(--rule-thin-px) solid #bfc8d4 !important;
+      border-top: var(--rule-thick-px) solid var(--rule-strong) !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08) !important;
+      padding: 10mm var(--sheet-pad-x-mm) !important;
+      text-align: left !important;
+      font-size: 0.78rem !important;
+    }
+
+    .footer-links {
+      justify-content: flex-start !important;
+      gap: 6px 14px !important;
+      margin-bottom: 10px !important;
+      padding-bottom: 8px;
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
+    }
+
+    .footer-links a {
+      font-size: 0.77rem;
     }
 
     .modal {
@@ -618,7 +838,7 @@
       position: fixed;
       z-index: 9999;
       inset: 0;
-      background: rgba(32, 33, 36, 0.88);
+      background: rgba(17, 24, 39, 0.9);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -628,35 +848,71 @@
     .modal img {
       max-width: 96vw;
       max-height: 92vh;
-      border-radius: 8px;
+      border-radius: 0;
       background: #ffffff;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
 
-    @media (max-width: 900px) {
-      .sample-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
       }
-      .svg-thumb-grid {
-        grid-template-columns: repeat(2, 1fr);
+      header.la-site-header, .modal {
+        display: none !important;
+      }
+      .container, footer {
+        width: var(--sheet-a4-width-mm) !important;
+        margin: 0 auto !important;
+        gap: 0 !important;
+      }
+      .overview-box, .detail-section, .bottom-section, .legacy-note, footer {
+        box-shadow: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        break-inside: avoid;
       }
     }
 
-    @media (max-width: 720px) {
+    /* スマホ表示（100×140mm 紙面基準：横100mm ≒ 378px 等倍レイアウト） */
+    @media screen and (max-width: 680px) {
+      body {
+        padding: 10px 6px 28px !important;
+      }
+      header.la-site-header,
+      .container,
+      footer {
+        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px))) !important;
+      }
+      header.la-site-header {
+        padding: 6px var(--sheet-mobile-pad-x-mm) !important;
+      }
+      .brand-tag {
+        display: none !important;
+      }
+      .overview-box,
+      .detail-section,
+      .bottom-section,
+      .legacy-note,
+      footer {
+        padding: var(--sheet-mobile-pad-y-mm) var(--sheet-mobile-pad-x-mm) !important;
+      }
       .overview-grid,
       .detail-media-grid.two-cols,
       .detail-media-grid.three-cols,
+      .svg-thumb-grid,
       .sample-grid,
       .cta-grid,
       .pricing-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
-      .detail-section, .bottom-section, .overview-box {
-        padding: 2.05rem 0.95rem 1.2rem;
+      .overview-thumb {
+        flex-basis: 96px;
+        width: 96px;
       }
     }
   </style>
-  <link rel="stylesheet" href="common.css">
 </head>
 <body class="lang-ja">
 
