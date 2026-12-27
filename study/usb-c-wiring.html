@@ -779,6 +779,59 @@
     .study-shop-btn.is-amazon { background: var(--shop-amazon-bg); }
     .study-shop-btn.is-amazon:hover { background: var(--shop-amazon-hover); }
 
+    /* A8.net 公式コード無改変ラッパー（<a>や1x1計測<img>に一切手を加えず外部CSSのみで書斎ボタン化） */
+    .study-a8-official-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(61, 102, 71, 0.18);
+      border: 1px solid rgba(150, 173, 148, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .study-a8-note {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--shelf-text);
+      line-height: 1.45;
+    }
+
+    .study-a8-raw {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .study-a8-raw a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--study-sage);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 7px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .study-a8-raw a:hover {
+      background: #2f5238;
+      transform: translateY(-1px);
+    }
+
+    .study-a8-raw img {
+      width: 1px !important;
+      height: 1px !important;
+      border: 0 !important;
+      display: inline !important;
+    }
+
     .shelf-add-wrap {
       display: none;
       margin-top: 14px;
@@ -1198,7 +1251,7 @@
         RAKUTEN_HGC_BASE: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/'
       });
       const STORAGE_KEYS = Object.freeze({
-        ITEMS: 'wasabikarashi_study_vol2_items_v1',
+        ITEMS: 'wasabikarashi_study_vol2_items_v2',
         LANG: 'wasabikarashi_study_lang_v1'
       });
       const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
@@ -1241,7 +1294,9 @@
           links: [
             { shop: 'rakuten', labelJa: '楽天市場でWTL1488を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2BWTL1488%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2BWTL1488%2F' },
             { shop: 'amazon', labelJa: 'AmazonでWTL1488を探す', url: 'https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%8A%E3%82%BD%E3%83%8B%E3%83%83%E3%82%AF+WTL1488&tag=wasabikaras00-22' }
-          ]
+          ],
+          a8NoteJa: 'コンセント交換・設置工事の相談（全国対応）：',
+          a8RawHtml: '<a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PI+FW5L4I+36X8+1BN3TU" rel="nofollow">テイクサービス</a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BJ0PI+FW5L4I+36X8+1BN3TU" alt="">'
         },
         {
           id: 'outlet-sanwa-clamp-pd65',
@@ -1626,6 +1681,13 @@
           return `<a href="${safeUrl}" target="_blank" rel="nofollow sponsored noopener" class="study-shop-btn ${meta.className}" data-aff-shop="${escapeHtml(shopKey)}" data-aff-id="${safeId}" data-aff-name="${titleText}" data-aff-slot="${safeSlot}">${label}</a>`;
         }).join('');
 
+        const a8BoxHtml = (typeof item.a8RawHtml === 'string' && item.a8RawHtml.indexOf('px.a8.net') >= 0)
+          ? `<div class="study-a8-official-box" data-aff-id="${escapeHtml(item.id || '')}" data-aff-name="${titleText}" data-aff-slot="${escapeHtml(item.slotId || '')}">
+              <span class="study-a8-note">${escapeHtml(item.a8NoteJa || '電気工事の相談先：')}</span>
+              <span class="study-a8-raw">${item.a8RawHtml}</span>
+            </div>`
+          : '';
+
         return `<article class="study-product-card ${isChecked ? '' : 'is-hidden-item'}">
           <div class="study-card-top">
             <div class="card-edit-check-bar">
@@ -1644,7 +1706,10 @@
             ${specsHtml}
             ${commentText ? `<p class="study-item-comment">${commentText}</p>` : ''}
           </div>
-          ${linksHtml ? `<div class="study-shop-links">${linksHtml}</div>` : ''}
+          <div>
+            ${linksHtml ? `<div class="study-shop-links">${linksHtml}</div>` : ''}
+            ${a8BoxHtml}
+          </div>
         </article>`;
       }
 
@@ -1844,17 +1909,31 @@
 
       function initAffiliateClickTracking() {
         document.addEventListener('click', function (ev) {
-          const target = ev.target && ev.target.closest ? ev.target.closest('.study-shop-btn') : null;
-          if (!target || typeof window.gtag !== 'function') {
+          if (typeof window.gtag !== 'function' || !ev.target || !ev.target.closest) {
             return;
           }
-          window.gtag('event', GA4_AFFILIATE_EVENT_NAME, {
-            shop: target.getAttribute('data-aff-shop') || '',
-            item_id: target.getAttribute('data-aff-id') || '',
-            item_name: target.getAttribute('data-aff-name') || '',
-            slot_id: target.getAttribute('data-aff-slot') || '',
-            page_location: window.location.pathname
-          });
+          const shopBtn = ev.target.closest('.study-shop-btn');
+          if (shopBtn) {
+            window.gtag('event', GA4_AFFILIATE_EVENT_NAME, {
+              shop: shopBtn.getAttribute('data-aff-shop') || '',
+              item_id: shopBtn.getAttribute('data-aff-id') || '',
+              item_name: shopBtn.getAttribute('data-aff-name') || '',
+              slot_id: shopBtn.getAttribute('data-aff-slot') || '',
+              page_location: window.location.pathname
+            });
+            return;
+          }
+          const a8Anchor = ev.target.closest('.study-a8-raw a');
+          if (a8Anchor) {
+            const box = a8Anchor.closest('.study-a8-official-box');
+            window.gtag('event', GA4_AFFILIATE_EVENT_NAME, {
+              shop: 'a8',
+              item_id: box ? (box.getAttribute('data-aff-id') || '') : '',
+              item_name: a8Anchor.textContent || 'a8_link',
+              slot_id: box ? (box.getAttribute('data-aff-slot') || '') : '',
+              page_location: window.location.pathname
+            });
+          }
         });
       }
 
