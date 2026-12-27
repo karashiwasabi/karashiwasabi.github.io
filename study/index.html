@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自立する16GB板PC＋2.4GHz分離デバイスで作る、5万円台からの壊れない制作・仕事環境｜書斎の道具選び｜わさびとからし</title>
+  <meta name="description" content="純正ドックとBluetoothの復帰遅延を手放し、中古5万〜7万円台の自立型16GB Windowsタブレット（ThinkPad X12 Detachable / Surface Pro 7+）と幅29cm・19mmピッチの2.4GHz無線デバイス、USB-C直結液タブで作る保守性の高い制作・仕事デスク構成。">
+  <link rel="canonical" href="https://wasabikarashi.com/study/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/study/">
+  <meta property="og:title" content="自立する16GB板PC＋2.4GHz分離デバイスで作る、5万円台からの壊れない制作・仕事環境">
+  <meta property="og:description" content="PC本体は自立する16GBの板として扱い、手元の入力機器はいつでも買い替えられる2.4GHz無線1ドングルで固めるデスク環境の実寸・配線構成ガイド。">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <style>
+    /**
+     * 1ファイル完結スタイルシート
+     * - 真っ白背景を避け、灰色〜茶色（ウォームグレージュ×ウォールナット）のシックな「男の書斎」トーンで統一
+     * - 内蔵プレビューやローカル直接閲覧でも外部CSS読込失敗による崩れが起きない設計
+     * - 商品展示棚は重厚なエスプレッソ・チャコールブラウン面＋白台紙窓とし、白抜き商品画像の輪郭を際立たせる
+     */
+    :root {
+      /* 共通ヘッダー用 Google 4色ライン（SITE_DESIGN_POLICY.md 共通ヘッダー印） */
+      --g-blue: #1a73e8;
+      --g-green: #1e8e3e;
+      --g-red: #d93025;
+      --g-yellow: #fbbc04;
+
+      /* 書斎シックトーン（灰茶・レザーブラウン・セージ・テラコッタ） */
+      --study-accent: #6b4c35;
+      --study-accent-hover: #523927;
+      --study-accent-light: #e5dbd0;
+      --study-accent-border: #bfa995;
+      --study-sage: #3d6647;
+      --study-sage-light: #dde4db;
+      --study-sage-border: #96ad94;
+      --study-terracotta: #8c3b32;
+      --study-terracotta-light: #eaded9;
+      --study-terracotta-border: #c49c94;
+
+      /* 灰色〜茶色のベース紙面トークン（真っ白を排したウォームグレージュ） */
+      --text: #241f1b;
+      --text-muted: #5c5249;
+      --bg: #e2dbd2;
+      --surface-card: #efeae3;
+      --bg-subtle: #d7cfc5;
+      --header-bg: #f4f0ea;
+      --border: #c2b7aa;
+      --card-shadow: 0 3px 12px rgba(36, 28, 21, 0.08);
+      --transition: all 0.18s ease;
+
+      /* レイアウト寸法定数（単位明記） */
+      --layout-max-width-px: 1060px;
+      --layout-pad-x-px: 18px;
+      --layout-pad-y-px: 28px;
+      --section-gap-px: 26px;
+      --grid-gap-px: 18px;
+      --outer-radius-px: 14px;
+      --inner-radius-px: 10px;
+      --header-top-stripe-px: 3px;
+      --photo-window-height-px: 192px;
+      --photo-window-pad-px: 14px;
+
+      /* 「男の書斎」ダークショーケース色定数（ウォールナット〜チャコールブラウン） */
+      --shelf-bg-start: #28211d;
+      --shelf-bg-end: #1e1916;
+      --shelf-card-bg: #342c27;
+      --shelf-card-hover: #3d332d;
+      --shelf-border: #4d4139;
+      --shelf-border-strong: #69594e;
+      --shelf-brass: #d6ab58;
+      --shelf-brass-soft: rgba(214, 171, 88, 0.16);
+      --shelf-text: #f3efe9;
+      --shelf-sub: #cdc4b9;
+      --shelf-muted: #9e9387;
+      --photo-mat-bg: #ffffff;
+
+      /* ショップボタン色定数（書斎トーンに馴染む落ち着いた高視認カラー） */
+      --shop-rakuten-bg: #9e2a25;
+      --shop-rakuten-hover: #80201c;
+      --shop-amazon-bg: #b86b19;
+      --shop-amazon-hover: #965612;
+      --shop-yahoo-bg: #3b5978;
+      --shop-yahoo-hover: #2d455e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", Roboto, Meiryo, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 4言語切替ルール（複数言語の同時表示を防止） */
+    .lang-content,
+    span.lang-content {
+      display: none !important;
+    }
+    body.lang-ja .lang-content.ja { display: block !important; }
+    body.lang-en .lang-content.en { display: block !important; }
+    body.lang-zh .lang-content.zh { display: block !important; }
+    body.lang-ko .lang-content.ko { display: block !important; }
+
+    body.lang-ja span.lang-content.ja { display: inline !important; }
+    body.lang-en span.lang-content.en { display: inline !important; }
+    body.lang-zh span.lang-content.zh { display: inline !important; }
+    body.lang-ko span.lang-content.ko { display: inline !important; }
+
+    /* Google 4色トップライン付き ウォームアイボリー共通ヘッダー */
+    header.la-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--header-bg);
+      color: var(--text);
+      border-top: var(--header-top-stripe-px) solid transparent;
+      border-image: linear-gradient(
+        90deg,
+        var(--g-blue) 0%, var(--g-blue) 25%,
+        var(--g-red) 25%, var(--g-red) 50%,
+        var(--g-yellow) 50%, var(--g-yellow) 75%,
+        var(--g-green) 75%, var(--g-green) 100%
+      ) 1;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(36, 28, 21, 0.08);
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-subtle);
+      border-color: #a89b8d;
+    }
+
+    .nav-pill.is-blue {
+      background: var(--study-accent);
+      color: #f8f5f0;
+      border-color: var(--study-accent);
+    }
+    .nav-pill.is-blue:hover {
+      background: var(--study-accent-hover);
+    }
+
+    .nav-pill.is-edit-toggle {
+      background: #2c241f;
+      color: #f3efe9;
+      border-color: #2c241f;
+    }
+    .nav-pill.is-edit-toggle.is-active {
+      background: var(--study-sage);
+      border-color: var(--study-sage);
+      color: #ffffff;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--study-accent);
+      color: #ffffff;
+    }
+
+    /* 管理者チェック編集バー（「商品をチェック編集」ボタンを押した時だけ開く直感的な操作帯） */
+    .edit-mode-bar {
+      display: none;
+      background: var(--study-sage-light);
+      border-bottom: 2px solid var(--study-sage);
+      padding: 12px var(--layout-pad-x-px);
+    }
+
+    body.is-edit-mode .edit-mode-bar {
+      display: block;
+    }
+
+    .edit-mode-inner {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 0.88rem;
+    }
+
+    .edit-mode-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ファーストビュー（灰色〜茶色の落ち着いたグレージュグラデーション） */
+    .study-hero {
+      background: linear-gradient(180deg, #d8d0c5 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px var(--layout-pad-x-px) 24px;
+    }
+
+    .study-hero-inner {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+    }
+
+    .study-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .study-category-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--study-accent-light);
+      color: var(--study-accent-hover);
+      border: 1px solid var(--study-accent-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .study-pr-disclosure {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .study-hero h1 {
+      font-size: clamp(1.34rem, 3vw, 1.92rem);
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .study-hero-lead {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 920px;
+      margin-bottom: 16px;
+    }
+
+    .study-slot-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .study-slot-jump {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--study-accent);
+      border-radius: 8px;
+      padding: 9px 12px;
+      transition: var(--transition);
+    }
+
+    .study-slot-jump:nth-child(2) { border-left-color: #8a6534; }
+    .study-slot-jump:nth-child(3) { border-left-color: var(--study-sage); }
+    .study-slot-jump:nth-child(4) { border-left-color: var(--study-terracotta); }
+
+    .study-slot-jump:hover {
+      background: #f6f2ec;
+      transform: translateY(-1px);
+    }
+
+    .study-slot-jump-num {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .study-slot-jump-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* メインコンテナ */
+    .study-main {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto;
+      padding: var(--layout-pad-y-px) var(--layout-pad-x-px) 56px;
+    }
+
+    /* サンドグレージュ系解説セクション（比較・配線図・予算表） */
+    .study-paper-section {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--outer-radius-px);
+      padding: 22px 20px;
+      margin-bottom: var(--section-gap-px);
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 80px;
+    }
+
+    .study-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .study-sec-tag {
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--study-accent);
+      color: #ffffff;
+    }
+    .study-sec-tag.is-red { background: var(--study-terracotta); }
+    .study-sec-tag.is-green { background: var(--study-sage); }
+
+    .study-sec-title {
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .study-sec-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* 比較2列（赤枠 Before / 緑枠 After） */
+    .study-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare-box {
+      background: var(--study-terracotta-light);
+      border: 1.5px solid var(--study-terracotta-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .compare-box.is-after {
+      background: var(--study-sage-light);
+      border-color: var(--study-sage-border);
+    }
+
+    .compare-box h3 {
+      font-size: 0.97rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      line-height: 1.68;
+    }
+
+    .compare-box li {
+      margin-bottom: 5px;
+    }
+
+    /* 配線・寸法切替タブ */
+    .diagram-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .diagram-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .diagram-tab-btn.is-active {
+      background: var(--study-accent);
+      border-color: var(--study-accent);
+      color: #ffffff;
+    }
+
+    .diagram-stage {
+      background: var(--shelf-bg-start);
+      border: 1px solid var(--shelf-border);
+      border-radius: var(--inner-radius-px);
+      padding: 14px;
+      color: var(--shelf-text);
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #1b1613;
+      border: 1px solid var(--shelf-border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .diagram-svg-wrap svg {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--shelf-sub);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       「男の書斎」ダークショーケース棚（白抜き商品画像が白台紙窓でパキッと映える構造）
+       ========================================================================== */
+    .study-shelf-section {
+      background: linear-gradient(180deg, var(--shelf-bg-start) 0%, var(--shelf-bg-end) 100%);
+      border: 1px solid var(--shelf-border);
+      border-radius: var(--outer-radius-px);
+      padding: 24px 20px;
+      margin-bottom: var(--section-gap-px);
+      color: var(--shelf-text);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      scroll-margin-top: 80px;
+    }
+
+    .study-shelf-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--shelf-border);
+    }
+
+    .study-shelf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-slot-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--shelf-brass);
+      background: var(--shelf-brass-soft);
+      border: 1px solid rgba(212, 168, 83, 0.42);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .study-shelf-title {
+      font-size: clamp(1.08rem, 2.1vw, 1.28rem);
+      font-weight: 800;
+      color: var(--shelf-text);
+    }
+
+    .study-shelf-budget {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--shelf-brass);
+    }
+
+    .study-shelf-rationale {
+      font-size: 0.89rem;
+      color: var(--shelf-sub);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .study-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-gap-px);
+    }
+
+    .study-product-card {
+      background: var(--shelf-card-bg);
+      border: 1.5px solid var(--shelf-border);
+      border-radius: var(--inner-radius-px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .study-product-card:hover {
+      background: var(--shelf-card-hover);
+      border-color: var(--shelf-border-strong);
+    }
+
+    /* 編集モード時のチェックバーと非表示カードの半透明表示 */
+    .card-edit-check-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 142, 62, 0.22);
+      border: 1px solid #81c995;
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+    }
+
+    body.is-edit-mode .card-edit-check-bar {
+      display: flex;
+    }
+
+    .study-product-card.is-hidden-item {
+      opacity: 0.48;
+      border-style: dashed;
+    }
+
+    .study-product-card.is-hidden-item .card-edit-check-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--shelf-border);
+    }
+
+    .card-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .card-check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+    }
+
+    .card-delete-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--shelf-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .card-delete-btn:hover {
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+
+    .study-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-role-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .study-role-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--shelf-brass);
+      background: var(--shelf-brass-soft);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .study-price-note {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--shelf-text);
+    }
+
+    /* 白抜き商品画像をくっきり見せる白台紙パネル */
+    .study-photo-mat {
+      width: 100%;
+      height: var(--photo-window-height-px);
+      background: var(--photo-mat-bg);
+      border-radius: 8px;
+      padding: var(--photo-window-pad-px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .study-photo-mat img,
+    .study-photo-mat svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .study-item-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--shelf-text);
+      line-height: 1.42;
+    }
+
+    .study-spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .study-spec-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--shelf-sub);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--shelf-border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .study-item-comment {
+      font-size: 0.86rem;
+      color: var(--shelf-sub);
+      line-height: 1.68;
+    }
+
+    .study-shop-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--shelf-border);
+    }
+
+    .study-shop-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 7px;
+      color: #ffffff;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .study-shop-btn:hover { transform: translateY(-1px); }
+    .study-shop-btn.is-rakuten { background: var(--shop-rakuten-bg); }
+    .study-shop-btn.is-rakuten:hover { background: var(--shop-rakuten-hover); }
+    .study-shop-btn.is-amazon { background: var(--shop-amazon-bg); }
+    .study-shop-btn.is-amazon:hover { background: var(--shop-amazon-hover); }
+    .study-shop-btn.is-yahoo { background: var(--shop-yahoo-bg); }
+    .study-shop-btn.is-yahoo:hover { background: var(--shop-yahoo-hover); }
+
+    /* 編集モード時だけ各棚の下に出るシンプルな「＋この棚に商品を追加」枠 */
+    .shelf-add-wrap {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--shelf-border-strong);
+    }
+
+    body.is-edit-mode .shelf-add-wrap {
+      display: block;
+    }
+
+    .shelf-add-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .shelf-add-form input,
+    .shelf-add-form select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--shelf-border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-family: inherit;
+    }
+
+    /* 予算早見テーブル */
+    .study-budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .study-budget-table th,
+    .study-budget-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .study-budget-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    /* 共通フッター */
+    footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      max-width: var(--layout-max-width-px);
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      color: var(--study-accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .study-slot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .study-product-grid, .study-compare-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      header.la-site-header { padding: 10px 12px; }
+      .study-slot-nav { grid-template-columns: 1fr; }
+      .study-shelf-section, .study-paper-section { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- 共通白ヘッダー（上部 Google 4色ライン＋4言語切替） -->
+  <header class="la-site-header">
+    <div class="brand-wrap">
+      <a href="/" class="nav-pill">
+        <span class="lang-content ja">わさびとからし 総合トップ</span>
+        <span class="lang-content en">Portal Home</span>
+        <span class="lang-content zh">綜合首頁</span>
+        <span class="lang-content ko">종합 홈</span>
+      </a>
+      <a href="/study/" class="brand">
+        <span class="logo-text">
+          <span class="lang-content ja">書斎の道具選び</span>
+          <span class="lang-content en">Study &amp; Desk Gear</span>
+          <span class="lang-content zh">書齋工具選物</span>
+          <span class="lang-content ko">서재 도구 셀렉트</span>
+        </span>
+        <span class="brand-tag">
+          <span class="lang-content ja">実寸・配線検証セレクト</span>
+          <span class="lang-content en">Verified Dimensions &amp; Wiring</span>
+          <span class="lang-content zh">實寸與配線驗證</span>
+          <span class="lang-content ko">실측·배선 검증</span>
+        </span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <a href="#wiring-check" class="nav-pill">
+        <span class="lang-content ja">配線・寸法図</span>
+        <span class="lang-content en">Wiring &amp; Size</span>
+        <span class="lang-content zh">配線與尺寸圖</span>
+        <span class="lang-content ko">배선·치수 도해</span>
+      </a>
+      <a href="#shelf-01" class="nav-pill is-blue">
+        <span class="lang-content ja">構成アイテム一覧</span>
+        <span class="lang-content en">Selected Gear</span>
+        <span class="lang-content zh">構成單品一覽</span>
+        <span class="lang-content ko">구성 아이템</span>
+      </a>
+      <!-- ローカル確認・プレビュー時のみ表示されるシンプル編集切替ボタン（本番公開ドメインでは自動非表示） -->
+      <button type="button" id="editModeToggleBtn" class="nav-pill is-edit-toggle" onclick="toggleEditMode()" style="display: none;">
+        商品をチェック編集
+      </button>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setStudyLang('ja')">日本語</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setStudyLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setStudyLang('zh')">中文</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setStudyLang('ko')">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- チェック編集モード中だけ表示されるシンプル案内帯 -->
+  <div class="edit-mode-bar">
+    <div class="edit-mode-inner">
+      <div>
+        <strong>チェック編集モード：</strong>各カードの「この商品を載せる」のチェック（☑）を外すとページから隠せます。
+      </div>
+      <div class="edit-mode-actions">
+        <button type="button" class="nav-pill" onclick="resetItemsToDefault()">初期の8商品に戻す</button>
+        <button type="button" class="nav-pill is-blue" onclick="downloadSelfContainedHtml()">この状態の index.html を保存</button>
+        <button type="button" class="nav-pill is-edit-toggle is-active" onclick="toggleEditMode()">編集を完了して見た目を確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ファーストビュー -->
+  <section class="study-hero">
+    <div class="study-hero-inner">
+      <div class="study-meta-row">
+        <span class="study-category-badge">
+          <span class="lang-content ja">PC周り・デスク環境構成 ／ 第1回</span>
+          <span class="lang-content en">PC &amp; Study Desk Architecture / Vol. 01</span>
+          <span class="lang-content zh">電腦桌面與書齋環境構成 ／ 第1回</span>
+          <span class="lang-content ko">PC·서재 데스크 환경 구성 / 제1회</span>
+        </span>
+        <span class="study-pr-disclosure">
+          <span class="lang-content ja">広告表記：本ページの各ショップリンクにはアフィリエイトプログラムが含まれます</span>
+          <span class="lang-content en">Disclosure: Shop links on this page may include affiliate referrals.</span>
+          <span class="lang-content zh">廣告標示：本頁各商店連結包含聯盟行銷計畫</span>
+          <span class="lang-content ko">광고 표기: 본 페이지의 상점 링크에는 제휴 마케팅이 포함됩니다</span>
+        </span>
+      </div>
+
+      <h1>
+        <span class="lang-content ja">純正ドックとBluetoothの呪縛を捨てる。<br>「自立する16GB板PC」＋「遅延ゼロの分離デバイス」で作る、5万円台からの壊れない制作・仕事環境</span>
+        <span class="lang-content en">Beyond Proprietary Docks &amp; Bluetooth Lag:<br>A Serviceable Work &amp; Creative Desk Built Around a Standalone 16GB Tablet PC and 2.4GHz Split Peripherals</span>
+        <span class="lang-content zh">擺脫原廠鍵盤套與藍牙延遲：<br>以「自立式 16GB 平板電腦」＋「零延遲 2.4GHz 分離式輸入設備」打造好維修的工作書齋</span>
+        <span class="lang-content ko">순정 독과 블루투스 지연에서 벗어나기:<br>‘자립형 16GB 태블릿 PC’ + ‘무지연 2.4GHz 분리형 입력기기’로 만드는 견고한 작업·제작 환경</span>
+      </h1>
+
+      <p class="study-hero-lead">
+        <span class="lang-content ja">薄型ノートPCが抱えがちな「キーが1つ壊れただけで本体ごと全分解修理」「純正カバー一体型による窮屈な画面距離」「Bluetoothスリープ復帰時の1打目詰まりと連打ストレス」をすべて切り離します。PC本体は自立する高性能な板として扱い、手元のキーボード・マウス・テンキーはいつでも単体で交換・配置変更できる汎用2.4GHz無線で固める構成です。</span>
+        <span class="lang-content en">Modern thin laptops tie screen and keyboard together: one broken key requires full disassembly, fixed hinges hurt posture, and Bluetooth stutters waking from sleep. Treating the PC strictly as a standalone 16GB slate paired with 29cm 2.4GHz wireless peripherals keeps every part replaceable and responsive.</span>
+        <span class="lang-content zh">將「鍵盤故障就得整機送修」「原廠連體保護套造成低頭駝背」「藍牙喚醒漏字連打」徹底切離。把電腦本體單純當作可自立的 16GB 螢幕主機，手邊輸入裝置全部採用可隨時替換的 29cm 2.4GHz 無線接收器統合。</span>
+        <span class="lang-content ko">키 하나만 고장 나도 전체 분해 수리가 필요한 일체형 노트북과 슬립 복귀 때마다 첫 글자가 씹히는 블루투스 스트레스를 분리합니다. 본체는 자립형 16GB 보드로 두고 입력기기는 언제든 교체 가능한 29cm 2.4GHz 무선 동글로 통합합니다.</span>
+      </p>
+
+      <nav class="study-slot-nav" aria-label="構成カテゴリ目次">
+        <a href="#shelf-01" class="study-slot-jump">
+          <span class="study-slot-jump-num">01 / 母艦</span>
+          <span class="study-slot-jump-label">自立する16GB板PC（2択）</span>
+        </a>
+        <a href="#shelf-02" class="study-slot-jump">
+          <span class="study-slot-jump-num">02 / メイン入力</span>
+          <span class="study-slot-jump-label">幅29cm×非Bluetooth 1ドングル</span>
+        </a>
+        <a href="#shelf-03" class="study-slot-jump">
+          <span class="study-slot-jump-num">03 / 数字切り分け</span>
+          <span class="study-slot-jump-label">必要な日だけ足す独立テンキー</span>
+        </a>
+        <a href="#shelf-04" class="study-slot-jump">
+          <span class="study-slot-jump-num">04 / 自宅デスク拡張</span>
+          <span class="study-slot-jump-label">USB-C直結液タブ＋PD母艦ハブ</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <main class="study-main">
+
+    <!-- 1. 従来との比較 -->
+    <section class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag is-red">比較</span>
+        <h2 class="study-sec-title">一体型ノートPC＋Bluetooth構成との違い</h2>
+      </div>
+      <p class="study-sec-desc">
+        単品ごとのカタログ値ではなく、ポート数・カバン収納幅・スリープ復帰の応答性・故障時の切り分けまで含めたシステム全体での比較です。
+      </p>
+
+      <div class="study-compare-grid">
+        <div class="compare-box">
+          <h3>従来の薄型ノートPC ／ 純正カバー＋Bluetooth運用</h3>
+          <ul>
+            <li>よく使うキーが1箇所ヘタるだけでトップケース全分解になり、数週間の預かり修理と高額費用が発生する</li>
+            <li>画面とキーボードが繋がっているため目線が下がり、純正カバーの角度制約で首や肩に負担がかかる</li>
+            <li>Bluetooth接続はスリープ復帰時の再接続で1打目が欠けたり、同じ文字が連続入力されるトラブルが起きやすい</li>
+            <li>外付けフルサイズキーボード（幅約44cm）はカバンに入らず、結局持ち出さなくなる</li>
+          </ul>
+        </div>
+        <div class="compare-box is-after">
+          <h3>自立する16GB板PC ＋ 幅29cm 2.4GHz分離デバイス構成</h3>
+          <ul>
+            <li>法人リース落ちの良品から「メモリ16GB・自立スタンド内蔵」を5万〜7万円台で確保でき、入力機器が壊れても数千円で即交換できる</li>
+            <li>タブレットと同幅（約29cm）の19mmフルピッチキーボードを好きな距離・角度に離して置ける</li>
+            <li>2.4GHz専用レシーバー1個にキーボードとマウスを統合するため、スリープ復帰直後から遅延なく入力できる</li>
+            <li>帰宅時はUSB-Cケーブルを繋ぐだけで液タブと常設テンキー付きのデスクトップ拠点へ切り替わる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 配線・寸法切替図解 -->
+    <section id="wiring-check" class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag">配線・実寸検証</span>
+        <h2 class="study-sec-title">ポート数で詰まない配線パターンと、幅29cmの収納寸法</h2>
+      </div>
+      <p class="study-sec-desc">
+        母艦に選ぶ機体によってUSBポート構成が異なります。下のボタンを押すと、各機体でどの穴に何を挿すか、およびカバン収納時の横幅比較を確認できます。
+      </p>
+
+      <div class="diagram-tabs" role="tablist">
+        <button type="button" class="diagram-tab-btn is-active" data-diagram-mode="x12">
+          構成A：ThinkPad X12（USB-C×2口）の配線
+        </button>
+        <button type="button" class="diagram-tab-btn" data-diagram-mode="surface">
+          構成B：Surface Pro 7+（ハブ不要3口）の配線
+        </button>
+        <button type="button" class="diagram-tab-btn" data-diagram-mode="dimension">
+          寸法比較：幅292mm同幅スタッキング vs フルサイズ
+        </button>
+      </div>
+
+      <div class="diagram-stage">
+        <div id="studyDiagramSvgWrap" class="diagram-svg-wrap"></div>
+        <p id="studyDiagramCaption" class="diagram-caption"></p>
+      </div>
+    </section>
+
+    <!-- 3. 書斎ショーケース棚 ① -->
+    <section id="shelf-01" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">01 / 母艦</span>
+          <h2 class="study-shelf-title">自立する16GB Windowsタブレット本体</h2>
+        </div>
+        <span class="study-shelf-budget">目安：中古良品 50,000〜72,000円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        新品15万〜20万円クラスを追わず、法人リースアップ品が豊富な第11世代Core i5＋メモリ16GB搭載の自立型タブレットから選びます。「ネジ止めで将来バッテリーやSSDを交換しやすいThinkPad」か「完全ファンレス無音でUSB-Aまで揃うSurface」の2択です。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-01-tablet"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-01-tablet"></div>
+    </section>
+
+    <!-- 4. 書斎ショーケース棚 ② -->
+    <section id="shelf-02" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">02 / メイン入力</span>
+          <h2 class="study-shelf-title">幅29cm × 19mmフルピッチ × 非Bluetooth 1ドングル</h2>
+        </div>
+        <span class="study-shelf-budget">目安：4,200〜22,000円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        タブレット本体（幅約29.2cm）とぴったり重なってカバンに収まるテンキーレスでありながら、窮屈にならない19mmフルピッチを確保した組み合わせです。キーボードとマウスを1個の2.4GHzレシーバーで束ね、USBポート消費を1口に抑えます。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-02-input"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-02-input"></div>
+    </section>
+
+    <!-- 5. 書斎ショーケース棚 ③ -->
+    <section id="shelf-03" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">03 / 数字切り分け</span>
+          <h2 class="study-shelf-title">必要な日だけ足す独立2.4GHzワイヤレステンキー</h2>
+        </div>
+        <span class="study-shelf-budget">目安：2,200〜3,800円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        普段の執筆時は29cmキーボードだけで体の正面に画面を据え、数字を多く打つ作業の時だけ独立テンキーを添えます。キーボードの左側に置けば右手マウスから手を離さず入力でき、液タブ作業時の左手補助キーにもなります。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-03-tenkey"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-03-tenkey"></div>
+    </section>
+
+    <!-- 6. 書斎ショーケース棚 ④ -->
+    <section id="shelf-04" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">04 / 自宅デスク拡張</span>
+          <h2 class="study-shelf-title">USB-C 1本直結の液晶ペンタブレット ＋ 据え置きPD母艦ハブ</h2>
+        </div>
+        <span class="study-shelf-budget">目安：PDハブ 2,000円台〜 ／ 液タブ 39,000円台〜</span>
+      </div>
+      <p class="study-shelf-rationale">
+        外では板PC＋29cmキーボードで身軽に動き、自宅デスクに戻ったらUSB-Cケーブルを挿すだけで液タブ付きのデスクトップ環境に切り替わる拠点パーツです。ポートが2口しかない機体でも、PDパススルー対応ハブに充電器と無線ドングルを常設しておけば配線が詰まりません。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-04-desk"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-04-desk"></div>
+    </section>
+
+    <!-- 7. 構成予算まとめ -->
+    <section class="study-paper-section">
+      <div class="study-sec-head">
+        <span class="study-sec-tag is-green">構成予算まとめ</span>
+        <h2 class="study-sec-title">目的別の組み合わせ目安</h2>
+      </div>
+      <p class="study-sec-desc">
+        すでに手持ちのタブレットやノートPCがある場合でも、2.4GHz 1ドングル入力セットやPDパススルーハブだけを取り入れることで復帰遅延やポート不足を解消できます。
+      </p>
+
+      <table class="study-budget-table">
+        <thead>
+          <tr>
+            <th>構成プラン</th>
+            <th>アイテムの組み合わせ</th>
+            <th>合計目安</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>最小コスト実用構成</strong><br>（5万円台から始める分離スタイル）</td>
+            <td>ThinkPad X12（中古16GB）＋ サンワサプライ SKB-WL32SETBK ＋ 小型USB-C変換アダプタ</td>
+            <td><strong>約 55,000〜60,000円</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Type-C直挿し・静音本命構成</strong><br>（外出・書斎兼用の快適構成）</td>
+            <td>Surface Pro 7+（中古16GBファンレス）または ThinkPad X12 ＋ MX Keys Mini ＋ Logi Boltマウス ＋ LBUSBC</td>
+            <td><strong>約 72,000〜92,000円</strong></td>
+          </tr>
+          <tr>
+            <td><strong>自宅デスク液タブ完全拠点</strong><br>（描画・PDF校正・数字入力対応）</td>
+            <td>上記構成 ＋ Wacom One（USB-C直結）＋ 100W PDパススルーハブ ＋ 独立2.4GHzテンキー</td>
+            <td><strong>＋ 約 44,000〜68,000円</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- 共通フッター（Line-aligned審査領域と分離したポータル共通リンク＋Amazon適格販売表記） -->
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし 総合トップ</a>
+      <a href="/study/">書斎の道具選び</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/terms.html">利用規約</a>
+    </div>
+    <p style="margin-bottom: 6px; font-size: 0.8rem;">
+      <span class="lang-content ja">Amazonのアソシエイトとして、わさびとからしは適格販売により収入を得ています。</span>
+      <span class="lang-content en">As an Amazon Associate, Wasabi &amp; Karashi earns from qualifying purchases.</span>
+      <span class="lang-content zh">作為 Amazon 聯盟夥伴，わさびとからし（Wasabi &amp; Karashi）透過符合條件的購買獲得收入。</span>
+      <span class="lang-content ko">Amazon 어소시에이트로서 わさびとからし(Wasabi &amp; Karashi)는 적격 판매를 통해 수익을 얻습니다.</span>
+    </p>
+    <p>&copy; 2026 Wasabi &amp; Karashi (wasabikarashi.com). All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 本番公開ドメイン判定・GA4計測イベント名・ローカル保存キー・対応言語定数 */
+      const PRODUCTION_HOSTNAME = 'wasabikarashi.com';
+      const GA4_AFFILIATE_EVENT_NAME = 'affiliate_click';
+      const STORAGE_KEYS = Object.freeze({
+        ITEMS: 'wasabikarashi_study_single_items_v1',
+        LANG: 'wasabikarashi_study_lang_v1'
+      });
+      const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
+      const DEFAULT_LANG = 'ja';
+
+      /* 実寸検証用の基準寸法定数（mm：JISフルピッチ19mmおよびA4ブリーフケース内寸約320mm基準） */
+      const METRIC_SPEC = Object.freeze({
+        BAG_INNER_WIDTH_MM: 320,
+        TABLET_BODY_WIDTH_MM: 292,
+        SANWA_KB_WIDTH_MM: 293,
+        FULLSIZE_KB_WIDTH_MM: 440,
+        KEY_FULL_PITCH_MM: 19,
+        PD_MIN_WATTS: 65,
+        PD_RECOMMENDED_WATTS: 100,
+        DIAGRAM_MM_TO_PX_SCALE: 1.35,
+        DIAGRAM_BAR_ORIGIN_X_PX: 170
+      });
+
+      /* SVG図版キャンバス寸法定数（px） */
+      const SVG_VIEWPORT = Object.freeze({
+        THUMB_WIDTH_PX: 280,
+        THUMB_HEIGHT_PX: 164,
+        DIAGRAM_WIDTH_PX: 840,
+        DIAGRAM_HEIGHT_PX: 290
+      });
+
+      const SHOP_BUTTON_META = Object.freeze({
+        rakuten: { className: 'is-rakuten', defaultLabel: '楽天市場で見る' },
+        amazon: { className: 'is-amazon', defaultLabel: 'Amazonで見る' },
+        yahoo: { className: 'is-yahoo', defaultLabel: 'Yahoo!で見る' }
+      });
+
+      /* 初期収録アイテムデータ（HTML単体保存時はこのブロックが最新状態に置換される） */
+      /*__STUDY_ITEMS_START__*/
+      const DEFAULT_STUDY_ITEMS = [
+        {
+          id: 'tablet-thinkpad-x12-gen1',
+          slotId: 'slot-01-tablet',
+          checked: true,
+          badgeJa: '保守性・コスパ重視の本命',
+          nameJa: 'Lenovo ThinkPad X12 Detachable Gen 1（Core i5 / メモリ16GB / SSD 256GB・中古良品）',
+          priceRangeJa: '目安 50,000〜55,000円前後',
+          specs: ['本体幅 約292mm', 'メモリ 16GB', '自立キックスタンド内蔵', 'USB-C (TB4 / PD) × 2口', 'ネジ止め保守構造'],
+          commentJa: '純正キーボードを外しても背面スタンドだけで安定して自立します。接着剤頼みではなくネジ止めで保守できる構造のため、将来バッテリーやSSD、内蔵ファンが劣化しても部品交換で延命できる「直して使える板PC」です。',
+          imageUrl: '',
+          illustrationType: 'thinkpad-x12',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://search.rakuten.co.jp/search/mall/ThinkPad+X12+Detachable+16GB/' },
+            { shop: 'yahoo', labelJa: 'Yahoo!で16GB在庫を探す', url: 'https://shopping.yahoo.co.jp/search?p=ThinkPad+X12+Detachable+16GB' },
+            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=ThinkPad+X12+Detachable+16GB' }
+          ]
+        },
+        {
+          id: 'tablet-surface-pro-7plus',
+          slotId: 'slot-01-tablet',
+          checked: true,
+          badgeJa: '完全無音・ハブ不要の配線重視',
+          nameJa: 'Microsoft Surface Pro 7+（第11世代 Core i5 / メモリ16GB / ファンレス・中古良品）',
+          priceRangeJa: '目安 65,000〜72,000円前後',
+          specs: ['本体幅 約292mm', 'メモリ 16GB', 'Core i5物理ファンレス', '充電端子＋USB-C＋USB-A', '背面SSD交換スロット'],
+          commentJa: 'Core i5モデルは物理ファンが存在しないため、静かな書斎や電車・カフェでも完全無音です。専用充電端子・USB-C・USB-Aの3口が最初から揃っており、ハブ無しで液タブと2.4GHz無線ドングルを直挿しできます。',
+          imageUrl: '',
+          illustrationType: 'surface-pro',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://search.rakuten.co.jp/search/mall/Surface+Pro+7%2B+16GB/' },
+            { shop: 'yahoo', labelJa: 'Yahoo!で16GB在庫を探す', url: 'https://shopping.yahoo.co.jp/search?p=Surface+Pro+7%2B+16GB' },
+            { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=Surface+Pro+7%2B+16GB' }
+          ]
+        },
+        {
+          id: 'input-logicool-mx-bolt-set',
+          slotId: 'slot-02-input',
+          checked: true,
+          badgeJa: 'Type-C直挿し・完成度の本命構成',
+          nameJa: 'ロジクール MX Keys Mini ＋ Logi Bolt対応マウス（M650 / MX Anywhere 3S）＋ Logi Bolt USB Type-Cレシーバー（LBUSBC）',
+          priceRangeJa: 'セット目安 18,000〜22,000円前後',
+          specs: ['幅 約296mm（タブレット同幅）', 'キーピッチ 19mm', '2.4GHz Logi Bolt無線', 'Type-C 1穴で2台統合'],
+          commentJa: 'Type-C版Logi Boltレシーバー（LBUSBC）を使うことで変換アダプタの出っ張りを無くし、タブレットのType-C穴1つにキーボードとマウスを両方ペアリングできます。Bluetooth復帰時の1打目詰まりから解放される指名買い構成です。',
+          imageUrl: '',
+          illustrationType: 'mx-keys-bolt',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場（MX Keys Mini / LBUSBC）', url: 'https://search.rakuten.co.jp/search/mall/MX+Keys+Mini+Logi+Bolt/' },
+            { shop: 'amazon', labelJa: 'Amazon（MX Keys Mini / LBUSBC）', url: 'https://www.amazon.co.jp/s?k=MX+Keys+Mini+LBUSBC' }
+          ]
+        },
+        {
+          id: 'input-sanwa-skb-wl32setbk',
+          slotId: 'slot-02-input',
+          checked: true,
+          badgeJa: '4,000円台から試せる軽量実用セット',
+          nameJa: 'サンワサプライ ワイヤレスキーボード・静音マウスセット（SKB-WL32SETBK）＋ 小型USB-C to A変換アダプタ',
+          priceRangeJa: 'セット目安 4,200〜5,500円前後',
+          specs: ['幅 約293mm', 'キーピッチ 19mm', 'キーボード＋静音マウス共通1ドングル', '2.4GHz無線・USB充電式'],
+          commentJa: 'タブレットとほぼ同幅の29.3cmながら19mmフルピッチを確保しています。最初から1個の2.4GHzレシーバーでキーボードと静音マウスが両方繋がるため、まずは手頃に分離スタイルを試したい場合に適しています。',
+          imageUrl: '',
+          illustrationType: 'sanwa-combo',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でSKB-WL32SETBKを探す', url: 'https://search.rakuten.co.jp/search/mall/SKB-WL32SETBK/' },
+            { shop: 'amazon', labelJa: 'AmazonでSKB-WL32SETBKを探す', url: 'https://www.amazon.co.jp/s?k=SKB-WL32SETBK' }
+          ]
+        },
+        {
+          id: 'tenkey-elecom-tk-tdp019bk',
+          slotId: 'slot-03-tenkey',
+          checked: true,
+          badgeJa: '必要な日だけ右にも左にも置ける',
+          nameJa: 'エレコム 2.4GHzワイヤレス 薄型パンタグラフテンキー（TK-TDP019BK）',
+          priceRangeJa: '目安 2,200〜3,200円前後',
+          specs: ['2.4GHz USBレシーバー式', 'キーピッチ 19mm', '薄型パンタグラフ', 'NumLock非連動対策済み'],
+          commentJa: 'カバンからはみ出すフルサイズキーボードを持ち歩くのをやめ、表計算や数字入力がある日だけ独立テンキーを添える切り分け用です。キーボード左側に置けば右手マウスから手を離さず数字を打てます。',
+          imageUrl: '',
+          illustrationType: 'tenkey-pad',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でTK-TDP019BKを探す', url: 'https://search.rakuten.co.jp/search/mall/TK-TDP019BK/' },
+            { shop: 'amazon', labelJa: 'AmazonでTK-TDP019BKを探す', url: 'https://www.amazon.co.jp/s?k=TK-TDP019BK' }
+          ]
+        },
+        {
+          id: 'tenkey-sanwa-nt-wl23setbk',
+          slotId: 'slot-03-tenkey',
+          checked: true,
+          badgeJa: 'テンキー＋マウスを1ドングル化',
+          nameJa: 'サンワサプライ ワイヤレステンキー＆静音マウスセット（NT-WL23SETBK ／ 単体 NT-WL20シリーズ）',
+          priceRangeJa: '目安 2,400〜3,800円前後',
+          specs: ['2.4GHz共通1レシーバー', '薄型パンタグラフ', '自宅ハブ常設に好適'],
+          commentJa: '自宅デスクのUSBハブにレシーバーを挿しっぱなしにしておく拠点用テンキーとして便利です。純正カバーキーボードを活かしつつマウスとテンキーだけ足したい場合も1ドングルで収まります。',
+          imageUrl: '',
+          illustrationType: 'tenkey-mouse-set',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でNT-WL23を探す', url: 'https://search.rakuten.co.jp/search/mall/NT-WL23/' },
+            { shop: 'amazon', labelJa: 'AmazonでNT-WL23を探す', url: 'https://www.amazon.co.jp/s?k=NT-WL23SETBK' }
+          ]
+        },
+        {
+          id: 'desk-wacom-one-usb-c',
+          slotId: 'slot-04-desk',
+          checked: true,
+          badgeJa: 'USB-C 1本で繋がる描画・校正拠点',
+          nameJa: 'ワコム 液晶ペンタブレット Wacom One 14（または Wacom One 12 / 13 touch）',
+          priceRangeJa: '目安 39,000〜62,000円前後（サイズ別）',
+          specs: ['DisplayPort Alt Mode USB-C 1本接続', 'HDMI分岐不要', '電池レス軽量ペン付属'],
+          commentJa: 'HDMIの3分岐ケーブルが要らず、タブレット本体のType-Cポートへケーブル1本で映像とペン入力が直結します。※輝度維持や電力不足防止のため、自宅デスクでは純正ACアダプタまたはPD給電併用での運用が確実です。',
+          imageUrl: '',
+          illustrationType: 'wacom-display',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でWacom Oneを探す', url: 'https://search.rakuten.co.jp/search/mall/Wacom+One+12+13+14/' },
+            { shop: 'amazon', labelJa: 'AmazonでWacom Oneを探す', url: 'https://www.amazon.co.jp/s?k=Wacom+One+14+12' }
+          ]
+        },
+        {
+          id: 'desk-usb-c-pd-hub',
+          slotId: 'slot-04-desk',
+          checked: true,
+          badgeJa: '2ポート機の充電詰まりを解消',
+          nameJa: 'PD充電パススルー（65W〜100W対応）＋ USB-A複数搭載 小型USB-Cハブ（Anker / UGREEN / エレコム）',
+          priceRangeJa: '目安 2,000〜3,600円前後',
+          specs: ['USB PD 65W〜100W パススルー給電', 'USB-A × 2〜3口（ドングル常設）', '自宅据え置き母艦ハブ'],
+          commentJa: 'ThinkPad X12のようにType-Cが2口しかない機体でも、このハブ側に自宅用充電器とテンキーの2.4GHzドングルを挿しっぱなしにしておけば、片方に液タブ・もう片方にこのハブを挿すだけで充電と全入力機器が一括復帰します。',
+          imageUrl: '',
+          illustrationType: 'pd-hub',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でPD 100W USB-Cハブを探す', url: 'https://search.rakuten.co.jp/search/mall/USB-C+%E3%83%8F%E3%83%96+PD+100W+USB-A/' },
+            { shop: 'amazon', labelJa: 'AmazonでPD 100W USB-Cハブを探す', url: 'https://www.amazon.co.jp/s?k=USB-C+%E3%83%8F%E3%83%96+PD+100W+USB-A' }
+          ]
+        }
+      ];
+      /*__STUDY_ITEMS_END__*/
+
+      let currentItems = [];
+      let isEditMode = false;
+
+      function escapeHtml(raw) {
+        return String(raw == null ? '' : raw)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeHttpUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+      }
+
+      function cloneData(data) {
+        return JSON.parse(JSON.stringify(data));
+      }
+
+      function loadItemsState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.ITEMS);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              currentItems = parsed;
+              return;
+            }
+          }
+        } catch (_err) {
+          /* localStorageが使えないプレビュー環境では初期配列をそのまま使用 */
+        }
+        currentItems = cloneData(DEFAULT_STUDY_ITEMS);
+      }
+
+      function saveItemsState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(currentItems));
+        } catch (_err) {
+          /* ignore */
+        }
+      }
+
+      /**
+       * 白台紙パネル（#FFFFFF）上に描画する製品シルエット図版SVG
+       */
+      function buildIllustrationSvg(type) {
+        const w = SVG_VIEWPORT.THUMB_WIDTH_PX;
+        const h = SVG_VIEWPORT.THUMB_HEIGHT_PX;
+        const pitch = METRIC_SPEC.KEY_FULL_PITCH_MM;
+        const tabW = METRIC_SPEC.TABLET_BODY_WIDTH_MM;
+        const sanwaW = METRIC_SPEC.SANWA_KB_WIDTH_MM;
+
+        switch (type) {
+          case 'thinkpad-x12':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="ThinkPad X12 Detachable 16GB">
+              <rect x="48" y="18" width="184" height="116" rx="7" fill="#1f232a" stroke="#111318" stroke-width="2"/>
+              <rect x="57" y="27" width="166" height="98" rx="3" fill="#2d3440"/>
+              <line x1="232" y1="76" x2="254" y2="132" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="96" cy="54" r="3.5" fill="#d93025"/>
+              <text x="140" y="74" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700" font-family="sans-serif">12.3" 16GB Tablet</text>
+              <text x="140" y="94" text-anchor="middle" fill="#9ca3af" font-size="10" font-family="sans-serif">自立スタンド ・ ネジ止め保守構造</text>
+              <rect x="38" y="60" width="10" height="7" rx="2" fill="#1a73e8"/>
+              <rect x="38" y="74" width="10" height="7" rx="2" fill="#1a73e8"/>
+              <text x="140" y="152" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">USB-C (TB4 / PD) x 2 ・ 幅 ${tabW}mm</text>
+            </svg>`;
+
+          case 'surface-pro':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Surface Pro 7+ 16GB Fanless">
+              <rect x="48" y="18" width="184" height="116" rx="8" fill="#6b7280" stroke="#374151" stroke-width="2"/>
+              <rect x="57" y="27" width="166" height="98" rx="3" fill="#1e293b"/>
+              <line x1="232" y1="78" x2="255" y2="132" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
+              <text x="140" y="74" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">12.3" 16GB Fanless</text>
+              <text x="140" y="94" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="sans-serif">0dB 完全無音 ・ 背面SSDスロット</text>
+              <rect x="232" y="46" width="9" height="7" rx="1.5" fill="#1a73e8"/>
+              <rect x="232" y="60" width="9" height="11" rx="1.5" fill="#1e8e3e"/>
+              <rect x="232" y="80" width="9" height="14" rx="1.5" fill="#d97706"/>
+              <text x="140" y="152" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">USB-C + USB-A + 専用充電端子 搭載</text>
+            </svg>`;
+
+          case 'mx-keys-bolt':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="MX Keys Mini + Logi Bolt Mouse + USB-C Receiver">
+              <rect x="22" y="36" width="162" height="68" rx="6" fill="#2d3139" stroke="#181a1f" stroke-width="2"/>
+              <g fill="#4b5260">
+                <rect x="30" y="46" width="146" height="9" rx="2"/>
+                <rect x="30" y="59" width="146" height="10" rx="2"/>
+                <rect x="30" y="73" width="146" height="10" rx="2"/>
+                <rect x="30" y="87" width="110" height="10" rx="2"/>
+                <rect x="144" y="87" width="32" height="10" rx="2"/>
+              </g>
+              <rect x="198" y="44" width="36" height="58" rx="18" fill="#2d3139" stroke="#181a1f" stroke-width="2"/>
+              <line x1="216" y1="50" x2="216" y2="66" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="246" y="60" width="18" height="24" rx="3" fill="#1f2937"/>
+              <rect x="250" y="53" width="10" height="7" rx="1.5" fill="#1e8e3e"/>
+              <text x="140" y="130" text-anchor="middle" fill="#1e8e3e" font-size="10.5" font-weight="700" font-family="sans-serif">Logi Bolt Type-C (LBUSBC) 1穴で2台直結</text>
+              <text x="140" y="149" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">幅 約296mm × ${pitch}mmフルピッチ ・ 復帰遅延ゼロ</text>
+            </svg>`;
+
+          case 'sanwa-combo':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Sanwa Supply Compact Keyboard and Mouse Set">
+              <rect x="24" y="38" width="160" height="66" rx="5" fill="#1f242c" stroke="#111827" stroke-width="2"/>
+              <g fill="#3b4252">
+                <rect x="32" y="48" width="144" height="9" rx="1.5"/>
+                <rect x="32" y="61" width="144" height="9" rx="1.5"/>
+                <rect x="32" y="74" width="144" height="9" rx="1.5"/>
+                <rect x="32" y="87" width="144" height="9" rx="1.5"/>
+              </g>
+              <rect x="198" y="46" width="34" height="54" rx="17" fill="#1f242c" stroke="#111827" stroke-width="2"/>
+              <rect x="244" y="62" width="18" height="22" rx="3" fill="#374151"/>
+              <rect x="248" y="55" width="10" height="7" rx="1" fill="#1a73e8"/>
+              <text x="140" y="130" text-anchor="middle" fill="#1a73e8" font-size="10.5" font-weight="700" font-family="sans-serif">共通2.4GHz 1ドングル ＋ 静音マウスセット</text>
+              <text x="140" y="149" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">幅 ${sanwaW}mm × ${pitch}mmフルピッチ（SKB-WL32SETBK）</text>
+            </svg>`;
+
+          case 'tenkey-pad':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2.4GHz Wireless Numeric Keypad">
+              <rect x="92" y="18" width="82" height="106" rx="6" fill="#252a33" stroke="#111827" stroke-width="2"/>
+              <g fill="#475060">
+                <rect x="102" y="28" width="13" height="13" rx="2"/><rect x="119" y="28" width="13" height="13" rx="2"/><rect x="136" y="28" width="13" height="13" rx="2"/><rect x="153" y="28" width="11" height="13" rx="2"/>
+                <rect x="102" y="46" width="13" height="14" rx="2"/><rect x="119" y="46" width="13" height="14" rx="2"/><rect x="136" y="46" width="13" height="14" rx="2"/><rect x="153" y="46" width="11" height="32" rx="2"/>
+                <rect x="102" y="64" width="13" height="14" rx="2"/><rect x="119" y="64" width="13" height="14" rx="2"/><rect x="136" y="64" width="13" height="14" rx="2"/>
+                <rect x="102" y="82" width="13" height="14" rx="2"/><rect x="119" y="82" width="13" height="14" rx="2"/><rect x="136" y="82" width="13" height="14" rx="2"/><rect x="153" y="82" width="11" height="32" rx="2"/>
+                <rect x="102" y="100" width="30" height="14" rx="2"/><rect x="136" y="100" width="13" height="14" rx="2"/>
+              </g>
+              <rect x="192" y="62" width="18" height="24" rx="3" fill="#1f2937"/>
+              <rect x="196" y="55" width="10" height="7" rx="1" fill="#d97706"/>
+              <text x="140" y="148" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">独立2.4GHzテンキー（左右自由配置）</text>
+            </svg>`;
+
+          case 'tenkey-mouse-set':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2.4GHz Wireless Tenkey and Mouse Set">
+              <rect x="60" y="20" width="76" height="100" rx="6" fill="#252a33" stroke="#111827" stroke-width="2"/>
+              <g fill="#475060">
+                <rect x="70" y="32" width="13" height="13" rx="2"/><rect x="87" y="32" width="13" height="13" rx="2"/><rect x="104" y="32" width="13" height="13" rx="2"/>
+                <rect x="70" y="50" width="13" height="13" rx="2"/><rect x="87" y="50" width="13" height="13" rx="2"/><rect x="104" y="50" width="13" height="13" rx="2"/>
+                <rect x="70" y="68" width="13" height="13" rx="2"/><rect x="87" y="68" width="13" height="13" rx="2"/><rect x="104" y="68" width="13" height="13" rx="2"/>
+                <rect x="70" y="86" width="30" height="13" rx="2"/><rect x="104" y="86" width="13" height="13" rx="2"/>
+              </g>
+              <rect x="152" y="40" width="36" height="58" rx="18" fill="#252a33" stroke="#111827" stroke-width="2"/>
+              <rect x="204" y="60" width="18" height="22" rx="3" fill="#1f2937"/>
+              <rect x="208" y="53" width="10" height="7" rx="1" fill="#1e8e3e"/>
+              <text x="140" y="148" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">テンキー＋静音マウス 共通1ドングル</text>
+            </svg>`;
+
+          case 'wacom-display':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Wacom One USB-C Pen Display">
+              <rect x="44" y="20" width="182" height="108" rx="7" fill="#282d36" stroke="#111827" stroke-width="2"/>
+              <rect x="54" y="29" width="162" height="90" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M84 94 C108 60, 146 52, 184 80" fill="none" stroke="#1a73e8" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="176" y1="88" x2="226" y2="32" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="172,92 179,86 175,84" fill="#d93025"/>
+              <path d="M44 52 L22 52" stroke="#1e8e3e" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="140" y="149" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">USB-C Alt Mode ケーブル1本直結</text>
+            </svg>`;
+
+          case 'pd-hub':
+          default:
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="USB-C PD Pass-Through Hub">
+              <rect x="68" y="52" width="144" height="50" rx="9" fill="#333945" stroke="#181c23" stroke-width="2"/>
+              <path d="M68 77 L32 77" stroke="#1a73e8" stroke-width="4" stroke-linecap="round"/>
+              <rect x="22" y="71" width="12" height="12" rx="2" fill="#1a73e8"/>
+              <rect x="86" y="70" width="22" height="12" rx="2" fill="#1e8e3e"/>
+              <rect x="120" y="70" width="22" height="12" rx="2" fill="#1e8e3e"/>
+              <rect x="154" y="70" width="22" height="12" rx="2" fill="#1e8e3e"/>
+              <rect x="188" y="72" width="14" height="8" rx="2" fill="#d93025"/>
+              <text x="140" y="40" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700" font-family="sans-serif">USB-A x 3（ドングル常設）＋ PD入力</text>
+              <text x="140" y="146" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">${METRIC_SPEC.PD_MIN_WATTS}W〜${METRIC_SPEC.PD_RECOMMENDED_WATTS}W PDパススルー給電ハブ</text>
+            </svg>`;
+        }
+      }
+
+      /**
+       * 配線・実寸比較の3モードSVGを返す
+       */
+      function getDiagramContent(mode) {
+        const w = SVG_VIEWPORT.DIAGRAM_WIDTH_PX;
+        const h = SVG_VIEWPORT.DIAGRAM_HEIGHT_PX;
+
+        if (mode === 'surface') {
+          return {
+            svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Surface Pro 7+ ハブ不要3ポート直挿し配線図">
+              <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+              <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">構成B：Surface Pro 7+（ファンレス Core i5 / 16GB）— 自宅でもUSBハブ不要の直挿し配線</text>
+              <rect x="270" y="72" width="250" height="162" rx="10" fill="#362e28" stroke="#9e9387" stroke-width="2"/>
+              <rect x="284" y="86" width="222" height="134" rx="4" fill="#181411"/>
+              <text x="395" y="146" text-anchor="middle" fill="#f3efe9" font-size="15" font-weight="700" font-family="sans-serif">Surface Pro 7+ (16GB)</text>
+              <text x="395" y="168" text-anchor="middle" fill="#b8aea2" font-size="12" font-family="sans-serif">物理ファンレス無音 ・ 自立スタンド</text>
+              <rect x="520" y="96" width="12" height="14" rx="2" fill="#6b93b8"/>
+              <rect x="520" y="144" width="12" height="18" rx="2" fill="#5e946b"/>
+              <rect x="520" y="196" width="12" height="20" rx="2" fill="#d6ab58"/>
+              <line x1="532" y1="103" x2="616" y2="103" stroke="#6b93b8" stroke-width="3.5"/>
+              <rect x="616" y="76" width="190" height="54" rx="7" fill="#2d2621" stroke="#6b93b8" stroke-width="1.5"/>
+              <text x="711" y="99" text-anchor="middle" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">USB-C：Wacom One 直結</text>
+              <text x="711" y="117" text-anchor="middle" fill="#b8d0e8" font-size="11" font-family="sans-serif">映像＋ペン入力をケーブル1本伝送</text>
+              <line x1="532" y1="153" x2="616" y2="153" stroke="#5e946b" stroke-width="3.5"/>
+              <rect x="616" y="136" width="190" height="46" rx="7" fill="#2d2621" stroke="#5e946b" stroke-width="1.5"/>
+              <text x="711" y="156" text-anchor="middle" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">USB-A：2.4GHzドングル直挿し</text>
+              <text x="711" y="173" text-anchor="middle" fill="#a8d5b3" font-size="11" font-family="sans-serif">29cmキーボード＋マウスを1穴統合</text>
+              <line x1="532" y1="206" x2="616" y2="206" stroke="#d6ab58" stroke-width="3.5"/>
+              <rect x="616" y="190" width="190" height="46" rx="7" fill="#2d2621" stroke="#d6ab58" stroke-width="1.5"/>
+              <text x="711" y="210" text-anchor="middle" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">専用充電端子：AC電源</text>
+              <text x="711" y="227" text-anchor="middle" fill="#ebd096" font-size="11" font-family="sans-serif">USBポートを塞がず常時給電</text>
+              <rect x="34" y="88" width="210" height="130" rx="8" fill="#2c2520" stroke="#4d4139"/>
+              <text x="50" y="116" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">ポート競合ゼロの構成</text>
+              <text x="50" y="140" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・充電でUSB-Cを消費しない</text>
+              <text x="50" y="162" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・変換アダプタ無しでUSB-A直挿し</text>
+              <text x="50" y="184" fill="#cdc4b9" font-size="11.5" font-family="sans-serif">・静かな室内でもファン音ゼロ</text>
+            </svg>`,
+            caption: 'Surface Pro 7+ は「専用充電端子・USB-C・USB-A」の3系統が最初から独立しているため、自宅デスクで液タブを繋いでもUSBハブなしで充電と2.4GHz無線ドングルが同時に収まります。'
+          };
+        }
+
+        if (mode === 'dimension') {
+          const bagPx = Math.round(METRIC_SPEC.BAG_INNER_WIDTH_MM * METRIC_SPEC.DIAGRAM_MM_TO_PX_SCALE);
+          const tabPx = Math.round(METRIC_SPEC.TABLET_BODY_WIDTH_MM * METRIC_SPEC.DIAGRAM_MM_TO_PX_SCALE);
+          const miniPx = Math.round(METRIC_SPEC.SANWA_KB_WIDTH_MM * METRIC_SPEC.DIAGRAM_MM_TO_PX_SCALE);
+          const fullPx = Math.round(METRIC_SPEC.FULLSIZE_KB_WIDTH_MM * METRIC_SPEC.DIAGRAM_MM_TO_PX_SCALE);
+          const ox = METRIC_SPEC.DIAGRAM_BAR_ORIGIN_X_PX;
+
+          return {
+            svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="幅292mmタブレットとキーボードの実寸比率比較">
+              <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+              <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">実寸スタッキング検証：A4カバン内寸（約${METRIC_SPEC.BAG_INNER_WIDTH_MM}mm）に対する横幅比率</text>
+              <rect x="${ox}" y="62" width="${bagPx}" height="192" fill="rgba(94, 148, 107, 0.1)" stroke="#5e946b" stroke-dasharray="5 4" stroke-width="1.5"/>
+              <text x="${ox + bagPx - 8}" y="80" text-anchor="end" fill="#a8d5b3" font-size="11.5" font-weight="700" font-family="sans-serif">A4カバン収納目安 幅 ${METRIC_SPEC.BAG_INNER_WIDTH_MM}mm</text>
+              <text x="34" y="112" fill="#f3efe9" font-size="12" font-weight="700" font-family="sans-serif">16GB板PC本体</text>
+              <rect x="${ox}" y="94" width="${tabPx}" height="28" rx="5" fill="#6b4c35" stroke="#a68164"/>
+              <text x="${ox + 12}" y="112" fill="#ffffff" font-size="11.5" font-weight="700" font-family="sans-serif">ThinkPad X12 / Surface Pro 7+（約 ${METRIC_SPEC.TABLET_BODY_WIDTH_MM}mm）</text>
+              <text x="34" y="160" fill="#f3efe9" font-size="12" font-weight="700" font-family="sans-serif">29cm分離キーボード</text>
+              <rect x="${ox}" y="142" width="${miniPx}" height="28" rx="5" fill="#3d6647"/>
+              <text x="${ox + 12}" y="160" fill="#ffffff" font-size="11.5" font-weight="700" font-family="sans-serif">MX Keys Mini / SKB-WL32（約 ${METRIC_SPEC.SANWA_KB_WIDTH_MM}〜296mm・ぴったり重なる）</text>
+              <text x="34" y="214" fill="#e0a8a2" font-size="12" font-weight="700" font-family="sans-serif">従来のフルサイズ</text>
+              <rect x="${ox}" y="196" width="${fullPx}" height="28" rx="5" fill="#782f27" stroke="#c47d74" stroke-width="1.2"/>
+              <text x="${ox + 12}" y="214" fill="#ffffff" font-size="11.5" font-weight="700" font-family="sans-serif">テンキー一体型フルサイズ（約 ${METRIC_SPEC.FULLSIZE_KB_WIDTH_MM}mm → カバンから約12cm突出）</text>
+            </svg>`,
+            caption: '12.3インチの自立型タブレット（約292mm）と29cmクラスの19mmピッチ・テンキーレスキーボードは横幅がほぼ一致するため、スリーブケースに重ねてA4カバンへ収まります。数字入力が多い日だけ独立テンキーを別添えするのが合理的です。'
+          };
+        }
+
+        return {
+          svg: `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="ThinkPad X12 Detachable 2つのUSB-Cポート配線図">
+            <rect x="14" y="14" width="812" height="262" rx="10" fill="#221c18" stroke="#4d4139"/>
+            <text x="34" y="44" fill="#d6ab58" font-size="13" font-weight="700" font-family="sans-serif">構成A：ThinkPad X12 Detachable（USB-C×2口）— 外出時の直挿しと自宅デスク帰還</text>
+            <rect x="32" y="64" width="236" height="192" rx="8" fill="#2c2520" stroke="#4d4139"/>
+            <text x="50" y="88" fill="#ebd096" font-size="12.5" font-weight="700" font-family="sans-serif">【外出時】ハブなし直挿し</text>
+            <text x="50" y="114" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・USB-C 1：LBUSBC レシーバー</text>
+            <text x="62" y="132" fill="#b8aea2" font-size="10.5" font-family="sans-serif">（キーボード＋マウス2台を1穴統合）</text>
+            <text x="50" y="160" fill="#f3efe9" font-size="11.5" font-family="sans-serif">・USB-C 2：空き（PD充電用）</text>
+            <text x="50" y="196" fill="#a8d5b3" font-size="11" font-weight="700" font-family="sans-serif">→ 出っ張り最小・復帰0秒で即執筆</text>
+            <rect x="290" y="64" width="516" height="192" rx="8" fill="#2c2520" stroke="#4d4139"/>
+            <text x="310" y="88" fill="#a8d5b3" font-size="12.5" font-weight="700" font-family="sans-serif">【自宅デスク】2口で「液タブ＋PD充電＋テンキー常設」を両立</text>
+            <rect x="312" y="108" width="142" height="124" rx="7" fill="#181411" stroke="#8a7e72" stroke-width="2"/>
+            <text x="383" y="165" text-anchor="middle" fill="#f3efe9" font-size="12.5" font-weight="700" font-family="sans-serif">ThinkPad X12</text>
+            <text x="383" y="184" text-anchor="middle" fill="#b8aea2" font-size="11" font-family="sans-serif">16GB 板PC</text>
+            <rect x="454" y="128" width="10" height="12" rx="2" fill="#6b93b8"/>
+            <line x1="464" y1="134" x2="534" y2="134" stroke="#6b93b8" stroke-width="3.5"/>
+            <rect x="534" y="108" width="252" height="50" rx="6" fill="#242220" stroke="#6b93b8" stroke-width="1.5"/>
+            <text x="660" y="130" text-anchor="middle" fill="#f3efe9" font-size="12" font-weight="700" font-family="sans-serif">USB-C 1：Wacom One 液タブ直結</text>
+            <text x="660" y="147" text-anchor="middle" fill="#b8d0e8" font-size="10.5" font-family="sans-serif">HDMI分岐不要（液タブ電源はデスク側常設）</text>
+            <rect x="454" y="192" width="10" height="12" rx="2" fill="#5e946b"/>
+            <line x1="464" y1="198" x2="534" y2="198" stroke="#5e946b" stroke-width="3.5"/>
+            <rect x="534" y="172" width="252" height="66" rx="6" fill="#212822" stroke="#5e946b" stroke-width="1.5"/>
+            <text x="660" y="194" text-anchor="middle" fill="#f3efe9" font-size="12" font-weight="700" font-family="sans-serif">USB-C 2：PDパススルーUSB-Cハブ</text>
+            <text x="660" y="212" text-anchor="middle" fill="#a8d5b3" font-size="10.5" font-family="sans-serif">65W-100W充電器 ＋ 独立テンキー等の</text>
+            <text x="660" y="227" text-anchor="middle" fill="#a8d5b3" font-size="10.5" font-family="sans-serif">2.4GHzドングルを挿しっぱなしで母艦化</text>
+          </svg>`,
+          caption: 'ThinkPad X12 Detachable は左側面にUSB-Cが2口あります。自宅デスク側に「PD充電パススルー対応USB-Cハブ」を1個据え置いて充電器とテンキーのドングルを集約しておくことで、2ポート機でも充電切れを起こさず液タブ環境が完成します。'
+        };
+      }
+
+      /**
+       * 商品カードHTMLの描画
+       */
+      function renderCardHtml(item, itemIndex) {
+        const isChecked = item.checked !== false;
+        const badgeText = escapeHtml(item.badgeJa || '選定アイテム');
+        const priceText = escapeHtml(item.priceRangeJa || '');
+        const titleText = escapeHtml(item.nameJa || '');
+        const commentText = escapeHtml(item.commentJa || '');
+        const specs = Array.isArray(item.specs) ? item.specs : [];
+        const links = Array.isArray(item.links) ? item.links : [];
+
+        const hasImage = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim());
+        const visualHtml = hasImage
+          ? `<img src="${escapeHtml(item.imageUrl.trim())}" alt="${titleText}" loading="lazy">`
+          : buildIllustrationSvg(item.illustrationType || 'pd-hub');
+
+        const specsHtml = specs.length > 0
+          ? `<div class="study-spec-chips">${specs.map(function (s) {
+              return `<span class="study-spec-chip">${escapeHtml(s)}</span>`;
+            }).join('')}</div>`
+          : '';
+
+        const linksHtml = links.map(function (lnk) {
+          const shopKey = String(lnk.shop || 'rakuten').toLowerCase();
+          const meta = SHOP_BUTTON_META[shopKey] || SHOP_BUTTON_META.rakuten;
+          const label = escapeHtml(lnk.labelJa || meta.defaultLabel);
+          const safeUrl = escapeHtml(sanitizeHttpUrl(lnk.url));
+          const safeId = escapeHtml(item.id || '');
+          const safeSlot = escapeHtml(item.slotId || '');
+          return `<a href="${safeUrl}" target="_blank" rel="nofollow sponsored noopener" class="study-shop-btn ${meta.className}" data-aff-shop="${escapeHtml(shopKey)}" data-aff-id="${safeId}" data-aff-name="${titleText}" data-aff-slot="${safeSlot}">${label}</a>`;
+        }).join('');
+
+        return `<article class="study-product-card ${isChecked ? '' : 'is-hidden-item'}">
+          <div class="study-card-top">
+            <div class="card-edit-check-bar">
+              <label class="card-check-label">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleItemChecked(${itemIndex}, this.checked)">
+                <span>${isChecked ? 'この商品をページに載せる（掲示中）' : '非表示中（チェックで掲示）'}</span>
+              </label>
+              <button type="button" class="card-delete-btn" onclick="deleteItem(${itemIndex})">削除</button>
+            </div>
+            <div class="study-role-badge-row">
+              <span class="study-role-badge">${badgeText}</span>
+              ${priceText ? `<span class="study-price-note">${priceText}</span>` : ''}
+            </div>
+            <div class="study-photo-mat">${visualHtml}</div>
+            <h3 class="study-item-name">${titleText}</h3>
+            ${specsHtml}
+            ${commentText ? `<p class="study-item-comment">${commentText}</p>` : ''}
+          </div>
+          ${linksHtml ? `<div class="study-shop-links">${linksHtml}</div>` : ''}
+        </article>`;
+      }
+
+      /**
+       * 全4棚のカードと（編集モード時の）簡易商品追加欄を描画
+       */
+      function renderShelves() {
+        const slotEls = document.querySelectorAll('[data-study-slot]');
+        slotEls.forEach(function (container) {
+          const slotId = container.getAttribute('data-study-slot');
+          const cardsHtml = [];
+          currentItems.forEach(function (item, idx) {
+            if (item.slotId !== slotId) {
+              return;
+            }
+            if (!isEditMode && item.checked === false) {
+              return;
+            }
+            cardsHtml.push(renderCardHtml(item, idx));
+          });
+          container.innerHTML = cardsHtml.join('');
+        });
+
+        const addWraps = document.querySelectorAll('[data-add-slot]');
+        addWraps.forEach(function (wrap) {
+          const slotId = wrap.getAttribute('data-add-slot');
+          wrap.innerHTML = `<details>
+            <summary style="cursor:pointer; font-size:0.85rem; font-weight:700; color:#d4a853;">＋ この棚に好きな商品を追加する</summary>
+            <div class="shelf-add-form">
+              <input type="text" id="add-name-${slotId}" placeholder="商品名（必須）">
+              <input type="url" id="add-url-${slotId}" placeholder="アフィリエイトリンクURL（必須）">
+              <select id="add-shop-${slotId}">
+                <option value="rakuten">楽天市場ボタン</option>
+                <option value="amazon">Amazonボタン</option>
+                <option value="yahoo">Yahoo!ボタン</option>
+              </select>
+              <input type="text" id="add-price-${slotId}" placeholder="価格目安（例: 3,480円）">
+              <input type="url" id="add-img-${slotId}" placeholder="商品画像URL（空欄でも可）">
+              <input type="text" id="add-comment-${slotId}" placeholder="ひとこと紹介文">
+              <button type="button" class="nav-pill is-blue" onclick="addNewItemToSlot('${slotId}')">追加して掲示</button>
+            </div>
+          </details>`;
+        });
+      }
+
+      window.toggleEditMode = function () {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('is-edit-mode', isEditMode);
+        const btn = document.getElementById('editModeToggleBtn');
+        if (btn) {
+          btn.classList.toggle('is-active', isEditMode);
+          btn.textContent = isEditMode ? '編集を完了' : '商品をチェック編集';
+        }
+        renderShelves();
+      };
+
+      window.toggleItemChecked = function (index, checked) {
+        if (!currentItems[index]) {
+          return;
+        }
+        currentItems[index].checked = Boolean(checked);
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.deleteItem = function (index) {
+        if (!currentItems[index]) {
+          return;
+        }
+        currentItems.splice(index, 1);
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.addNewItemToSlot = function (slotId) {
+        const nameInput = document.getElementById('add-name-' + slotId);
+        const urlInput = document.getElementById('add-url-' + slotId);
+        const shopSelect = document.getElementById('add-shop-' + slotId);
+        const priceInput = document.getElementById('add-price-' + slotId);
+        const imgInput = document.getElementById('add-img-' + slotId);
+        const commentInput = document.getElementById('add-comment-' + slotId);
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const url = urlInput ? urlInput.value.trim() : '';
+        if (!name || !url) {
+          alert('商品名とリンクURLを入力してください。');
+          return;
+        }
+        const shop = shopSelect ? shopSelect.value : 'rakuten';
+        const meta = SHOP_BUTTON_META[shop] || SHOP_BUTTON_META.rakuten;
+
+        currentItems.push({
+          id: 'item-' + Date.now(),
+          slotId: slotId,
+          checked: true,
+          badgeJa: '追加セレクト',
+          nameJa: name,
+          priceRangeJa: priceInput ? priceInput.value.trim() : '',
+          specs: [],
+          commentJa: commentInput ? commentInput.value.trim() : '',
+          imageUrl: imgInput ? imgInput.value.trim() : '',
+          illustrationType: 'pd-hub',
+          links: [{ shop: shop, labelJa: meta.defaultLabel, url: url }]
+        });
+
+        saveItemsState();
+        renderShelves();
+      };
+
+      window.resetItemsToDefault = function () {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.ITEMS);
+        } catch (_err) {
+          /* ignore */
+        }
+        currentItems = cloneData(DEFAULT_STUDY_ITEMS);
+        renderShelves();
+      };
+
+      /**
+       * チェック状態をそのまま内蔵した単一 index.html を出力する
+       */
+      window.downloadSelfContainedHtml = function () {
+        const startMarker = '/*__STUDY_ITEMS_START__*/';
+        const endMarker = '/*__STUDY_ITEMS_END__*/';
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const startPos = fullHtml.indexOf(startMarker);
+        const endPos = fullHtml.indexOf(endMarker);
+        if (startPos < 0 || endPos < 0) {
+          return;
+        }
+        const replacement = startMarker + '\n      const DEFAULT_STUDY_ITEMS = ' +
+          JSON.stringify(currentItems, null, 2) + ';\n      ';
+        const updatedHtml = (
+          fullHtml.slice(0, startPos) +
+          replacement +
+          fullHtml.slice(endPos)
+        ).replace('is-edit-mode', '');
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(dlUrl);
+      };
+
+      window.setStudyLang = function (lang) {
+        const target = SUPPORTED_LANGS.indexOf(lang) >= 0 ? lang : DEFAULT_LANG;
+        SUPPORTED_LANGS.forEach(function (code) {
+          document.body.classList.remove('lang-' + code);
+        });
+        document.body.classList.add('lang-' + target);
+        document.documentElement.lang = target === 'zh' ? 'zh-Hant' : target;
+
+        document.querySelectorAll('.lang-switcher .lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === target);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEYS.LANG, target);
+        } catch (_err) {
+          /* ignore */
+        }
+      };
+
+      function initDiagrams() {
+        const wrap = document.getElementById('studyDiagramSvgWrap');
+        const cap = document.getElementById('studyDiagramCaption');
+        const btns = document.querySelectorAll('[data-diagram-mode]');
+        if (!wrap || !cap) {
+          return;
+        }
+        function applyMode(mode) {
+          btns.forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-diagram-mode') === mode);
+          });
+          const content = getDiagramContent(mode);
+          wrap.innerHTML = content.svg;
+          cap.textContent = content.caption;
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            applyMode(b.getAttribute('data-diagram-mode'));
+          });
+        });
+        applyMode('x12');
+      }
+
+      function initEditButtonVisibility() {
+        const btn = document.getElementById('editModeToggleBtn');
+        if (!btn) {
+          return;
+        }
+        const host = String(window.location.hostname || '').toLowerCase();
+        const isForceEdit = window.location.search.indexOf('edit=1') >= 0;
+        const isProduction = host === PRODUCTION_HOSTNAME || host.endsWith('.' + PRODUCTION_HOSTNAME);
+        if (!isProduction || isForceEdit) {
+          btn.style.display = 'inline-flex';
+        }
+      }
+
+      function initAffiliateClickTracking() {
+        document.addEventListener('click', function (ev) {
+          const target = ev.target && ev.target.closest ? ev.target.closest('.study-shop-btn') : null;
+          if (!target || typeof window.gtag !== 'function') {
+            return;
+          }
+          window.gtag('event', GA4_AFFILIATE_EVENT_NAME, {
+            shop: target.getAttribute('data-aff-shop') || '',
+            item_id: target.getAttribute('data-aff-id') || '',
+            item_name: target.getAttribute('data-aff-name') || '',
+            slot_id: target.getAttribute('data-aff-slot') || '',
+            page_location: window.location.pathname
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadItemsState();
+        initEditButtonVisibility();
+        initDiagrams();
+        initAffiliateClickTracking();
+        renderShelves();
+        try {
+          const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+          if (savedLang && SUPPORTED_LANGS.indexOf(savedLang) >= 0) {
+            window.setStudyLang(savedLang);
+          }
+        } catch (_err) {
+          /* ignore */
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
