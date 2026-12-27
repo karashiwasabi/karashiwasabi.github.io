@@ -896,6 +896,42 @@
       gap: 10px;
     }
 
+    .cable-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .cable-check-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+
+    .cable-check-card h3 {
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .cable-check-card p,
+    .cable-check-card ul {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.66;
+    }
+
+    .cable-check-card ul {
+      padding-left: 1.15rem;
+    }
+
+    .cable-check-card li {
+      margin-bottom: 4px;
+    }
+
     footer {
       background: var(--bg-subtle);
       border-top: 1px solid var(--border);
@@ -926,7 +962,7 @@
 
     @media (max-width: 860px) {
       .study-slot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .study-product-grid, .study-compare-grid { grid-template-columns: 1fr; }
+      .study-product-grid, .study-compare-grid, .cable-check-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 540px) {
@@ -1178,37 +1214,65 @@
       <div class="shelf-add-wrap" data-add-slot="slot-04-video-cable"></div>
     </section>
 
-    <!-- 7. 早見表＆第1回記事への回遊 -->
+    <!-- 7. 早見表＆手持ちケーブルの見分け方・仕分け術 -->
     <section class="study-paper-section">
       <div class="study-sec-head">
-        <span class="study-sec-tag is-green">早見表</span>
-        <h2 class="study-sec-title">見た目ではわからないType-Cケーブル2種類の使い分け</h2>
+        <span class="study-sec-tag is-green">見分け方・早見表</span>
+        <h2 class="study-sec-title">真っ黒で見分けがつかない手持ちType-Cケーブルの判別と仕分け術</h2>
       </div>
       <p class="study-sec-desc">
-        すべて高価な映像用ケーブルに統一しようとすると太くて硬くなり、逆にすべて細い充電ケーブルにするとモニターが映らなくなります。適材適所で2種類に分けるのが正解です。
+        Type-Cコネクタ内部には最大24本の接点（ピン）がありますが、ロゴ印字はメーカー任意のため、引き出しに転がっている無印ケーブルを外見だけで完璧に見分けるのは困難です。内部構造の違いと、専用テスターを買わずに手元のPCだけで仕分ける現実的な手順をまとめました。
       </p>
 
       <table class="study-budget-table">
         <thead>
           <tr>
-            <th>用途</th>
-            <th>選ぶ規格</th>
-            <th>特徴と注意点</th>
+            <th>種類</th>
+            <th>内部の結線・太さの目安</th>
+            <th>端子の印字傾向とできること</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>壁コンセント・充電器からの給電</strong><br>（PC・タブレット・スマホ充電）</td>
-            <td>USB 2.0 ＋ USB PD 60W〜100W対応<br>（シリコン被覆やわらかタイプ）</td>
-            <td>映像用の芯線が入っていないぶん細くてしなやか。<strong>サブ画面や液タブに挿しても映像は映らない</strong>ため充電専用として使う。</td>
+            <td><strong>1. 充電・一般データ用</strong><br>（USB 2.0 ＋ PD充電）</td>
+            <td>24ピン中<strong>5〜6本のみ結線</strong>（電源＋低速データ線のみ）。<br>直径 <strong>約3.0〜3.5mm</strong> と細く、ふにゃっと柔らかい。</td>
+            <td>無印、または<strong>「60W」「100W」「240W」と電力だけ印字</strong>されたものに多い。急速充電には快適だが、高速映像レーン（TX/RX）が物理的に無いため<strong>モニターに挿しても映らない</strong>。</td>
           </tr>
           <tr>
-            <td><strong>サブディスプレイ・液タブ接続</strong><br>（映像＋ペンデータ＋給電を1本伝送）</td>
-            <td>USB 3.2 Gen2 / USB4<br><strong>DisplayPort Alt Mode 対応</strong></td>
-            <td>全芯線が結線されておりモニターが映る。机の上で余らないよう<strong>0.8m〜1.0mの短め</strong>を選ぶと付属ケーブルよりすっきり収まる。</td>
+            <td><strong>2. ディスプレイ映像対応</strong><br>（USB 3.2 / USB4 / Alt Mode）</td>
+            <td>高速信号4ペア（TX/RX）や補助線まで<strong>15本以上のシールド線をフル結線</strong>。<br>直径 <strong>約4.5〜5.0mm</strong> と太く、曲げると反発がある。</td>
+            <td>根元に<strong>「SS」「10」「20」「40」「USB4」や稲妻・画面マーク</strong>があるものは対応。映像出力とPC充電を1本で同時にこなせる。</td>
           </tr>
         </tbody>
       </table>
+
+      <div class="cable-check-grid">
+        <div class="cable-check-card">
+          <h3>1. 専用チェッカー不要のPC仕分け法</h3>
+          <ul>
+            <li>ケーブル単体をPCに片方だけ挿しても通信が起きず、Windows標準機能では内蔵チップ（eMarker）も読めません。</li>
+            <li>一番早いのは<strong>Type-Cモニターに実機接続する</strong>ことです。「DisplayPort接続が機能していない可能性があります」と出たら充電用箱へ回し、映った線だけ根元に<strong>マスキングテープで目印</strong>を巻けば二度と迷いません。</li>
+            <li>モニターが無い場合も、外付けSSDを繋いで<strong>秒間300MB以上</strong>出れば映像流用可、<strong>秒間35〜40MB前後で頭打ち</strong>ならUSB 2.0（充電用）と判別できます。</li>
+          </ul>
+        </div>
+
+        <div class="cable-check-card">
+          <h3>2. 「100W」印字だけで選ぶ落とし穴</h3>
+          <ul>
+            <li>通販でよくある失敗が、「100W対応」「240W急速充電」という文字だけを見てモニター用に買ってしまうケースです。</li>
+            <li>電力（ワット数）と映像信号線は別系統のため、100W対応でも中身がUSB 2.0（480Mbps）の充電専用ケーブルが多数出回っています。</li>
+            <li>サブ画面や液タブ用に買い足す時は、必ず<strong>「映像出力対応（DisplayPort Alt Mode）」</strong>または<strong>「USB4」</strong>の表記を確認します。</li>
+          </ul>
+        </div>
+
+        <div class="cable-check-card">
+          <h3>3. 今後また買い直す必要はあるか</h3>
+          <ul>
+            <li>最新規格は最大240W・80Gbpsと物理的な天井に近づいており、2026年春からのEUノートPC Type-C義務化もあって端子形状も当面変わりません。</li>
+            <li>USBには下位互換があるため、一般的なフルHD〜4K（60Hz）モニターや60W〜100W充電であれば、<strong>「USB4（またはAlt Mode対応・100W）」のケーブルが1〜2本</strong>あれば向こう何年も買い直す必要はありません。</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="related-study-box">
         <div>
