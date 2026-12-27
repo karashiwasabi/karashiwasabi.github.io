@@ -1384,9 +1384,7 @@
           const parsed = new URL(clean);
           const host = parsed.hostname.toLowerCase();
           if ((shopKey === 'amazon' || host.indexOf('amazon.co.jp') >= 0) && host.indexOf('amzn.to') < 0) {
-            if (!parsed.searchParams.get('tag')) {
-              parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
-            }
+            parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
             return parsed.toString();
           }
           if (

@@ -1106,7 +1106,7 @@
         <span class="study-shelf-budget">目安：4,200〜22,000円前後</span>
       </div>
       <p class="study-shelf-rationale">
-        本当はテンキー付きのフルサイズや慣れたエレコム・バッファローの国内配列が気楽ですが、カバンに入れて持ち歩くためタブレットと同幅（約29cm）のテンキーレスに切り分けます。スリープ復帰時の詰まりを避けるためBluetoothではなく2.4GHzドングル式を選び、マウスと1穴に束ねます。
+        本当はテンキー付きのフルサイズや慣れた国内配列が気楽ですが、カバンに入れて持ち歩くためテンキーレスに切り分けます。スリープ復帰時の詰まりを避けるためBluetoothではなく2.4GHzドングル式を選び、「独立テンキーとマウスまで3台丸ごと1ドングルで繋がる3in1セット」や「Type-C直挿し統合モデル」から選びます。
       </p>
       <div class="study-product-grid" data-study-slot="slot-02-input"></div>
       <div class="shelf-add-wrap" data-add-slot="slot-02-input"></div>
@@ -1170,8 +1170,8 @@
           </tr>
           <tr>
             <td><strong>5万円台からの自己保守コスパ構成</strong><br>（ネジ分解でSSD・電池交換可能）</td>
-            <td>ThinkPad X12 Gen 1（中古16GB）＋ サンワ SKB-WL32SETBK（またはMX Keys Mini＋LBUSBC）</td>
-            <td><strong>約 55,000〜76,000円</strong></td>
+            <td>ThinkPad X12 Gen 1（中古16GB）＋ ユニーク 3in1 COMBO（MKT605051314BK）または サンワ SKB-WL32SETBK</td>
+            <td><strong>約 55,000〜62,000円</strong></td>
           </tr>
           <tr>
             <td><strong>室内ワコム液タブ＋2画面拡張</strong><br>（手書き＆サブモニター拠点化）</td>
@@ -1222,7 +1222,7 @@
         RAKUTEN_HGC_BASE: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/'
       });
       const STORAGE_KEYS = Object.freeze({
-        ITEMS: 'wasabikarashi_study_single_items_v3',
+        ITEMS: 'wasabikarashi_study_single_items_v4',
         LANG: 'wasabikarashi_study_lang_v1'
       });
       const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
@@ -1288,6 +1288,22 @@
           links: [
             { shop: 'rakuten', labelJa: '楽天市場で16GB在庫を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FThinkPad%2BX12%2BDetachable%2B16GB%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FThinkPad%2BX12%2BDetachable%2B16GB%2F' },
             { shop: 'amazon', labelJa: 'Amazonで探す', url: 'https://www.amazon.co.jp/s?k=ThinkPad+X12+Detachable+16GB&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'input-uniq-3in1-mkt605051314bk',
+          slotId: 'slot-02-input',
+          checked: true,
+          badgeJa: '1ドングルで独立テンキーまで3台繋がる大本命',
+          nameJa: 'ユニーク（UNIQ）3in1 COMBO ワイヤレスキーボード・独立テンキー・マウス3点セット（2.4GHz無線・日本語83キー・MKT605051314BK）',
+          priceRangeJa: '3点セット目安 4,500〜5,900円前後',
+          specs: ['1ドングルで3台同時接続', '独立テンキー分離型', '日本語83キー・約19mmピッチ', '2.4GHz無線・静音メンブレン'],
+          commentJa: '付属の2.4GHzレシーバーたった1個で「テンキーレス日本語83キー」「分離型の独立18キーテンキー」「ワイヤレスマウス」の3台すべてが同時に繋がるセットです。普段の持ち出しはキーボードとマウスだけにし、数字入力の時だけ独立テンキーを右にも左にも置けて、しかもUSBポートを1穴しか消費しないため今回の構成にそのまま噛み合います。',
+          imageUrl: '',
+          illustrationType: 'uniq-3in1-combo',
+          links: [
+            { shop: 'amazon', labelJa: 'AmazonでMKT605051314BKを見る', url: 'https://www.amazon.co.jp/dp/B0FHJYKZ39?tag=wasabikaras00-22' },
+            { shop: 'rakuten', labelJa: '楽天市場でMKT605051314BKを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FMKT605051314BK%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FMKT605051314BK%2F' }
           ]
         },
         {
@@ -1413,9 +1429,7 @@
           const parsed = new URL(clean);
           const host = parsed.hostname.toLowerCase();
           if ((shopKey === 'amazon' || host.indexOf('amazon.co.jp') >= 0) && host.indexOf('amzn.to') < 0) {
-            if (!parsed.searchParams.get('tag')) {
-              parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
-            }
+            parsed.searchParams.set('tag', AFFILIATE_CONFIG.AMAZON_TAG);
             return parsed.toString();
           }
           if (
@@ -1500,6 +1514,29 @@
               <rect x="232" y="60" width="9" height="11" rx="1.5" fill="#1e8e3e"/>
               <rect x="232" y="80" width="9" height="14" rx="1.5" fill="#d97706"/>
               <text x="140" y="152" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">USB-C + USB-A + 専用充電端子 搭載</text>
+            </svg>`;
+
+          case 'uniq-3in1-combo':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="UNIQ 3in1 Wireless Keyboard, Independent Tenkey, and Mouse Combo">
+              <rect x="16" y="36" width="128" height="66" rx="5" fill="#23272f" stroke="#111827" stroke-width="2"/>
+              <g fill="#454d5c">
+                <rect x="23" y="45" width="114" height="9" rx="1.5"/>
+                <rect x="23" y="58" width="114" height="9" rx="1.5"/>
+                <rect x="23" y="71" width="114" height="9" rx="1.5"/>
+                <rect x="23" y="84" width="114" height="9" rx="1.5"/>
+              </g>
+              <rect x="152" y="36" width="46" height="66" rx="5" fill="#23272f" stroke="#111827" stroke-width="2"/>
+              <g fill="#5e946b">
+                <rect x="158" y="45" width="10" height="10" rx="1.5"/><rect x="170" y="45" width="10" height="10" rx="1.5"/><rect x="182" y="45" width="10" height="10" rx="1.5"/>
+                <rect x="158" y="59" width="10" height="10" rx="1.5"/><rect x="170" y="59" width="10" height="10" rx="1.5"/><rect x="182" y="59" width="10" height="10" rx="1.5"/>
+                <rect x="158" y="73" width="10" height="10" rx="1.5"/><rect x="170" y="73" width="10" height="10" rx="1.5"/><rect x="182" y="73" width="10" height="21" rx="1.5"/>
+                <rect x="158" y="86" width="22" height="8" rx="1.5"/>
+              </g>
+              <rect x="206" y="44" width="32" height="54" rx="16" fill="#23272f" stroke="#111827" stroke-width="2"/>
+              <rect x="246" y="58" width="18" height="24" rx="3" fill="#1f2937"/>
+              <rect x="250" y="51" width="10" height="7" rx="1" fill="#d6ab58"/>
+              <text x="140" y="128" text-anchor="middle" fill="#3d6647" font-size="10.5" font-weight="700" font-family="sans-serif">2.4GHz 1ドングルで「83キー＋独立テンキー＋マウス」3台接続</text>
+              <text x="140" y="148" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">約${pitch}mmピッチ ・ 日本語配列（MKT605051314BK）</text>
             </svg>`;
 
           case 'mx-keys-bolt':
