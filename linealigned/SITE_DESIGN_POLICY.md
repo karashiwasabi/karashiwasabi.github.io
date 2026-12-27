@@ -1,6 +1,7 @@
 # Line-aligned 公式ホームページ サイト作成・デザイン統一ルール (`SITE_DESIGN_POLICY.md`)
 
 - **制定日**: 2026年12月27日
+- **全体構造ドキュメント**: [../SITE_STRUCTURE.md](../SITE_STRUCTURE.md)（A4縦 `max-width: 860px` ⇔ スマホ `width: 100%`・共通ヘッダー・保護対象の全体設計）
 - **対象リポジトリ**: `C:\work\karashiwasabi.github.io`（トップ `index.html` および `/linealigned/` 配下）
 - **目的**: ページごとにデザインや言い回しがバラバラになるのを防ぎ、どのページから訪れても「1つの整理された製品サイト」として迷わず理解できるようにする。
 

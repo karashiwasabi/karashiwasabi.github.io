@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【第1話】余った5〜6畳をどう使う？大人の部屋づくりでぶつかった「向き」と「天井高250cmの海の底」問題｜からしのインテリア｜わさびとからし</title>
+  <meta name="description" content="子どもが巣立った空き部屋や余った5〜6畳（北窓・南東内開きドア・天井高250cm）を、ベッドなしの大人のくつろぎ部屋に作り変えようとしてぶつかった「4方向の向き」と「床座の海の底感」を実寸見取り図と断面図で整理します。">
+  <link rel="canonical" href="https://wasabikarashi.com/interior/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/interior/">
+  <meta property="og:title" content="【第1話】余った5〜6畳をどう使う？大人の部屋づくりでぶつかった「向き」と「天井高250cmの海の底」問題">
+  <meta property="og:description" content="5〜6畳の北窓部屋をベッドなしのくつろぎ部屋にしようとしたときにぶつかる「内開きドアのねじれ」「東西南北4方向のジレンマ」「天井高250cmの海の底感」を実寸図解で整理。">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+  <style>
+    /* ==========================================================================
+       からしのインテリア — A4縦基準（PC max-width: 860px ／ スマホ width: 100%）
+       配色：くつろぎの畳・若草グリーン × からし色（マスタード）アクセント
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    :root {
+      /* レイアウト・余白・罫線定数（SITE_STRUCTURE.md 準拠・100vw禁止） */
+      --sheet-a4-screen-max-width-px: 860px;
+      --desk-pad-top-px: 18px;
+      --desk-pad-x-px: 16px;
+      --desk-pad-bottom-px: 44px;
+      --desk-mobile-pad-top-px: 10px;
+      --desk-mobile-pad-x-px: 6px;
+      --desk-mobile-pad-bottom-px: 28px;
+      --sheet-pad-y-px: 26px;
+      --sheet-pad-x-px: 30px;
+      --mobile-sheet-pad-y-px: 18px;
+      --mobile-sheet-pad-x-px: 14px;
+      --sheet-gap-px: 20px;
+      --grid-cols-two: 2;
+      --topbar-height-px: 42px;
+      --rule-accent-px: 3px;
+      --rule-thick-px: 2px;
+      --rule-thin-px: 1px;
+
+      /* からしのインテリア専用カラー（畳・若草グリーン × からし色） */
+      --desk-bg: #e5ece5;
+      --paper-bg: #ffffff;
+      --paper-green-tint: #eef6f0;
+      --paper-karashi-tint: #fffbeb;
+      --paper-warn-tint: #fdf2f1;
+      --ink-main: #18231c;
+      --ink-body: #27332b;
+      --ink-muted: #526157;
+      --leaf-green: #2d6a4f;
+      --leaf-green-dark: #1f4d39;
+      --leaf-green-border: #a7c9b6;
+      --karashi-gold: #e5a910;
+      --karashi-deep: #a66f00;
+      --karashi-border: #e6c667;
+      --warn-red: #b83a2d;
+      --warn-border: #eab5af;
+      --rule-strong: #1f4d39;
+      --rule-mid: #9fb2a4;
+      --rule-light: #cdd9cf;
+      --vivid-blue: #1a73e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      color: var(--ink-main);
+      background-color: var(--desk-bg);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      padding: var(--desk-pad-top-px) var(--desk-pad-x-px) var(--desk-pad-bottom-px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .serif-face {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+    }
+
+    /* 全ページ共通の固定ナビゲーションバー（HOME / ツール / よみもの / 書斎 / インテリア） */
+    header.site-sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
+      min-height: var(--topbar-height-px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      border-top: var(--rule-accent-px) solid var(--karashi-gold);
+      border-left: var(--rule-thin-px) solid var(--rule-mid);
+      border-right: var(--rule-thin-px) solid var(--rule-mid);
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
+      box-shadow: 0 2px 8px rgba(24, 35, 28, 0.06);
+      padding: 6px var(--sheet-pad-x-px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .topbar-link {
+      color: var(--ink-body);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 0;
+      border-bottom: var(--rule-thick-px) solid transparent;
+      white-space: nowrap;
+    }
+
+    .topbar-link:hover,
+    .topbar-link.is-current {
+      color: var(--leaf-green);
+      border-bottom-color: var(--leaf-green);
+    }
+
+    /* A4縦用紙スタックコンテナ */
+    .article-stack {
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sheet-gap-px);
+    }
+
+    .paper-sheet {
+      width: 100%;
+      background: var(--paper-bg);
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      box-shadow: 0 4px 18px rgba(24, 35, 28, 0.08);
+      padding: var(--sheet-pad-y-px) var(--sheet-pad-x-px);
+    }
+
+    .paper-sheet.is-first {
+      border-top: none;
+      padding-top: 22px;
+    }
+
+    .paper-sheet.is-accent-green {
+      border-top: var(--rule-accent-px) solid var(--leaf-green);
+    }
+
+    .paper-sheet.is-accent-karashi {
+      border-top: var(--rule-accent-px) solid var(--karashi-gold);
+    }
+
+    /* 冒頭タイトル・バッジ */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--leaf-green);
+      color: #ffffff;
+      padding: 2px 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .kicker-episode {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--karashi-deep);
+      background: var(--paper-karashi-tint);
+      border: var(--rule-thin-px) solid var(--karashi-border);
+      padding: 2px 9px;
+    }
+
+    .article-title {
+      font-size: 1.56rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .article-lead {
+      font-size: 0.96rem;
+      color: var(--ink-body);
+      line-height: 1.82;
+      padding: 12px 15px;
+      background: var(--paper-green-tint);
+      border-left: var(--rule-accent-px) solid var(--leaf-green);
+      margin-bottom: 18px;
+    }
+
+    /* 見出し・本文 */
+    .section-head {
+      border-top: var(--rule-thick-px) solid var(--leaf-green);
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
+      padding: 7px 0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-head.is-karashi {
+      border-top-color: var(--karashi-gold);
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--leaf-green);
+      padding: 1px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-head.is-karashi .section-num {
+      background: var(--karashi-deep);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink-main);
+    }
+
+    .prose p {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      line-height: 1.85;
+      margin-bottom: 13px;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--ink-main);
+      font-weight: 700;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin: 12px 0 16px;
+      border-top: var(--rule-thin-px) solid var(--leaf-green-border);
+    }
+
+    .bullet-list li {
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      font-weight: 700;
+      padding: 7px 0 7px 1.25em;
+      text-indent: -1.25em;
+      border-bottom: var(--rule-thin-px) dotted var(--rule-mid);
+      line-height: 1.62;
+    }
+
+    .bullet-list li::before {
+      content: "■ ";
+      color: var(--karashi-deep);
+      font-size: 0.72rem;
+    }
+
+    /* 2列対比グリッド（PC 2列 ⇔ スマホ 1列） */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+
+    .compare-card {
+      border: var(--rule-thin-px) solid var(--rule-light);
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+
+    .compare-card.is-child {
+      border-top: var(--rule-accent-px) solid var(--rule-mid);
+      background: #f8faf8;
+    }
+
+    .compare-card.is-adult {
+      border-top: var(--rule-accent-px) solid var(--leaf-green);
+      background: var(--paper-green-tint);
+    }
+
+    .compare-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink-main);
+    }
+
+    .compare-card p {
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--ink-body);
+      margin-bottom: 0;
+    }
+
+    /* 東西南北4方向のジレンマカード（PC 2列×2段 ⇔ スマホ 1列） */
+    .direction-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 6px;
+    }
+
+    .direction-card {
+      border: var(--rule-thin-px) solid var(--rule-light);
+      border-left: var(--rule-accent-px) solid var(--leaf-green);
+      background: #ffffff;
+      padding: 12px 14px;
+    }
+
+    .direction-card.is-warn {
+      border-left-color: var(--warn-red);
+      background: #fffdfb;
+    }
+
+    .direction-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .direction-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .direction-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .direction-card p {
+      font-size: 0.86rem;
+      line-height: 1.66;
+      color: var(--ink-body);
+      margin-bottom: 0;
+    }
+
+    /* SVG図解ボックス */
+    .diagram-figure {
+      margin: 16px 0 18px;
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      background: #fbfdfb;
+      padding: 14px 14px 10px;
+    }
+
+    .diagram-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: var(--rule-thin-px) dotted var(--rule-light);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 重要引用・気づき枠 */
+    .callout-karashi {
+      margin: 16px 0;
+      padding: 13px 16px;
+      background: var(--paper-karashi-tint);
+      border: var(--rule-thin-px) solid var(--karashi-border);
+      border-left: var(--rule-accent-px) solid var(--karashi-gold);
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      line-height: 1.76;
+    }
+
+    /* 3つのクセまとめリスト */
+    .summary-list {
+      list-style: none;
+      counter-reset: quirk;
+      margin: 12px 0 16px;
+    }
+
+    .summary-list li {
+      counter-increment: quirk;
+      position: relative;
+      padding: 9px 12px 9px 38px;
+      margin-bottom: 8px;
+      background: var(--paper-green-tint);
+      border: var(--rule-thin-px) solid var(--leaf-green-border);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.62;
+    }
+
+    .summary-list li::before {
+      content: counter(quirk);
+      position: absolute;
+      left: 11px;
+      top: 9px;
+      width: 20px;
+      height: 20px;
+      background: var(--leaf-green);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 次回予告ボックス */
+    .next-episode-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: var(--paper-karashi-tint);
+      border: var(--rule-thin-px) solid var(--karashi-border);
+      border-top: var(--rule-accent-px) solid var(--karashi-deep);
+    }
+
+    .next-episode-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--karashi-deep);
+      color: #ffffff;
+      padding: 2px 9px;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .next-episode-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+      line-height: 1.48;
+    }
+
+    .next-episode-box p {
+      font-size: 0.88rem;
+      color: var(--ink-body);
+      line-height: 1.72;
+      margin-bottom: 0;
+    }
+
+    /* 奥付フッター */
+    footer.colophon-sheet {
+      width: 100%;
+      max-width: var(--sheet-a4-screen-max-width-px);
+      margin-top: var(--sheet-gap-px);
+      background: var(--paper-bg);
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      border-top: var(--rule-thick-px) solid var(--rule-strong);
+      box-shadow: 0 4px 18px rgba(24, 35, 28, 0.07);
+      padding: 16px var(--sheet-pad-x-px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .footer-links a {
+      color: var(--ink-main);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: var(--rule-thin-px) dotted var(--rule-mid);
+    }
+
+    .footer-links a:hover {
+      color: var(--leaf-green);
+      border-bottom-style: solid;
+    }
+
+    /* 794px以下：2列を1列へ */
+    @media screen and (max-width: 794px) {
+      .compare-grid,
+      .direction-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .paper-sheet {
+        padding: 20px 18px;
+      }
+    }
+
+    /* スマホ（680px以下）：width 100%＋左右わずかな机余白＋ヘッダー1段収容 */
+    @media screen and (max-width: 680px) {
+      body {
+        padding: var(--desk-mobile-pad-top-px) var(--desk-mobile-pad-x-px) var(--desk-mobile-pad-bottom-px);
+      }
+      header.site-sticky-nav {
+        padding: 6px 10px;
+        gap: 4px 8px;
+      }
+      .topbar-nav {
+        gap: 4px 8px;
+      }
+      .topbar-link {
+        font-size: 0.74rem;
+        letter-spacing: 0;
+      }
+      .paper-sheet {
+        padding: var(--mobile-sheet-pad-y-px) var(--mobile-sheet-pad-x-px);
+      }
+      .paper-sheet.is-first {
+        padding-top: 14px;
+      }
+      .article-title {
+        font-size: 1.24rem;
+      }
+      .section-title {
+        font-size: 1.06rem;
+      }
+      .prose p {
+        font-size: 0.9rem;
+      }
+      footer.colophon-sheet {
+        padding: 14px var(--mobile-sheet-pad-x-px);
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      header.site-sticky-nav {
+        display: none;
+      }
+      .article-stack,
+      footer.colophon-sheet {
+        max-width: none;
+        box-shadow: none;
+      }
+      .paper-sheet,
+      footer.colophon-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0 0 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全ページ共通の固定ナビゲーションバー -->
+  <header class="site-sticky-nav">
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link">ツール</a>
+      <a href="/#dept-reading" class="topbar-link">よみもの</a>
+      <a href="/#dept-study" class="topbar-link">書斎</a>
+      <a href="/#dept-interior" class="topbar-link is-current">インテリア</a>
+    </nav>
+  </header>
+
+  <main class="article-stack">
+
+    <!-- 第1シート：タイトル・導入・子ども部屋との違い -->
+    <article class="paper-sheet is-first">
+      <div class="kicker-row">
+        <span class="kicker-badge">からしのインテリア</span>
+        <span class="kicker-episode">第1話 ／ 5〜6畳の空間検証</span>
+      </div>
+
+      <h1 class="article-title serif-face">【第1話】余った5〜6畳をどう使う？大人の部屋づくりでぶつかった「向き」と「天井高250cmの海の底」問題</h1>
+
+      <p class="article-lead">
+        子どもが巣立った空き部屋や、家を買ったときから実質使っていない「5〜6畳の北窓の個室」。物置にしておくにはもったいないと「ベッドなしの大人のくつろぎ部屋」を考え始めたら、意外な寸法のパズルと、天井高250cmならではの落とし穴にぶつかりました。
+      </p>
+
+      <section class="prose">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title serif-face">家の中に「5〜6畳の北窓部屋」が余る理由</h2>
+        </div>
+
+        <p>家の中に、ぽつんと役割を失った「5〜6畳ほどの部屋」が余っている家は少なくないと思います。このサイズの小部屋が余る理由は、だいたい似たところに落ち着きます。</p>
+        <p>いちばん分かりやすいのは、進学や就職で子どもが巣立ったあとの「元・子ども部屋」です。ベッドや学習机を処分したあと、ぽっかり空いた空間だけが取り残されるパターンです。</p>
+        <p>もうひとつ意外と多いのが、家を買ったときから実質的に使っていない部屋です。マンションや戸建てを選ぶとき、「とりあえず3LDKや4LDKあれば安心だろう」と部屋数を確保したものの、いざ住み始めるとリビングと主寝室だけで生活が完結してしまう。結果として、一番コンパクトな5〜6畳の個室だけが、扇風機やファンヒーター、捨てられない段ボールの仮置き場になり、気づけば誰も長居しない「実質・納戸」になっていきます。</p>
+        <p>そして、こうして余る部屋には立地上の共通点もあります。日当たりの良い南側はリビングや主寝室に割り当てられるため、最後まで残る5〜6畳はどうしても<strong>「北側に窓がある部屋」</strong>になりやすいのです。</p>
+        <p>物置にしておくにはもったいない。せっかくならベッドを置かず、リビングから少し離れて本を読んだり、お茶を飲んだり、ぼんやり過ごしたりできる「大人のくつろぎ部屋」に作り変えよう——。そう思い立ったところから、意外なパズルが始まりました。</p>
+      </section>
+
+      <section class="prose" style="margin-top: 24px;">
+        <div class="section-head is-karashi">
+          <span class="section-num">02</span>
+          <h2 class="section-title serif-face">「子ども部屋」と「大人の部屋」では、そもそも向きが違う</h2>
+        </div>
+
+        <p>いざ空っぽの部屋に立ってみると、昔の子ども部屋の感覚のままでは家具が置けないことに気づきます。子ども部屋と大人のセカンドルームでは、部屋に求める「向き」が根本から違うからです。</p>
+
+        <div class="compare-grid">
+          <div class="compare-card is-child">
+            <h3>子ども部屋（作業と睡眠が目的）</h3>
+            <p>やることは「寝る」と「勉強する」の2つだけなので、壁に沿って約1m×2mのベッドを置き、残った壁や窓に向かって学習机を置けば完成します。机は目の前のノートに集中するための場所なので、鼻先60cmに白い壁が迫っていてもそれほど気になりません。</p>
+          </div>
+          <div class="compare-card is-adult">
+            <h3>大人のくつろぎ部屋（ベッドなし）</h3>
+            <p>床の半分を埋めてくれていた「ベッド」という基準点が消え、急に何を手がかりに居場所を作ればいいのか曖昧になります。しかも、くつろぐために部屋へ入るとき、壁に向かって反省するように座りたい人はあまりいません。</p>
+          </div>
+        </div>
+
+        <ul class="bullet-list">
+          <li>どこに背中を預けると安心できるか</li>
+          <li>視線がどの方向へ抜けると広く感じるか</li>
+          <li>出入り口のドアが死角（背後）に来てソワソワしないか</li>
+          <li>窓から降りてくる冬の冷気をどうかわすか</li>
+        </ul>
+
+        <p>子ども部屋が「家具をパズルのように収める部屋」だとしたら、大人の部屋は<strong>「自分がどの壁を背にして、どっちを向いて呼吸するかを決める部屋」</strong>になります。</p>
+      </section>
+    </article>
+
+    <!-- 第2シート：見取り図と4方向のジレンマ -->
+    <article class="paper-sheet is-accent-green">
+      <section class="prose">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title serif-face">さあレイアウトを考えよう……と思ったら「向き」が決まらない</h2>
+        </div>
+
+        <p>そこで、改めて今回の部屋の寸法と条件を測ってみました。</p>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 680 410" role="img" aria-label="東西2.6m・南北3.5m、北に腰窓、東壁の南東角に内開きドアがある5.6畳フローリングの基本見取り図">
+            <defs>
+              <pattern id="doorHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#e5a09a" stroke-width="1.4" />
+              </pattern>
+            </defs>
+
+            <!-- 背景 -->
+            <rect x="0" y="0" width="680" height="410" fill="#fbfdfb" />
+
+            <!-- 方位コンパス（左上） -->
+            <g transform="translate(62, 66)">
+              <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#9fb2a4" stroke-width="1.2" />
+              <polygon points="0,-22 -5,-7 5,-7" fill="#2d6a4f" />
+              <line x1="0" y1="-10" x2="0" y2="20" stroke="#9fb2a4" stroke-width="1" />
+              <line x1="-20" y1="0" x2="20" y2="0" stroke="#9fb2a4" stroke-width="1" />
+              <text x="0" y="-32" text-anchor="middle" font-size="12" font-weight="700" fill="#2d6a4f">北（N）</text>
+              <text x="0" y="42" text-anchor="middle" font-size="11" fill="#526157">南（S）</text>
+              <text x="34" y="4" text-anchor="start" font-size="11" fill="#526157">東</text>
+              <text x="-34" y="4" text-anchor="end" font-size="11" fill="#526157">西</text>
+            </g>
+
+            <!-- 部屋本体（縮尺 1m = 90px → 東西2.6m=234px, 南北3.5m=315px） -->
+            <!-- 部屋の左上角: x=170, y=54 / 右下角: x=404, y=369 -->
+            <!-- フローリング下地 -->
+            <rect x="170" y="54" width="234" height="315" fill="#f7f1e3" stroke="#1f4d39" stroke-width="3" />
+            <!-- フローリング板目 -->
+            <g stroke="#e6dcc6" stroke-width="1">
+              <line x1="209" y1="56" x2="209" y2="367" />
+              <line x1="248" y1="56" x2="248" y2="367" />
+              <line x1="287" y1="56" x2="287" y2="367" />
+              <line x1="326" y1="56" x2="326" y2="367" />
+              <line x1="365" y1="56" x2="365" y2="367" />
+            </g>
+
+            <!-- 北側：実質居住スペース（2.6m × 2.3m = 234 × 207px → y=54〜261） -->
+            <rect x="175" y="60" width="224" height="200" fill="rgba(45, 106, 79, 0.11)" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="287" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1f4d39">実際に使える北側エリア</text>
+            <text x="287" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4d39">2.6m × 2.3m</text>
+            <text x="287" y="180" text-anchor="middle" font-size="11.5" fill="#2d6a4f">（ほぼ正方形にねじれる）</text>
+
+            <!-- 南側：内開きドア開閉・通路エリア（南約1.2m = 108px → y=261〜369） -->
+            <rect x="172" y="261" width="230" height="106" fill="url(#doorHatch)" opacity="0.65" />
+            <line x1="170" y1="261" x2="404" y2="261" stroke="#b83a2d" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="252" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#8e281e">ドア開閉・通路エリア</text>
+            <text x="252" y="330" text-anchor="middle" font-size="11" fill="#8e281e">（南側 約1.2m は家具・厚手ラグ不可）</text>
+
+            <!-- 北の腰高窓（上辺中央） -->
+            <rect x="225" y="49" width="124" height="10" fill="#d8eef8" stroke="#1a73e8" stroke-width="1.8" />
+            <line x1="225" y1="54" x2="349" y2="54" stroke="#1a73e8" stroke-width="1" />
+            <text x="287" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1557b0">北の腰窓（外へ出られない・冬は冷気が降りる）</text>
+            <!-- 冷気矢印 -->
+            <path d="M262,64 L262,88 M287,64 L287,94 M312,64 L312,88" stroke="#1a73e8" stroke-width="1.6" stroke-dasharray="3,2" />
+            <polygon points="287,98 282,90 292,90" fill="#1a73e8" />
+
+            <!-- 東壁・南東の内開きドア（ドア幅約80cm=72px、南壁から10px上を蝶番にして室内側へ90度内開き） -->
+            <rect x="401" y="285" width="6" height="72" fill="#fbfdfb" />
+            <!-- 開いたドア板と軌跡（半径72px） -->
+            <path d="M404,285 A72,72 0 0,0 332,357 L404,357 Z" fill="rgba(184, 58, 45, 0.16)" stroke="#b83a2d" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="404" y1="357" x2="332" y2="357" stroke="#b83a2d" stroke-width="3.2" />
+
+            <!-- 寸法線：東西 2.6m（下側） -->
+            <line x1="170" y1="388" x2="404" y2="388" stroke="#27332b" stroke-width="1.2" />
+            <line x1="170" y1="382" x2="170" y2="394" stroke="#27332b" stroke-width="1.2" />
+            <line x1="404" y1="382" x2="404" y2="394" stroke="#27332b" stroke-width="1.2" />
+            <text x="287" y="403" text-anchor="middle" font-size="12.5" font-weight="700" fill="#18231c">東西（短辺） 2.6m（南は無傷の壁）</text>
+
+            <!-- 寸法線：南北 3.5m（左側） -->
+            <line x1="146" y1="54" x2="146" y2="369" stroke="#27332b" stroke-width="1.2" />
+            <line x1="140" y1="54" x2="152" y2="54" stroke="#27332b" stroke-width="1.2" />
+            <line x1="140" y1="369" x2="152" y2="369" stroke="#27332b" stroke-width="1.2" />
+            <text x="136" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#18231c" transform="rotate(-90 136 216)">南北（長辺） 約 3.5m（西は無傷の壁）</text>
+
+            <!-- 右側：条件と要点カード -->
+            <g transform="translate(432, 60)">
+              <rect x="0" y="0" width="228" height="170" fill="#ffffff" stroke="#cdd9cf" stroke-width="1.4" />
+              <rect x="0" y="0" width="228" height="28" fill="#2d6a4f" />
+              <text x="12" y="19" font-size="12.5" font-weight="700" fill="#ffffff">この部屋の実寸条件</text>
+              <text x="12" y="52" font-size="12" font-weight="700" fill="#18231c">・広さ：約 5.6畳（フローリング）</text>
+              <text x="12" y="76" font-size="12" fill="#27332b">・平面：東西 2.6m × 南北 約3.5m</text>
+              <text x="12" y="100" font-size="12" fill="#27332b">・天井高：250cm（横幅とほぼ1:1）</text>
+              <text x="12" y="124" font-size="12" fill="#27332b">・窓：北側に腰窓が1つ</text>
+              <text x="12" y="148" font-size="12" font-weight="700" fill="#b83a2d">・入口：東壁の南端に内開きドア</text>
+            </g>
+
+            <g transform="translate(432, 248)">
+              <rect x="0" y="0" width="228" height="118" fill="#fffbeb" stroke="#e6c667" stroke-width="1.4" />
+              <text x="12" y="24" font-size="12.5" font-weight="700" fill="#a66f00">南東・内開きドアの制約</text>
+              <text x="12" y="48" font-size="11.5" fill="#27332b">室内側へ約80cm開くため、南側</text>
+              <text x="12" y="66" font-size="11.5" fill="#27332b">約1.2mは通路と開閉余白で埋まる。</text>
+              <text x="12" y="88" font-size="11.5" font-weight="700" fill="#18231c">→ 結果、使える床は北側</text>
+              <text x="12" y="106" font-size="11.5" font-weight="700" fill="#18231c">　 2.6m × 2.3m だけになる。</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">図1：5.6畳（東西 2.6m × 南北 約3.5m）の基本見取り図。全体は南北に長い長方形なのに、南東の内開きドアを避けると実質使える床はほぼ正方形（2.6m × 2.3m）にねじれます。</figcaption>
+        </figure>
+
+        <p>図面だけ見ると、南北に3.5mある縦長の長方形です。ところがここに「南東の内開きドア」という現実的な制約が絡みます。ドアを室内側に開け閉めし、人が出入りするための通路を確保しようとすると、南側の約1.2mには家具やラグを置けません。</p>
+        <p>すると、実際に居場所として使える北側のスペースは<strong>「東西 2.6m × 南北 2.3m」</strong>になります。部屋全体は縦長なのに、使える床だけを切り取るとほぼ正方形（むしろわずかに横長）にねじれているのです。この箱の中で「どっちを向いて座るか」をシミュレーションしてみると、どの向きにも帯に短し襷に長しのジレンマが出てきます。</p>
+
+        <div class="direction-grid">
+          <div class="direction-card">
+            <div class="direction-head">
+              <span class="direction-name">南向き（北窓を背にする）</span>
+              <span class="direction-sub">長辺 3.5m</span>
+            </div>
+            <p>家具を置けない南側の通路スペースがそのまま「目の前の空間の抜け」になるため、3.5mの奥行きをフルに使えて部屋が一番広く見え、南東のドアも視界に入って安心感があります。ただし冬場は、背中の北窓から滑り落ちてくる冷気を首筋や背中にまともに浴びます。</p>
+          </div>
+
+          <div class="direction-card is-warn">
+            <div class="direction-head">
+              <span class="direction-name">北向き（北窓に向かう）</span>
+              <span class="direction-sub">長辺 3.5m</span>
+            </div>
+            <p>昼間の安定した自然光を正面から受けられますが、右後ろの死角に南東のドアが来るため背後が落ち着かず、冬は正面から冷気を受ける配置になります。</p>
+          </div>
+
+          <div class="direction-card">
+            <div class="direction-head">
+              <span class="direction-name">東向き（西壁を背にする）</span>
+              <span class="direction-sub">短辺 2.6m</span>
+            </div>
+            <p>窓もドアも干渉しない一番長い「西壁」にしっかり背中を預けられ、北窓の冷気は左横に外せて南東ドアも右斜め前に見渡せる、定位置として一番落ち着く向きです。その代わり正面の東壁までは2.6mしかなく、視線の抜けはどうしてもコンパクトになります。</p>
+          </div>
+
+          <div class="direction-card is-warn">
+            <div class="direction-head">
+              <span class="direction-name">西向き（東壁を背にする）</span>
+              <span class="direction-sub">短辺 2.6m</span>
+            </div>
+            <p>3.5mまるごと空いている西壁を正面に眺められるので、本棚や画面を主役にするには向いていますが、すぐ左脇が出入り口になるため少し落ち着きません。</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- 第3シート：天井高250cmの罠「海の底」＋断面図＋まとめと次回予告 -->
+    <article class="paper-sheet is-accent-karashi">
+      <section class="prose">
+        <div class="section-head is-karashi">
+          <span class="section-num">04</span>
+          <h2 class="section-title serif-face">天井高250cmの罠——真ん中に座ったら「海の底」に落とされた</h2>
+        </div>
+
+        <p>東西南北、どの壁に寄っても一長一短がある。そこでふと、こう考えました。</p>
+
+        <div class="callout-karashi">
+          「使える北側のスペースが 2.6m × 2.3m のほぼ正方形なら、いっそ特定の壁に寄せるのをやめて、真ん中にラグや置き畳と低いテーブルを置けばいいのでは？ そうすれば、季節や気分で座る向きを変えられるじゃないか」
+        </div>
+
+        <p>ところが、実際にこの「中央に低く座る」イメージを当てはめた瞬間、思わぬ問題が浮かび上がりました。<strong>天井の高さ</strong>です。</p>
+        <p>この部屋の天井高は<strong>250cm（2.5m）</strong>あります。最近の住宅はリビングを広く見せるために天井を250cm前後まで高く取っていることが多いのですが、15畳・20畳のリビングなら心地よいその高さが、5〜6畳の小部屋ではまったく別の顔を見せます。</p>
+        <p>東西の横幅が 260cm なのに対して、天井の高さが 250cm。<strong>断面で見ると、ほぼ 1：1 の正方形の筒</strong>なのです。</p>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 680 370" role="img" aria-label="東西260cm・天井高250cmのほぼ正方形断面における、椅子座（目線115〜120cm）と床座（目線75〜80cm・頭上170cmの海の底感）の比較断面図">
+            <defs>
+              <linearGradient id="deepSeaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.16" />
+              </linearGradient>
+              <linearGradient id="ceilingLightGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#fef3c7" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="680" height="370" fill="#fbfdfb" />
+
+            <!-- ===== 左図：椅子に座った場合（部屋幅260px × 高さ250px を 0.9倍 = 234 × 225px） ===== -->
+            <g transform="translate(54, 48)">
+              <text x="117" y="-16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18231c">椅子に座った場合（目線 約115〜120cm）</text>
+              <!-- 部屋断面枠 -->
+              <rect x="0" y="0" width="234" height="225" fill="#ffffff" stroke="#1f4d39" stroke-width="2.5" />
+              <!-- シーリングライト -->
+              <rect x="92" y="1" width="50" height="7" fill="#fbbc04" stroke="#a66f00" stroke-width="1" />
+              <!-- 目線ライン（床から118cm = 106px上 → y = 225 - 106 = 119） -->
+              <line x1="0" y1="119" x2="234" y2="119" stroke="#2d6a4f" stroke-width="1.4" stroke-dasharray="5,4" />
+              <text x="8" y="113" font-size="10.5" font-weight="700" fill="#2d6a4f">目線 115〜120cm（ど真ん中）</text>
+
+              <!-- 頭上余白表示 -->
+              <line x1="208" y1="4" x2="208" y2="117" stroke="#526157" stroke-width="1.2" />
+              <text x="202" y="64" text-anchor="end" font-size="10.5" fill="#526157">頭上 約130cm</text>
+
+              <!-- 簡易椅子＋人物（中央） -->
+              <rect x="94" y="187" width="46" height="5" fill="#8c6d46" />
+              <line x1="98" y1="192" x2="98" y2="224" stroke="#8c6d46" stroke-width="3" />
+              <line x1="136" y1="192" x2="136" y2="224" stroke="#8c6d46" stroke-width="3" />
+              <line x1="94" y1="150" x2="94" y2="192" stroke="#8c6d46" stroke-width="3.5" />
+              <circle cx="114" cy="121" r="11" fill="#2d6a4f" />
+              <path d="M104,134 L122,134 L126,186 L102,186 Z" fill="#2d6a4f" opacity="0.86" />
+              <path d="M124,185 L144,187 L146,223 L137,223 L135,194 L120,192 Z" fill="#2d6a4f" opacity="0.72" />
+
+              <!-- 横幅寸法 -->
+              <line x1="0" y1="242" x2="234" y2="242" stroke="#27332b" stroke-width="1.1" />
+              <text x="117" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18231c">東西幅 260cm（左右の壁が近い）</text>
+              <!-- 高さ寸法（左） -->
+              <line x1="-16" y1="0" x2="-16" y2="225" stroke="#27332b" stroke-width="1.1" />
+              <text x="-24" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18231c" transform="rotate(-90 -24 116)">天井高 250cm</text>
+
+              <!-- 補足注記 -->
+              <text x="117" y="284" text-anchor="middle" font-size="11" fill="#526157">高さは中間だが、目線の真横に壁が迫り</text>
+              <text x="117" y="300" text-anchor="middle" font-size="11" fill="#526157">「箱のタイトさ」を意識しやすい</text>
+            </g>
+
+            <!-- ===== 右図：中央に床座した場合（同じ 234 × 225px 正方形断面） ===== -->
+            <g transform="translate(388, 48)">
+              <text x="117" y="-16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a66f00">中央に床座した場合（目線 約75〜80cm）</text>
+              <!-- 部屋断面枠 -->
+              <rect x="0" y="0" width="234" height="225" fill="#ffffff" stroke="#1f4d39" stroke-width="2.5" />
+
+              <!-- 頭上170cmの巨大な空白（海の底感の表現：y=0〜155） -->
+              <rect x="2" y="2" width="230" height="153" fill="url(#deepSeaGrad)" />
+              <!-- 遠いシーリングライトの光 -->
+              <polygon points="92,8 142,8 214,130 20,130" fill="url(#ceilingLightGrad)" />
+              <rect x="92" y="1" width="50" height="7" fill="#fbbc04" stroke="#a66f00" stroke-width="1" />
+              <text x="117" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a66f00">遠い250cmの天井光</text>
+
+              <!-- 昔の和室にあった「鴨居」ライン（180cm = 床から162px上 → y = 225 - 162 = 63） -->
+              <line x1="2" y1="63" x2="232" y2="63" stroke="#a66f00" stroke-width="1.3" stroke-dasharray="3,3" />
+              <text x="117" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#a66f00">昔の和室の鴨居（180cm）← 現代洋室には無い</text>
+
+              <!-- 頭上170cmラベル -->
+              <text x="117" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">頭上 約170cm の空白</text>
+              <text x="117" y="122" text-anchor="middle" font-size="11" fill="#1e3a8a">（四方が絶壁＝「海の底」感）</text>
+
+              <!-- 目線ライン（床から78cm = 70px上 → y = 225 - 70 = 155） -->
+              <line x1="0" y1="155" x2="234" y2="155" stroke="#b83a2d" stroke-width="1.4" stroke-dasharray="5,4" />
+              <text x="8" y="149" font-size="10.5" font-weight="700" fill="#b83a2d">目線 75〜80cm（下から約3割）</text>
+
+              <!-- ラグ・置き畳＋低い卓＋床座人物 -->
+              <rect x="28" y="219" width="178" height="5" fill="#9cc4a7" stroke="#2d6a4f" stroke-width="1" />
+              <!-- 低いちゃぶ台（高さ35cm = 31px） -->
+              <rect x="130" y="191" width="54" height="5" fill="#a66f00" />
+              <line x1="136" y1="196" x2="136" y2="219" stroke="#a66f00" stroke-width="2.5" />
+              <line x1="178" y1="196" x2="178" y2="219" stroke="#a66f00" stroke-width="2.5" />
+              <!-- 床座の人物 -->
+              <circle cx="96" cy="158" r="11" fill="#2d6a4f" />
+              <path d="M84,171 L108,171 L118,218 L74,218 Z" fill="#2d6a4f" opacity="0.88" />
+
+              <!-- 床に溜まる冷気ライン -->
+              <path d="M8,212 Q30,206 54,212" fill="none" stroke="#1a73e8" stroke-width="1.6" />
+              <text x="6" y="202" font-size="9.5" font-weight="700" fill="#1557b0">冷気</text>
+
+              <!-- 横幅寸法 -->
+              <line x1="0" y1="242" x2="234" y2="242" stroke="#27332b" stroke-width="1.1" />
+              <text x="117" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18231c">東西幅 260cm × 天井高 250cm（ほぼ1:1）</text>
+
+              <!-- 補足注記 -->
+              <text x="117" y="284" text-anchor="middle" font-size="11" fill="#8e281e">背中の拠り所がなく、壁が継ぎ目なく伸びる</text>
+              <text x="117" y="300" text-anchor="middle" font-size="11" fill="#8e281e">ため「深い底に沈んだ感覚」が出やすい</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">図2：東西幅 260cm × 天井高 250cm の断面比較。床座は天井の圧迫感こそ消えますが、鴨居（横線）のない現代の洋室では頭上 170cm の空白と四方の白い壁がそびえ立ち、独特の落ち着かなさが出ます。</figcaption>
+        </figure>
+
+        <p>椅子に座れば目線の高さは床から約115〜120cmになり、部屋の高さの真ん中あたりに顔が来ますが、今度は目線のすぐ左右に2.6mの壁が迫って箱の狭さを意識します。かといって床に直接座ると、目線の高さは床から約75〜80cmまで下がり、頭上には<strong>約170cmもの白い壁の余白</strong>が立ち上がります。</p>
+        <p>しかも部屋の真ん中に座ると、背中を守ってくれる壁がありません。わずか1.2〜1.3mという至近距離で東西南北すべての壁が自分の頭上高くそびえ立ち、四方から見下ろされる形になります。</p>
+        <p>昔の日本の和室であれば、真ん中にちゃぶ台を置いても、高さ175〜180cmあたりに「鴨居（かもい）」や「長押（なげし）」という横木のラインがぐるりと回っていて、それが人間の身体感覚に合った「視覚的な天井」を作ってくれていました。しかし現代の洋室の白いクロス壁は、床から250cmの天井まで何の引っかかりもなく垂直に伸びています。</p>
+        <p>頭上250cmのシーリングライトから遠い光が降り注ぎ、北の腰窓からは冬の冷たい空気が音もなく床へ滑り落ちて溜まっていく。その真ん中にぽつんと座っていると、開放感どころか、<strong>「なんだか自分が深い海の底に落とされたような感覚」</strong>になってしまうのです。</p>
+      </section>
+
+      <section class="prose" style="margin-top: 24px;">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 class="section-title serif-face">この「小さな深い箱」をどうやって攻略するか</h2>
+        </div>
+
+        <p>整理すると、この余った5〜6畳には3つのクセが重なっています。</p>
+
+        <ol class="summary-list">
+          <li>南東の内開きドアのせいで、実際に使える床が北側（2.6m × 2.3m）に偏っていること</li>
+          <li>北側の腰窓から、冬場に冷気が床へ降りてくること</li>
+          <li>横幅2.6mに対して天井が250cmと高く、ただ低く座ると「海の底」のように間延びして落ち着かないこと</li>
+        </ol>
+
+        <p>このちょっと厄介な「小さな深い箱」から海の底のような落ち着かなさを消し、大人が無理なく長居できる場所を作るにはどうすればいいのか。</p>
+
+        <div class="next-episode-box">
+          <span class="next-episode-label">次回予告 ／ 第2話へ続く</span>
+          <div class="next-episode-title serif-face">日本の「置き畳＋低い照明」と、世界5地域の約9㎡・高天井レイアウト比較</div>
+          <p>次回の第2話では、まず日本の「縁なし置き畳」と照明の高さ・座る位置でこの部屋を手なずける方法、さらには視野を広げて「そもそも畳を持たないヨーロッパやアジア各国（イギリス・中国／台湾・韓国・インド・ベトナム）では、同じ約9㎡・高天井の小部屋をどう使いこなしているのか」まで、具体的な平面図・断面図とあわせて一気に比べていきます。</p>
+        </div>
+      </section>
+    </article>
+
+  </main>
+
+  <footer class="colophon-sheet">
+    <div class="footer-links">
+      <a href="/">わさびとからし</a>
+      <a href="/interior/">からしのインテリア</a>
+      <a href="/study/">わさびの書斎</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/terms.html">利用規約</a>
+    </div>
+    <div>&copy; 2026 Wasabi &amp; Karashi</div>
+  </footer>
+
+</body>
+</html>
