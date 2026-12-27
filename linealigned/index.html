@@ -83,10 +83,12 @@
     }
 
     :root {
+      --screen-sheet-max-width-px: 1360px;
+      --screen-edge-gutter-px: 32px;
       --sheet-a4-width-mm: 210mm;
-      --sheet-pad-y-mm: 12mm;
-      --sheet-pad-x-mm: 14mm;
-      --sheet-gap-mm: 7mm;
+      --sheet-pad-y-mm: 28px;
+      --sheet-pad-x-mm: 36px;
+      --sheet-gap-mm: 24px;
       --sheet-mobile-width-mm: 100mm;
       --sheet-mobile-pad-y-mm: 7mm;
       --sheet-mobile-pad-x-mm: 5.5mm;
@@ -144,7 +146,7 @@
       position: sticky !important;
       top: 0 !important;
       z-index: 120 !important;
-      width: var(--sheet-a4-width-mm) !important;
+      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px))) !important;
       max-width: 100% !important;
       margin: 0 auto !important;
       background: rgba(255, 255, 255, 0.96) !important;
@@ -243,7 +245,7 @@
 
     /* A4用紙スタックコンテナ */
     .container {
-      width: var(--sheet-a4-width-mm);
+      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
       max-width: 100%;
       margin: 0 auto;
       padding: 0;
@@ -809,7 +811,7 @@
 
     /* フッターもA4用紙幅の奥付シートとして統合 */
     footer {
-      width: var(--sheet-a4-width-mm) !important;
+      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px))) !important;
       max-width: 100% !important;
       margin: var(--sheet-gap-mm) auto 0 !important;
       background: var(--paper-bg) !important;
@@ -876,6 +878,25 @@
     }
 
     /* スマホ表示（100×140mm 紙面基準：横100mm ≒ 378px 等倍レイアウト） */
+    @media screen and (max-width: 794px) {
+      .overview-grid,
+      .detail-media-grid.two-cols,
+      .detail-media-grid.three-cols,
+      .svg-thumb-grid,
+      .sample-grid,
+      .cta-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .overview-box,
+      .detail-section,
+      .bottom-section,
+      .legacy-note,
+      footer {
+        padding: 18px 16px !important;
+      }
+    }
+
     @media screen and (max-width: 680px) {
       body {
         padding: 10px 6px 28px !important;

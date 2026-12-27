@@ -26,8 +26,8 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <style>
     /* ==========================================================================
-       JIS A4 厳密固定寸法・印刷完全一致設計（210mm × 297mm 厳守 ／ スマホ 100×140mm 基準）
-       Ctrl+P（印刷 / PDF保存）でも 1シート = A4 1枚（全4枚）に欠け・溢れなく収まる定数定義
+       画面表示（PCワイド紙面・A4幅未満縦積み・スマホ100mm）と
+       印刷出力（JIS A4 210×297mm 厳密4枚固定）を明確に分離した定数定義
        ========================================================================== */
     @page {
       size: A4 portrait;
@@ -35,14 +35,20 @@
     }
 
     :root {
-      /* PC・印刷共通 A4物理寸法（210×297mm 固定） */
+      /* 画面表示用 紙面幅定数（A4幅 794px より広い環境では最大1360pxのワイド紙面として表示） */
+      --screen-sheet-max-width-px: 1360px;
+      --screen-edge-gutter-px: 32px;
+      --screen-pad-y-px: 28px;
+      --screen-pad-x-px: 36px;
+      --screen-sheet-gap-px: 26px;
+
+      /* 印刷用 JIS A4 物理寸法（210×297mm 厳密固定） */
       --sheet-a4-width-mm: 210mm;
       --sheet-a4-height-mm: 297mm;
       --sheet-a4-print-safe-height-mm: 296.6mm;
       --sheet-pad-top-mm: 10.5mm;
       --sheet-pad-bottom-mm: 10mm;
       --sheet-pad-side-mm: 14mm;
-      --sheet-gap-mm: 8mm;
 
       /* スマホ用物理寸法（Line-aligned Googleサイト用と同一の 100×140mm 基準 ≒ 横378px） */
       --sheet-mobile-width-mm: 100mm;
@@ -51,25 +57,29 @@
       --sheet-mobile-pad-x-mm: 5.5mm;
       --mobile-screen-gutter-px: 12px;
 
-      /* 縦書き実演枠の固定列ピッチ・高さ（1行最大15字が途中折り返しせず収まる寸法） */
+      /* 縦書き実演枠の固定列ピッチ・高さ（画面用ゆったり寸法 / 印刷・スマホ用寸法） */
+      --v-col-pitch-screen-px: 38px;
+      --v-box-height-screen-px: 264px;
       --v-col-pitch-mm: 8.8mm;
       --v-col-pitch-mobile-mm: 8.5mm;
       --v-box-height-pc-mm: 63mm;
       --v-box-height-mobile-mm: 63mm;
+      --h-ruled-pitch-screen-px: 28px;
       --h-ruled-pitch-mm: 6.8mm;
+      --en-specimen-width-screen-px: 320px;
       --en-specimen-width-mm: 64mm;
 
       /* ナビゲーション・罫線・グリッド定数 */
-      --topbar-height-px: 36px;
+      --topbar-height-px: 42px;
       --desk-pad-top-px: 18px;
-      --desk-pad-bottom-px: 40px;
+      --desk-pad-bottom-px: 44px;
       --grid-cols-two: 2;
       --rule-accent-px: 3px;
       --rule-thick-px: 2px;
       --rule-thin-px: 1px;
-      --thumb-pair-gap-px: 8px;
-      --figure-grid-gap-y-px: 14px;
-      --figure-grid-gap-x-px: 14px;
+      --thumb-pair-gap-px: 10px;
+      --figure-grid-gap-y-px: 20px;
+      --figure-grid-gap-x-px: 22px;
 
       /* ビビッド印刷カラーパレット（澄んだ上質白紙＋高彩度インク発色） */
       --desk-bg: #e4e8ee;
@@ -112,7 +122,7 @@
       font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
       color: var(--ink-main);
       background-color: var(--desk-bg);
-      line-height: 1.58;
+      line-height: 1.66;
       -webkit-font-smoothing: antialiased;
       max-width: 100%;
       overflow-x: clip;
@@ -125,21 +135,21 @@
     }
 
     /* ==========================================================================
-       机の上の用紙スタック ＆ A4用紙内統合型の固定ナビゲーションバー
+       机の上の用紙スタック ＆ 紙面内統合型の固定ナビゲーションバー（PC画面は最大1360pxワイド表示）
        ========================================================================== */
     .desk-stage {
-      padding: var(--desk-pad-top-px) 12px var(--desk-pad-bottom-px);
+      padding: var(--desk-pad-top-px) 16px var(--desk-pad-bottom-px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: var(--sheet-gap-mm);
+      gap: var(--screen-sheet-gap-px);
     }
 
     .paper-sticky-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      width: var(--sheet-a4-width-mm);
+      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
       max-width: 100%;
       min-height: var(--topbar-height-px);
       background: var(--topbar-bg);
@@ -149,25 +159,25 @@
       border-right: var(--rule-thin-px) solid #bfc8d4;
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      padding: 5px var(--sheet-pad-side-mm);
-      margin-bottom: calc(-1 * var(--sheet-gap-mm));
+      padding: 6px var(--screen-pad-x-px);
+      margin-bottom: calc(-1 * var(--screen-sheet-gap-px));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .topbar-nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 2px 14px;
+      gap: 4px 18px;
     }
 
     .topbar-link {
       color: var(--ink-body);
       text-decoration: none;
-      font-size: 0.77rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       padding: 2px 0;
@@ -190,32 +200,30 @@
       border: var(--rule-thin-px) solid var(--rule-mid);
       color: var(--ink-main);
       font-family: inherit;
-      font-size: 0.75rem;
-      padding: 2px 6px;
+      font-size: 0.82rem;
+      padding: 3px 8px;
       border-radius: 0;
       cursor: pointer;
     }
 
-    /* PC画面では厳密に 210mm × 297mm の固定A4寸法とする（溢れを許さない実寸紙面） */
+    /* 画面表示用シート：横幅はPCワイド画面へ解放（最大1360px）、高さは自動で文字・図版をゆったり見せる */
     .paper-sheet {
-      width: var(--sheet-a4-width-mm);
+      width: min(var(--screen-sheet-max-width-px), calc(100vw - var(--screen-edge-gutter-px)));
       max-width: 100%;
-      height: var(--sheet-a4-height-mm);
+      height: auto;
       background-color: var(--paper-bg);
       border: var(--rule-thin-px) solid #bfc8d4;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.10);
-      padding: var(--sheet-pad-top-mm) var(--sheet-pad-side-mm) var(--sheet-pad-bottom-mm);
+      padding: var(--screen-pad-y-px) var(--screen-pad-x-px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      overflow: hidden;
     }
 
-    /* 第1面は上に統合固定ナビ（約9.5mm）が重なるため、合計高さもA4比率に美しく保ちつつ印刷時は独立297mmになる */
     .paper-sheet.is-first-sheet {
       border-top: none;
-      padding-top: 8mm;
+      padding-top: 20px;
     }
 
     .sheet-running-head {
@@ -223,34 +231,34 @@
       justify-content: space-between;
       align-items: baseline;
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding-bottom: 3px;
-      margin-bottom: 10px;
-      font-size: 0.7rem;
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       letter-spacing: 0.04em;
     }
 
     .sheet-folio {
-      margin-top: 10px;
-      padding-top: 5px;
+      margin-top: 20px;
+      padding-top: 8px;
       border-top: var(--rule-thin-px) solid var(--rule-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       flex-shrink: 0;
     }
 
     /* ==========================================================================
-       第1面（1 / 4）：題字 ＋ 縦横混在組版 ＋ 代表サンプル9選
+       第1面：題字 ＋ 縦横混在組版 ＋ 代表サンプル9選
        ========================================================================== */
     .masthead {
       border-top: var(--rule-accent-px) solid var(--vivid-blue);
       border-bottom: var(--rule-thin-px) solid var(--rule-strong);
-      padding: 6px 0 5px;
-      margin-bottom: 12px;
+      padding: 8px 0 7px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -268,7 +276,7 @@
     }
 
     .masthead-brand {
-      font-size: 1.42rem;
+      font-size: 1.64rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--ink-main);
@@ -276,7 +284,7 @@
     }
 
     .masthead-domain {
-      font-size: 0.74rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--vivid-blue);
       letter-spacing: 0.05em;
@@ -285,18 +293,18 @@
     .mixed-hero-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 15px;
+      gap: 28px;
       align-items: start;
-      padding-bottom: 12px;
+      padding-bottom: 20px;
       border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      margin-bottom: 12px;
+      margin-bottom: 20px;
     }
 
     .vertical-specimen-frame {
       border: var(--rule-thin-px) solid var(--vivid-blue);
       border-top: var(--rule-accent-px) solid var(--vivid-blue);
       background-color: #ffffff;
-      padding: 8px 9px 7px;
+      padding: 12px 14px 10px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -305,33 +313,33 @@
     .vertical-specimen-body {
       writing-mode: vertical-rl;
       text-orientation: mixed;
-      height: var(--v-box-height-pc-mm);
+      height: var(--v-box-height-screen-px);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       background-image: repeating-linear-gradient(
         to left,
         transparent 0,
-        transparent calc(var(--v-col-pitch-mm) - 1px),
-        var(--rule-grid) calc(var(--v-col-pitch-mm) - 1px),
-        var(--rule-grid) var(--v-col-pitch-mm)
+        transparent calc(var(--v-col-pitch-screen-px) - 1px),
+        var(--rule-grid) calc(var(--v-col-pitch-screen-px) - 1px),
+        var(--rule-grid) var(--v-col-pitch-screen-px)
       );
     }
 
     .v-col {
-      width: var(--v-col-pitch-mm);
+      width: var(--v-col-pitch-screen-px);
       display: flex;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       line-height: 1;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--ink-main);
       padding-top: 2px;
       white-space: nowrap;
     }
 
     .v-col.is-lead-title {
-      font-size: 0.94rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--vivid-blue-dark);
@@ -349,10 +357,10 @@
     }
 
     .vertical-specimen-caption {
-      margin-top: 6px;
-      padding-top: 4px;
+      margin-top: 8px;
+      padding-top: 5px;
       border-top: var(--rule-thin-px) dotted var(--rule-light);
-      font-size: 0.66rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--vivid-blue);
       text-align: right;
@@ -360,27 +368,26 @@
     }
 
     .specimen-spec-dl {
-      margin-top: 5px;
-      padding-top: 5px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: var(--rule-thin-px) solid var(--rule-light);
-      font-size: 0.67rem;
+      font-size: 0.75rem;
       color: var(--ink-body);
-      line-height: 1.48;
+      line-height: 1.56;
     }
 
     .specimen-spec-row {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
     }
 
     .specimen-spec-label {
       color: var(--ink-muted);
     }
 
-    /* 英語（en）選択時も右列の幅（64mm）を保ったまま横罫線ルーズリーフ実演へ切り替え、A4高さを維持する */
     html[lang="en"] .vertical-specimen-frame {
-      width: var(--en-specimen-width-mm);
+      width: var(--en-specimen-width-screen-px);
     }
     html[lang="en"] .vertical-specimen-body {
       writing-mode: horizontal-tb;
@@ -388,80 +395,53 @@
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
-        transparent calc(var(--h-ruled-pitch-mm) - 1px),
-        var(--rule-grid) calc(var(--h-ruled-pitch-mm) - 1px),
-        var(--rule-grid) var(--h-ruled-pitch-mm)
+        transparent calc(var(--h-ruled-pitch-screen-px) - 1px),
+        var(--rule-grid) calc(var(--h-ruled-pitch-screen-px) - 1px),
+        var(--rule-grid) var(--h-ruled-pitch-screen-px)
       );
     }
     html[lang="en"] .v-col {
       width: 100%;
-      height: var(--h-ruled-pitch-mm);
-      font-size: 0.74rem;
+      height: var(--h-ruled-pitch-screen-px);
+      font-size: 0.84rem;
       letter-spacing: 0;
       white-space: nowrap;
     }
     html[lang="en"] .v-col.is-lead-title {
-      font-size: 0.8rem;
-    }
-    html[lang="en"] .ruled-points li {
-      font-size: 0.76rem;
-      line-height: 1.38;
-      padding: 2px 0 2px 1.35em;
-    }
-    html[lang="en"] .product-lead {
-      font-size: 0.74rem;
-      line-height: 1.44;
-      margin-bottom: 5px;
-    }
-    html[lang="en"] .editorial-note {
-      font-size: 0.71rem;
-      line-height: 1.42;
-      padding: 4px 7px;
-      margin-bottom: 6px;
-    }
-    html[lang="en"] .sample-index-item {
-      padding: 3.5px 7px;
-    }
-    html[lang="en"] .sample-index-title {
-      font-size: 0.73rem;
-      line-height: 1.26;
-    }
-    html[lang="en"] .sample-index-sub {
-      font-size: 0.67rem;
-      line-height: 1.26;
+      font-size: 0.92rem;
     }
 
     .dept-kicker {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
     .kicker-tag {
       flex-shrink: 0;
       white-space: nowrap;
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--vivid-blue);
       color: #ffffff;
       letter-spacing: 0.08em;
       border: var(--rule-thin-px) solid var(--vivid-blue);
-      padding: 1px 7px;
+      padding: 2px 9px;
       line-height: 1.3;
     }
 
     .kicker-sub {
-      font-size: 0.75rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--vivid-blue-dark);
     }
 
     .product-headline {
-      font-size: 1.08rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      line-height: 1.36;
-      margin-bottom: 6px;
+      line-height: 1.38;
+      margin-bottom: 10px;
       letter-spacing: 0.01em;
     }
 
@@ -479,42 +459,42 @@
     .ruled-points {
       list-style: none;
       border-top: var(--rule-thin-px) solid var(--vivid-blue);
-      margin-bottom: 7px;
+      margin-bottom: 11px;
     }
 
     .ruled-points li {
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink-main);
-      line-height: 1.46;
-      padding: 3px 0 3px 1.45em;
-      text-indent: -1.45em;
+      line-height: 1.56;
+      padding: 5px 0 5px 1.5em;
+      text-indent: -1.5em;
       border-bottom: var(--rule-thin-px) dotted #93c5fd;
     }
 
     .product-lead {
-      font-size: 0.77rem;
+      font-size: 0.88rem;
       color: var(--ink-body);
-      line-height: 1.54;
-      margin-bottom: 7px;
+      line-height: 1.66;
+      margin-bottom: 11px;
     }
 
     .editorial-note {
       border: var(--rule-thin-px) solid #6ee7b7;
       border-left: var(--rule-accent-px) solid var(--vivid-green);
       background: var(--paper-green-tint);
-      padding: 5px 8px;
-      font-size: 0.73rem;
+      padding: 8px 12px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--vivid-green-dark);
-      line-height: 1.48;
-      margin-bottom: 8px;
+      line-height: 1.56;
+      margin-bottom: 12px;
     }
 
     .ink-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      gap: 8px;
     }
 
     .btn-ink-primary {
@@ -526,10 +506,10 @@
       color: #ffffff;
       border: var(--rule-thin-px) solid var(--vivid-blue-dark);
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      padding: 6px 10px;
+      padding: 10px 14px;
       transition: background 0.14s;
     }
 
@@ -545,9 +525,9 @@
       color: #ffffff;
       border: var(--rule-thin-px) solid var(--vivid-green-dark);
       text-decoration: none;
-      font-size: 0.79rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 9px 12px;
       text-align: center;
       transition: background 0.14s;
     }
@@ -565,9 +545,9 @@
       border: var(--rule-thin-px) solid var(--vivid-yellow);
       border-bottom: var(--rule-thick-px) solid var(--vivid-amber-border);
       text-decoration: none;
-      font-size: 0.79rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 9px 12px;
       text-align: center;
       transition: background 0.14s;
     }
@@ -584,24 +564,24 @@
       gap: 4px 12px;
       border-top: var(--rule-thick-px) solid var(--vivid-green);
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding: 4px 0;
-      margin-bottom: 8px;
+      padding: 6px 0;
+      margin-bottom: 12px;
     }
 
     .section-rule-head.is-blue-rule {
       border-top-color: var(--vivid-blue);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .section-rule-title {
-      font-size: 0.9rem;
+      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink-main);
     }
 
     .section-rule-note {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
@@ -616,8 +596,8 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1px;
-      padding: 5px 8px;
+      gap: 2px;
+      padding: 8px 12px;
       text-decoration: none;
       color: var(--ink-main);
       background: #ffffff;
@@ -637,9 +617,9 @@
     }
 
     .sample-index-title {
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.38;
       color: var(--ink-main);
       display: flex;
       justify-content: space-between;
@@ -649,21 +629,20 @@
 
     .sample-index-title::after {
       content: "→";
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--vivid-blue);
       flex-shrink: 0;
     }
 
     .sample-index-sub {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
-      line-height: 1.32;
+      line-height: 1.38;
     }
 
     /* ==========================================================================
-       第2面（2 / 4：特徴 1〜6）＆ 第3面（3 / 4：特徴 7〜10 ＋ ライセンス仕様表）
-       無理に10個を1枚に詰め込まず、6個＋4個にページ割りしてA4固定枠内に美しく収める
+       第2面・第3面：特徴図版一覧 ＆ ライセンス対照
        ========================================================================== */
     .figure-catalog-grid {
       display: grid;
@@ -673,16 +652,16 @@
 
     .figure-plate {
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding-bottom: 10px;
+      padding-bottom: 14px;
       display: flex;
       flex-direction: column;
     }
 
     .figure-plate-head {
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      line-height: 1.36;
-      margin-bottom: 6px;
+      line-height: 1.4;
+      margin-bottom: 8px;
     }
 
     .figure-plate-head a {
@@ -719,30 +698,29 @@
     }
 
     .figure-caption {
-      font-size: 0.73rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
-      line-height: 1.44;
-      margin-top: 5px;
+      line-height: 1.48;
+      margin-top: 7px;
     }
 
-    /* 第3面下段：組版仕様・料金対照ボックス ＋ 3導線ボタン */
     .license-summary-box {
-      margin-top: 16px;
+      margin-top: 22px;
       border-top: var(--rule-thick-px) solid var(--vivid-green);
       border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      padding: 10px 0 12px;
+      padding: 14px 0 16px;
     }
 
     .license-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .license-pane {
       border: var(--rule-thin-px) solid var(--rule-light);
-      padding: 9px 11px;
+      padding: 12px 15px;
       background: #ffffff;
     }
 
@@ -752,55 +730,54 @@
     }
 
     .license-pane-title {
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--ink-main);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
     }
 
     .license-price-badge {
-      font-size: 0.86rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--vivid-blue-dark);
     }
 
     .license-pane-desc {
-      font-size: 0.74rem;
+      font-size: 0.84rem;
       color: var(--ink-body);
-      line-height: 1.5;
+      line-height: 1.56;
     }
 
     .sheet-bottom-actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 10px;
     }
 
     .sheet-bottom-actions .btn-ink-primary,
     .sheet-bottom-actions .btn-ink-green,
     .sheet-bottom-actions .btn-ink-outline {
       grid-column: auto;
-      font-size: 0.77rem;
-      padding: 7px 8px;
+      font-size: 0.88rem;
+      padding: 10px 12px;
     }
 
     /* ==========================================================================
-       第4面（4 / 4）：よみもの5作（2列組版）＋ わさびの書斎（2列）＋ インテリア ＋ 奥付
-       全8項目を2段組みで端正に割り付け、全5言語でA4 1枚に余裕をもって収める
+       第4面：よみもの5作 ＋ わさびの書斎 ＋ からしのインテリア ＋ 奥付
        ========================================================================== */
     .catalog-dept-block {
-      margin-bottom: 12px;
-      scroll-margin-top: 48px;
+      margin-bottom: 20px;
+      scroll-margin-top: 56px;
     }
 
     .catalog-dept-head {
       border-top: var(--rule-accent-px) solid var(--vivid-red);
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding: 4px 0;
-      margin-bottom: 7px;
+      padding: 6px 0;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -817,14 +794,14 @@
     }
 
     .catalog-dept-title {
-      font-size: 0.98rem;
+      font-size: 1.14rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--ink-main);
     }
 
     .catalog-dept-sub {
-      font-size: 0.73rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
@@ -836,13 +813,13 @@
     }
 
     .editorial-cell {
-      padding: 7px 10px;
+      padding: 11px 14px;
       border-right: var(--rule-thin-px) solid var(--rule-light);
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 8px;
       background: #ffffff;
     }
 
@@ -851,21 +828,21 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .entry-head-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
-      margin-bottom: 2px;
+      gap: 10px;
+      margin-bottom: 3px;
     }
 
     .entry-title {
-      font-size: 0.86rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      line-height: 1.36;
+      line-height: 1.4;
     }
 
     .entry-title a {
@@ -879,17 +856,17 @@
     }
 
     .entry-meta {
-      font-size: 0.69rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-bottom: 3px;
-      line-height: 1.38;
+      margin-bottom: 4px;
+      line-height: 1.44;
     }
 
     .entry-desc {
-      font-size: 0.73rem;
+      font-size: 0.84rem;
       color: var(--ink-body);
-      line-height: 1.46;
+      line-height: 1.58;
     }
 
     .entry-open-link {
@@ -901,9 +878,9 @@
       background: #ffffff;
       color: var(--vivid-blue);
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 5px 12px;
       white-space: nowrap;
       transition: background 0.12s, color 0.12s;
     }
@@ -941,27 +918,27 @@
       align-items: center;
       border: var(--rule-thin-px) solid var(--rule-mid);
       color: var(--ink-muted);
-      font-size: 0.71rem;
-      padding: 3px 8px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
       white-space: nowrap;
     }
 
     .colophon-box {
       border-top: var(--rule-thin-px) solid var(--rule-strong);
       border-bottom: var(--rule-thin-px) solid var(--rule-strong);
-      padding: 6px 0;
+      padding: 9px 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 6px 16px;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
     .colophon-links {
       display: flex;
-      gap: 14px;
+      gap: 16px;
     }
 
     .colophon-links a {
@@ -976,7 +953,6 @@
       border-bottom-style: solid;
     }
 
-    /* 画像拡大モーダル */
     .portal-zoom-modal {
       display: none;
       position: fixed;
@@ -1002,7 +978,133 @@
     }
 
     /* ==========================================================================
-       印刷（Ctrl+P / PDF出力）専用ルール：1シート = A4 1枚（全4枚きっちり）を保証
+       A4幅未満（794px以下）：左右2段・2列を解除して縦に積む（スマホ680px以下は100mm紙面基準）
+       ========================================================================== */
+    @media screen and (max-width: 794px) {
+      .paper-sticky-nav {
+        padding: 6px 14px;
+      }
+      .paper-sheet {
+        padding: 18px 16px;
+      }
+      .mixed-hero-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .vertical-specimen-frame,
+      html[lang="en"] .vertical-specimen-frame {
+        order: -1;
+        width: 100%;
+        align-items: center;
+        padding: 9px 10px 8px;
+      }
+      .vertical-specimen-body {
+        height: var(--v-box-height-mobile-mm);
+        margin: 0 auto;
+        background-image: repeating-linear-gradient(
+          to left,
+          transparent 0,
+          transparent calc(var(--v-col-pitch-mobile-mm) - 1px),
+          var(--rule-grid) calc(var(--v-col-pitch-mobile-mm) - 1px),
+          var(--rule-grid) var(--v-col-pitch-mobile-mm)
+        );
+      }
+      .v-col {
+        width: var(--v-col-pitch-mobile-mm);
+        font-size: 0.82rem;
+      }
+      .v-col.is-lead-title {
+        font-size: 0.94rem;
+      }
+      .vertical-specimen-caption,
+      .specimen-spec-dl {
+        width: 100%;
+      }
+      .sample-index-table,
+      .figure-catalog-grid,
+      .license-cols,
+      .sheet-bottom-actions,
+      .editorial-grid-two,
+      .ink-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .editorial-cell.is-span-two {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .editorial-cell.is-span-two .entry-open-link,
+      .entry-status-tag {
+        align-self: flex-start;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
+      .desk-stage {
+        padding: 10px 6px 28px;
+        gap: 14px;
+      }
+      .paper-sticky-nav {
+        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
+        padding: 5px var(--sheet-mobile-pad-x-mm);
+        margin-bottom: -14px;
+      }
+      .topbar-nav {
+        gap: 2px 7px;
+        flex-wrap: nowrap;
+      }
+      .topbar-link {
+        font-size: 0.71rem;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .topbar-link.is-top {
+        display: none;
+      }
+      .lang-select {
+        font-size: 0.71rem;
+        padding: 1px 4px;
+      }
+      .paper-sheet {
+        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
+        min-height: var(--sheet-mobile-min-height-mm);
+        padding: var(--sheet-mobile-pad-y-mm) var(--sheet-mobile-pad-x-mm);
+      }
+      .paper-sheet.is-first-sheet {
+        padding-top: 10px;
+      }
+      .sheet-running-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        margin-bottom: 8px;
+        font-size: 0.7rem;
+      }
+      .masthead {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        margin-bottom: 10px;
+      }
+      .masthead-brand {
+        font-size: 1.26rem;
+      }
+      .product-headline {
+        font-size: 1.08rem;
+      }
+      .ruled-points li {
+        font-size: 0.82rem;
+      }
+      .product-lead {
+        font-size: 0.8rem;
+      }
+      .editorial-note {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       印刷（Ctrl+P / PDF保存）専用ルール：全5言語で厳密な A4縦 4枚（210×297mm）に収める
        ========================================================================== */
     @media print {
       html, body {
@@ -1010,20 +1112,18 @@
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        line-height: 1.58 !important;
         overflow: visible !important;
       }
-
       .paper-sticky-nav,
       .portal-zoom-modal {
         display: none !important;
       }
-
       .desk-stage {
         display: block !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-
       .paper-sheet,
       .paper-sheet.is-first-sheet {
         width: var(--sheet-a4-width-mm) !important;
@@ -1039,136 +1139,92 @@
         break-after: page;
         page-break-after: always;
       }
-
       .paper-sheet:last-of-type {
         break-after: auto;
         page-break-after: auto;
       }
-    }
-
-    /* ==========================================================================
-       スマートフォン表示（画面幅 680px 以下：100×140mm 紙面基準・縦可変で等倍読書）
-       ========================================================================== */
-    @media screen and (max-width: 680px) {
-      .desk-stage {
-        padding: 10px 6px 28px;
-        gap: 14px;
-      }
-
-      .paper-sticky-nav {
-        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
-        padding: 5px var(--sheet-mobile-pad-x-mm);
-        margin-bottom: -14px;
-      }
-
-      .topbar-nav {
-        gap: 2px 7px;
-        flex-wrap: nowrap;
-      }
-
-      .topbar-link {
-        font-size: 0.71rem;
-        letter-spacing: 0;
-        white-space: nowrap;
-      }
-
-      .topbar-link.is-top {
-        display: none;
-      }
-
-      .lang-select {
-        font-size: 0.71rem;
-        padding: 1px 4px;
-      }
-
-      .paper-sheet {
-        width: min(var(--sheet-mobile-width-mm), calc(100vw - var(--mobile-screen-gutter-px)));
-        height: auto;
-        min-height: var(--sheet-mobile-min-height-mm);
-        padding: var(--sheet-mobile-pad-y-mm) var(--sheet-mobile-pad-x-mm);
-        overflow: visible;
-      }
-
-      .paper-sheet.is-first-sheet {
-        padding-top: 10px;
-      }
-
-      .sheet-running-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1px;
-        margin-bottom: 8px;
-      }
-
-      .masthead {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-        margin-bottom: 10px;
-      }
-
-      .masthead-brand {
-        font-size: 1.26rem;
-      }
-
-      .mixed-hero-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .vertical-specimen-frame,
-      html[lang="en"] .vertical-specimen-frame {
-        order: -1;
-        width: 100%;
-        align-items: center;
-        padding: 8px 8px 7px;
-      }
-
+      .sheet-running-head { font-size: 0.7rem; padding-bottom: 3px; margin-bottom: 10px; }
+      .sheet-folio { font-size: 0.7rem; margin-top: 10px; padding-top: 5px; }
+      .masthead { padding: 6px 0 5px; margin-bottom: 12px; }
+      .masthead-brand { font-size: 1.42rem; }
+      .masthead-domain { font-size: 0.74rem; }
+      .mixed-hero-layout { gap: 15px; padding-bottom: 12px; margin-bottom: 12px; }
+      .vertical-specimen-frame { padding: 8px 9px 7px; }
       .vertical-specimen-body {
-        height: var(--v-box-height-mobile-mm);
-        margin: 0 auto;
+        height: var(--v-box-height-pc-mm);
         background-image: repeating-linear-gradient(
           to left,
           transparent 0,
-          transparent calc(var(--v-col-pitch-mobile-mm) - 1px),
-          var(--rule-grid) calc(var(--v-col-pitch-mobile-mm) - 1px),
-          var(--rule-grid) var(--v-col-pitch-mobile-mm)
+          transparent calc(var(--v-col-pitch-mm) - 1px),
+          var(--rule-grid) calc(var(--v-col-pitch-mm) - 1px),
+          var(--rule-grid) var(--v-col-pitch-mm)
         );
       }
-
-      .v-col {
-        width: var(--v-col-pitch-mobile-mm);
-        font-size: 0.81rem;
+      .v-col { width: var(--v-col-pitch-mm); font-size: 0.82rem; letter-spacing: 0.04em; }
+      .v-col.is-lead-title { font-size: 0.94rem; }
+      .vertical-specimen-caption { font-size: 0.66rem; margin-top: 6px; padding-top: 4px; }
+      .specimen-spec-dl { font-size: 0.67rem; margin-top: 5px; padding-top: 5px; line-height: 1.48; }
+      html[lang="en"] .vertical-specimen-frame { width: var(--en-specimen-width-mm); }
+      html[lang="en"] .vertical-specimen-body {
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent calc(var(--h-ruled-pitch-mm) - 1px),
+          var(--rule-grid) calc(var(--h-ruled-pitch-mm) - 1px),
+          var(--rule-grid) var(--h-ruled-pitch-mm)
+        );
       }
-
-      .v-col.is-lead-title {
-        font-size: 0.92rem;
-      }
-
-      .vertical-specimen-caption,
-      .specimen-spec-dl {
-        width: 100%;
-      }
-
-      .sample-index-table,
-      .figure-catalog-grid,
-      .license-cols,
-      .sheet-bottom-actions,
-      .editorial-grid-two,
-      .ink-actions {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .editorial-cell.is-span-two {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 6px;
-      }
-
-      .editorial-cell.is-span-two .entry-open-link,
-      .entry-status-tag {
-        align-self: flex-start;
-      }
+      html[lang="en"] .v-col { width: 100%; height: var(--h-ruled-pitch-mm); font-size: 0.74rem; }
+      html[lang="en"] .v-col.is-lead-title { font-size: 0.8rem; }
+      .kicker-tag { font-size: 0.7rem; padding: 1px 7px; }
+      .kicker-sub { font-size: 0.75rem; }
+      .product-headline { font-size: 1.08rem; margin-bottom: 6px; }
+      .ruled-points { margin-bottom: 7px; }
+      .ruled-points li { font-size: 0.8rem; line-height: 1.46; padding: 3px 0 3px 1.45em; }
+      .product-lead { font-size: 0.77rem; line-height: 1.54; margin-bottom: 7px; }
+      .editorial-note { font-size: 0.73rem; line-height: 1.48; padding: 5px 8px; margin-bottom: 8px; }
+      .ink-actions { gap: 5px; }
+      .btn-ink-primary { font-size: 0.83rem; padding: 6px 10px; }
+      .btn-ink-green, .btn-ink-outline { font-size: 0.79rem; padding: 6px 8px; }
+      .section-rule-head { padding: 4px 0; margin-bottom: 8px; }
+      .section-rule-head.is-blue-rule { margin-bottom: 12px; }
+      .section-rule-title { font-size: 0.9rem; }
+      .section-rule-note { font-size: 0.72rem; }
+      .sample-index-item { padding: 5px 8px; gap: 1px; }
+      .sample-index-title { font-size: 0.78rem; line-height: 1.32; }
+      .sample-index-sub { font-size: 0.7rem; line-height: 1.32; }
+      html[lang="en"] .ruled-points li { font-size: 0.76rem; line-height: 1.38; padding: 2px 0 2px 1.35em; }
+      html[lang="en"] .product-lead { font-size: 0.74rem; line-height: 1.44; margin-bottom: 5px; }
+      html[lang="en"] .editorial-note { font-size: 0.71rem; line-height: 1.42; padding: 4px 7px; margin-bottom: 6px; }
+      html[lang="en"] .sample-index-item { padding: 3.5px 7px; }
+      html[lang="en"] .sample-index-title { font-size: 0.73rem; line-height: 1.26; }
+      html[lang="en"] .sample-index-sub { font-size: 0.67rem; line-height: 1.26; }
+      .figure-catalog-grid { gap: 14px; }
+      .figure-plate { padding-bottom: 10px; }
+      .figure-plate-head { font-size: 0.82rem; margin-bottom: 6px; }
+      .figure-pair { gap: 8px; }
+      .figure-caption { font-size: 0.73rem; margin-top: 5px; }
+      .license-summary-box { margin-top: 16px; padding: 10px 0 12px; }
+      .license-cols { gap: 12px; margin-bottom: 12px; }
+      .license-pane { padding: 9px 11px; }
+      .license-pane-title { font-size: 0.82rem; }
+      .license-price-badge { font-size: 0.86rem; }
+      .license-pane-desc { font-size: 0.74rem; }
+      .sheet-bottom-actions { gap: 6px; }
+      .sheet-bottom-actions .btn-ink-primary,
+      .sheet-bottom-actions .btn-ink-green,
+      .sheet-bottom-actions .btn-ink-outline { font-size: 0.77rem; padding: 7px 8px; }
+      .catalog-dept-block { margin-bottom: 12px; }
+      .catalog-dept-head { padding: 4px 0; margin-bottom: 7px; }
+      .catalog-dept-title { font-size: 0.98rem; }
+      .catalog-dept-sub { font-size: 0.73rem; }
+      .editorial-cell { padding: 7px 10px; gap: 5px; }
+      .entry-title { font-size: 0.86rem; }
+      .entry-meta { font-size: 0.69rem; margin-bottom: 3px; }
+      .entry-desc { font-size: 0.73rem; line-height: 1.46; }
+      .entry-open-link { font-size: 0.72rem; padding: 3px 9px; }
+      .entry-status-tag { font-size: 0.71rem; padding: 3px 8px; }
+      .colophon-box { padding: 6px 0; font-size: 0.72rem; }
     }
   </style>
 </head>
