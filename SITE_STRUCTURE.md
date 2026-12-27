@@ -15,7 +15,7 @@
 | 法務ページ | `privacy.html`, `terms.html` | トップと同一の机＋A4縦白紙＋共通ヘッダー |
 | ツール（Line-aligned） | `linealigned/index.html`, `linealigned/common.css`, ガイド10ページ | `common.css` でA4縦・共通ヘッダー・角丸ゼロを一元管理 |
 | わさびの書斎 | `study/index.html`, `study/usb-c-wiring.html` | 灰茶の書斎トーンを維持しつつ、幅（`860px`）と共通ヘッダー構造を統一 |
-| からしのインテリア | `interior/index.html` | 緑×からし色のインテリアトーンで、幅（`860px`）と共通ヘッダー構造を統一 |
+| からしのインテリア | `interior/index.html`, `interior/layouts.html` | 緑×からし色のインテリアトーンで、幅（`860px`）と共通ヘッダー構造を統一（第2話に実寸図解＋商品・書籍棚） |
 
 ### B. 対象外・保護ファイル（レイアウト改築で勝手に触らない）
 - **よみもの（地図連動リーダー系）**：`threekingdom/`、`utamakura/`、`crime/`、`80days/`、`arthur/`
@@ -68,7 +68,7 @@ HOME   ツール   よみもの   書斎   インテリア                [日�
 | `ツール` | `/#dept-tools` | `linealigned/` 全ページ |
 | `よみもの` | `/#dept-reading` | — |
 | `書斎` | `/#dept-study` | `study/` 全ページ |
-| `インテリア` | `/#dept-interior` | — |
+| `インテリア` | `/#dept-interior` | `interior/` 全ページ |
 
 - **言語切替UI**：多言語対応ページ（`index.html`、`linealigned/index.html`、`linealigned/vertical-html.html`、`study/*.html`）のみ右端に `<select class="lang-select">` プルダウンを置く。4連ボタン方式や、日本語専用ページへの動かない言語切替の設置は禁止。
 - **スマホ1段収容**：`680px` 以下では `font-size: 0.74rem`、`gap: 4px 8px`、`padding: 6px 10px`、`white-space: nowrap` とし、最小スマホ幅（`360px`）でも1行に収めつつ、英語等の長い言語では自然に折り返してはみ出しを防ぐ。
