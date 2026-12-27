@@ -582,26 +582,29 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
-  <header>
-    <div style="display: flex; align-items: center; gap: 0.7rem;">
-      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 総合トップ</a>
+  <header class="la-site-header">
+    <div class="brand-wrap">
+      <a href="/" class="nav-pill">総合トップ</a>
       <a href="/linealigned/" class="brand">
-        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
-        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+        <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="28" height="28" style="border-radius: 6px;" />
+        <span class="logo-text">Line-aligned</span>
+        <span class="brand-tag">行間固定・縦書き組版ソフト</span>
       </a>
     </div>
     <div class="nav-group">
-      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📋 Line-aligned 機能一覧</a>
-      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">✏️ ブラウザで無料お試し</a>
+      <a href="/linealigned/#samples" class="nav-pill">サンプル一覧</a>
+      <a href="/linealigned/" class="nav-pill is-blue">機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">エディタを開く</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">📱 Androidタブレット・スマホ・Chromebook対応 ／ アプリ不要・登録不要</div>
+      <div class="hero-badge">Androidタブレット・スマホ・Chromebook対応 ／ アプリ不要・登録不要</div>
       <h1>iPad や Surface がなくても、<br>Androidタブレットのブラウザだけで縦書き原稿が書ける</h1>
       <p class="hero-lead">
         小説・エッセイ・同人誌・読書感想文などの縦書き執筆は、これまで Windows 専用ソフトや iPad（iOS）専用アプリが前提になりがちでした。<code>Line-aligned</code> はブラウザだけで動く縦書き組版ソフトのため、手元の <strong>Androidタブレットやスマートフォン、Chromebook</strong> でそのまま開いて、原稿用紙・ふりがな・書籍判型の執筆から出力まで完結します。
@@ -615,16 +618,16 @@
       </div>
 
       <div class="quick-launch-card">
-        <div class="quick-launch-title">👇 Androidタブレット・スマホのブラウザからそのまま開いて操作感を無料で試せます</div>
+        <div class="quick-launch-title">Androidタブレット・スマホのブラウザからそのまま開いて操作感を無料で試せます</div>
         <div class="cta-grid">
           <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
-            📝 原稿用紙（200字詰め）を開いて試す（無料）
+            原稿用紙（200字詰め）を開いて試す（無料）
           </a>
           <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            📖 縦書き小説（B6判）を開いて試す（無料）
+            縦書き小説（B6判）を開いて試す（無料）
           </a>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
-            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+            製品版を購入（買い切り $7.00 ／ 通常 $19）
           </a>
         </div>
       </div>
@@ -767,29 +770,30 @@
     <section class="phase-section">
       <div class="phase-header">
         <span class="phase-badge">基本機能</span>
-        <div><h2 class="phase-title">Line-aligned でできる 4つのこと</h2></div>
+        <div><h2 class="phase-title">Line-aligned でできる 5つのこと</h2></div>
       </div>
-      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #1e293b; line-height: 1.85; font-weight: 700;">
-        <li>Googleドキュメントや Word（<code>.docx</code>）、Markdown（<code>.md</code>）・テキスト（<code>.txt</code>）を読み込んで、</li>
-        <li>ルーズリーフのように行間を固定（<code>4.0〜30.0mm</code> のミリ単位指定に対応）。</li>
-        <li>縦書きや、ふりがな・漢文（返り点・送り仮名）も簡単に。</li>
-        <li>印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）に出力。</li>
+      <ol style="padding-left: 1.35rem; font-size: 0.95rem; color: #202124; line-height: 1.85; font-weight: 700;">
+        <li>iPad・Surface不要。Androidタブレット・スマホ・PCのブラウザでそのまま使える。</li>
+        <li>Word（<code>.docx</code>）・Googleドキュメント・Markdown（<code>.md</code>）・テキストをインポート。</li>
+        <li>ルーズリーフのように行間固定（左右の行が揃う2段・3段組み）。</li>
+        <li>縦書きとふりがな・漢文（返り点・送り仮名）・原稿用紙も簡単に。</li>
+        <li>印刷（PDF）・画像（PNG）・HTMLエクスポート・電子書籍（EPUB 3 対応）。</li>
       </ol>
       <div class="sample-grid">
         <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="sample-launch-btn">
-          <span class="sample-launch-title">📝 200字詰め原稿用紙（スマホ・タブレット幅）</span>
+          <span class="sample-launch-title">200字詰め原稿用紙（スマホ・タブレット幅）</span>
           <span class="sample-launch-sub">緑マス目・ルビ欄つきで開いてすぐ執筆体験</span>
         </a>
         <a href="genko-markdown.html" class="sample-launch-btn">
-          <span class="sample-launch-title">📄 400字詰め原稿用紙・Markdown縦書きガイド</span>
-          <span class="sample-launch-sub">緑・茶・グレー3色の20×20原稿用紙と .md 直接読込</span>
+          <span class="sample-launch-title">400字詰め原稿用紙・Markdown縦書きガイド</span>
+          <span class="sample-launch-sub">緑・茶・グレー3色の20×20原稿用紙と .md 直接インポート</span>
         </a>
         <a href="novel-kindle.html" class="sample-launch-btn">
-          <span class="sample-launch-title">📖 縦書き小説・同人誌・Kindle EPUB 3 ガイド</span>
-          <span class="sample-launch-sub">文庫〜A5書籍判型・のど余白・目次奥付つきEPUB出力</span>
+          <span class="sample-launch-title">縦書き小説・同人誌・Kindle EPUB 3 ガイド</span>
+          <span class="sample-launch-sub">文庫〜A5書籍判型・のど余白・目次奥付つきEPUB 3 出力</span>
         </a>
         <a href="vertical-html.html" class="sample-launch-btn">
-          <span class="sample-launch-title">🌐 フォント内蔵HTML・Googleサイト無料公開ガイド</span>
+          <span class="sample-launch-title">HTMLエクスポート・Googleサイト無料公開ガイド</span>
           <span class="sample-launch-sub">書いた作品を広告なし・無料で縦書きWeb公開</span>
         </a>
       </div>
@@ -803,28 +807,28 @@
 
       <div class="pricing-grid">
         <div class="pricing-card">
-          <h3>🆓 無料お試し版（Googleアカウント・登録不要）</h3>
+          <h3>無料お試し版（Googleアカウント・登録不要）</h3>
           <div class="price-tag">0<small> 円（期限なし）</small></div>
-          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
-            <li>全編集機能（行間ミリ固定・縦書き／横罫線・原稿用紙・ふりがな・漢文・表・透かし）を期限なしで体験</li>
-            <li>全収録見本のワンクリック読み込み・編集</li>
-            <li><strong>手元ファイル（.docx / .md / .txt）の読み込み ＆ 1ページ以内の保存・全形式出力</strong></li>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #3c4043; margin-bottom: 1rem;">
+            <li>全編集機能（ルーズリーフのように行間固定・縦書き／横罫線・原稿用紙・ふりがな・漢文・表・透かし）を期限なしで体験</li>
+            <li>全20収録サンプルのワンクリック読み込み・編集</li>
+            <li><strong>ローカルファイル（.docx / .md / .txt）のインポート ＆ 1ページ以内の保存・全形式出力</strong></li>
           </ul>
           <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            ✏️ まずは手元の端末から無料で開く
+            無料で始める
           </a>
         </div>
 
         <div class="pricing-card is-pro">
-          <h3>✨ 製品版永久ライセンス（買い切り）</h3>
+          <h3>製品版永久ライセンス（買い切り）</h3>
           <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
-          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
-            <li><strong>2ページ以上の文書全体の保存・全形式出力（PDF / 300dpi PNG / フォント内蔵HTML / EPUB 3）</strong></li>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #3c4043; margin-bottom: 1rem;">
+            <li><strong>2ページ以上の文書全体の保存・全形式出力（PDF / 300dpi PNG / HTMLエクスポート / EPUB 3）</strong></li>
             <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（Apple Pay / Google Pay / カード対応）</li>
             <li><strong>端末切替自由（同時1台）：</strong> Androidタブレット・スマホ・Windows・Mac・Chromebook の間でキーを入力するだけで切り替えて使えます</li>
           </ul>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
-            🔑 ライセンスキーを購入する（買い切り $7.00・即時発行）
+            製品版を購入する（買い切り $7.00・即時発行）
           </a>
         </div>
       </div>
@@ -839,17 +843,20 @@
   <footer>
     <div class="footer-links">
       <a href="/">わさびとからし 総合トップ</a>
-      <a href="/linealigned/">Line-aligned 代表ページ</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
       <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
       <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
       <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
-      <a href="paper-layout.html">論文・特許風2段組ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
       <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
       <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
       <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
       <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
-      <a href="vertical-html.html">フォント内蔵HTML出力</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
       <a href="terms.html">利用規約</a>
       <a href="privacy.html">プライバシーポリシー</a>
     </div>

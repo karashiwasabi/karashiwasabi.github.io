@@ -1,0 +1,342 @@
+@charset "UTF-8";
+
+/**
+ * Line-aligned 公式ホームページ 共通スタイルシート（common.css）
+ * コンセプト：白紙ベース（#FFFFFF / #F8F9FA）＋ Google / Chrome 公式トーン4色（青・緑・赤・黄）
+ * 蛍光ピンク・蛍光紫・黒ダーク背景は廃止し、全ページを同じトーン・同じ白ヘッダー・共通フッターで統一する。
+ */
+
+:root {
+  /* Google / Chrome 公式トーン 4色 */
+  --g-blue: #1a73e8;
+  --g-blue-hover: #1557b0;
+  --g-blue-light: #e8f0fe;
+  --g-green: #1e8e3e;
+  --g-green-hover: #137333;
+  --g-green-light: #e6f4ea;
+  --g-red: #d93025;
+  --g-red-light: #fce8e6;
+  --g-yellow: #fbbc04;
+  --g-yellow-deep: #f9ab00;
+  --g-yellow-light: #fef7e0;
+
+  /* 既存専門ページ用エイリアス（全ページを一括でGoogle 4色へ統一） */
+  --primary: var(--g-blue);
+  --primary-hover: var(--g-blue-hover);
+  --primary-light: var(--g-blue-light);
+  --emerald: var(--g-green);
+  --emerald-hover: var(--g-green-hover);
+  --emerald-light: var(--g-green-light);
+  --danger: var(--g-red);
+  --danger-light: var(--g-red-light);
+  --amber: var(--g-yellow-deep);
+  --amber-light: var(--g-yellow-light);
+
+  /* 白紙・グレー・文字トークン */
+  --text: #202124;
+  --text-muted: #5f6368;
+  --bg: #ffffff;
+  --bg-subtle: #f8f9fa;
+  --card-bg: #ffffff;
+  --border: #dadce0;
+  --card-shadow: 0 2px 10px rgba(60, 64, 67, 0.08);
+  --transition: all 0.18s ease;
+}
+
+/* 4言語切替（どのボタン内・子要素内でも複数言語が同時表示されないよう厳密保護） */
+.lang-content,
+span.lang-content {
+  display: none !important;
+}
+body.lang-ja .lang-content.ja { display: block !important; }
+body.lang-en .lang-content.en { display: block !important; }
+body.lang-zh .lang-content.zh { display: block !important; }
+body.lang-ko .lang-content.ko { display: block !important; }
+
+body.lang-ja span.lang-content.ja { display: inline !important; }
+body.lang-en span.lang-content.en { display: inline !important; }
+body.lang-zh span.lang-content.zh { display: inline !important; }
+body.lang-ko span.lang-content.ko { display: inline !important; }
+
+/* ベース紙面 */
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", Roboto, Meiryo, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Google 4色トップライン付き 白ヘッダー（全ページ統一） */
+header.la-site-header,
+header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--g-blue) 0%, var(--g-blue) 25%, var(--g-red) 25%, var(--g-red) 50%, var(--g-yellow) 50%, var(--g-yellow) 75%, var(--g-green) 75%, var(--g-green) 100%) 1;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.08) !important;
+  padding: 0.65rem 1.4rem !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+header a {
+  text-decoration: none;
+}
+
+.la-header-left,
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text) !important;
+  letter-spacing: -0.2px;
+}
+
+.brand-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted) !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border) !important;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-pill:hover {
+  background: var(--bg-subtle);
+  border-color: #bdc1c6;
+}
+
+.nav-pill.is-blue {
+  background: var(--g-blue-light) !important;
+  color: var(--g-blue) !important;
+  border-color: #c2e7ff !important;
+}
+.nav-pill.is-blue:hover {
+  background: #d2e3fc !important;
+}
+
+.nav-pill.is-green {
+  background: var(--g-green) !important;
+  color: #ffffff !important;
+  border-color: var(--g-green) !important;
+}
+.nav-pill.is-green:hover {
+  background: var(--g-green-hover) !important;
+}
+
+/* 言語切替（白ヘッダー調和） */
+.lang-switcher {
+  display: inline-flex;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+
+.lang-btn {
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  padding: 4px 9px !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lang-btn.active {
+  background: var(--g-blue) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* ファーストビュー（黒ダーク背景や過剰グラデを白紙＋淡いGoogleブルーへ統一） */
+.hero {
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 2.2rem 1.2rem 1.9rem !important;
+}
+
+.hero h1 {
+  color: var(--text) !important;
+}
+
+.hero-lead,
+.hero p {
+  color: var(--text-muted) !important;
+}
+
+.hero-badge {
+  background: var(--g-blue-light) !important;
+  color: var(--g-blue) !important;
+  border: 1px solid #c2e7ff !important;
+}
+
+.usecase-chip {
+  background: var(--g-yellow-light) !important;
+  border: 1px solid var(--g-yellow) !important;
+  color: var(--text) !important;
+}
+
+/* ボタン共通（青・緑・枠線） */
+.cta-btn-emerald,
+.btn-g-green {
+  background: var(--g-green) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--g-green) !important;
+  box-shadow: 0 2px 6px rgba(30, 142, 62, 0.22) !important;
+}
+.cta-btn-emerald:hover,
+.btn-g-green:hover {
+  background: var(--g-green-hover) !important;
+}
+
+.cta-btn-primary,
+.btn-g-blue {
+  background: var(--g-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--g-blue) !important;
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.22) !important;
+}
+.cta-btn-primary:hover,
+.btn-g-blue:hover {
+  background: var(--g-blue-hover) !important;
+}
+
+.cta-btn-outline,
+.btn-g-outline {
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+}
+.cta-btn-outline:hover,
+.btn-g-outline:hover {
+  background: var(--bg-subtle) !important;
+  border-color: var(--g-blue) !important;
+  color: var(--g-blue) !important;
+}
+
+/* セクション・比較ボックス・料金カード */
+.phase-section {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.phase-badge {
+  background: var(--g-blue) !important;
+  color: #ffffff !important;
+}
+.phase-badge.step2 {
+  background: var(--g-red) !important;
+}
+.phase-badge.step3 {
+  background: var(--g-green) !important;
+}
+
+.compare-box {
+  background: var(--g-red-light) !important;
+  border: 1.5px solid #f6aea9 !important;
+  border-radius: 12px !important;
+}
+.compare-box.is-editor {
+  background: var(--g-green-light) !important;
+  border: 1.5px solid #81c995 !important;
+}
+
+.pricing-card {
+  background: var(--bg-subtle) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 12px !important;
+}
+.pricing-card.is-pro {
+  background: var(--g-green-light) !important;
+  border: 2px solid var(--g-green) !important;
+}
+
+/* 共通フッター */
+footer {
+  background: var(--bg-subtle) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  padding: 2rem 1.2rem !important;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  max-width: 1040px;
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+}
+
+.footer-links a {
+  color: var(--text) !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: var(--g-blue) !important;
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  header.la-site-header,
+  header {
+    padding: 0.6rem 0.9rem !important;
+  }
+}

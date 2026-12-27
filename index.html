@@ -26,27 +26,36 @@
   <link rel="manifest" href="site.webmanifest?v=2">
   <style>
     :root {
-      --bg-page: #f5f5f2;
+      --bg-page: #ffffff;
       --bg-card: #ffffff;
-      --header-bg: #0f172a;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --border-soft: #dce1e7;
-      --tool-la: #1d4ed8;
-      --la-grid-cols-pc: 3;
+      --bg-subtle: #f8f9fa;
+      --header-bg: #ffffff;
+      --text-main: #202124;
+      --text-sub: #5f6368;
+      --border-soft: #dadce0;
+      --g-blue: #1a73e8;
+      --g-blue-hover: #1557b0;
+      --g-blue-light: #e8f0fe;
+      --g-green: #1e8e3e;
+      --g-green-hover: #137333;
+      --g-green-light: #e6f4ea;
+      --g-red: #d93025;
+      --g-yellow: #fbbc04;
+      --tool-la: #1a73e8;
+      --la-grid-cols-pc: 2;
       --la-grid-cols-tab: 2;
-      --la-grid-gap-px: 13px;
+      --la-grid-gap-px: 14px;
       --la-thumb-max-mobile-shot-px: 340px;
-      --la-cta-border-px: 2.5px;
-      --la-cta-ring-px: 2px;
-      --tool-vg: #0369a1;
-      --tool-fr: #26594a;
-      --read-tk: #15803d;
-      --read-ut: #b91c1c;
-      --read-cr: #881337;
-      --read-80: #0f766e;
-      --read-ar: #6d28d9;
-      --read-sv: #b45309;
+      --la-cta-border-px: 1.5px;
+      --la-cta-ring-px: 0px;
+      --tool-vg: #1a73e8;
+      --tool-fr: #1e8e3e;
+      --read-tk: #1e8e3e;
+      --read-ut: #d93025;
+      --read-cr: #d93025;
+      --read-80: #1a73e8;
+      --read-ar: #1a73e8;
+      --read-sv: #f9ab00;
     }
 
     * {
@@ -72,9 +81,12 @@
       top: 0;
       z-index: 100;
       background: var(--header-bg);
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
-      padding: 0.7rem 1.25rem;
+      color: var(--text-main);
+      border-top: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--g-blue) 0%, var(--g-blue) 25%, var(--g-red) 25%, var(--g-red) 50%, var(--g-yellow) 50%, var(--g-yellow) 75%, var(--g-green) 75%, var(--g-green) 100%) 1;
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 1px 4px rgba(60, 64, 67, 0.08);
+      padding: 0.65rem 1.25rem;
     }
 
     .header-inner {
@@ -103,7 +115,7 @@
     .site-brand {
       font-size: 1.12rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-main);
       text-decoration: none;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -116,21 +128,22 @@
     }
 
     .jump-link {
-      color: #e2e8f0;
+      color: var(--text-main);
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 700;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: background 0.15s;
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      transition: background 0.15s, border-color 0.15s;
       white-space: nowrap;
     }
 
     .jump-link:hover {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      background: var(--g-blue-light);
+      border-color: var(--g-blue);
+      color: var(--g-blue);
     }
 
     .lang-bar {
@@ -138,28 +151,32 @@
       flex-wrap: wrap;
       gap: 0.25rem;
       align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 2px;
     }
 
     .lang-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e2e8f0;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
       font-size: 0.78rem;
-      padding: 0.26rem 0.58rem;
+      font-weight: 700;
+      padding: 0.28rem 0.62rem;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
+      background: #e8eaed;
+      color: var(--text-main);
     }
 
     .lang-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
+      background: var(--g-blue);
+      color: #ffffff;
       font-weight: 700;
     }
 
@@ -287,14 +304,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--tool-la);
+      background: var(--g-green);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 7px;
-      transition: opacity 0.15s, transform 0.15s;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      transition: background 0.15s, transform 0.15s;
     }
 
     .tool-card.is-vg .btn-app {
@@ -306,7 +323,7 @@
     }
 
     .btn-app:hover {
-      opacity: 0.92;
+      background: var(--g-green-hover);
       transform: translateY(-1px);
     }
 
@@ -317,24 +334,23 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      background: linear-gradient(135deg, #ff7a00 0%, #ff3d00 55%, #e11d48 100%);
+      background: var(--g-blue);
       color: #ffffff;
-      border: var(--la-cta-border-px) solid #ffe600;
-      box-shadow: 0 0 0 var(--la-cta-ring-px) #c2410c, 0 6px 18px rgba(255, 61, 0, 0.36);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--g-blue);
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.24);
       text-decoration: none;
-      font-weight: 900;
-      font-size: 1.02rem;
-      letter-spacing: 0.02em;
-      padding: 0.82rem 1.2rem;
-      border-radius: 10px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      padding: 0.78rem 1.2rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-detail:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 0 0 var(--la-cta-ring-px) #ea580c, 0 10px 24px rgba(255, 61, 0, 0.48);
+      transform: translateY(-1px);
+      background: var(--g-blue-hover);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.32);
       color: #ffffff;
     }
 
@@ -499,9 +515,9 @@
     }
 
     .la-trust-note {
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      color: #064e3b;
+      background: #e6f4ea;
+      border: 1px solid #81c995;
+      color: #137333;
       border-radius: 8px;
       padding: 0.65rem 0.9rem;
       font-size: 0.83rem;
@@ -514,24 +530,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #059669;
-      color: #ffffff;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid #dadce0;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
       padding: 0.55rem 1.1rem;
       border-radius: 7px;
-      transition: opacity 0.15s, transform 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
     }
 
     .btn-buy:hover {
-      opacity: 0.92;
+      background: #fef7e0;
+      border-color: var(--g-yellow-deep);
+      color: #202124;
       transform: translateY(-1px);
     }
 
-    /* 中段①：全9項目の実物ペア画像カードを横スクロールなしの3列グリッドで一望表示（クリック拡大対応） */
+    /* 中段①：全10項目の実物ペア画像カードを2列×5段で一望表示（クリック拡大対応） */
     .la-showcase-section {
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-soft);
       padding-top: 1rem;
     }
 
@@ -546,16 +565,12 @@
       color: var(--text-main);
       margin-bottom: 0.65rem;
       padding-left: 0.65rem;
-      border-left: 4px solid var(--tool-la);
+      border-left: 4px solid var(--g-blue);
       line-height: 1.4;
     }
 
-    .la-sub-heading.is-mobile-sec {
-      border-left-color: #059669;
-    }
-
     .la-sub-heading.is-sample-sec {
-      border-left-color: #ea580c;
+      border-left-color: var(--g-green);
     }
 
     .la-sub-note {
@@ -725,10 +740,10 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      color: var(--text-main);
-      border: 2px solid #0f172a;
+      color: var(--g-blue);
+      border: 1.5px solid var(--g-blue);
       text-decoration: none;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 0.88rem;
       padding: 0.55rem 1.1rem;
       border-radius: 7px;
@@ -736,7 +751,7 @@
     }
 
     .btn-more-lp:hover {
-      background: #fef08a;
+      background: #e8f0fe;
       transform: translateY(-1px);
     }
 
@@ -822,8 +837,8 @@
       <div class="brand-group">
         <h1 class="site-brand-h1"><a href="/" class="site-brand" id="ui-brand">わさびとからし</a></h1>
         <nav class="section-jump" aria-label="Sections">
-          <a href="#dept-tools" class="jump-link" id="jump-tools">🛠 ツール</a>
-          <a href="#dept-reading" class="jump-link" id="jump-reading">📚 よみもの</a>
+          <a href="#dept-tools" class="jump-link" id="jump-tools">ツール</a>
+          <a href="#dept-reading" class="jump-link" id="jump-reading">よみもの</a>
         </nav>
       </div>
       <div class="lang-bar" role="group" aria-label="Language">
@@ -839,8 +854,8 @@
   <main>
     <section id="dept-tools" class="dept-section">
       <div class="dept-header">
-        <h2 class="dept-title" id="tools-heading">🛠 ツール</h2>
-        <span class="dept-sub" id="tools-sub">ブラウザですぐに試せる行間固定・縦書き組版ソフト</span>
+        <h2 class="dept-title" id="tools-heading">ツール</h2>
+        <span class="dept-sub" id="tools-sub">ブラウザですぐ使える行間固定・縦書き組版ソフト</span>
       </div>
 
       <article class="la-hero-card">
@@ -848,30 +863,31 @@
           <div class="la-top-main">
             <h3 class="card-title"><a href="/linealigned/" id="la-title">Line-aligned — 行間固定・縦書き組版ソフト</a></h3>
             <ul class="la-pillars">
-              <li id="la-s1">１．GoogleドキュメントもWord（.docx）もMarkdown（.md）も読み込めて、</li>
-              <li id="la-s2">２．ルーズリーフのように行間を固定。</li>
-              <li id="la-s3">３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。</li>
-              <li id="la-s4">４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。</li>
+              <li id="la-s1">1. iPad・Surface不要。Androidタブレット・スマホ・PCのブラウザでそのまま使える。</li>
+              <li id="la-s2">2. Word（.docx）・Googleドキュメント・Markdown（.md）・テキストをインポート。</li>
+              <li id="la-s3">3. ルーズリーフのように行間固定（左右の行が揃う2段・3段組み）。</li>
+              <li id="la-s4">4. 縦書きとふりがな・漢文（返り点・送り仮名）・原稿用紙も簡単に。</li>
+              <li id="la-s5">5. 印刷（PDF）・画像（PNG）・HTMLエクスポート・電子書籍（EPUB 3 対応）。</li>
             </ul>
-            <p class="card-lead" id="la-lead">見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置がきれいに揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。</p>
+            <p class="card-lead" id="la-lead">見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置が揃います。印刷・SNS画像・HTMLエクスポート・Kindle向け縦書き電子書籍までブラウザだけで完結します。</p>
           </div>
           <div class="la-top-side">
-            <div class="la-trust-note" id="la-trust">インストール不要・Googleアカウント不要で スマホ・タブレット・Mac・Windows・Chromebook のブラウザからすぐに執筆・体験できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。</div>
+            <div class="la-trust-note" id="la-trust">インストール不要・Googleアカウント不要で、Androidタブレット・スマホ・Mac・Windows・Chromebook のブラウザからそのまま執筆できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。</div>
             <div class="card-actions">
-              <a href="/linealigned/" class="btn-detail" id="la-btn-detail">📖 詳しい説明・見本を見る ➔</a>
-              <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app">🚀 アプリを試す（無料）</a>
-              <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-buy" id="la-btn-buy">🔑 製品版を購入（$7.00）</a>
+              <a href="/linealigned/" class="btn-detail" id="la-btn-detail">詳しい説明・全20サンプルを見る</a>
+              <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app">無料で始める</a>
+              <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-buy" id="la-btn-buy">製品版を購入（$7.00）</a>
             </div>
           </div>
         </div>
         <div class="la-showcase-section">
           <div class="la-sub-heading">
-            <span id="la-feat-heading">✨ 9つの主な特徴（画像をクリックすると拡大できます）</span>
+            <span id="la-feat-heading">10の主な特徴（画像をクリックすると拡大できます）</span>
             <span class="la-sub-note" id="la-feat-note">見出しを押すと詳しい解説へ移動します</span>
           </div>
           <div class="la-visuals">
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-01" id="la-vis-h0">１．Word（.docx）・Googleドキュメントを読み込み</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-01" id="la-vis-h0">1. Word（.docx）・Googleドキュメントをインポート</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/gdoc_word_import_p1.svg" data-zoom-src="/images/paper-editor/gdoc_word_import_p1.svg" alt="見出し・装飾・ルビなどの書式対応早見図" loading="eager">
                 <img src="/images/paper-editor/manual_02_import_4formats_boxes.png" data-zoom-src="/images/paper-editor/manual_02_import_4formats_boxes.png" alt="罫線グリッドに沿った枠として読み込んだ画面" loading="eager">
@@ -879,7 +895,7 @@
               <p class="la-visual-cap" id="la-ba-cap0">左：見出し・ルビ・表などの書式対応早見図 ／ 右：罫線グリッドに沿った枠として読み込み</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-02" id="la-vis-h1">２．Markdown（.md）・テキスト（.txt）を読み込み</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-02" id="la-vis-h1">2. Markdown（.md）・テキスト（.txt）をインポート</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/md_raw_source_closeup.png" data-zoom-src="/images/paper-editor/md_raw_source_closeup.png" alt="Markdown（.md）のテキスト原本" loading="eager">
                 <img src="/images/paper-editor/md_imported_vertical_closeup.png" data-zoom-src="/images/paper-editor/md_imported_vertical_closeup.png" alt="Markdown原本を読み込んだ後の縦書き紙面" loading="eager">
@@ -887,7 +903,7 @@
               <p class="la-visual-cap" id="la-ba-cap1">左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-03" id="la-vis-h2">３．ルーズリーフのように行間を固定（ミリ単位指定）</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-03" id="la-vis-h2">3. ルーズリーフのように行間固定</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" data-zoom-src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordの固定行間で文字が欠ける例" loading="eager">
                 <img src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" data-zoom-src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="Line-alignedで罫線に揃えた例" loading="eager">
@@ -895,15 +911,15 @@
               <p class="la-visual-cap" id="la-ba-cap2">左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（文字が欠けず行の位置が揃う）</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-04" id="la-vis-h3">４．2段・3段組でも隣り合う段の行位置が横一線に揃う</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-04" id="la-vis-h3">4. 左右の行が揃う2段・3段組み</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/paper_medical_page1.png" data-zoom-src="/images/paper-editor/paper_medical_page1.png" alt="1段表題＋2段本文＋脚注の論文・学会予稿レイアウト" loading="lazy">
                 <img src="/images/paper-editor/paper_patent_page1.png" data-zoom-src="/images/paper-editor/paper_patent_page1.png" alt="左右の段で行位置が揃った特許明細書・技術資料レイアウト" loading="lazy">
               </div>
-              <p class="la-visual-cap" id="la-ba-cap3">左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組</p>
+              <p class="la-visual-cap" id="la-ba-cap3">左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組み</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-05" id="la-vis-h4">５．縦書き枠・横書き枠・表・画像を1ページに配置</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-05" id="la-vis-h4">5. 縦書き枠・横書き枠・表・画像を1ページに配置</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" data-zoom-src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦書き枠と横書き枠の混在配置・ドラッグ並び替え画面" loading="lazy">
                 <img src="/images/paper-editor/v121311_vertical_table_editor.png" data-zoom-src="/images/paper-editor/v121311_vertical_table_editor.png" alt="右から左へ並ぶ縦書きマス目で編集できる縦書き表エディタ" loading="lazy">
@@ -911,7 +927,7 @@
               <p class="la-visual-cap" id="la-ba-cap4">左：縦横枠の混在配置と並び替え（会報・広報紙） ／ 右：右から左へ並ぶ縦書き表エディタ</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-06" id="la-vis-h5">６．ふりがな・漢文（返り点・送り仮名）・国語テスト組版</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-06" id="la-vis-h5">6. ふりがな・漢文（返り点・送り仮名）・国語テスト組版</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/kanbun_3box_closeup.png" data-zoom-src="/images/paper-editor/kanbun_3box_closeup.png" alt="親文字を囲む3枠でふりがな・送り仮名・返り点を入力する画面" loading="lazy">
                 <img src="/images/paper-editor/v121311_b4_exam_sidelines.png" data-zoom-src="/images/paper-editor/v121311_b4_exam_sidelines.png" alt="B4横の国語・漢文テスト紙面（ルビ外傍線・波線・空欄枠）" loading="lazy">
@@ -919,7 +935,7 @@
               <p class="la-visual-cap" id="la-ba-cap5">左：漢字を囲む3枠でふりがな・送り仮名・返り点を入力 ／ 右：B4横テスト紙面（傍線・波線・空欄枠）</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-07" id="la-vis-h6">７．印刷（PDF）・画像（PNG）に出力</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-07" id="la-vis-h6">7. 印刷（PDF）・画像（PNG）出力</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/manual_08_book_gutter_header_nombre.png" data-zoom-src="/images/paper-editor/manual_08_book_gutter_header_nombre.png" alt="書籍判型・のど余白・柱・ページ番号とPDF/PNG出力画面" loading="lazy">
                 <img src="/images/paper-editor/showcase_noshi_4types.png" data-zoom-src="/images/paper-editor/showcase_noshi_4types.png" alt="表書きと氏名を編集して印刷できるA4のし紙サンプル" loading="lazy">
@@ -927,97 +943,79 @@
               <p class="la-visual-cap" id="la-ba-cap6">左：書籍判型・のど余白・柱・ページ番号設定 ／ 右：表書き・氏名を編集できるA4のし紙見本</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-08" id="la-vis-h7">８．HTML（1ファイル）に出力</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-08" id="la-vis-h7">8. HTMLエクスポート（選んだ書体のまま表示）</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" data-zoom-src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" alt="飾り枠の全面透かしと枠線なし縦書き表で組んだB5縦お品書き" loading="lazy">
-                <img src="/images/paper-editor/showcase_oshinagaki_single_html.png" data-zoom-src="/images/paper-editor/showcase_oshinagaki_single_html.png" alt="書体を内蔵した単一HTMLファイルでのWeb表示例" loading="lazy">
+                <img src="/images/paper-editor/showcase_oshinagaki_single_html.png" data-zoom-src="/images/paper-editor/showcase_oshinagaki_single_html.png" alt="書体を内蔵したHTMLエクスポートでのWeb表示例" loading="lazy">
               </div>
-              <p class="la-visual-cap" id="la-ba-cap7">左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体内蔵HTML（1ファイル）でのWeb表示</p>
+              <p class="la-visual-cap" id="la-ba-cap7">左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体を埋め込んだHTMLエクスポートのWeb表示</p>
             </div>
             <div class="la-vis-block">
-              <div class="la-vis-head"><a href="/linealigned/#merit-09" id="la-vis-h8">９．縦書き電子書籍（EPUB 3）に出力</a></div>
+              <div class="la-vis-head"><a href="/linealigned/#merit-09" id="la-vis-h8">9. 縦書き電子書籍（EPUB 3 対応）</a></div>
               <div class="la-ba-pair">
                 <img src="/images/paper-editor/15_novel_b6_spread.png" data-zoom-src="/images/paper-editor/15_novel_b6_spread.png" alt="B6判・縦書き小説の見開き紙面" loading="lazy">
                 <img src="/images/paper-editor/15_epub_export_modal.png" data-zoom-src="/images/paper-editor/15_epub_export_modal.png" alt="表紙・自動目次・奥付を設定するEPUB 3書き出し画面" loading="lazy">
               </div>
-              <p class="la-visual-cap" id="la-ba-cap8">左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3書き出し設定</p>
+              <p class="la-visual-cap" id="la-ba-cap8">左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3 書き出し設定</p>
             </div>
-          </div>
-        </div>
-
-        <div class="la-showcase-section">
-          <div class="la-sub-heading is-mobile-sec">
-            <span id="la-mob-heading">📱 スマートフォンのブラウザでもそのまま縦書き原稿を書けます（専用アプリ不要）</span>
-          </div>
-          <div class="la-mobile-grid">
-            <div class="la-mobile-card" data-zoom-src="/images/paper-editor/mobile_write_01_genko_board.png">
-              <div class="la-mobile-img-wrap">
-                <img src="/images/paper-editor/mobile_write_01_genko_board.png" alt="スマホブラウザでの縦書き原稿用紙表示画面" loading="lazy">
+            <div class="la-vis-block">
+              <div class="la-vis-head"><a href="/linealigned/#merit-10" id="la-vis-h9">10. Androidタブレット・スマホ・PCのブラウザでそのまま執筆</a></div>
+              <div class="la-ba-pair">
+                <img src="/images/paper-editor/mobile_write_01_genko_board.png" data-zoom-src="/images/paper-editor/mobile_write_01_genko_board.png" alt="Androidブラウザでの縦書き原稿用紙表示とピンチ拡大画面" loading="lazy">
+                <img src="/images/paper-editor/mobile_write_02_flick_editor.png" data-zoom-src="/images/paper-editor/mobile_write_02_flick_editor.png" alt="キーボード表示中も広く書ける執筆画面" loading="lazy">
               </div>
-              <p class="la-visual-cap" id="la-mob-cap0">① 縦書き紙面・原稿用紙の表示（2本指ピンチで拡大縮小、段落タップで編集）</p>
-            </div>
-            <div class="la-mobile-card" data-zoom-src="/images/paper-editor/mobile_write_02_flick_editor.png">
-              <div class="la-mobile-img-wrap">
-                <img src="/images/paper-editor/mobile_write_02_flick_editor.png" alt="スマホのフリックキーボード表示中も広く書ける執筆画面" loading="lazy">
-              </div>
-              <p class="la-visual-cap" id="la-mob-cap1">② キーボード表示中も入力欄が広く保たれ、「反映する」が隠れず執筆可能</p>
-            </div>
-            <div class="la-mobile-card" data-zoom-src="/images/paper-editor/mobile_write_03_format_panel.png">
-              <div class="la-mobile-img-wrap">
-                <img src="/images/paper-editor/mobile_write_03_format_panel.png" alt="スマホ画面で書式ボタンを開いて文字サイズ・ルビ・字下げを設定する画面" loading="lazy">
-              </div>
-              <p class="la-visual-cap" id="la-mob-cap2">③ 上部の「書式」を押せば、ふりがな・漢文返り点・字下げ・傍線もスマホで設定</p>
+              <p class="la-visual-cap" id="la-ba-cap9">左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面</p>
             </div>
           </div>
         </div>
 
         <div class="la-showcase-section">
           <div class="la-sub-heading is-sample-sec">
-            <span id="la-smp-heading">🗂️ ブラウザですぐ開いて試せる代表サンプル（登録・Googleログイン不要）</span>
+            <span id="la-smp-heading">ブラウザですぐ開ける代表サンプル（登録・Googleログイン不要）</span>
             <span class="la-sub-note" id="la-smp-note">押すとサンプル入りのエディタが開きます</span>
           </div>
           <div class="la-samples-grid">
             <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="la-sample-btn is-featured">
-              <span class="la-sample-title" id="la-smp-t0">🗂️ 全機能見本（段組・表・ルビ・脚注）</span>
+              <span class="la-sample-title" id="la-smp-t0">全機能見本（段組・表・ルビ・脚注）</span>
               <span class="la-sample-sub" id="la-smp-s0">見出し・2〜3段組・縦横表・囲み枠・画像を網羅</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t1">📜 古文・漢文・国語問題（B4横）</span>
+              <span class="la-sample-title" id="la-smp-t1">古文・漢文・国語問題（B4横）</span>
               <span class="la-sample-sub" id="la-smp-s1">合体返り点・ルビ外傍線・波線・空欄枠・解答表</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t2">🌐 原稿用紙・スマホ幅（200字詰め）</span>
+              <span class="la-sample-title" id="la-smp-t2">原稿用紙・スマホ幅（200字詰め）</span>
               <span class="la-sample-sub" id="la-smp-s2">緑マス目・ルビ欄つき小説・エッセイ（Googleサイト対応）</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t3">📖 縦書き小説・B6判（のど余白・EPUB）</span>
-              <span class="la-sample-sub" id="la-smp-s3">.txt / .md 読込・文庫〜A5書籍判型・Kindle出力</span>
+              <span class="la-sample-title" id="la-smp-t3">縦書き小説・B6判（のど余白・EPUB 3 対応）</span>
+              <span class="la-sample-sub" id="la-smp-s3">.txt / .md インポート・文庫〜A5書籍判型・Kindle出力</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=oshinagaki" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t4">🍶 縦書きお品書き（B5縦・飾り枠）</span>
+              <span class="la-sample-title" id="la-smp-t4">縦書きお品書き（B5縦・飾り枠）</span>
               <span class="la-sample-sub" id="la-smp-s4">全面透かし飾り枠＋料理名・価格の上下揃え縦書き表</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t5">📰 会報・広報紙（縦書き＋横書き＋表）</span>
+              <span class="la-sample-title" id="la-smp-t5">会報・広報紙（縦書き＋横書き＋表）</span>
               <span class="la-sample-sub" id="la-smp-s5">題字＋縦書き記事＋横書き囲み枠の混在レイアウト</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=certificate" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t6">🏅 賞状・証書・辞令・命名書（A4縦）</span>
+              <span class="la-sample-title" id="la-smp-t6">賞状・証書・辞令・命名書（A4縦）</span>
               <span class="la-sample-sub" id="la-smp-s6">金茶飾り枠透かし・表彰状／修了証／社訓など5種</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t7">✉️ A4縦で作る定形封筒（縦書き宛名）</span>
+              <span class="la-sample-title" id="la-smp-t7">A4縦で作る定形封筒（縦書き宛名）</span>
               <span class="la-sample-sub" id="la-smp-s7">郵便番号枠＋縦書き宛名＋表面に点線が出ない折り線</span>
             </a>
             <a href="https://linealigned.wasabikarashi.com/?sample=korean" target="_blank" rel="noopener" class="la-sample-btn">
-              <span class="la-sample-title" id="la-smp-t8">🌏 台湾直書・韓国縦書テスト（B4横）</span>
+              <span class="la-sample-title" id="la-smp-t8">台湾直書・韓国縦書テスト（B4横）</span>
               <span class="la-sample-sub" id="la-smp-s8">中央句読点・注音＋韓漢ルビ・傍線・空欄枠・解答表</span>
             </a>
           </div>
           <div class="la-bottom-bar">
-            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app-bot">✏️ 白紙から無料で試す（手元 .docx / .md 読込）</a>
-            <a href="/linealigned/" class="btn-more-lp" id="la-btn-more-lp">📖 全サンプル・料金・詳しい説明を見る ➔</a>
-            <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-buy" id="la-btn-buy-bot">🔑 製品版キーを購入（買い切り $7.00）</a>
+            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-app" id="la-btn-app-bot">新規作成・ローカルファイルをインポート</a>
+            <a href="/linealigned/" class="btn-more-lp" id="la-btn-more-lp">全20サンプル・詳しい説明を見る</a>
+            <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-buy" id="la-btn-buy-bot">製品版を購入（買い切り $7.00）</a>
           </div>
         </div>
       </article>
@@ -1025,7 +1023,7 @@
 
     <section id="dept-reading" class="dept-section">
       <div class="dept-header">
-        <h2 class="dept-title" id="reading-heading">📚 よみもの</h2>
+        <h2 class="dept-title" id="reading-heading">よみもの</h2>
         <span class="dept-sub" id="reading-sub">歴史地図と連動して読む古典・世界文学シリーズ</span>
       </div>
 
@@ -1100,68 +1098,67 @@
     const PORTAL_I18N = {
       'ja': {
         brand: 'わさびとからし',
-        jumpTools: '🛠 ツール',
-        jumpReading: '📚 よみもの',
-        toolsHeading: '🛠 ツール',
-        toolsSub: 'ブラウザですぐに試せる行間固定・縦書き組版ソフト',
+        jumpTools: 'ツール',
+        jumpReading: 'よみもの',
+        toolsHeading: 'ツール',
+        toolsSub: 'ブラウザですぐ使える行間固定・縦書き組版ソフト',
         laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
-        laS1: '１．GoogleドキュメントもWord（.docx）もMarkdown（.md）も読み込めて、',
-        laS2: '２．ルーズリーフのように行間を固定。',
-        laS3: '３．縦書きとふりがな・漢文（返り点・送り仮名）も簡単に。',
-        laS4: '４．印刷（PDF）・画像（PNG）・フォント内蔵HTML（1ファイル）・電子書籍（EPUB）も出力。',
-        laLead: '見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置がきれいに揃います。お店の印刷・SNS画像にも、Webにそのまま設置できるフォント内蔵HTMLにも、Kindleなどの縦書き本にも使えます。',
-        laTrust: 'インストール不要・Googleアカウント不要で スマホ・タブレット・Mac・Windows・Chromebook のブラウザからすぐに執筆・体験できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
-        laBtnApp: '🚀 アプリを試す（無料）',
-        laBtnDetail: '📖 詳しい説明・見本を見る ➔',
-        laBtnBuy: '🔑 製品版を購入（$7.00）',
-        laVisH0: '１．Word（.docx）・Googleドキュメントを読み込み',
-        laVisH1: '２．Markdown（.md）・テキスト（.txt）を読み込み',
-        laVisH2: '３．ルーズリーフのように行間を固定（ミリ単位指定）',
-        laVisH3: '４．2段・3段組でも隣り合う段の行位置が横一線に揃う',
-        laVisH4: '５．縦書き枠・横書き枠・表・画像を1ページに配置',
-        laVisH5: '６．ふりがな・漢文（返り点・送り仮名）・国語テスト組版',
-        laVisH6: '７．印刷（PDF）・画像（PNG）に出力',
-        laVisH7: '８．HTML（1ファイル）に出力',
-        laVisH8: '９．縦書き電子書籍（EPUB 3）に出力',
+        laS1: '1. iPad・Surface不要。Androidタブレット・スマホ・PCのブラウザでそのまま使える。',
+        laS2: '2. Word（.docx）・Googleドキュメント・Markdown（.md）・テキストをインポート。',
+        laS3: '3. ルーズリーフのように行間固定（左右の行が揃う2段・3段組み）。',
+        laS4: '4. 縦書きとふりがな・漢文（返り点・送り仮名）・原稿用紙も簡単に。',
+        laS5: '5. 印刷（PDF）・画像（PNG）・HTMLエクスポート・電子書籍（EPUB 3 対応）。',
+        laLead: '見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置が揃います。印刷・SNS画像・HTMLエクスポート・Kindle向け縦書き電子書籍までブラウザだけで完結します。',
+        laTrust: 'インストール不要・Googleアカウント不要で、Androidタブレット・スマホ・Mac・Windows・Chromebook のブラウザからそのまま執筆できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
+        laBtnApp: '無料で始める',
+        laBtnDetail: '詳しい説明・全20サンプルを見る',
+        laBtnBuy: '製品版を購入（$7.00）',
+        laVisH0: '1. Word（.docx）・Googleドキュメントをインポート',
+        laVisH1: '2. Markdown（.md）・テキスト（.txt）をインポート',
+        laVisH2: '3. ルーズリーフのように行間固定',
+        laVisH3: '4. 左右の行が揃う2段・3段組み',
+        laVisH4: '5. 縦書き枠・横書き枠・表・画像を1ページに配置',
+        laVisH5: '6. ふりがな・漢文（返り点・送り仮名）・国語テスト組版',
+        laVisH6: '7. 印刷（PDF）・画像（PNG）出力',
+        laVisH7: '8. HTMLエクスポート（選んだ書体のまま表示）',
+        laVisH8: '9. 縦書き電子書籍（EPUB 3 対応）',
+        laVisH9: '10. Androidタブレット・スマホ・PCのブラウザでそのまま執筆',
         laBaCap0: '左：見出し・ルビ・表などの書式対応早見図 ／ 右：罫線グリッドに沿った枠として読み込み',
         laBaCap1: '左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）',
         laBaCap2: '左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（文字が欠けず行の位置が揃う）',
-        laBaCap3: '左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組',
+        laBaCap3: '左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組み',
         laBaCap4: '左：縦横枠の混在配置と並び替え（会報・広報紙） ／ 右：右から左へ並ぶ縦書き表エディタ',
         laBaCap5: '左：漢字を囲む3枠でふりがな・送り仮名・返り点を入力 ／ 右：B4横テスト紙面（傍線・波線・空欄枠）',
         laBaCap6: '左：書籍判型・のど余白・柱・ページ番号設定 ／ 右：表書き・氏名を編集できるA4のし紙見本',
-        laBaCap7: '左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体内蔵HTML（1ファイル）でのWeb表示',
-        laBaCap8: '左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3書き出し設定',
-        laFeatHeading: '✨ 9つの主な特徴（画像をクリックすると拡大できます）',
+        laBaCap7: '左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体を埋め込んだHTMLエクスポートのWeb表示',
+        laBaCap8: '左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3 書き出し設定',
+        laBaCap9: '左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面',
+        laFeatHeading: '10の主な特徴（画像をクリックすると拡大できます）',
         laFeatNote: '見出しを押すと詳しい解説へ移動します',
-        laMobHeading: '📱 スマートフォンのブラウザでもそのまま縦書き原稿を書けます（専用アプリ不要）',
-        laMobCap0: '① 縦書き紙面・原稿用紙の表示（2本指ピンチで拡大縮小、段落タップで編集）',
-        laMobCap1: '② キーボード表示中も入力欄が広く保たれ、「反映する」が隠れず執筆可能',
-        laMobCap2: '③ 上部の「書式」を押せば、ふりがな・漢文返り点・字下げ・傍線もスマホで設定',
-        laSmpHeading: '🗂️ ブラウザですぐ開いて試せる代表サンプル（登録・Googleログイン不要）',
+        laSmpHeading: 'ブラウザですぐ開ける代表サンプル（登録・Googleログイン不要）',
         laSmpNote: '押すとサンプル入りのエディタが開きます',
-        laSmpT0: '🗂️ 全機能見本（段組・表・ルビ・脚注）',
+        laSmpT0: '全機能見本（段組・表・ルビ・脚注）',
         laSmpS0: '見出し・2〜3段組・縦横表・囲み枠・画像を網羅',
-        laSmpT1: '📜 古文・漢文・国語問題（B4横）',
+        laSmpT1: '古文・漢文・国語問題（B4横）',
         laSmpS1: '合体返り点・ルビ外傍線・波線・空欄枠・解答表',
-        laSmpT2: '🌐 原稿用紙・スマホ幅（200字詰め）',
+        laSmpT2: '原稿用紙・スマホ幅（200字詰め）',
         laSmpS2: '緑マス目・ルビ欄つき小説・エッセイ（Googleサイト対応）',
-        laSmpT3: '📖 縦書き小説・B6判（のど余白・EPUB）',
-        laSmpS3: '.txt / .md 読込・文庫〜A5書籍判型・Kindle出力',
-        laSmpT4: '🍶 縦書きお品書き（B5縦・飾り枠）',
+        laSmpT3: '縦書き小説・B6判（のど余白・EPUB 3 対応）',
+        laSmpS3: '.txt / .md インポート・文庫〜A5書籍判型・Kindle出力',
+        laSmpT4: '縦書きお品書き（B5縦・飾り枠）',
         laSmpS4: '全面透かし飾り枠＋料理名・価格の上下揃え縦書き表',
-        laSmpT5: '📰 会報・広報紙（縦書き＋横書き＋表）',
+        laSmpT5: '会報・広報紙（縦書き＋横書き＋表）',
         laSmpS5: '題字＋縦書き記事＋横書き囲み枠の混在レイアウト',
-        laSmpT6: '🏅 賞状・証書・辞令・命名書（A4縦）',
+        laSmpT6: '賞状・証書・辞令・命名書（A4縦）',
         laSmpS6: '金茶飾り枠透かし・表彰状／修了証／社訓など5種',
-        laSmpT7: '✉️ A4縦で作る定形封筒（縦書き宛名）',
+        laSmpT7: 'A4縦で作る定形封筒（縦書き宛名）',
         laSmpS7: '郵便番号枠＋縦書き宛名＋表面に点線が出ない折り線',
-        laSmpT8: '🌏 台湾直書・韓国縦書テスト（B4横）',
+        laSmpT8: '台湾直書・韓国縦書テスト（B4横）',
         laSmpS8: '中央句読点・注音＋韓漢ルビ・傍線・空欄枠・解答表',
-        laBtnAppBot: '✏️ 白紙から無料で試す（手元 .docx / .md 読込）',
-        laBtnMoreLp: '📖 全サンプル・料金・詳しい説明を見る ➔',
-        laBtnBuyBot: '🔑 製品版キーを購入（買い切り $7.00）',
-        readingHeading: '📚 よみもの',
+        laBtnAppBot: '新規作成・ローカルファイルをインポート',
+        laBtnMoreLp: '全20サンプル・詳しい説明を見る',
+        laBtnBuyBot: '製品版を購入（買い切り $7.00）',
+        readingHeading: 'よみもの',
         readingSub: '歴史地図と連動して読む古典・世界文学シリーズ',
         tkTitle: '地図と一緒によむ三国志',
         tkMeta: '正史『三國志』陳寿本文・裴松之注（全65巻完結・縦横切替・4言語対照 ／ 試読無料・買い切り $8.00）',
@@ -1188,29 +1185,31 @@
       },
       'en': {
         brand: 'Wasabi & Karashi',
-        jumpTools: '🛠 Tool',
-        jumpReading: '📚 Classics',
-        toolsHeading: '🛠 Tool',
+        jumpTools: 'Tools',
+        jumpReading: 'Classics',
+        toolsHeading: 'Tools',
         toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
         laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
-        laS1: '1. Import Google Docs, Word (.docx), and Markdown (.md) files,',
-        laS2: '2. Lock line spacing like ruled loose-leaf paper.',
-        laS3: '3. Typeset vertical text, furigana, and Kanbun marks (return marks & okurigana) easily.',
-        laS4: '4. Export to Print (PDF), Image (PNG), Font-Embedded HTML (single file), and eBook (EPUB).',
-        laLead: 'Even with large headings or ruby annotations, single lines never stretch unevenly and text never clips—keeping row positions neatly aligned across the entire page. Suitable for shop printouts, social media images, font-embedded HTML pages for websites, and vertical eBooks.',
-        laTrust: 'No installation or Google account required—write and preview directly in your phone, tablet, Mac, Windows, or Chromebook browser ($7.00 one-time purchase; Google authorization is used only when opening Google Docs or saving to Google Drive).',
-        laBtnApp: '🚀 Try the App (Free)',
-        laBtnDetail: '📖 Full Overview & Live Samples ➔',
-        laBtnBuy: '🔑 Buy License ($7.00)',
-        laVisH0: '1. Import Word (.docx) & Google Docs with Formatting',
-        laVisH1: '2. Direct Import of Markdown (.md) & Plain Text (.txt)',
-        laVisH2: '3. Lock Line Spacing Like Ruled Loose-Leaf Paper (mm Pitch)',
-        laVisH3: '4. 2- & 3-Column Layouts with Aligned Rows Across Columns',
-        laVisH4: '5. Combine Vertical/Horizontal Blocks, Tables & Images on One Page',
+        laS1: '1. No iPad or Surface needed. Write directly in Android tablet, phone, and PC browsers.',
+        laS2: '2. Import Word (.docx), Google Docs, Markdown (.md), and plain text (.txt).',
+        laS3: '3. Fixed line spacing like ruled loose-leaf paper (aligned 2- and 3-column rows).',
+        laS4: '4. Vertical writing, furigana, Kanbun marks (return marks & okurigana), and manuscript grids.',
+        laS5: '5. Export to Print (PDF), Image (PNG), HTML Export, and Vertical eBook (EPUB 3).',
+        laLead: 'Even with large headings or ruby annotations, single lines never stretch unevenly and text never clips—keeping row positions aligned across the page. From printouts and images to HTML export and vertical EPUB 3 books, everything runs in your browser.',
+        laTrust: 'No installation or Google account required—write directly in your Android tablet, phone, Mac, Windows, or Chromebook browser ($7.00 one-time purchase; Google sign-in is used only when opening Google Docs or saving to Google Drive).',
+        laBtnApp: 'Start Free',
+        laBtnDetail: 'Details & All 20 Samples',
+        laBtnBuy: 'Buy License ($7.00)',
+        laVisH0: '1. Import Word (.docx) & Google Docs',
+        laVisH1: '2. Import Markdown (.md) & Plain Text (.txt)',
+        laVisH2: '3. Fixed Line Spacing Like Ruled Loose-Leaf Paper',
+        laVisH3: '4. 2- & 3-Column Layouts with Aligned Rows',
+        laVisH4: '5. Combine Vertical/Horizontal Blocks, Tables & Images',
         laVisH5: '6. Furigana, Kanbun Marks & Language Exam Sheets',
-        laVisH6: '7. Export to Print (PDF) & High-Resolution Image (PNG)',
-        laVisH7: '8. Export to Single-File HTML (Embedded Subset Fonts)',
-        laVisH8: '9. Direct Export to Vertical eBook (EPUB 3)',
+        laVisH6: '7. Print (PDF) & Image (PNG) Export',
+        laVisH7: '8. HTML Export (Preserves Selected Fonts)',
+        laVisH8: '9. Vertical eBook (EPUB 3)',
+        laVisH9: '10. Write Directly in Android Tablet, Phone & PC Browsers',
         laBaCap0: 'Left: Supported formatting tags overview / Right: Flowed into ruled grid blocks',
         laBaCap1: 'Left: Raw Markdown (.md) source / Right: Imported vertical layout (headings, ruby & lists)',
         laBaCap2: 'Left: Fixed line spacing in Word (clipped) / Right: Line-aligned (no clipping, rows stay aligned)',
@@ -1218,38 +1217,35 @@
         laBaCap4: 'Left: Mixed blocks for newsletters & bulletins / Right: Right-to-left vertical table editor',
         laBaCap5: 'Left: 3-box input for furigana, okurigana & return marks / Right: B4 exam with side-lines & blanks',
         laBaCap6: 'Left: Book trim sizes, spine gutters & page numbers / Right: Editable A4 print templates',
-        laBaCap7: 'Left: B5 vertical menu with border watermark / Right: Identical Web display via single .html file',
+        laBaCap7: 'Left: B5 vertical menu with border watermark / Right: Identical Web display via HTML export',
         laBaCap8: 'Left: B6 vertical novel spread / Right: EPUB 3 export with cover, auto TOC & colophon',
-        laFeatHeading: '✨ 9 Key Features (Click any image to enlarge)',
-        laFeatNote: 'Click a card title to view full details',
-        laMobHeading: '📱 Write & Edit Vertical Manuscripts Directly in Your Smartphone Browser (No App Install)',
-        laMobCap0: '1. Vertical page & manuscript grid view (pinch to zoom, tap any block to edit)',
-        laMobCap1: '2. Clean writing area above the mobile keyboard with always-visible Apply controls',
-        laMobCap2: '3. Tap Format to set furigana, Kanbun marks, indents, and side-lines on mobile',
-        laSmpHeading: '🗂️ Live Samples You Can Open Right in Your Browser (No Sign-Up or Google Login)',
+        laBaCap9: 'Left: Manuscript grid & pinch-zoom in Android browser / Right: Clean writing area above keyboard',
+        laFeatHeading: '10 Key Features (Click any image to enlarge)',
+        laFeatNote: 'Click a heading to jump to full details',
+        laSmpHeading: 'Featured Live Samples (No Sign-Up or Google Login)',
         laSmpNote: 'Click any item to launch the editor with that sample',
-        laSmpT0: '🗂️ All-Features Sample (Columns, Tables, Ruby & Footnotes)',
+        laSmpT0: 'All-Features Sample (Columns, Tables, Ruby & Footnotes)',
         laSmpS0: 'Headings, 2/3 columns, merged tables, callouts & images',
-        laSmpT1: '📜 Classical Japanese & Kanbun Exam (B4 Landscape)',
+        laSmpT1: 'Classical Japanese & Kanbun Exam (B4 Landscape)',
         laSmpS1: 'Combined return marks, outer side-lines, blank boxes & answer table',
-        laSmpT2: '🌐 Mobile-Width Manuscript Grid (200 Cells)',
+        laSmpT2: 'Mobile-Width Manuscript Grid (200 Cells)',
         laSmpS2: '10×20 green ruled grid with ruby lane (ready for Google Sites)',
-        laSmpT3: '📖 Vertical Novel · B6 Book & EPUB 3',
-        laSmpS3: '.txt / .md import, 5 book trim sizes, gutter margin & Kindle export',
-        laSmpT4: '🍶 Vertical Restaurant Menu (B5 + Frame Watermark)',
+        laSmpT3: 'Vertical Novel · B6 Book (Gutter & EPUB 3)',
+        laSmpS3: '.txt / .md import, 5 book trim sizes & Kindle export',
+        laSmpT4: 'Vertical Restaurant Menu (B5 + Frame Watermark)',
         laSmpS4: 'Decorative border watermark + aligned dish & price vertical table',
-        laSmpT5: '📰 Newsletter & Bulletin (Vertical + Horizontal + Table)',
+        laSmpT5: 'Newsletter & Bulletin (Vertical + Horizontal + Table)',
         laSmpS5: 'Banner + vertical articles + stacked horizontal callout boxes',
-        laSmpT6: '🏅 Certificates, Appointments & Motto (A4, 5 Types)',
+        laSmpT6: 'Certificates, Appointments & Motto (A4, 5 Types)',
         laSmpS6: 'Gold-brown frame watermark for awards, diplomas & mottos',
-        laSmpT7: '✉️ Foldable A4 Postal Envelope (Vertical Address)',
+        laSmpT7: 'Foldable A4 Postal Envelope (Vertical Address)',
         laSmpS7: 'Postal code boxes + vertical address + clean fold guides on A4',
-        laSmpT8: '🌏 Taiwan & Korean Vertical Exam (B4 Landscape)',
+        laSmpT8: 'Taiwan & Korean Vertical Exam (B4 Landscape)',
         laSmpS8: 'Centered marks & Bopomofo + Hanja ruby, side-lines & blanks',
-        laBtnAppBot: '✏️ Open Blank Editor (Free Trial / Import .docx or .md)',
-        laBtnMoreLp: '📖 See All Samples, Pricing & Full Details ➔',
-        laBtnBuyBot: '🔑 Buy Full License Key ($7.00 One-Time)',
-        readingHeading: '📚 Classics',
+        laBtnAppBot: 'New Document / Import Local File',
+        laBtnMoreLp: 'View All 20 Samples & Details',
+        laBtnBuyBot: 'Buy License ($7.00 One-Time)',
+        readingHeading: 'Classics',
         readingSub: 'Classical & world literature readers linked with historical maps',
         tkTitle: 'Reading the Three Kingdoms with Maps',
         tkMeta: 'Records of the Three Kingdoms & Pei Songzhi Annotations (All 65 Vols Complete · 4 Languages · Free Trial / $8.00 Lifetime)',
@@ -1276,29 +1272,31 @@
       },
       'zh-CN': {
         brand: '山葵与芥末',
-        jumpTools: '🛠 排版工具',
-        jumpReading: '📚 经典阅读',
-        toolsHeading: '🛠 排版工具',
-        toolsSub: '打开浏览器即可试用的固定行距与竖排排版软件',
+        jumpTools: '排版工具',
+        jumpReading: '经典阅读',
+        toolsHeading: '排版工具',
+        toolsSub: '打开浏览器即可使用的固定行距与竖排排版软件',
         laTitle: 'Line-aligned — 固定行距与竖排排版软件',
-        laS1: '1. 支持读取 Google 文档、Word（.docx）与 Markdown（.md），',
-        laS2: '2. 像活页横线纸一样固定行距。',
-        laS3: '3. 轻松编排竖排文字、注音与汉文训读（返点·送假名）。',
-        laS4: '4. 输出为打印（PDF）、图片（PNG）、内嵌字体 HTML（单文件）与电子书（EPUB）。',
-        laLead: '加入大标题或注音时不会令单行行距失衡，文字也不会被裁切，整页行位保持整齐一致。可用于门店菜单打印、社交平台图片、可直接部署到网站的内嵌字体单文件 HTML 以及竖排电子书。',
-        laTrust: '免安装、无需 Google 账号，在手机、平板、Mac、Windows、Chromebook 浏览器中即可直接撰写与试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
-        laBtnApp: '🚀 免费试用应用',
-        laBtnDetail: '📖 查看详细介绍与实机范例 ➔',
-        laBtnBuy: '🔑 购买正式版（$7.00）',
-        laVisH0: '1. 带格式读取 Word（.docx）与 Google 文档',
-        laVisH1: '2. 直接读取 Markdown（.md）与纯文本（.txt）',
-        laVisH2: '3. 像活页横线纸一样固定行距（毫米自由指定）',
-        laVisH3: '4. 双栏·三栏排版中相邻栏位行位置水平对齐',
+        laS1: '1. 无需 iPad 或 Surface，Android 平板、手机与电脑浏览器皆可直接使用。',
+        laS2: '2. 导入 Word（.docx）、Google 文档、Markdown（.md）与纯文本。',
+        laS3: '3. 像活页横线纸一样固定行距（左右行位对齐的双栏·三栏排版）。',
+        laS4: '4. 轻松编排竖排文字、注音、汉文训读（返点·送假名）与方格稿纸。',
+        laS5: '5. 支持打印（PDF）、图片（PNG）、HTML 导出与竖排电子书（EPUB 3）。',
+        laLead: '加入大标题或注音时不会令单行行距失衡，文字也不会被裁切，整页行位保持整齐一致。从门店印刷、图片导出到 HTML 导出与竖排电子书，在浏览器中即可完成。',
+        laTrust: '免安装、无需 Google 账号，在 Android 平板、手机、Mac、Windows、Chromebook 浏览器中即可直接撰写与试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
+        laBtnApp: '免费开始',
+        laBtnDetail: '查看详细说明与全部 20 个范例',
+        laBtnBuy: '购买正式版（$7.00）',
+        laVisH0: '1. 导入 Word（.docx）与 Google 文档',
+        laVisH1: '2. 导入 Markdown（.md）与纯文本（.txt）',
+        laVisH2: '3. 像活页横线纸一样固定行距',
+        laVisH3: '4. 左右行位对齐的双栏·三栏排版',
         laVisH4: '5. 同一页混排竖排框·横排框·表格与图片',
         laVisH5: '6. 注音·汉文训读（返点·送假名）与试卷排版',
-        laVisH6: '7. 输出为打印（PDF）与高清图片（PNG）',
-        laVisH7: '8. 输出为单文件 HTML（内嵌所用字体）',
-        laVisH8: '9. 直接导出竖排电子书（EPUB 3）',
+        laVisH6: '7. 打印（PDF）与图片（PNG）输出',
+        laVisH7: '8. HTML 导出（保留所选字体外观）',
+        laVisH8: '9. 竖排电子书（支持 EPUB 3）',
+        laVisH9: '10. 在 Android 平板、手机与电脑浏览器直接撰写',
         laBaCap0: '左：标题、注音、表格等格式支持一览 ／ 右：按网格线自动排入版面区块',
         laBaCap1: '左：Markdown（.md）原始文本 ／ 右：读取后的竖排版面（保留标题、注音与列表）',
         laBaCap2: '左：Word 固定行距（大字与注音被裁切） ／ 右：Line-aligned（文字不裁切且行位整齐）',
@@ -1306,38 +1304,35 @@
         laBaCap4: '左：会讯·宣传报的竖横混排与拖拽排序 ／ 右：从右向左排列的竖排表格编辑器',
         laBaCap5: '左：围绕汉字的三框面板输入注音、送假名与返点 ／ 右：B4横向试卷（旁线·波浪线·填空框）',
         laBaCap6: '左：书籍开本、装订留白、页眉与页码设置 ／ 右：可编辑表书与姓名的 A4 礼签打印范例',
-        laBaCap7: '左：带花边框水印与无框线竖排表格的菜单 ／ 右：跨设备保持一致外观的单文件 HTML 网页',
+        laBaCap7: '左：带花边框水印与无框线竖排表格的菜单 ／ 右：内嵌字体的 HTML 导出网页显示',
         laBaCap8: '左：B6开本竖排小说对页预览 ／ 右：含封面、自动目录与版权页的 EPUB 3 导出设置',
-        laFeatHeading: '✨ 9 项核心特点（点击任意图片可放大查看）',
+        laBaCap9: '左：在 Android 浏览器中显示稿纸与双指缩放 ／ 右：键盘不遮挡的清爽输入界面',
+        laFeatHeading: '10 项主要特点（点击任意图片可放大查看）',
         laFeatNote: '点击各卡片标题可跳转至详细说明',
-        laMobHeading: '📱 手机浏览器亦可直接撰写与编排竖排原稿（免安装专用 App）',
-        laMobCap0: '① 竖排纸面与稿纸预览（支持双指缩放，点选段落即可编辑）',
-        laMobCap1: '② 弹出手机键盘时仍保留宽敞输入区，“应用”按钮不被遮挡',
-        laMobCap2: '③ 点选上方“格式”即可在手机设置注音、返点、缩进与旁线',
-        laSmpHeading: '🗂️ 浏览器一键打开试用的代表范例（免注册·免登录 Google）',
+        laSmpHeading: '浏览器一键打开的代表范例（免注册·免登录 Google）',
         laSmpNote: '点击即可打开载入该范例的编辑器',
-        laSmpT0: '🗂️ 全功能综合范例（分栏·表格·注音·脚注）',
+        laSmpT0: '全功能综合范例（分栏·表格·注音·脚注）',
         laSmpS0: '涵盖标题、2〜3栏、合并表格、边框与图片环绕',
-        laSmpT1: '📜 古文·汉文·语文试卷（B4横向）',
+        laSmpT1: '古文·汉文·语文试卷（B4横向）',
         laSmpS1: '合体返点、避开注音外侧旁线、波浪线、填空框与作答表',
-        laSmpT2: '🌐 手机宽度方格稿纸（200字·10列×20字）',
+        laSmpT2: '手机宽度方格稿纸（200字·10列×20字）',
         laSmpS2: '绿格双外框附注音栏，支持一键嵌入 Google 协作平台',
-        laSmpT3: '📖 竖排小说·B6开本（订口边距·EPUB 3）',
-        laSmpS3: '.txt / .md 读取、5种书籍开本与 Kindle 电子书导出',
-        laSmpT4: '🍶 竖排菜单（B5竖向·花边框水印）',
+        laSmpT3: '竖排小说·B6开本（订口边距·支持 EPUB 3）',
+        laSmpS3: '.txt / .md 导入、5种书籍开本与 Kindle 电子书导出',
+        laSmpT4: '竖排菜单（B5竖向·花边框水印）',
         laSmpS4: '整页花边框水印＋菜名居上、价格居下的无框线竖排表',
-        laSmpT5: '📰 会讯·宣传报（竖排＋横排＋表格）',
+        laSmpT5: '会讯·宣传报（竖排＋横排＋表格）',
         laSmpS5: '刊头＋竖排正文＋横排专栏框混排与空位堆叠',
-        laSmpT6: '🏅 奖状·证书·聘书·命名书（A4竖向5种）',
+        laSmpT6: '奖状·证书·聘书·命名书（A4竖向5种）',
         laSmpS6: '金茶双层花边框水印，含表彰状、结业证与社训范例',
-        laSmpT7: '✉️ A4竖向折叠标准信封（竖排收件人）',
+        laSmpT7: 'A4竖向折叠标准信封（竖排收件人）',
         laSmpS7: '邮编方格＋竖排收件人＋正面不留虚线的折叠裁切线',
-        laSmpT8: '🌏 台湾直排·韩国竖排试卷（B4横向）',
+        laSmpT8: '台湾直排·韩国竖排试卷（B4横向）',
         laSmpS8: '居中标点与注音＋韩汉旁注、旁线、填空框与作答栏',
-        laBtnAppBot: '✏️ 打开空白编辑器免费试用（读取本地 .docx / .md）',
-        laBtnMoreLp: '📖 查看全部范例、价格与详细介绍 ➔',
-        laBtnBuyBot: '🔑 购买正式版授权码（买断 $7.00）',
-        readingHeading: '📚 经典阅读',
+        laBtnAppBot: '新建文档 / 导入本地文件',
+        laBtnMoreLp: '查看全部 20 个范例与详细说明',
+        laBtnBuyBot: '购买正式版（买断 $7.00）',
+        readingHeading: '经典阅读',
         readingSub: '结合历史地图阅读古典与世界名著系列',
         tkTitle: '配图共读三国志',
         tkMeta: '陈寿《三国志》正文与裴松之注（全65卷完结·竖横切换·四语对照 ／ 免费试读·买断 $8.00）',
@@ -1364,29 +1359,31 @@
       },
       'zh-TW': {
         brand: '山葵與芥末',
-        jumpTools: '🛠 排版工具',
-        jumpReading: '📚 經典閱讀',
-        toolsHeading: '🛠 排版工具',
-        toolsSub: '開啟瀏覽器即可試用的固定行距與直書排版軟體',
+        jumpTools: '排版工具',
+        jumpReading: '經典閱讀',
+        toolsHeading: '排版工具',
+        toolsSub: '開啟瀏覽器即可使用的固定行距與直書排版軟體',
         laTitle: 'Line-aligned — 固定行距與直書排版軟體',
-        laS1: '1. 支援讀取 Google 文件、Word（.docx）與 Markdown（.md），',
-        laS2: '2. 像活頁紙罫線一樣固定行距。',
-        laS3: '3. 輕鬆編排直書文字、振假名／注音與漢文訓讀（返點・送假名）。',
-        laS4: '4. 匯出為列印（PDF）、圖片（PNG）、內嵌字體 HTML（單一檔案）與電子書（EPUB）。',
-        laLead: '加入大標題或注音時不會只讓單行行距撐開，文字也不會遭到裁切，整頁行位保持整齊一致。可用於店家菜單列印、社群圖片、可直接嵌入網站的內嵌字體單檔 HTML 以及直書電子書。',
-        laTrust: '免安裝、無須 Google 帳號，在手機、平板、Mac、Windows、Chromebook 瀏覽器即可直接撰寫與試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
-        laBtnApp: '🚀 免費試用應用',
-        laBtnDetail: '📖 查看詳細介紹與實機範例 ➔',
-        laBtnBuy: '🔑 購買正式版（$7.00）',
-        laVisH0: '1. 帶格式讀取 Word（.docx）與 Google 文件',
-        laVisH1: '2. 直接讀取 Markdown（.md）與純文字（.txt）',
-        laVisH2: '3. 像活頁紙罫線一樣固定行距（公釐自由指定）',
-        laVisH3: '4. 2 欄・3 欄排版時相鄰欄位行位水平對齊',
+        laS1: '1. 無須 iPad 或 Surface，Android 平板、手機與電腦瀏覽器皆可直接使用。',
+        laS2: '2. 匯入 Word（.docx）、Google 文件、Markdown（.md）與純文字。',
+        laS3: '3. 像活頁紙罫線一樣固定行距（左右行位對齊的 2 欄・3 欄排版）。',
+        laS4: '4. 輕鬆編排直書文字、振假名／注音、漢文訓讀（返點・送假名）與原稿紙。',
+        laS5: '5. 支援列印（PDF）、圖片（PNG）、HTML 匯出與直書電子書（支援 EPUB 3）。',
+        laLead: '加入大標題或注音時不會只讓單行行距撐開，文字也不會遭到裁切，整頁行位保持整齊一致。從店家菜單列印、圖片輸出到 HTML 匯出與直書電子書，都在瀏覽器內一次完成。',
+        laTrust: '免安裝、無須 Google 帳號，在 Android 平板、手機、Mac、Windows、Chromebook 瀏覽器即可直接撰寫與試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
+        laBtnApp: '免費開始',
+        laBtnDetail: '查看詳細說明與全部 20 個範例',
+        laBtnBuy: '購買正式版（$7.00）',
+        laVisH0: '1. 匯入 Word（.docx）與 Google 文件',
+        laVisH1: '2. 匯入 Markdown（.md）與純文字（.txt）',
+        laVisH2: '3. 像活頁紙罫線一樣固定行距',
+        laVisH3: '4. 左右行位對齊的 2 欄・3 欄排版',
         laVisH4: '5. 同一頁配置直書框・橫書框・表格與圖片',
         laVisH5: '6. 振假名／注音・漢文訓讀（返點・送假名）與試卷排版',
-        laVisH6: '7. 匯出為列印（PDF）與高解析圖片（PNG）',
-        laVisH7: '8. 匯出為單一檔案 HTML（內嵌所用字體）',
-        laVisH8: '9. 直接匯出直書電子書（EPUB 3）',
+        laVisH6: '7. 列印（PDF）與圖片（PNG）輸出',
+        laVisH7: '8. HTML 匯出（保留所選字體外觀）',
+        laVisH8: '9. 直書電子書（支援 EPUB 3）',
+        laVisH9: '10. 在 Android 平板、手機與電腦瀏覽器直接撰寫',
         laBaCap0: '左：標題、注音、表格等格式支援一覽 ／ 右：依罫線網格自動排入版面區塊',
         laBaCap1: '左：Markdown（.md）原始文字 ／ 右：讀取後的直書版面（保留標題、注音與清單）',
         laBaCap2: '左：Word 固定行距（標題與注音遭裁切） ／ 右：Line-aligned（文字不裁切且行位整齊）',
@@ -1394,38 +1391,35 @@
         laBaCap4: '左：會訊・宣傳報的直橫混排與拖曳排序 ／ 右：由右至左排列的直書表格編輯器',
         laBaCap5: '左：圍繞漢字的三框面板輸入注音、送假名與返點 ／ 右：B4橫向試卷（旁線・波浪線・填空框）',
         laBaCap6: '左：書籍開本、裝訂留白、頁眉與頁碼設定 ／ 右：可個別編輯表書與姓名的 A4 禮品熨斗紙',
-        laBaCap7: '左：附花邊框浮水印與無框線直書表格的菜單 ／ 右：跨手機與電腦維持一致外觀的單檔 HTML',
+        laBaCap7: '左：附花邊框浮水印與無框線直書表格的菜單 ／ 右：內嵌字體的 HTML 匯出網頁顯示',
         laBaCap8: '左：B6開本直書小說跨頁預覽 ／ 右：含封面、自動目錄與版權頁的 EPUB 3 匯出設定',
-        laFeatHeading: '✨ 9 項核心特點（點擊任意圖片可放大檢視）',
+        laBaCap9: '左：在 Android 瀏覽器中顯示原稿紙與雙指縮放 ／ 右：鍵盤不遮擋的清晰撰寫畫面',
+        laFeatHeading: '10 項主要特點（點擊任意圖片可放大檢視）',
         laFeatNote: '點擊各卡片標題可跳至詳細說明',
-        laMobHeading: '📱 手機瀏覽器亦可直接撰寫與編排直書原稿（免安裝專用 App）',
-        laMobCap0: '① 直書紙面與稿紙預覽（支援雙指縮放，點選段落即可編輯）',
-        laMobCap1: '② 彈出手機鍵盤時仍保留寬敞輸入區，「套用」按鈕不遭遮擋',
-        laMobCap2: '③ 點選上方「格式」即可在手機設定注音、返點、縮排與旁線',
-        laSmpHeading: '🗂️ 瀏覽器一鍵開啟試用的代表範例（免註冊・免登入 Google）',
+        laSmpHeading: '瀏覽器一鍵開啟的代表範例（免註冊・免登入 Google）',
         laSmpNote: '點擊即可開啟載入該範例的編輯器',
-        laSmpT0: '🗂️ 全功能綜合範例（多欄・表格・注音・腳註）',
+        laSmpT0: '全功能綜合範例（多欄・表格・注音・腳註）',
         laSmpS0: '涵蓋標題、2〜3欄、合併表格、框線與圖片配置',
-        laSmpT1: '📜 古文・漢文・國語試卷（B4橫向）',
+        laSmpT1: '古文・漢文・國語試卷（B4橫向）',
         laSmpS1: '合體返點、避開注音外側旁線、波浪線、填空框與作答表',
-        laSmpT2: '🌐 手機寬度方格稿紙（200字・10列×20字）',
+        laSmpT2: '手機寬度方格稿紙（200字・10列×20字）',
         laSmpS2: '綠格雙外框附注音欄，支援一鍵嵌入 Google 協作平台',
-        laSmpT3: '📖 直書小說・B6開本（裝訂邊・EPUB 3）',
-        laSmpS3: '.txt / .md 讀取、5種書籍開本與 Kindle 電子書匯出',
-        laSmpT4: '🍶 直書菜單（B5直向・花邊框浮水印）',
+        laSmpT3: '直書小說・B6開本（裝訂邊・支援 EPUB 3）',
+        laSmpS3: '.txt / .md 匯入、5種書籍開本與 Kindle 電子書匯出',
+        laSmpT4: '直書菜單（B5直向・花邊框浮水印）',
         laSmpS4: '滿版花邊框浮水印＋菜名居上、價格居下的無框線直書表',
-        laSmpT5: '📰 會訊・宣傳報（直書＋橫書＋表格）',
+        laSmpT5: '會訊・宣傳報（直書＋橫書＋表格）',
         laSmpS5: '刊頭＋直書內文＋橫書專欄框混排與下方空位堆疊',
-        laSmpT6: '🏅 獎狀・證書・聘書・命名書（A4直向5種）',
+        laSmpT6: '獎狀・證書・聘書・命名書（A4直向5種）',
         laSmpS6: '金茶雙層花邊框浮水印，含表彰狀、結業證與社訓範例',
-        laSmpT7: '✉️ A4直向摺疊標準信封（直書收件人）',
+        laSmpT7: 'A4直向摺疊標準信封（直書收件人）',
         laSmpS7: '郵遞區號格＋直書收件人＋正面不留虛線的裁切摺線',
-        laSmpT8: '🌏 台灣直書・韓國直排試卷（B4橫向）',
+        laSmpT8: '台灣直書・韓國直排試卷（B4橫向）',
         laSmpS8: '置中標點與注音＋韓漢旁註、旁線、填空框與作答欄',
-        laBtnAppBot: '✏️ 開啟空白編輯器免費試用（讀取本機 .docx / .md）',
-        laBtnMoreLp: '📖 查看全部範例、價格與詳細介紹 ➔',
-        laBtnBuyBot: '🔑 購買正式版授權碼（買斷 $7.00）',
-        readingHeading: '📚 經典閱讀',
+        laBtnAppBot: '新增文件 / 匯入本機檔案',
+        laBtnMoreLp: '查看全部 20 個範例與詳細說明',
+        laBtnBuyBot: '購買正式版（買斷 $7.00）',
+        readingHeading: '經典閱讀',
         readingSub: '結合歷史地圖閱讀古典與世界名著系列',
         tkTitle: '配圖共讀三國志',
         tkMeta: '陳壽《三國志》正文與裴松之注（全65卷完結・直橫切換・四語對照 ／ 免費試讀・買斷 $8.00）',
@@ -1452,29 +1446,31 @@
       },
       'ko': {
         brand: '와사비와 카라시',
-        jumpTools: '🛠 도구',
-        jumpReading: '📚 읽을거리',
-        toolsHeading: '🛠 도구',
-        toolsSub: '브라우저에서 바로 체험하는 줄간격 고정·세로쓰기 조판 소프트웨어',
+        jumpTools: '도구',
+        jumpReading: '읽을거리',
+        toolsHeading: '도구',
+        toolsSub: '브라우저에서 바로 사용하는 줄간격 고정·세로쓰기 조판 소프트웨어',
         laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
-        laS1: '1. Google 문서도 Word(.docx)도 Markdown(.md)도 불러올 수 있고,',
-        laS2: '2. 루즈리프 노트처럼 줄간격을 고정.',
-        laS3: '3. 세로쓰기와 후리가나·한문(반점·오쿠리가나)도 간편하게.',
-        laS4: '4. 인쇄(PDF)·이미지(PNG)·폰트 내장 HTML(단일 파일)·전자책(EPUB)도 출력.',
-        laLead: '큰 제목이나 루비를 넣어도 특정 줄만 벌어지거나 글자가 잘리지 않고 페이지 전체에서 줄 위치가 깔끔하게 정렬됩니다. 매장 인쇄물, SNS 이미지, 웹사이트에 바로 설치할 수 있는 폰트 내장 단일 HTML, 세로쓰기 전자책 제작에 활용할 수 있습니다.',
-        laTrust: '설치 및 Google 계정 없이 스마트폰·태블릿·Mac·Windows·Chromebook 브라우저에서 바로 집필·체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
-        laBtnApp: '🚀 앱 무료 체험',
-        laBtnDetail: '📖 상세 설명·샘플 모두 보기 ➔',
-        laBtnBuy: '🔑 정식판 구매 ($7.00)',
-        laVisH0: '1. Word(.docx)·Google 문서를 서식째 불러오기',
-        laVisH1: '2. Markdown(.md)·일반 텍스트(.txt) 직접 불러오기',
-        laVisH2: '3. 루즈리프 노트처럼 줄간격을 고정 (밀리미터 지정)',
-        laVisH3: '4. 2단·3단 조판에서도 이웃한 단의 줄 위치가 가로 일직선 정렬',
+        laS1: '1. iPad·Surface 불필요. Android 태블릿·스마트폰·PC 브라우저에서 그대로 사용.',
+        laS2: '2. Word(.docx)·Google 문서·Markdown(.md)·텍스트 파일 가져오기.',
+        laS3: '3. 루즈리프 노트처럼 줄간격 고정 (좌우 줄이 맞는 2단·3단 조판).',
+        laS4: '4. 세로쓰기·후리가나·한문(반점·오쿠리가나)·원고지도 간편하게.',
+        laS5: '5. 인쇄(PDF)·이미지(PNG)·HTML 내보내기·전자책(EPUB 3 지원).',
+        laLead: '큰 제목이나 루비를 넣어도 특정 줄만 벌어지거나 글자가 잘리지 않고 페이지 전체에서 줄 위치가 깔끔하게 정렬됩니다. 인쇄물·SNS 이미지·HTML 내보내기·세로쓰기 전자책까지 브라우저만으로 완성합니다.',
+        laTrust: '설치 및 Google 계정 없이 Android 태블릿·스마트폰·Mac·Windows·Chromebook 브라우저에서 바로 집필·체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
+        laBtnApp: '무료로 시작',
+        laBtnDetail: '상세 설명·전체 20개 샘플 보기',
+        laBtnBuy: '정식판 구매 ($7.00)',
+        laVisH0: '1. Word(.docx)·Google 문서 가져오기',
+        laVisH1: '2. Markdown(.md)·텍스트(.txt) 가져오기',
+        laVisH2: '3. 루즈리프 노트처럼 줄간격 고정',
+        laVisH3: '4. 좌우 줄이 맞는 2단·3단 조판',
         laVisH4: '5. 세로 상자·가로 상자·표·이미지를 한 페이지에 배치',
         laVisH5: '6. 후리가나·한문(반점·오쿠리가나)·국어 시험지 조판',
-        laVisH6: '7. 인쇄(PDF)·고해상도 이미지(PNG)로 출력',
-        laVisH7: '8. HTML(단일 파일)로 출력',
-        laVisH8: '9. 세로쓰기 전자책(EPUB 3)으로 직접 출력',
+        laVisH6: '7. 인쇄(PDF)·이미지(PNG) 출력',
+        laVisH7: '8. HTML 내보내기 (선택한 서체 그대로 표시)',
+        laVisH8: '9. 세로쓰기 전자책 (EPUB 3 지원)',
+        laVisH9: '10. Android 태블릿·스마트폰·PC 브라우저에서 그대로 집필',
         laBaCap0: '왼쪽: 제목·루비·표 등 서식 지원 일람 / 오른쪽: 괘선 그리드에 맞춘 칸으로 불러오기',
         laBaCap1: '왼쪽: Markdown(.md) 원본 텍스트 / 오른쪽: 불러온 직후의 세로쓰기 지면(제목·루비·목록 반영)',
         laBaCap2: '왼쪽: Word 고정 줄간격(제목·루비 잘림) / 오른쪽: Line-aligned(글자 잘림 없이 줄 위치 정렬)',
@@ -1482,38 +1478,35 @@
         laBaCap4: '왼쪽: 회보·홍보지의 세로·가로 혼합 배치 / 오른쪽: 우→좌 배열 세로쓰기 표 편집기',
         laBaCap5: '왼쪽: 한자를 둘러싼 3칸으로 후리가나·오쿠리가나·반점 입력 / 오른쪽: B4 가로 시험지(방선·빈칸)',
         laBaCap6: '왼쪽: 서적 판형·제본 여백·머리말·쪽번호 설정 / 오른쪽: 표제·이름 편집 가능한 A4 인쇄 샘플',
-        laBaCap7: '왼쪽: 장식 테두리 워터마크와 세로 표 메뉴판 / 오른쪽: 서체 내장 단일 HTML 웹 표시',
+        laBaCap7: '왼쪽: 장식 테두리 워터마크와 세로 표 메뉴판 / 오른쪽: 선택한 서체를 포함한 HTML 내보내기 웹 표시',
         laBaCap8: '왼쪽: B6판 세로쓰기 소설 펼침면 / 오른쪽: 표지·자동 목차·판권 포함 EPUB 3 출력 설정',
-        laFeatHeading: '✨ 9가지 주요 특징 (이미지를 클릭하면 크게 볼 수 있습니다)',
+        laBaCap9: '왼쪽: Android 브라우저의 원고지 표시 및 핀치 확대 / 오른쪽: 키보드에 가리지 않는 집필 화면',
+        laFeatHeading: '10가지 주요 특징 (이미지를 클릭하면 크게 볼 수 있습니다)',
         laFeatNote: '제목을 누르면 상세 설명으로 이동합니다',
-        laMobHeading: '📱 스마트폰 브라우저에서도 그대로 세로쓰기 원고를 집필할 수 있습니다 (전용 앱 불필요)',
-        laMobCap0: '① 세로 지면·원고지 표시 (두 손가락 핀치 확대·축소, 단락 탭으로 편집)',
-        laMobCap1: '② 키보드가 올라와도 넓은 입력창이 유지되며 「반영」 버튼이 가려지지 않음',
-        laMobCap2: '③ 상단의 「서식」을 누르면 루비·반점·들여쓰기·방선도 스마트폰에서 설정',
-        laSmpHeading: '🗂️ 브라우저에서 바로 열어 시험하는 대표 샘플 (가입·Google 로그인 불필요)',
+        laSmpHeading: '브라우저에서 바로 여는 대표 샘플 (가입·Google 로그인 불필요)',
         laSmpNote: '누르면 해당 샘플이 담긴 에디터가 열립니다',
-        laSmpT0: '🗂️ 전체 기능 종합 샘플 (다단·표·루비·각주)',
+        laSmpT0: '전체 기능 종합 샘플 (다단·표·루비·각주)',
         laSmpS0: '제목·2~3단·셀 병합 표·글상자·이미지 배치 총망라',
-        laSmpT1: '📜 고문·한문·국어 시험지 (B4 가로)',
+        laSmpT1: '고문·한문·국어 시험지 (B4 가로)',
         laSmpS1: '합체 반점·루비 바깥 방선·물결선·빈칸 상자·답안표',
-        laSmpT2: '🌐 원고지·스마트폰 폭 (200자·10열×20자)',
+        laSmpT2: '원고지·스마트폰 폭 (200자·10열×20자)',
         laSmpS2: '초록 원고지 칸·루비칸 포함 (Google 사이트 게시 대응)',
-        laSmpT3: '📖 세로 소설·B6판 (제본 여백·EPUB 3)',
-        laSmpS3: '.txt / .md 불러오기, 5종 서적 판형 및 Kindle 출력',
-        laSmpT4: '🍶 세로쓰기 메뉴판 (B5 세로·장식 테두리)',
+        laSmpT3: '세로 소설·B6판 (제본 여백·EPUB 3 지원)',
+        laSmpS3: '.txt / .md 가져오기, 5종 서적 판형 및 Kindle 출력',
+        laSmpT4: '세로쓰기 메뉴판 (B5 세로·장식 테두리)',
         laSmpS4: '전면 장식 워터마크 + 요리명 상단·가격 하단 정렬 세로 표',
-        laSmpT5: '📰 회보·홍보지 (세로쓰기＋가로쓰기＋표)',
+        laSmpT5: '회보·홍보지 (세로쓰기＋가로쓰기＋표)',
         laSmpS5: '제호 + 세로 본문 + 가로 글상자 혼합 레이아웃',
-        laSmpT6: '🏅 상장·수료증·사령장·명명서 (A4 세로 5종)',
+        laSmpT6: '상장·수료증·사령장·명명서 (A4 세로 5종)',
         laSmpS6: '장식 테두리 워터마크·표창장/수료증/사훈 등 5종 수록',
-        laSmpT7: '✉️ A4 세로로 접는 정형 봉투 (세로 주소)',
+        laSmpT7: 'A4 세로로 접는 정형 봉투 (세로 주소)',
         laSmpS7: '우편번호 칸 + 세로 주소 + 앞면에 점선이 남지 않는 접는 선',
-        laSmpT8: '🌏 대만 직서·한국 세로쓰기 시험지 (B4 가로)',
+        laSmpT8: '대만 직서·한국 세로쓰기 시험지 (B4 가로)',
         laSmpS8: '중앙 문장부호·주음 + 한자 독음·방선·빈칸·답안표',
-        laBtnAppBot: '✏️ 빈 화면으로 무료 체험 (내 .docx / .md 불러오기)',
-        laBtnMoreLp: '📖 전체 샘플·가격·상세 설명 보기 ➔',
-        laBtnBuyBot: '🔑 정식판 라이선스 구매 (일시불 $7.00)',
-        readingHeading: '📚 읽을거리',
+        laBtnAppBot: '새 문서 / 로컬 파일 가져오기',
+        laBtnMoreLp: '전체 20개 샘플·상세 설명 보기',
+        laBtnBuyBot: '정식판 구매 (일시불 $7.00)',
+        readingHeading: '읽을거리',
         readingSub: '역사 지도와 함께 읽는 고전·세계문학 시리즈',
         tkTitle: '지도와 함께 읽는 삼국지',
         tkMeta: '진수 『정사 삼국지』 본문·배송지주 (전65권 완결 · 세로/가로 4개 국어 대조 ／ 무료 체험 · 영구판 $8.00)',
@@ -1551,6 +1544,7 @@
       'la-s2': 'laS2',
       'la-s3': 'laS3',
       'la-s4': 'laS4',
+      'la-s5': 'laS5',
       'la-lead': 'laLead',
       'la-trust': 'laTrust',
       'la-btn-app': 'laBtnApp',
@@ -1565,6 +1559,7 @@
       'la-vis-h6': 'laVisH6',
       'la-vis-h7': 'laVisH7',
       'la-vis-h8': 'laVisH8',
+      'la-vis-h9': 'laVisH9',
       'la-ba-cap0': 'laBaCap0',
       'la-ba-cap1': 'laBaCap1',
       'la-ba-cap2': 'laBaCap2',
@@ -1574,12 +1569,9 @@
       'la-ba-cap6': 'laBaCap6',
       'la-ba-cap7': 'laBaCap7',
       'la-ba-cap8': 'laBaCap8',
+      'la-ba-cap9': 'laBaCap9',
       'la-feat-heading': 'laFeatHeading',
       'la-feat-note': 'laFeatNote',
-      'la-mob-heading': 'laMobHeading',
-      'la-mob-cap0': 'laMobCap0',
-      'la-mob-cap1': 'laMobCap1',
-      'la-mob-cap2': 'laMobCap2',
       'la-smp-heading': 'laSmpHeading',
       'la-smp-note': 'laSmpNote',
       'la-smp-t0': 'laSmpT0',

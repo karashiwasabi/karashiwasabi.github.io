@@ -175,9 +175,9 @@
       .showcase-grid { grid-template-columns: 1fr; }
     }
     .page-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -186,8 +186,8 @@
     }
     .page-card:hover {
       transform: translateY(-2px);
-      border-color: #7dd3fc;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      border-color: #1a73e8;
+      box-shadow: 0 8px 20px rgba(60, 64, 67, 0.14);
     }
     .page-thumb-wrap {
       background: #ffffff;
@@ -198,7 +198,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #dadce0;
     }
     .page-thumb-wrap img {
       width: 100%;
@@ -209,10 +209,10 @@
     .page-badge {
       display: inline-block;
       font-size: 0.73rem;
-      font-weight: 800;
-      color: #bae6fd;
-      background: rgba(14, 165, 233, 0.2);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-weight: 700;
+      color: #1a73e8;
+      background: #e8f0fe;
+      border: 1px solid #c2e7ff;
       padding: 2px 8px;
       border-radius: 999px;
       align-self: flex-start;
@@ -220,12 +220,12 @@
     .page-caption-title {
       font-size: 0.86rem;
       font-weight: 800;
-      color: #ffffff;
+      color: #202124;
       line-height: 1.35;
     }
     .page-caption-desc {
       font-size: 0.77rem;
-      color: #cbd5e1;
+      color: #5f6368;
       line-height: 1.5;
     }
 
@@ -242,18 +242,18 @@
       justify-content: center;
       gap: 7px;
       padding: 11px 18px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 0.9rem;
-      font-weight: 800;
+      font-weight: 700;
       text-decoration: none;
       transition: var(--transition);
     }
-    .btn-emerald { background: var(--emerald); color: #ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28); }
-    .btn-emerald:hover { background: var(--emerald-hover); }
-    .btn-glass { background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.18); }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-emerald { background: #1e8e3e; color: #ffffff; box-shadow: 0 2px 6px rgba(30, 142, 62, 0.22); }
+    .btn-emerald:hover { background: #137333; }
+    .btn-glass { background: #ffffff; color: #202124; border: 1.5px solid #dadce0; }
+    .btn-glass:hover { background: #e8f0fe; border-color: #1a73e8; color: #1a73e8; }
+    .btn-primary { background: #1a73e8; color: #ffffff; }
+    .btn-primary:hover { background: #1557b0; }
 
     .container {
       max-width: 1060px;
@@ -451,45 +451,61 @@
     }
     .img-modal-hint {
       font-size: 0.78rem;
-      color: #475569;
+      color: #5f6368;
       font-weight: 700;
       margin-top: 5px;
     }
+    thead th {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+    .sec-tag {
+      background: #1a73e8;
+    }
+    .hero-lead strong {
+      color: #202124;
+    }
   </style>
+  <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
-  <header>
-    <a href="/linealigned/" class="brand">
-      <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="30" height="30" style="border-radius: 7px;" />
-      <span class="logo-text">Line-aligned</span>
-    </a>
+  <header class="la-site-header">
+    <div class="brand-wrap">
+      <a href="/" class="nav-pill">総合トップ</a>
+      <a href="/linealigned/" class="brand">
+        <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="28" height="28" style="border-radius: 6px;" />
+        <span class="logo-text">Line-aligned</span>
+        <span class="brand-tag">行間固定・縦書き組版ソフト</span>
+      </a>
+    </div>
     <div class="nav-group">
-      <a href="/linealigned/" class="nav-pill nav-pill-back">← 製品トップへ戻る</a>
-      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill nav-pill-launch">🚀 エディタを開く ↗</a>
+      <a href="/linealigned/#samples" class="nav-pill">サンプル一覧</a>
+      <a href="/linealigned/" class="nav-pill is-blue">機能一覧</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">エディタを開く</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">📂 Word（.docx）・Markdown（.md）・Googleドキュメント・.txt 直接取り込みガイド</div>
-      <h1>Wordで行間やルビが崩れる原稿・Markdown下書きが、<br>1クリックで「見切れゼロの整った紙面」へ</h1>
+      <div class="hero-badge">Word（.docx）・Markdown（.md）・Googleドキュメント・.txt インポートガイド</div>
+      <h1>Wordで行間やルビが崩れる原稿・Markdown下書きを、<br>文字欠けのない行間固定の紙面へインポート</h1>
       <p class="hero-lead">
-        Wordで固定行間にすると見出しやルビが欠ける <code>.docx</code> も、AI出力の <code>.md</code> や Googleドキュメントもそのまま読み込むだけ。<br>
-        見出し・ふりがな・漢文返り点・段組・表・画像の折り返し配置・脚注まで罫線の整数行に自動整列し、<strong>縦書き／横書き切替</strong>や単一 <code>.html</code>・PDF・EPUB 出力へ進めます。
+        Wordで固定行間にすると見出しやルビが欠ける <code>.docx</code> も、<code>.md</code> や Googleドキュメントもそのままインポートするだけ。<br>
+        見出し・ふりがな・漢文返り点・左右の行が揃う段組み・表・画像の折り返し配置・脚注まで罫線の整数行に整列し、<strong>縦書き／横書き切替</strong>や HTMLエクスポート・PDF・EPUB 3 出力へ進めます。
       </p>
 
-      <div style="max-width: 960px; margin: 0 auto 1.35rem; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.35); border-radius: 14px; padding: 13px; text-align: left;">
-        <div style="font-size: 0.84rem; font-weight: 800; color: #fde68a; margin-bottom: 9px; text-align: center;">
-          👀 実物 Before → After：まったく同じ Word（.docx）原稿を 7mm 行間固定で開いた比較（クリックで拡大）
+      <div style="max-width: 960px; margin: 0 auto 1.35rem; background: #ffffff; border: 1px solid #dadce0; border-radius: 12px; padding: 14px; text-align: left; box-shadow: 0 2px 8px rgba(60,64,67,0.08);">
+        <div style="font-size: 0.86rem; font-weight: 800; color: #202124; margin-bottom: 10px; text-align: center;">
+          実物比較：同じ Word（.docx）原稿を 7mm 行間固定で開いた結果（クリックで拡大）
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
-          <div style="background: #fff1f2; border: 2px solid #ef4444; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_before_word_7mm_clipped.png')">
-            <div style="font-size: 0.78rem; font-weight: 800; color: #991b1b; margin-bottom: 5px;">❌ Before：Wordで「行間：固定値 7mm」に設定（大見出しとルビが重なって見切れる）</div>
+          <div style="background: #fce8e6; border: 1.5px solid #f6aea9; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_before_word_7mm_clipped.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #d93025; margin-bottom: 5px;">比較（Word「行間：固定値 7mm」）：大見出しとルビが重なって欠ける</div>
             <img src="../images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordで行間固定値7mmに設定して見出しとルビが重なった実物出力" style="width: 100%; height: auto; border-radius: 6px; display: block; background: #ffffff;" />
           </div>
-          <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_after_linealigned_7mm_clean.png')">
-            <div style="font-size: 0.78rem; font-weight: 800; color: #065f46; margin-bottom: 5px;">⭕ After：同じ .docx を Line-aligned で開いた直後（見切れゼロ・全行7mm罫線に整列）</div>
+          <div style="background: #e6f4ea; border: 1.5px solid #81c995; border-radius: 10px; padding: 8px; cursor: zoom-in;" onclick="openImageModal('../images/paper-editor/ba_01_after_linealigned_7mm_clean.png')">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #137333; margin-bottom: 5px;">Line-aligned（同じ .docx を 7mm 罫線で開いた直後）：文字欠けなく罫線に整列</div>
             <img src="../images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="同じ.docxをLine-alignedで開いて見切れゼロで7mm横罫線に整列した実機画面" style="width: 100%; height: auto; border-radius: 6px; display: block;" />
           </div>
         </div>
@@ -534,9 +550,9 @@
       </div>
 
       <div class="hero-cta-row">
-        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">🚀 エディタを開いて原稿を読み込む（無料体験）</a>
-        <a href="#notation-guide" class="btn btn-glass">✍️ ルビ・返り点・圏点の書き方 ↓</a>
-        <a href="#compat-table" class="btn btn-glass">📋 対応書式 〇×一覧表を見る ↓</a>
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">ローカルファイルをインポート（無料）</a>
+        <a href="#notation-guide" class="btn btn-glass">ルビ・返り点・圏点の書き方 ↓</a>
+        <a href="#compat-table" class="btn btn-glass">対応書式 〇×一覧表を見る ↓</a>
       </div>
     </div>
   </section>
@@ -866,8 +882,8 @@
       </div>
 
       <div style="margin-top: 1.5rem; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">🚀 無料でエディタを開いて手元の原稿を試す</a>
-        <a href="/linealigned/#license" class="btn btn-primary">🔑 製品版買い切りライセンス（$7.00）を見る</a>
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">ローカルファイルをインポート（無料）</a>
+        <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn btn-primary">製品版ライセンスを購入（買い切り $7.00）</a>
       </div>
     </section>
 
@@ -875,17 +891,25 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/">総合トップ</a>
+      <a href="/">わさびとからし 総合トップ</a>
       <a href="/linealigned/">Line-aligned トップ</a>
-      <a href="/linealigned/kanbun-print.html">国語・漢文プリント作成ガイド</a>
-      <a href="/linealigned/school-newspaper.html">会報・広報紙作成ガイド</a>
-      <a href="/linealigned/paper-layout.html">論文・特許風2段組ガイド</a>
-      <a href="/linealigned/program-postcard.html">はがき案内状・番組表ガイド</a>
-      <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindleガイド</a>
-      <a href="/privacy.html">プライバシーポリシー</a>
-      <a href="/terms.html">利用規約</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
     </div>
-    <div>&copy; 2026 WasabiKarashi (Line-aligned). All rights reserved.</div>
+    <div>&copy; 2026 Line-aligned. All rights reserved.</div>
   </footer>
 
   <div id="imageModal" class="img-modal" onclick="closeImageModal()">

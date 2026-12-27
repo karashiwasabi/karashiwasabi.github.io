@@ -563,6 +563,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="common.css">
   <style>
     .pain-grid {
       display: grid;
@@ -608,18 +609,33 @@
 </head>
 <body class="lang-ja">
 
-  <header>
-    <div style="display: flex; align-items: center; gap: 0.7rem;">
-      <a href="/" class="nav-pill" style="background: #f1f5f9; border: 1px solid var(--border); color: var(--text);">🏠 トップ</a>
+  <header class="la-site-header">
+    <div class="brand-wrap">
+      <a href="/" class="nav-pill">
+        <span class="lang-content ja">総合トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">綜合首頁</span><span class="lang-content ko">종합 홈</span>
+      </a>
       <a href="/linealigned/" class="brand">
-        <img src="/favicon-32x32.png" alt="Line-aligned" style="width: 28px; height: 28px; border-radius: 6px;" />
-        <div class="logo-text">Line-aligned — 行間固定・縦書き組版ソフト</div>
+        <img src="../images/paper-editor/icon_64x64.png" alt="Line-aligned" width="28" height="28" style="border-radius: 6px;" />
+        <span class="logo-text">Line-aligned</span>
+        <span class="brand-tag"><span class="lang-content ja">行間固定・縦書き組版ソフト</span><span class="lang-content en">Fixed Line-Spacing &amp; Vertical</span><span class="lang-content zh">固定行距・直書排版</span><span class="lang-content ko">줄간격 고정·세로쓰기</span></span>
       </a>
     </div>
     <div class="nav-group">
-      <a href="/linealigned/" class="nav-pill" style="background: var(--primary-light); color: var(--primary);">📘 公式紹介トップ</a>
-      <a href="/linealigned/kanbun-print.html" class="nav-pill" style="background: #fef3c7; color: #92400e;">📜 漢文プリント作成</a>
-      <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="nav-pill" style="background: var(--emerald-light); color: var(--emerald-hover); border: 1px solid #a7f3d0;">🚀 会報・広報紙見本を開く（無料）</a>
+      <a href="/linealigned/#samples" class="nav-pill">
+        <span class="lang-content ja">サンプル一覧</span><span class="lang-content en">Samples</span><span class="lang-content zh">範例一覽</span><span class="lang-content ko">샘플 목록</span>
+      </a>
+      <a href="/linealigned/" class="nav-pill is-blue">
+        <span class="lang-content ja">機能一覧</span><span class="lang-content en">Features</span><span class="lang-content zh">功能一覽</span><span class="lang-content ko">기능 목록</span>
+      </a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">
+        <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
+      </a>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" onclick="setLang('ja')">日本語</button>
+        <button type="button" class="lang-btn" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" onclick="setLang('zh')">中文</button>
+        <button type="button" class="lang-btn" onclick="setLang('ko')">한국어</button>
+      </div>
     </div>
   </header>
 
@@ -746,27 +762,27 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">📰 会報・広報紙・寺報・社報・団体だより・町内会報に（Windows・Mac・Chromebook対応）</div>
+      <div class="hero-badge">会報・広報紙・寺報・社報・団体だより・町内会報に（Windows・Mac・Chromebook対応）</div>
       <h1>会報・広報紙の縦書きレイアウト作成<br><span style="font-size: 0.7em; color: #1e3a8a;">縦書き記事＋横書き囲み枠＋画像の折り返し＋段組を罫線グリッドで箱組み</span></h1>
       <p class="hero-lead">
         Word のテキストボックス配置ではズレやすい<strong>「白抜き題字・上下2/3段組の縦書き記事・横書きコラム・画像の折り返し・行事予定表」</strong>を、ブラウザ上で罫線グリッドに沿って整列。<strong>Googleドキュメントや Word（.docx）で下書きした記事原稿の読み込み・Googleドライブ保存</strong>にも対応し、完成見本から文字と画像を差し替えるだけで紙面を作成できます。
       </p>
 
       <div class="quick-launch-card">
-        <div class="quick-launch-title">👇 登録・インストール不要で、1クリックで会報・広報紙見本をブラウザに読み込んで試せます</div>
+        <div class="quick-launch-title">登録・インストール不要で、1クリックで会報・広報紙見本をブラウザに読み込んで試せます</div>
         <div class="cta-grid">
           <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
-            📰 会報・広報紙見本を開く（無料）
+            会報・広報紙見本を開く（無料）
           </a>
           <a href="https://linealigned.wasabikarashi.com/?sample=image_layout" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            🖼️ 画像の配置5種見本を試す（無料）
+            �画像の配置5種見本を試す（無料）
           </a>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
-            🔑 製品版キー購入（買い切り $7.00 ／ 通常 $19）
+            製品版キー購入（買い切り $7.00 ／ 通常 $19）
           </a>
         </div>
         <div style="margin-top: 10px; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #064e3b; border-radius: 10px; padding: 9px 12px; font-size: 0.83rem; font-weight: 700; text-align: left; line-height: 1.55;">
-          🔒 <strong>職場・団体・町内会の共有PCでも安心（Googleアカウント・Google権限は不要）：</strong>無料体験・パソコン内ファイルの開く／保存・印刷／PDF／PNG出力・製品版ライセンスキーの有効化まで、個人のGoogleアカウントでログインすることなく完結します。Googleの権限（<code>drive.file</code>）を使うのは「Googleドキュメント読込」「Googleドライブ保存」を選んだ方だけです。
+          <strong>職場・団体・町内会の共有PCでも安心（Googleアカウント・Google権限は不要）：</strong>無料体験・パソコン内ファイルの開く／保存・印刷／PDF／PNG出力・製品版ライセンスキーの有効化まで、個人のGoogleアカウントでログインすることなく完結します。Googleの権限（<code>drive.file</code>）を使うのは「Googleドキュメント読込」「Googleドライブ保存」を選んだ方だけです。
         </div>
       </div>
 
@@ -886,7 +902,7 @@
 
       <div style="text-align: center; margin-top: 1.4rem;">
         <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald" style="display: inline-flex; max-width: 460px; width: 100%;">
-          📰 会報・広報紙見本を開いて無料で触ってみる
+          会報・広報紙見本を開いて無料で触ってみる
         </a>
       </div>
     </section>
@@ -906,7 +922,7 @@
 
       <div class="pricing-grid">
         <div class="pricing-card">
-          <h3>🆓 <span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
+          <h3><span class="lang-content ja">無料お試し版（登録・ログイン不要）</span><span class="lang-content en">Free Trial (No Login Needed)</span><span class="lang-content zh">免費試用版（免註冊登入）</span><span class="lang-content ko">무료 체험판 (가입·로그인 불필요)</span></h3>
           <div class="price-tag">0<small> 円（期限なし）</small></div>
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
             <li><span class="lang-content ja">全編集機能（縦横混在・ルビ・訓読・段組・表・画像配置［行内／折り返し／上下／背面／前面］・行間 4.0〜30.0mm 指定）の制限なし体験</span><span class="lang-content en">Full access to all layout, Kanbun, table, and image placement tools (4.0–30.0 mm pitch)</span><span class="lang-content zh">所有排版功能（直橫混排、訓讀、多欄、表格、圖片配置）皆可完整操作</span><span class="lang-content ko">모든 조판·훈독·다단·표·이미지 배치 편집 기능 무제한 체험</span></li>
@@ -914,12 +930,12 @@
             <li><span class="lang-content ja"><strong>Googleドキュメント・Word（.docx）・Markdown（.md）の直接読み込み ＆ 1枚以内の原稿データ（.json）の手元・Googleドライブ保存</strong></span><span class="lang-content en">Direct Google Docs, Word (.docx) &amp; Markdown (.md) import + local &amp; Google Drive JSON saving (up to 1 page)</span><span class="lang-content zh">支援 Google 文件・Word（.docx）・Markdown（.md）直接讀取，以及 1 頁以內原稿（.json）本機與雲端硬碟儲存</span><span class="lang-content ko">Google 문서 · Word(.docx) · Markdown(.md) 직접 불러오기 및 1페이지 이내 원고(.json) PC·드라이브 저장</span></li>
           </ul>
           <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            📰 <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
+            <span class="lang-content ja">まずは無料で触ってみる</span><span class="lang-content en">Try Free in Browser</span><span class="lang-content zh">立即免費試用</span><span class="lang-content ko">먼저 무료로 체험하기</span>
           </a>
         </div>
 
         <div class="pricing-card is-pro">
-          <h3>✨ <span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
+          <h3><span class="lang-content ja">製品版永久ライセンス（買い切り）</span><span class="lang-content en">Full Permanent License (One-Time)</span><span class="lang-content zh">正式版永久授權（一次買斷）</span><span class="lang-content ko">정식판 영구 라이선스 (일시불)</span></h3>
           <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・日本語決済・Apple Pay / Google Pay / カード対応）</small></div>
           <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #334155; margin-bottom: 1rem;">
             <li><span class="lang-content ja"><strong>印刷用ベクター PDF 出力</strong>（文字が拡大してもぼやけないくっきり品質）</span><span class="lang-content en"><strong>Crisp Vector PDF Export</strong> ready for home, school, or print-shop printing</span><span class="lang-content zh">解鎖<strong>印刷級向量 PDF 匯出</strong>（文字放大依然銳利清晰）</span><span class="lang-content ko"><strong>인쇄용 벡터 PDF 출력</strong> (확대해도 깨지지 않는 선명한 품질)</span></li>
@@ -928,17 +944,17 @@
             <li><span class="lang-content ja"><strong>Google アカウント不要・キー入力のみで即有効化（同時1台・切替自由）：</strong>職場PC・自宅PC・Mac・Chromebook 間で同じキーを入力すると自動で新しい端末へ切り替わります。</span><span class="lang-content en"><strong>No Google Account Required (1 Active Device · Free Switching):</strong> Activate with your license key alone; entering the key on another PC, Mac, or Chromebook transfers activation automatically.</span><span class="lang-content zh"><strong>無須 Google 帳號・輸入金鑰即啟用（同時1台・自由切換）：</strong>跨辦公室電腦、家用電腦、Mac 或 Chromebook 輸入同一金鑰即可自動切換裝置。</span><span class="lang-content ko"><strong>Google 계정 불필요 · 키 입력만으로 즉시 인증 (동시 1대 · 자유 전환):</strong> 직장 PC·집 PC·Mac·Chromebook 어디서든 같은 키를 입력하면 자동으로 전환됩니다.</span></li>
           </ul>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
-            🔑 <span class="lang-content ja">ライセンスキーを購入する（買い切り $7.00・即時発行）</span><span class="lang-content en">Buy License Key ($7.00 One-Time · Instant Delivery)</span><span class="lang-content zh">購買正式版授權碼（買斷 $7.00・即時發送）</span><span class="lang-content ko">정식판 라이선스 키 구매 (일시불 $7.00 · 즉시 발급)</span>
+            <span class="lang-content ja">ライセンスキーを購入する（買い切り $7.00・即時発行）</span><span class="lang-content en">Buy License Key ($7.00 One-Time · Instant Delivery)</span><span class="lang-content zh">購買正式版授權碼（買斷 $7.00・即時發送）</span><span class="lang-content ko">정식판 라이선스 키 구매 (일시불 $7.00 · 즉시 발급)</span>
           </a>
         </div>
       </div>
 
       <div class="alert-box alert-emerald" style="margin-top: 1.15rem; margin-bottom: 0;">
-        <strong>💡 <span class="lang-content ja">ご購入後の有効化手順（Googleアカウント不要・キー入力のみ10秒）：</span><span class="lang-content en">10-Second Key Activation (No Google Account Required):</span><span class="lang-content zh">購買後啟用步驟（無須 Google 帳號・輸入金鑰10秒完成）：</span><span class="lang-content ko">구매 후 인증 방법 (Google 계정 불필요 · 키 입력만으로 10초 완료):</span></strong>
-        <span class="lang-content ja">① 購入完了画面（および自動送信メール）に表示される固有ライセンスキーをコピーします。➔ ② エディタ画面右上の<strong>「🔓 お試し版（ライセンス登録）」</strong>を押してライセンスキーを貼り付けるだけで即座に製品版へ切り替わります（<strong>Google アカウントでのログインは不要</strong>です。同時1台まで有効・別のパソコンで同じキーを入力すると前の端末から自動で切り替わります）。</span>
-        <span class="lang-content en">1) Copy your license key from the order confirmation screen or receipt email. 2) In the editor top bar, click <strong>"🔓 Trial (Activate license)"</strong> and paste your key — no Google sign-in required (1 active device; entering the key on another PC transfers activation automatically).</span>
-        <span class="lang-content zh">① 複製購買完成畫面（及確認信）中的專屬授權金鑰。➔ ② 點擊編輯器右上角<strong>「🔓 試用版（登錄授權）」</strong>並貼上金鑰即可立即啟用（無須登入 Google 帳號；同時1台有效，在其他電腦輸入同一金鑰即自動切換）。</span>
-        <span class="lang-content ko">① 결제 완료 화면(및 이메일)에 발급된 라이선스 키를 복사합니다. ➔ ② 에디터 우측 상단 <strong>「🔓 체험판(라이선스 등록)」</strong>을 눌러 키를 붙여넣기만 하면 Google 로그인 없이 즉시 활성화됩니다(동시 1대 유효 · 다른 PC에서 입력 시 자동 전환).</span>
+        <strong><span class="lang-content ja">ご購入後の有効化手順（Googleアカウント不要・キー入力のみ10秒）：</span><span class="lang-content en">10-Second Key Activation (No Google Account Required):</span><span class="lang-content zh">購買後啟用步驟（無須 Google 帳號・輸入金鑰10秒完成）：</span><span class="lang-content ko">구매 후 인증 방법 (Google 계정 불필요 · 키 입력만으로 10초 완료):</span></strong>
+        <span class="lang-content ja">① 購入完了画面（および自動送信メール）に表示される固有ライセンスキーをコピーします。➔ ② エディタ画面右上の<strong>「� お試し版（ライセンス登録）」</strong>を押してライセンスキーを貼り付けるだけで即座に製品版へ切り替わります（<strong>Google アカウントでのログインは不要</strong>です。同時1台まで有効・別のパソコンで同じキーを入力すると前の端末から自動で切り替わります）。</span>
+        <span class="lang-content en">1) Copy your license key from the order confirmation screen or receipt email. 2) In the editor top bar, click <strong>"� Trial (Activate license)"</strong> and paste your key — no Google sign-in required (1 active device; entering the key on another PC transfers activation automatically).</span>
+        <span class="lang-content zh">① 複製購買完成畫面（及確認信）中的專屬授權金鑰。➔ ② 點擊編輯器右上角<strong>「� 試用版（登錄授權）」</strong>並貼上金鑰即可立即啟用（無須登入 Google 帳號；同時1台有效，在其他電腦輸入同一金鑰即自動切換）。</span>
+        <span class="lang-content ko">① 결제 완료 화면(및 이메일)에 발급된 라이선스 키를 복사합니다. ➔ ② 에디터 우측 상단 <strong>「� 체험판(라이선스 등록)」</strong>을 눌러 키를 붙여넣기만 하면 Google 로그인 없이 즉시 활성화됩니다(동시 1대 유효 · 다른 PC에서 입력 시 자동 전환).</span>
       </div>
     </section>
 
@@ -951,17 +967,24 @@
   <footer>
     <div class="footer-links">
       <a href="/">わさびとからし 総合トップ</a>
-      <a href="/linealigned/">Line-aligned 公式紹介トップ</a>
-      <a href="/linealigned/kanbun-print.html">漢文プリント・返り点作成ガイド</a>
-      <a href="/linealigned/program-postcard.html">はがき縦書き案内状・番組表ガイド</a>
-      <a href="/linealigned/paper-layout.html">論文・特許2段組レイアウトガイド</a>
-      <a href="/linealigned/novel-kindle.html">小説・同人誌・Kindle出版ガイド</a>
-      <a href="/linealigned/vertical-html.html">フォント内蔵 縦書き・漢文HTML出力</a>
-      <a href="/linealigned/gdoc-word-import.html">Googleドキュメント・Word取込対応表</a>
-      <a href="/linealigned/terms.html">利用規約</a>
-      <a href="/linealigned/privacy.html">プライバシーポリシー</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
     </div>
-    <p>&copy; 2026 Line-aligned — わさびとからし (Wasabi &amp; Karashi). All rights reserved.</p>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
   </footer>
 
   <script>

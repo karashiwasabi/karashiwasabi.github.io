@@ -20,64 +20,68 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
-      overflow: hidden; font-family: "Meiryo", "Yu Gothic UI", sans-serif; background: #f4f1ea;
+      overflow: hidden; font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+      background: #ffffff; color: #202124;
     }
     .app-shell { display: flex; width: 100%; height: 100%; overflow: hidden; }
     .left-pane {
       flex: 1.22 1 0%; display: flex; flex-direction: column; height: 100%;
-      border-right: 2px solid #8c6d46; background: #eae5dc; position: relative; overflow: hidden;
+      border-right: 1px solid #dadce0; background: #f8f9fa; position: relative; overflow: hidden;
     }
     .right-pane {
       flex: 1 1 0%; display: flex; flex-direction: column; height: 100%;
-      background: #faf8f4; overflow: hidden;
+      background: #ffffff; overflow: hidden;
     }
     .top-bar {
-      height: 40px; min-height: 40px; background: #2c241b; color: #f7f1e5;
+      height: 44px; min-height: 44px; background: #ffffff; color: #202124;
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-      border-bottom: 1.5px solid #8c6d46; flex-shrink: 0; font-weight: bold; font-size: 0.9rem;
+      border-top: 3px solid transparent;
+      border-image: linear-gradient(90deg, #1a73e8 0%, #1a73e8 25%, #d93025 25%, #d93025 50%, #fbbc04 50%, #fbbc04 75%, #1e8e3e 75%, #1e8e3e 100%) 1;
+      border-bottom: 1px solid #dadce0; flex-shrink: 0; font-weight: 700; font-size: 0.88rem;
     }
     .fit-btn {
-      background: #4e342e; color: #ffe082; border: 1px solid #a88a58; border-radius: 4px;
-      padding: 4px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer;
+      background: #e8f0fe; color: #1a73e8; border: 1px solid #c2e7ff; border-radius: 6px;
+      padding: 4px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    #map { flex: 1 1 0%; width: 100%; background: #e3ddd2; }
+    .fit-btn:hover { background: #d2e3fc; }
+    #map { flex: 1 1 0%; width: 100%; background: #f1f3f4; }
     .map-toast {
       position: absolute; bottom: 12px; left: 10px; width: calc(48% - 14px); max-width: 360px;
-      z-index: 1200; background: rgba(44, 36, 27, 0.96); color: #fff;
-      border: 2px solid #d4af37; border-radius: 7px; padding: 10px 12px;
-      font-size: 0.84rem; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,0.38); display: none;
+      z-index: 1200; background: #ffffff; color: #202124;
+      border: 2px solid #1a73e8; border-radius: 8px; padding: 10px 12px;
+      font-size: 0.84rem; line-height: 1.5; box-shadow: 0 4px 16px rgba(60, 64, 67, 0.2); display: none;
     }
-    .toast-badge { background: #6d4c41; color: #ffe082; border-radius: 3px; padding: 1px 6px; font-size: 0.72rem; margin-right: 5px; }
-    .steps-scroll { flex: 1 1 0%; overflow-y: auto; padding: 14px 16px 44px; display: flex; flex-direction: column; gap: 12px; }
+    .toast-badge { background: #1a73e8; color: #ffffff; border-radius: 4px; padding: 1px 6px; font-size: 0.72rem; margin-right: 5px; font-weight: 700; }
+    .steps-scroll { flex: 1 1 0%; overflow-y: auto; padding: 14px 16px 44px; display: flex; flex-direction: column; gap: 12px; background: #f8f9fa; }
     .step-card {
-      background: #fffdf9; border: 1px solid #dcd3c4; border-left: 5px solid #2e7d32;
-      border-radius: 6px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: #ffffff; border: 1px solid #dadce0; border-left: 4px solid #1e8e3e;
+      border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(60, 64, 67, 0.06);
     }
     .step-badge {
-      display: inline-block; background: #2e7d32; color: #fff; font-size: 0.74rem;
-      font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+      display: inline-block; background: #1e8e3e; color: #ffffff; font-size: 0.74rem;
+      font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
     }
-    .step-title { font-size: 1.02rem; font-weight: bold; color: #2c241b; margin-bottom: 8px; }
-    .step-body { font-size: 0.95rem; line-height: 1.9; color: #222; white-space: pre-line; }
+    .step-title { font-size: 1.0rem; font-weight: 800; color: #202124; margin-bottom: 8px; }
+    .step-body { font-size: 0.94rem; line-height: 1.85; color: #3c4043; white-space: pre-line; }
     .inline-pin {
-      display: inline; background: #e8f5e9; color: #1b5e20;
-      border-bottom: 2px solid #2e7d32; border-radius: 3px; padding: 1px 5px;
-      font-weight: bold; cursor: pointer; transition: 0.15s;
+      display: inline; background: #e6f4ea; color: #137333;
+      border-bottom: 2px solid #1e8e3e; border-radius: 3px; padding: 1px 5px;
+      font-weight: 700; cursor: pointer; transition: 0.15s;
     }
-    .inline-pin.area-link { background: #e3f2fd; color: #0d47a1; border-bottom-color: #1565c0; }
-    .inline-pin:hover, .inline-pin.selected { background: #b71c1c; color: #fff; border-bottom-color: #ffeb3b; }
+    .inline-pin.area-link { background: #e8f0fe; color: #1a73e8; border-bottom-color: #1a73e8; }
+    .inline-pin:hover, .inline-pin.selected { background: #d93025; color: #ffffff; border-bottom-color: #fbbc04; }
     .transparent-box { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
     .transparent-box::before { display: none !important; }
     .pin-label {
-      display: inline-block; background: rgba(44, 36, 27, 0.92); color: #fffdf8;
-      border: 1px solid #d4b483; border-radius: 4px; padding: 1px 6px;
-      font-size: 0.72rem; font-weight: bold; white-space: nowrap; cursor: pointer;
+      display: inline-block; background: rgba(32, 33, 36, 0.92); color: #ffffff;
+      border: 1px solid #dadce0; border-radius: 4px; padding: 1px 6px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
-    .pin-label.area-pin { background: rgba(21, 101, 192, 0.92); border-color: #90caf9; }
-    .pin-label.selected-pin { background: #b71c1c !important; border-color: #ffeb3b !important; font-size: 0.78rem; padding: 2px 8px; }
+    .pin-label.area-pin { background: rgba(26, 115, 232, 0.94); border-color: #c2e7ff; }
+    .pin-label.selected-pin { background: #d93025 !important; border-color: #fbbc04 !important; font-size: 0.78rem; padding: 2px 8px; }
     @media (max-width: 900px) {
       .app-shell { flex-direction: column; }
-      .left-pane { flex: 0 0 44%; height: 44%; border-right: none; border-bottom: 2px solid #8c6d46; }
+      .left-pane { flex: 0 0 44%; height: 44%; border-right: none; border-bottom: 1px solid #dadce0; }
       .right-pane { flex: 1 1 56%; height: 56%; }
     }
     #printManualRoot { display: none; }
@@ -154,19 +158,19 @@
   <div class="app-shell">
     <div class="left-pane">
       <div class="top-bar">
-        <span>🗺️ 図面・画面マップ（左半分＝解説 ／ 右半分＝フォーカス）</span>
-        <div style="display:flex;align-items:center;gap:6px;"><a href="/linealigned/" style="background:#3e2723;color:#f7f1e5;border:1px solid #a88a58;border-radius:4px;padding:4px 9px;font-size:0.78rem;text-decoration:none;">← Line-aligned 紹介へ</a><button type="button" class="fit-btn" onclick="fitWhole()">🔍 台紙全体に戻す</button></div>
+        <span>図面・画面マップ（色付きの言葉を押すと拡大移動します）</span>
+        <div style="display:flex;align-items:center;gap:6px;"><a href="/linealigned/" style="background:#ffffff;color:#202124;border:1px solid #dadce0;border-radius:6px;padding:4px 10px;font-size:0.78rem;font-weight:700;text-decoration:none;">← Line-aligned トップ</a><button type="button" class="fit-btn" onclick="fitWhole()">全体に戻す</button></div>
       </div>
       <div id="map"></div>
       <div id="mapToast" class="map-toast"></div>
     </div>
     <div class="right-pane">
-      <div class="top-bar" style="background:#3d2f1d;">
-        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:8px;">📖 Line-aligned — ルビ（ふりがな）・訓読を入れる手順 （色付きの言葉を押してください）</span>
-        <button type="button" class="fit-btn" onclick="printManualPdf()">🖨️ 印刷 / PDF</button>
+      <div class="top-bar">
+        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:8px;">Line-aligned — ルビ（ふりがな）・訓読を入れる手順</span>
+        <button type="button" class="fit-btn" onclick="printManualPdf()">印刷 / PDF</button>
       </div>
       <div class="steps-scroll">
-        <article class="step-card"><div class="step-badge" style="background:#6d4c41;">準備</div><h2 class="step-title">盤面を見やすい大きさに拡大して段落を開く</h2><div class="step-body">まず <span class="inline-pin area-link" data-pin="pin_s1_whole" contenteditable="false" onclick="focusPin('pin_s1_whole')">1. 盤面の全体画面</span> で、上部の <span class="inline-pin" data-pin="pin_zoom_bar" contenteditable="false" onclick="focusPin('pin_zoom_bar')">倍率 －／＋ ボタン</span>（または Ctrl＋ホイール）を使って見やすい大きさに拡大し、<span class="inline-pin" data-pin="pin_target_para" contenteditable="false" onclick="focusPin('pin_target_para')">ルビを入れたい段落枠</span> をクリックします。
+        <article class="step-card"><div class="step-badge" style="background:#1a73e8;">準備</div><h2 class="step-title">盤面を見やすい大きさに拡大して段落を開く</h2><div class="step-body">まず <span class="inline-pin area-link" data-pin="pin_s1_whole" contenteditable="false" onclick="focusPin('pin_s1_whole')">1. 盤面の全体画面</span> で、上部の <span class="inline-pin" data-pin="pin_zoom_bar" contenteditable="false" onclick="focusPin('pin_zoom_bar')">倍率 －／＋ ボタン</span>（または Ctrl＋ホイール）を使って見やすい大きさに拡大し、<span class="inline-pin" data-pin="pin_target_para" contenteditable="false" onclick="focusPin('pin_target_para')">ルビを入れたい段落枠</span> をクリックします。
 完成見本から試す場合は上部の <span class="inline-pin" data-pin="pin_sample_menu" contenteditable="false" onclick="focusPin('pin_sample_menu')">📄 見本を試す…</span> から「漢文訓読・合体返り点」を選びます。</div></article>
 <article class="step-card"><div class="step-badge">STEP 1</div><h2 class="step-title">ふりがなを入れる（右上の枠に入力するだけ）</h2><div class="step-body">文字のそばをクリック（熟語はドラッグ選択）して <span class="inline-pin" data-pin="pin_ruby_btn" contenteditable="false" onclick="focusPin('pin_ruby_btn')">ルビ・訓読</span> を押すと、<span class="inline-pin area-link" data-pin="pin_s2_whole" contenteditable="false" onclick="focusPin('pin_s2_whole')">2. 縦書き3枠パネル（ふりがな）</span> が開きます。
 <span class="inline-pin" data-pin="pin_center_masu" contenteditable="false" onclick="focusPin('pin_center_masu')">中央の親文字プレビュー枠</span> の右側にある <span class="inline-pin" data-pin="pin_ruby_box" contenteditable="false" onclick="focusPin('pin_ruby_box')">↗ 読み仮名・ルビ（右上）</span> に読みを入力するだけで即座に反映されます。編集画面の文字が小さいときは右上の <span class="inline-pin" data-pin="pin_modal_zoom" contenteditable="false" onclick="focusPin('pin_modal_zoom')">文字表示 － 130% ＋</span> で最大220%まで大きく表示できます。</div></article>
@@ -175,12 +179,13 @@
 <article class="step-card"><div class="step-badge">STEP 3</div><h2 class="step-title">拡大表示での組版確認と「印刷 / PDF」出力</h2><div class="step-body"><span class="inline-pin area-link" data-pin="pin_s4_whole" contenteditable="false" onclick="focusPin('pin_s4_whole')">4. 300%拡大の完成紙面</span> のように最大500%まで拡大して、親文字右側の <span class="inline-pin" data-pin="pin_rendered_ruby" contenteditable="false" onclick="focusPin('pin_rendered_ruby')">ふりがな（二分ルビ）</span> や左下の <span class="inline-pin" data-pin="pin_rendered_kundoku" contenteditable="false" onclick="focusPin('pin_rendered_kundoku')">送り仮名・合体返り点（二レ）</span> をはっきり確認できます。
 右上の <span class="inline-pin" data-pin="pin_export_pdf" contenteditable="false" onclick="focusPin('pin_export_pdf')">🖨️ 印刷 / PDF</span> を押すと、ベクター品質のまま紙への直接印刷やPDF保存が行えます。</div></article>
 
-        <aside style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:12px 14px; font-size:0.86rem; line-height:1.65; color:#1e293b;">
-          <div style="font-weight:bold; color:#1e3a8a; margin-bottom:6px;">📄 実際のエディタでこの見本を触ってみる（登録不要）</div>
+        <aside style="background:#e8f0fe; border:1px solid #c2e7ff; border-radius:8px; padding:12px 14px; font-size:0.86rem; line-height:1.65; color:#202124;">
+          <div style="font-weight:800; color:#1a73e8; margin-bottom:6px;">実際のエディタで試す（登録・Googleログイン不要）</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a href="https://linealigned.wasabikarashi.com/?sample=kundoku" target="_blank" rel="noopener" style="background:#059669; color:#ffffff; text-decoration:none; font-weight:bold; padding:6px 12px; border-radius:5px; font-size:0.82rem;">📜 ルビ・漢文訓読見本を開く</a><a href="https://youtube.com/shorts/31GK_wHdWqw" target="_blank" rel="noopener" style="text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">▶ 新2列UIショートで見る</a>
-            <a href="/linealigned/kanbun-print.html" style="background:#ffffff; color:#0f766e; border:1px solid #99f6e4; text-decoration:none; font-weight:bold; padding:6px 12px; border-radius:5px; font-size:0.82rem;">📜 漢文プリント作成ガイドへ</a>
-            <a href="/linealigned/" style="background:#ffffff; color:#1d4ed8; border:1px solid #93c5fd; text-decoration:none; font-weight:bold; padding:6px 12px; border-radius:5px; font-size:0.82rem;">📖 Line-aligned 公式紹介へ</a>
+            <a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" style="background:#1e8e3e; color:#ffffff; text-decoration:none; font-weight:700; padding:6px 12px; border-radius:6px; font-size:0.82rem;">古文・漢文テスト見本を開く</a>
+            <a href="https://youtube.com/shorts/31GK_wHdWqw" target="_blank" rel="noopener" style="text-decoration:none;font-size:12px;font-weight:700;padding:6px 11px;border-radius:6px;background:#fce8e6;color:#d93025;border:1px solid #f6aea9;">実演ショート動画を見る</a>
+            <a href="/linealigned/kanbun-print.html" style="background:#ffffff; color:#202124; border:1px solid #dadce0; text-decoration:none; font-weight:700; padding:6px 12px; border-radius:6px; font-size:0.82rem;">漢文プリント作成ガイド</a>
+            <a href="/linealigned/" style="background:#ffffff; color:#1a73e8; border:1px solid #c2e7ff; text-decoration:none; font-weight:700; padding:6px 12px; border-radius:6px; font-size:0.82rem;">Line-aligned トップ</a>
           </div>
         </aside>
       </div>
