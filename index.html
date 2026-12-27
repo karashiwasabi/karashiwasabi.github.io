@@ -491,7 +491,7 @@
     }
 
     .btn-ink-primary {
-      grid-column: 1 / -1;
+      grid-column: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -499,15 +499,36 @@
       color: #ffffff;
       border: var(--rule-thin-px) solid var(--vivid-blue-dark);
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      padding: 10px 14px;
+      padding: 9px 12px;
+      text-align: center;
       transition: background 0.14s;
     }
 
     .btn-ink-primary:hover {
       background: var(--vivid-blue-dark);
+    }
+
+    .btn-ink-manual {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: var(--vivid-blue-dark);
+      border: var(--rule-thin-px) solid var(--vivid-blue);
+      border-bottom: var(--rule-thick-px) solid var(--vivid-blue);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      text-align: center;
+      transition: background 0.14s;
+    }
+
+    .btn-ink-manual:hover {
+      background: var(--paper-tint);
     }
 
     .btn-ink-green {
@@ -746,11 +767,12 @@
 
     .sheet-bottom-actions {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
     .sheet-bottom-actions .btn-ink-primary,
+    .sheet-bottom-actions .btn-ink-manual,
     .sheet-bottom-actions .btn-ink-green,
     .sheet-bottom-actions .btn-ink-outline {
       grid-column: auto;
@@ -1270,6 +1292,7 @@
 
               <div class="ink-actions">
                 <a href="/linealigned/" class="btn-ink-primary" id="la-btn-detail">詳しい説明・全20サンプルを見る</a>
+                <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="btn-ink-manual" id="la-btn-manual">使い方説明書（画面拡大ガイド）</a>
                 <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app">無料で始める</a>
                 <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-ink-outline" id="la-btn-buy">製品版を購入（$7.00）</a>
               </div>
@@ -1488,6 +1511,7 @@
           <div class="sheet-bottom-actions">
             <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app-bot">新規作成・ローカルファイルをインポート</a>
             <a href="/linealigned/" class="btn-ink-primary" id="la-btn-more-lp">全20サンプル・詳しい説明を見る</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="btn-ink-manual" id="la-btn-manual-bot">使い方説明書（画面拡大ガイド）</a>
             <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-ink-outline" id="la-btn-buy-bot">製品版を購入（買い切り $7.00）</a>
           </div>
         </div>
@@ -1733,6 +1757,7 @@
         laTrust: 'インストール不要・Googleアカウント不要で、Androidタブレット・スマホ・Mac・Windows・Chromebook のブラウザからそのまま執筆できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
         laBtnApp: '無料で始める',
         laBtnDetail: '詳しい説明・全20サンプルを見る',
+        laBtnManual: '使い方説明書（画面拡大ガイド）',
         laBtnBuy: '製品版を購入（$7.00）',
         laVisH0: '1. Word（.docx）・Googleドキュメントをインポート',
         laVisH1: '2. Markdown（.md）・テキスト（.txt）をインポート',
@@ -1852,6 +1877,7 @@
         laTrust: 'No installation or Google account required—write directly in your Android tablet, phone, Mac, Windows, or Chromebook browser ($7.00 one-time purchase; Google sign-in is used only when opening Google Docs or saving to Google Drive).',
         laBtnApp: 'Start Free',
         laBtnDetail: 'Details & All 20 Samples',
+        laBtnManual: 'User Manual (Interactive Guide)',
         laBtnBuy: 'Buy License ($7.00)',
         laVisH0: '1. Import Word (.docx) & Google Docs',
         laVisH1: '2. Import Markdown (.md) & Plain Text (.txt)',
@@ -1971,6 +1997,7 @@
         laTrust: '免安装、无需 Google 账号，在 Android 平板、手机、Mac、Windows、Chromebook 浏览器中即可直接撰写与试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
         laBtnApp: '免费开始',
         laBtnDetail: '查看详细说明与全部 20 个范例',
+        laBtnManual: '操作说明书（画面放大指南）',
         laBtnBuy: '购买正式版（$7.00）',
         laVisH0: '1. 导入 Word（.docx）与 Google 文档',
         laVisH1: '2. 导入 Markdown（.md）与纯文本（.txt）',
@@ -2090,6 +2117,7 @@
         laTrust: '免安裝、無須 Google 帳號，在 Android 平板、手機、Mac、Windows、Chromebook 瀏覽器即可直接撰寫與試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
         laBtnApp: '免費開始',
         laBtnDetail: '查看詳細說明與全部 20 個範例',
+        laBtnManual: '操作說明書（畫面放大指南）',
         laBtnBuy: '購買正式版（$7.00）',
         laVisH0: '1. 匯入 Word（.docx）與 Google 文件',
         laVisH1: '2. 匯入 Markdown（.md）與純文字（.txt）',
@@ -2209,6 +2237,7 @@
         laTrust: '설치 및 Google 계정 없이 Android 태블릿·스마트폰·Mac·Windows·Chromebook 브라우저에서 바로 집필·체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
         laBtnApp: '무료로 시작',
         laBtnDetail: '상세 설명·전체 20개 샘플 보기',
+        laBtnManual: '사용 설명서 (화면 확대 가이드)',
         laBtnBuy: '정식판 구매 ($7.00)',
         laVisH0: '1. Word(.docx)·Google 문서 가져오기',
         laVisH1: '2. Markdown(.md)·텍스트(.txt) 가져오기',
@@ -2330,6 +2359,7 @@
       'la-trust': 'laTrust',
       'la-btn-app': 'laBtnApp',
       'la-btn-detail': 'laBtnDetail',
+      'la-btn-manual': 'laBtnManual',
       'la-btn-buy': 'laBtnBuy',
       'la-vis-h0': 'laVisH0',
       'la-vis-h1': 'laVisH1',
@@ -2381,6 +2411,7 @@
       'la-smp-s8': 'laSmpS8',
       'la-btn-app-bot': 'laBtnAppBot',
       'la-btn-more-lp': 'laBtnMoreLp',
+      'la-btn-manual-bot': 'laBtnManual',
       'la-btn-buy-bot': 'laBtnBuyBot',
       'reading-heading': 'readingHeading',
       'reading-sub': 'readingSub',
