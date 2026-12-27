@@ -125,63 +125,59 @@
     body.lang-zh span.lang-content.zh { display: inline !important; }
     body.lang-ko span.lang-content.ko { display: inline !important; }
 
-    /* スリム共通ヘッダー（スマホ幅でも絶対にはみ出さない2段設計） */
+    /* 全ページ共通の固定ナビゲーションバー（書斎トーンで HOME / ツール / よみもの / 書斎 / インテリア を統一） */
     header.la-site-header {
       position: sticky;
       top: 0;
       z-index: 120;
       background: var(--header-bg);
       color: var(--text);
-      border-top: var(--header-top-stripe-px) solid transparent;
-      border-image: linear-gradient(
-        90deg,
-        var(--g-blue) 0%, var(--g-blue) 25%,
-        var(--g-red) 25%, var(--g-red) 50%,
-        var(--g-yellow) 50%, var(--g-yellow) 75%,
-        var(--g-green) 75%, var(--g-green) 100%
-      ) 1;
+      border-top: var(--header-top-stripe-px) solid var(--g-blue);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 6px rgba(36, 28, 21, 0.08);
-      padding: 8px 16px;
+      box-shadow: 0 2px 8px rgba(36, 28, 21, 0.06);
+      padding: 6px 16px;
     }
 
     .study-header-inner {
+      width: 100%;
       max-width: var(--layout-max-width-px);
+      min-height: 30px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 6px 14px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
     }
 
-    .brand {
-      display: inline-flex;
+    .topbar-nav {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .topbar-link {
       color: var(--text);
       text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
       white-space: nowrap;
     }
 
-    .logo-text {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-
-    .study-nav-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
+    .topbar-link:hover,
+    .topbar-link.is-current {
+      color: var(--study-accent);
+      border-bottom-color: var(--study-accent);
     }
 
     .header-right-tools {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      justify-self: end;
     }
 
     .nav-pill {
@@ -235,43 +231,29 @@
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 7px;
+      font-size: 0.82rem;
+      padding: 3px 8px;
+      border-radius: 0;
       cursor: pointer;
-      max-width: 112px;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 680px) {
       header.la-site-header {
-        padding: 7px 12px;
+        padding: 6px 10px;
       }
       .study-header-inner {
-        grid-template-columns: 1fr auto;
-        gap: 6px 8px;
+        gap: 4px 8px;
       }
-      .brand {
-        grid-column: 1;
-        grid-row: 1;
+      .topbar-nav {
+        gap: 4px 8px;
       }
-      .header-right-tools {
-        grid-column: 2;
-        grid-row: 1;
+      .topbar-link {
+        font-size: 0.74rem;
+        letter-spacing: 0;
       }
-      .study-nav-row {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
-      }
-      .study-nav-row .nav-pill {
-        font-size: 0.76rem;
-        padding: 4px 3px;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .lang-select {
+        font-size: 0.72rem;
+        padding: 2px 4px;
       }
     }
 
@@ -979,41 +961,34 @@
 </head>
 <body class="lang-ja">
 
-  <!-- スリム共通ヘッダー（1段目：わさびの書斎＋言語セレクト ／ 2段目：短い4項目・スマホ横はみ出しゼロ） -->
+  <!-- 全ページ共通の固定ナビゲーションバー -->
   <header class="la-site-header">
     <div class="study-header-inner">
-      <a href="/study/usb-c-wiring.html" class="brand">
-        <span class="logo-text">
-          <span class="lang-content ja">わさびの書斎</span>
-          <span class="lang-content en">Wasabi's Study</span>
-          <span class="lang-content zh">山葵的書齋</span>
-          <span class="lang-content ko">와사비의 서재</span>
-        </span>
-      </a>
-      <nav class="study-nav-row" aria-label="ナビゲーション">
-        <a href="/#dept-study" class="nav-pill">
-          <span class="lang-content ja">トップ</span>
-          <span class="lang-content en">Home</span>
-          <span class="lang-content zh">首頁</span>
-          <span class="lang-content ko">홈</span>
-        </a>
-        <a href="#cable-trap" class="nav-pill">
-          <span class="lang-content ja">図解</span>
-          <span class="lang-content en">Diagram</span>
-          <span class="lang-content zh">圖解</span>
-          <span class="lang-content ko">도해</span>
-        </a>
-        <a href="#shelf-01" class="nav-pill is-blue">
-          <span class="lang-content ja">道具一覧</span>
-          <span class="lang-content en">Gear</span>
-          <span class="lang-content zh">選物</span>
+      <nav class="topbar-nav" aria-label="サイトメニュー">
+        <a href="/" class="topbar-link">HOME</a>
+        <a href="/#dept-tools" class="topbar-link">
+          <span class="lang-content ja">ツール</span>
+          <span class="lang-content en">Tools</span>
+          <span class="lang-content zh">工具</span>
           <span class="lang-content ko">도구</span>
         </a>
-        <a href="/study/" class="nav-pill">
-          <span class="lang-content ja">第1回記事</span>
-          <span class="lang-content en">Vol.01</span>
-          <span class="lang-content zh">第1回</span>
-          <span class="lang-content ko">제1회</span>
+        <a href="/#dept-reading" class="topbar-link">
+          <span class="lang-content ja">よみもの</span>
+          <span class="lang-content en">Classics</span>
+          <span class="lang-content zh">閱讀</span>
+          <span class="lang-content ko">읽을거리</span>
+        </a>
+        <a href="/#dept-study" class="topbar-link is-current">
+          <span class="lang-content ja">書斎</span>
+          <span class="lang-content en">Study</span>
+          <span class="lang-content zh">書齋</span>
+          <span class="lang-content ko">서재</span>
+        </a>
+        <a href="/#dept-interior" class="topbar-link">
+          <span class="lang-content ja">インテリア</span>
+          <span class="lang-content en">Interior</span>
+          <span class="lang-content zh">家居</span>
+          <span class="lang-content ko">인테리어</span>
         </a>
       </nav>
       <div class="header-right-tools">

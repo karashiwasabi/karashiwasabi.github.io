@@ -105,7 +105,7 @@ body {
   overflow-x: clip;
 }
 
-/* A4横用紙内統合型の固定ナビゲーションバー */
+/* 全ページ共通の固定ナビゲーションバー（トップページと完全統一） */
 header.la-site-header,
 header {
   position: sticky !important;
@@ -113,6 +113,7 @@ header {
   z-index: 120 !important;
   width: 100% !important;
   max-width: var(--sheet-a4-screen-max-width-px) !important;
+  min-height: 42px !important;
   margin: 0 auto !important;
   background: rgba(255, 255, 255, 0.96) !important;
   backdrop-filter: blur(4px);
@@ -123,16 +124,40 @@ header {
   border-right: var(--rule-thin-px) solid var(--border) !important;
   border-bottom: var(--rule-thin-px) solid var(--rule-light) !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-  padding: 7px var(--sheet-pad-x-px) !important;
+  padding: 6px var(--sheet-pad-x-px) !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  gap: 8px 14px !important;
+  gap: 6px 10px !important;
   flex-wrap: wrap !important;
 }
 
 header a {
   text-decoration: none;
+}
+
+.topbar-nav {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px 18px !important;
+}
+
+.topbar-link {
+  color: #1f2937 !important;
+  text-decoration: none !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  padding: 2px 0 !important;
+  border-bottom: var(--rule-thick-px) solid transparent !important;
+  white-space: nowrap !important;
+}
+
+.topbar-link:hover,
+.topbar-link.is-current {
+  color: var(--g-blue) !important;
+  border-bottom-color: var(--g-blue) !important;
 }
 
 .la-header-left,
@@ -434,23 +459,20 @@ footer {
   }
   header.la-site-header,
   header {
-    padding: 7px var(--mobile-sheet-pad-x-px) !important;
+    padding: 6px 10px !important;
     flex-direction: row !important;
-    gap: 6px 10px !important;
+    gap: 4px 8px !important;
   }
-  .brand-tag {
-    display: none !important;
+  .topbar-nav {
+    gap: 4px 8px !important;
   }
-  .nav-group {
-    justify-content: flex-start !important;
-    gap: 4px 10px !important;
-  }
-  .nav-pill {
-    font-size: 0.76rem !important;
+  .topbar-link {
+    font-size: 0.74rem !important;
+    letter-spacing: 0 !important;
   }
   .lang-select {
-    font-size: 0.76rem;
-    padding: 2px 6px;
+    font-size: 0.72rem;
+    padding: 2px 4px;
   }
   .hero,
   .phase-section,

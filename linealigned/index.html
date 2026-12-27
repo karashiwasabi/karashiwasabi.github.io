@@ -143,13 +143,14 @@
       overflow-x: clip;
     }
 
-    /* A4横用紙内統合型の固定ナビゲーションバー */
+    /* 全ページ共通の固定ナビゲーションバー（トップページと1pxも違わず統一） */
     header.la-site-header {
       position: sticky !important;
       top: 0 !important;
       z-index: 120 !important;
       width: 100% !important;
       max-width: var(--sheet-a4-screen-max-width-px) !important;
+      min-height: 42px !important;
       margin: 0 auto !important;
       background: rgba(255, 255, 255, 0.96) !important;
       backdrop-filter: blur(4px);
@@ -159,47 +160,54 @@
       border-right: var(--rule-thin-px) solid #bfc8d4 !important;
       border-bottom: var(--rule-thin-px) solid var(--rule-light) !important;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-      padding: 7px var(--sheet-pad-x-px) !important;
+      padding: 6px var(--sheet-pad-x-px) !important;
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
-      gap: 8px 12px !important;
-      flex-wrap: wrap !important;
-    }
-
-    .brand-wrap {
-      display: flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      flex-wrap: wrap !important;
-    }
-
-    .brand svg {
-      display: none !important;
-    }
-
-    .logo-text {
-      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif !important;
-      font-size: 1.08rem !important;
-      font-weight: 700 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--ink-main) !important;
-    }
-
-    .brand-tag {
-      border-radius: 0 !important;
-      background: var(--paper-tint) !important;
-      border: var(--rule-thin-px) solid #93c5fd !important;
-      color: var(--vivid-blue-dark) !important;
-      font-size: 0.72rem !important;
-      padding: 1px 6px !important;
-    }
-
-    .nav-group {
-      display: flex !important;
-      align-items: center !important;
       gap: 6px 10px !important;
       flex-wrap: wrap !important;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .topbar-link {
+      color: var(--ink-body);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 0;
+      border-bottom: var(--rule-thick-px) solid transparent;
+      white-space: nowrap;
+    }
+
+    .topbar-link:hover,
+    .topbar-link.is-current {
+      color: var(--vivid-blue);
+      border-bottom-color: var(--vivid-blue);
+    }
+
+    .la-page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 10px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: var(--rule-thin-px) solid var(--rule-light);
+    }
+
+    .la-page-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
     }
 
     .nav-pill {
@@ -208,9 +216,11 @@
       border-bottom: var(--rule-thick-px) solid transparent !important;
       background: transparent !important;
       color: var(--ink-body) !important;
-      font-size: 0.77rem !important;
+      font-size: 0.84rem !important;
       font-weight: 700 !important;
       padding: 2px 0 !important;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .nav-pill:hover {
@@ -223,7 +233,7 @@
       background: var(--vivid-green) !important;
       color: #ffffff !important;
       border: var(--rule-thin-px) solid var(--vivid-green-dark) !important;
-      padding: 3px 9px !important;
+      padding: 5px 12px !important;
     }
 
     .nav-pill.is-green:hover {
@@ -909,14 +919,19 @@
         max-width: 100% !important;
       }
       header.la-site-header {
-        padding: 7px var(--mobile-sheet-pad-x-px) !important;
+        padding: 6px 10px !important;
+        gap: 4px 8px !important;
       }
-      .brand-tag {
-        display: none !important;
+      .topbar-nav {
+        gap: 4px 8px;
+      }
+      .topbar-link {
+        font-size: 0.74rem;
+        letter-spacing: 0;
       }
       .lang-select {
-        font-size: 0.76rem;
-        padding: 2px 6px;
+        font-size: 0.72rem;
+        padding: 2px 4px;
       }
       .overview-box,
       .detail-section,
@@ -944,42 +959,19 @@
 <body class="lang-ja">
 
   <header class="la-site-header">
-    <div class="brand-wrap">
-      <a href="/" class="nav-pill">
-        <span class="lang-content ja">トップ</span><span class="lang-content en">Home</span><span class="lang-content zh">首頁</span><span class="lang-content ko">홈</span>
-      </a>
-      <a href="/linealigned/" class="brand">
-        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink: 0; display: block;">
-          <rect width="32" height="32" rx="7" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
-          <rect x="17.5" y="4" width="10.5" height="24" rx="2.5" fill="#1a73e8"/>
-          <text x="22.75" y="19.5" text-anchor="middle" font-family="'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="900" font-size="9.5" fill="#ffffff">縦</text>
-          <rect x="4" y="4" width="11.5" height="11.5" rx="2.5" fill="#1e8e3e"/>
-          <text x="9.75" y="13.2" text-anchor="middle" font-family="'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',sans-serif" font-weight="900" font-size="9.2" fill="#ffffff">横</text>
-          <rect x="4" y="17.5" width="11.5" height="10.5" rx="2.5" fill="#d93025"/>
-          <line x1="6.5" y1="21" x2="13" y2="21" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="6.5" y1="24.5" x2="11.5" y2="24.5" stroke="#fbbc04" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span class="logo-text">Line-aligned</span>
-        <span class="brand-tag"><span class="lang-content ja">行間固定・縦書き組版ソフト</span><span class="lang-content en">Fixed Line-Spacing & Vertical</span><span class="lang-content zh">固定行距・直書排版</span><span class="lang-content ko">줄간격 고정·세로쓰기</span></span>
-      </a>
-    </div>
-    <div class="nav-group">
-      <a href="#samples" class="nav-pill">
-        <span class="lang-content ja">サンプル一覧（20種）</span><span class="lang-content en">Samples (20)</span><span class="lang-content zh">範例一覽（20種）</span><span class="lang-content ko">샘플 목록 (20종)</span>
-      </a>
-      <a href="#license" class="nav-pill">
-        <span class="lang-content ja">料金（$7.00）</span><span class="lang-content en">Pricing ($7.00)</span><span class="lang-content zh">價格（$7.00）</span><span class="lang-content ko">가격 ($7.00)</span>
-      </a>
-      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green">
-        <span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span>
-      </a>
-      <select id="laLangSelect" class="lang-select" aria-label="Language" onchange="setLang(this.value)">
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-        <option value="zh">中文</option>
-        <option value="ko">한국어</option>
-      </select>
-    </div>
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link is-current"><span class="lang-content ja">ツール</span><span class="lang-content en">Tools</span><span class="lang-content zh">工具</span><span class="lang-content ko">도구</span></a>
+      <a href="/#dept-reading" class="topbar-link"><span class="lang-content ja">よみもの</span><span class="lang-content en">Classics</span><span class="lang-content zh">閱讀</span><span class="lang-content ko">읽을거리</span></a>
+      <a href="/#dept-study" class="topbar-link"><span class="lang-content ja">書斎</span><span class="lang-content en">Study</span><span class="lang-content zh">書齋</span><span class="lang-content ko">서재</span></a>
+      <a href="/#dept-interior" class="topbar-link"><span class="lang-content ja">インテリア</span><span class="lang-content en">Interior</span><span class="lang-content zh">家居</span><span class="lang-content ko">인테리어</span></a>
+    </nav>
+    <select id="laLangSelect" class="lang-select" aria-label="Language" onchange="setLang(this.value)">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+      <option value="ko">한국어</option>
+    </select>
   </header>
 
   <main class="container">
@@ -989,6 +981,13 @@
       <h1 class="pill-Floating-head" style="background: var(--g-blue); margin: 0;">
         <span class="lang-content ja">Line-aligned の 10 の特徴（01〜10）</span><span class="lang-content en">Line-aligned 10 Key Features (01–10)</span><span class="lang-content zh">Line-aligned 10 項特點（01〜10）</span><span class="lang-content ko">Line-aligned 10가지 특징 (01~10)</span>
       </h1>
+      <div class="la-page-bar">
+        <div class="la-page-links">
+          <a href="#samples" class="nav-pill"><span class="lang-content ja">サンプル一覧（20種）</span><span class="lang-content en">Samples (20)</span><span class="lang-content zh">範例一覽（20種）</span><span class="lang-content ko">샘플 목록 (20종)</span></a>
+          <a href="#license" class="nav-pill"><span class="lang-content ja">料金（$7.00）</span><span class="lang-content en">Pricing ($7.00)</span><span class="lang-content zh">價格（$7.00）</span><span class="lang-content ko">가격 ($7.00)</span></a>
+        </div>
+        <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="nav-pill is-green"><span class="lang-content ja">エディタを開く</span><span class="lang-content en">Open Editor</span><span class="lang-content zh">開啟編輯器</span><span class="lang-content ko">에디터 열기</span></a>
+      </div>
       <p class="overview-subnote">
         <span class="lang-content ja">項目を押すと下の詳細とサンプルへ移動します（iPad・Surface 不要／Androidタブレット・スマホ・PCのブラウザでそのまま執筆可能 ／ インストール・Googleログイン不要）<a href="android-tablet.html">Androidタブレット縦書き執筆ガイド ➔</a></span><span class="lang-content en">Click any feature to jump to details and live samples below (No iPad or Surface required — write directly in Android tablet, phone, Chromebook, or PC browsers · no install or Google login needed) <a href="android-tablet.html">Android Tablet Writing Guide ➔</a></span><span class="lang-content zh">點擊項目可跳至下方詳細說明與實機範例（無須 iPad 或 Surface — Android 平板・手機・Chromebook・電腦瀏覽器皆可直接撰寫排版 ／ 免安裝・免登入 Google）<a href="android-tablet.html">Android 平板直書指南 ➔</a></span><span class="lang-content ko">항목을 누르면 아래 상세 설명과 샘플로 이동합니다 (iPad·Surface 불필요 — Android 태블릿·스마트폰·Chromebook·PC 브라우저에서 바로 집필 가능 / 설치·Google 로그인 불필요) <a href="android-tablet.html">Android 태블릿 세로쓰기 가이드 ➔</a></span>
       </p>

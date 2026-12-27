@@ -185,14 +185,10 @@
       border-bottom: var(--rule-thick-px) solid transparent;
     }
 
-    .topbar-link:hover {
+    .topbar-link:hover,
+    .topbar-link.is-current {
       color: var(--vivid-blue);
       border-bottom-color: var(--vivid-blue);
-    }
-
-    .topbar-link.is-top {
-      color: var(--ink-muted);
-      font-weight: 400;
     }
 
     .lang-select {
@@ -1045,24 +1041,22 @@
       .paper-sticky-nav {
         width: 100%;
         max-width: 100%;
-        padding: 6px var(--mobile-sheet-pad-x-px);
+        padding: 6px 10px;
         margin-bottom: calc(-1 * var(--mobile-sheet-gap-px));
+        gap: 4px 8px;
       }
       .topbar-nav {
-        gap: 4px 10px;
+        gap: 4px 8px;
         flex-wrap: wrap;
       }
       .topbar-link {
-        font-size: 0.78rem;
+        font-size: 0.74rem;
         letter-spacing: 0;
         white-space: nowrap;
       }
-      .topbar-link.is-top {
-        display: none;
-      }
       .lang-select {
-        font-size: 0.76rem;
-        padding: 2px 6px;
+        font-size: 0.72rem;
+        padding: 2px 4px;
       }
       .paper-sheet {
         width: 100%;
@@ -1224,8 +1218,8 @@
 
     <!-- 固定ナビゲーションバー：A4用紙（スマホは100mm紙面）の内部上端として一体化（印刷時は自動除外） -->
     <header class="paper-sticky-nav">
-      <nav class="topbar-nav" aria-label="Sections">
-        <a href="#sheet-p1" class="topbar-link is-top" id="jump-top">↑ 先頭</a>
+      <nav class="topbar-nav" aria-label="サイトメニュー">
+        <a href="#sheet-p1" class="topbar-link is-current" id="jump-top">HOME</a>
         <a href="#dept-tools" class="topbar-link" id="jump-tools">ツール</a>
         <a href="#dept-reading" class="topbar-link" id="jump-reading">よみもの</a>
         <a href="#dept-study" class="topbar-link" id="jump-study">書斎</a>
@@ -1710,7 +1704,7 @@
     const PORTAL_I18N = {
       'ja': {
         brand: 'わさびとからし',
-        jumpTop: '↑ 先頭',
+        jumpTop: 'HOME',
         jumpTools: 'ツール',
         jumpReading: 'よみもの',
         jumpStudy: '書斎',
@@ -1825,7 +1819,7 @@
       },
       'en': {
         brand: 'Wasabi & Karashi',
-        jumpTop: '↑ Top',
+        jumpTop: 'HOME',
         jumpTools: 'Tools',
         jumpReading: 'Classics',
         jumpStudy: 'Study',
@@ -1940,7 +1934,7 @@
       },
       'zh-CN': {
         brand: '山葵与芥末',
-        jumpTop: '↑ 首页',
+        jumpTop: 'HOME',
         jumpTools: '工具',
         jumpReading: '阅读',
         jumpStudy: '书斋',
@@ -2055,7 +2049,7 @@
       },
       'zh-TW': {
         brand: '山葵與芥末',
-        jumpTop: '↑ 首頁',
+        jumpTop: 'HOME',
         jumpTools: '工具',
         jumpReading: '閱讀',
         jumpStudy: '書齋',
@@ -2170,7 +2164,7 @@
       },
       'ko': {
         brand: '와사비와 카라시',
-        jumpTop: '↑ 맨 위',
+        jumpTop: 'HOME',
         jumpTools: '도구',
         jumpReading: '읽을거리',
         jumpStudy: '서재',

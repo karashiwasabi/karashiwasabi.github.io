@@ -56,37 +56,27 @@
       z-index: 100;
       width: 100%;
       max-width: var(--sheet-a4-screen-max-width-px);
+      min-height: 42px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(4px);
       border-top: var(--rule-accent-px) solid var(--vivid-blue);
       border-left: var(--rule-thin-px) solid #bfc8d4;
       border-right: var(--rule-thin-px) solid #bfc8d4;
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding: 8px var(--sheet-pad-x-px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      padding: 6px var(--sheet-pad-x-px);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 16px;
+      gap: 6px 10px;
     }
-
-    .logo {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-main);
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .logo:hover { color: var(--vivid-blue); }
 
     nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px 16px;
+      gap: 4px 18px;
     }
 
     nav a {
@@ -94,6 +84,7 @@
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       white-space: nowrap;
       padding: 2px 0;
       border-bottom: var(--rule-thick-px) solid transparent;
@@ -166,12 +157,11 @@
         padding: var(--desk-mobile-pad-top-px) var(--desk-mobile-pad-x-px) var(--desk-mobile-pad-bottom-px);
       }
       header {
-        padding: 8px var(--mobile-pad-x-px);
-        gap: 6px 12px;
+        padding: 6px 10px;
+        gap: 4px 8px;
       }
-      .logo { font-size: 1rem; }
-      nav { gap: 4px 12px; }
-      nav a { font-size: 0.78rem; }
+      nav { gap: 4px 8px; }
+      nav a { font-size: 0.74rem; letter-spacing: 0; }
       .container {
         padding: var(--mobile-pad-y-px) var(--mobile-pad-x-px);
       }
@@ -201,11 +191,12 @@
 </head>
 <body>
   <header>
-    <a href="/" class="logo">わさびとからし</a>
-    <nav aria-label="ナビゲーション">
-      <a href="/">トップ</a>
-      <a href="/privacy.html" class="is-current">プライバシーポリシー</a>
-      <a href="/terms.html">利用規約</a>
+    <nav aria-label="サイトメニュー">
+      <a href="/">HOME</a>
+      <a href="/#dept-tools">ツール</a>
+      <a href="/#dept-reading">よみもの</a>
+      <a href="/#dept-study">書斎</a>
+      <a href="/#dept-interior">インテリア</a>
     </nav>
   </header>
 
