@@ -357,7 +357,7 @@
 
     .study-slot-nav {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -377,6 +377,7 @@
     .study-slot-jump:nth-child(2) { border-left-color: #8a6534; }
     .study-slot-jump:nth-child(3) { border-left-color: var(--study-sage); }
     .study-slot-jump:nth-child(4) { border-left-color: var(--study-terracotta); }
+    .study-slot-jump:nth-child(5) { border-left-color: #4f6b82; }
 
     .study-slot-jump:hover {
       background: #f6f2ec;
@@ -1086,6 +1087,10 @@
           <span class="study-slot-jump-num">04 / 映像ケーブル</span>
           <span class="study-slot-jump-label">サブ画面が映る短めスリムAlt Mode線</span>
         </a>
+        <a href="#shelf-05" class="study-slot-jump">
+          <span class="study-slot-jump-num">05 / ケーブル診断機</span>
+          <span class="study-slot-jump-label">24ピン結線・eMarkerを丸裸にする検査機</span>
+        </a>
       </nav>
     </div>
   </section>
@@ -1252,7 +1257,7 @@
           <ul>
             <li>ケーブル単体をPCに片方だけ挿しても通信が起きず、Windows標準機能では内蔵チップ（eMarker）も読めません。</li>
             <li>一番早いのは<strong>Type-Cモニターに実機接続する</strong>ことです。「DisplayPort接続が機能していない可能性があります」と出たら充電用箱へ回し、映った線だけ根元に<strong>マスキングテープで目印</strong>を巻けば二度と迷いません。</li>
-            <li>モニターが無い場合も、外付けSSDを繋いで<strong>秒間300MB以上</strong>出れば映像流用可、<strong>秒間35〜40MB前後で頭打ち</strong>ならUSB 2.0（充電用）と判別できます。</li>
+            <li>モニターが無い場合も、外付けSSDを繋いで<strong>秒間300MB以上</strong>出れば映像流用可、<strong>秒間35〜40MB前後で頭打ち</strong>ならUSB 2.0（充電用）と判別できます（※何十本も一気に検品したい場合は下の<a href="#shelf-05" style="color: var(--study-accent); font-weight: 700;">専用チェッカー</a>が確実です）。</li>
           </ul>
         </div>
 
@@ -1281,6 +1286,22 @@
         </div>
         <a href="/study/" class="nav-pill is-blue">第1回の記事を開く ➔</a>
       </div>
+    </section>
+
+    <!-- 8. 棚 ⑤ 引き出しの正体不明ケーブルを丸裸にする専用USBケーブルチェッカー -->
+    <section id="shelf-05" class="study-shelf-section">
+      <div class="study-shelf-header">
+        <div class="study-shelf-title-wrap">
+          <span class="study-slot-num">05 / ケーブル診断機</span>
+          <h2 class="study-shelf-title">引き出しの無印ケーブルを一発で丸裸にする、専用USBケーブルチェッカー</h2>
+        </div>
+        <span class="study-shelf-budget">目安：4,500〜8,800円前後</span>
+      </div>
+      <p class="study-shelf-rationale">
+        手元の1〜2本ならモニターに挿して試せば十分ですが、「引き出しに真っ黒な正体不明ケーブルが何十本も溜まっていて一気に断捨離したい」「24ピンのどこが導通しているか、eMarkerチップに何ワット・何Gbpsと記録されているかまで正確に丸裸にしたい」という場合は専用チェッカーが威力を発揮します。ケーブルの両端を基板に挿すだけで中身が画面とランプに出ます。
+      </p>
+      <div class="study-product-grid" data-study-slot="slot-05-checker"></div>
+      <div class="shelf-add-wrap" data-add-slot="slot-05-checker"></div>
     </section>
 
   </main>
@@ -1315,18 +1336,20 @@
         RAKUTEN_HGC_BASE: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/'
       });
       const STORAGE_KEYS = Object.freeze({
-        ITEMS: 'wasabikarashi_study_vol2_items_v2',
+        ITEMS: 'wasabikarashi_study_vol2_items_v3',
         LANG: 'wasabikarashi_study_lang_v1'
       });
       const SUPPORTED_LANGS = Object.freeze(['ja', 'en', 'zh', 'ko']);
       const DEFAULT_LANG = 'ja';
 
-      /* 出力電力およびケーブル長の実寸定数（単位明記） */
+      /* 出力電力・ピン数およびケーブル長の実寸定数（単位明記） */
       const POWER_SPEC = Object.freeze({
         PANA_WALL_PD_WATTS: 60,
         CLAMP_TAP_PD_WATTS: 65,
         BUFFALO_GAN_PD_WATTS: 65,
         CABLE_PD_WATTS: 100,
+        PD_EPR_MAX_WATTS: 240,
+        USB_C_MAX_PIN_COUNT: 24,
         SHORT_VIDEO_CABLE_M: 0.8
       });
 
@@ -1472,6 +1495,38 @@
           links: [
             { shop: 'rakuten', labelJa: '楽天市場でシリコンUSB4映像線を探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB4%2B%25E6%2598%25A0%25E5%2583%258F%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25AA%25E3%2582%25B3%25E3%2583%25B3%2BUSB4%2B%25E6%2598%25A0%25E5%2583%258F%2F' },
             { shop: 'amazon', labelJa: 'AmazonでシリコンUSB4映像線を探す', url: 'https://www.amazon.co.jp/s?k=%E3%82%B7%E3%83%AA%E3%82%B3%E3%83%B3+USB4+%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB+%E6%98%A0%E5%83%8F&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'checker-bittradeone-adusbcim',
+          slotId: 'slot-05-checker',
+          checked: true,
+          badgeJa: '国内定番・eMarkerと24ピン結線まで丸裸',
+          nameJa: 'ビット・トレード・ワン（BitTradeOne） USBケーブルチェッカー3（ADUSBCIM3 ／ 従来機 ADUSBCIM）',
+          priceRangeJa: '目安 6,800〜8,800円前後',
+          specs: ['24ピン結線・抵抗値表示', 'eMarkerチップ情報読取', 'USB4 / PD 3.1 (240W) 対応', 'OLED有機EL画面搭載'],
+          commentJa: 'Windowsの標準機能では読み出せないケーブル内蔵IC（eMarker）の登録仕様や、内部24ピンのどこが結線されているかを両端差し込みだけで一発表示できる国内メーカー（ビット・トレード・ワン）の定番チェッカーです。最新の3（ADUSBCIM3）はUSB4や最大240W（PD 3.1）ケーブルの判別、USBポート側の出力診断にも対応しています。',
+          imageUrl: '',
+          illustrationType: 'checker-bto',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でBitTradeOneチェッカーを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2593%25E3%2583%2583%25E3%2583%2588%25E3%2583%25BB%25E3%2583%2588%25E3%2583%25AC%25E3%2583%25BC%25E3%2583%2589%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25B3%2BUSB%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%25E3%2583%2581%25E3%2582%25A7%25E3%2583%2583%25E3%2582%25AB%25E3%2583%25BC%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2593%25E3%2583%2583%25E3%2583%2588%25E3%2583%25BB%25E3%2583%2588%25E3%2583%25AC%25E3%2583%25BC%25E3%2583%2589%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25B3%2BUSB%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%25E3%2583%2581%25E3%2582%25A7%25E3%2583%2583%25E3%2582%25AB%25E3%2583%25BC%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでADUSBCIMを探す', url: 'https://www.amazon.co.jp/s?k=%E3%83%93%E3%83%83%E3%83%88%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%89%E3%83%BB%E3%83%AF%E3%83%B3+USB%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC&tag=wasabikaras00-22' }
+          ]
+        },
+        {
+          id: 'checker-treedix-tester',
+          slotId: 'slot-05-checker',
+          checked: true,
+          badgeJa: '多端子対応・引き出しケーブルの一斉断捨離に',
+          nameJa: 'Treedix USBケーブルテスター（カラー画面付き ／ Type-C・Type-A・Lightning・Micro-B 導通＆eMarker診断）',
+          priceRangeJa: '目安 4,500〜6,800円前後',
+          specs: ['24ピン導通・断線チェック', 'eMarker・対応W数・速度表示', 'Type-C / A / Lightning / Micro-B対応'],
+          commentJa: 'Type-C同士だけでなく、家に眠っているType-A、Micro-B、Lightningケーブルまで1台でまとめて検品できる多端子チェッカーです。ケーブルの両端を挿すだけで「充電のみ（USB 2.0）か映像・高速通信対応か」「何ワット対応のeMarkerが入っているか」「内部で断線していないか」が画面に一覧表示されるため、引き出しの正体不明ケーブルを一気に仕分け・断捨離したい時に重宝します。',
+          imageUrl: '',
+          illustrationType: 'checker-treedix',
+          links: [
+            { shop: 'rakuten', labelJa: '楽天市場でTreedixテスターを探す', url: 'https://hb.afl.rakuten.co.jp/hgc/5903aff8.5da70048.5903aff9.ac983a56/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTreedix%2BUSB%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%2B%25E3%2583%2586%25E3%2582%25B9%25E3%2582%25BF%25E3%2583%25BC%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FTreedix%2BUSB%2B%25E3%2582%25B1%25E3%2583%25BC%25E3%2583%2596%25E3%2583%25AB%2B%25E3%2583%2586%25E3%2582%25B9%25E3%2582%25BF%25E3%2583%25BC%2F' },
+            { shop: 'amazon', labelJa: 'AmazonでTreedixテスターを探す', url: 'https://www.amazon.co.jp/s?k=Treedix+USB+%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB+%E3%83%86%E3%82%B9%E3%82%BF%E3%83%BC&tag=wasabikaras00-22' }
           ]
         }
       ];
@@ -1627,6 +1682,40 @@
               <rect x="222" y="69" width="24" height="14" rx="3" fill="#3d6647"/>
               <text x="140" y="114" text-anchor="middle" fill="#3d6647" font-size="11" font-weight="700" font-family="sans-serif">DisplayPort Alt Mode 映像出力対応</text>
               <text x="140" y="134" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="700" font-family="sans-serif">机で余らない短尺 ${POWER_SPEC.SHORT_VIDEO_CABLE_M}m〜1.0m（サブ画面・液タブ用）</text>
+            </svg>`;
+
+          case 'checker-bto':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="BitTradeOne USB Cable Checker">
+              <rect x="64" y="24" width="152" height="88" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <rect x="80" y="38" width="76" height="40" rx="4" fill="#090d16" stroke="#334155"/>
+              <text x="118" y="54" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="monospace">USB4 ${POWER_SPEC.PD_EPR_MAX_WATTS}W</text>
+              <text x="118" y="69" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-family="monospace">eMarker: OK</text>
+              <circle cx="174" cy="46" r="4" fill="#4ade80"/>
+              <circle cx="190" cy="46" r="4" fill="#4ade80"/>
+              <circle cx="174" cy="60" r="4" fill="#4ade80"/>
+              <circle cx="190" cy="60" r="4" fill="#4ade80"/>
+              <circle cx="174" cy="74" r="4" fill="#fbbf24"/>
+              <circle cx="190" cy="74" r="4" fill="#4ade80"/>
+              <rect x="54" y="54" width="10" height="14" rx="2" fill="#94a3b8"/>
+              <rect x="216" y="54" width="10" height="14" rx="2" fill="#94a3b8"/>
+              <text x="140" y="132" text-anchor="middle" fill="#3d6647" font-size="10.5" font-weight="700" font-family="sans-serif">${POWER_SPEC.USB_C_MAX_PIN_COUNT}ピン導通 ＋ eMarker仕様を一発表示</text>
+              <text x="140" y="150" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">BitTradeOne ADUSBCIM3 / ADUSBCIM</text>
+            </svg>`;
+
+          case 'checker-treedix':
+            return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Treedix Multi-Port USB Cable Tester">
+              <rect x="62" y="22" width="156" height="92" rx="8" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+              <rect x="92" y="36" width="96" height="56" rx="4" fill="#0f172a" stroke="#334155"/>
+              <text x="140" y="53" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="monospace">VBUS GND CC D+D-</text>
+              <text x="140" y="67" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700" font-family="monospace">TX1/RX1 TX2/RX2</text>
+              <text x="140" y="82" text-anchor="middle" fill="#fde047" font-size="8.5" font-family="monospace">${POWER_SPEC.USB_C_MAX_PIN_COUNT}-Pin Check</text>
+              <rect x="54" y="38" width="8" height="12" rx="1" fill="#cbd5e1"/>
+              <rect x="54" y="58" width="8" height="16" rx="1" fill="#cbd5e1"/>
+              <rect x="54" y="82" width="8" height="12" rx="1" fill="#cbd5e1"/>
+              <rect x="218" y="46" width="8" height="12" rx="1" fill="#cbd5e1"/>
+              <rect x="218" y="70" width="8" height="14" rx="1" fill="#cbd5e1"/>
+              <text x="140" y="132" text-anchor="middle" fill="#3d6647" font-size="10.5" font-weight="700" font-family="sans-serif">Type-C / A / Lightning / Micro-B 多端子検品</text>
+              <text x="140" y="150" text-anchor="middle" fill="#374151" font-size="10" font-family="sans-serif">両端を挿して充電専用か映像対応か即仕分け</text>
             </svg>`;
 
           case 'usb4-soft-cable':
