@@ -725,6 +725,97 @@
       padding: 14px 0 16px;
     }
 
+    .manual-guides-box {
+      margin-top: 18px;
+      border-top: var(--rule-thick-px) solid var(--vivid-blue);
+      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
+      padding: 12px 0 14px;
+    }
+
+    .manual-guides-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 6px;
+    }
+
+    .manual-guides-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .manual-guides-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .manual-guides-lead {
+      font-size: 0.82rem;
+      color: var(--ink-body);
+      line-height: 1.56;
+      margin-bottom: 9px;
+    }
+
+    .manual-guides-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .manual-guides-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .manual-group-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--vivid-blue);
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+
+    .manual-group-tag.is-editor {
+      background: var(--vivid-green);
+    }
+
+    .manual-guide-chip {
+      display: inline-flex;
+      align-items: center;
+      border: var(--rule-thin-px) solid var(--rule-mid);
+      background: #ffffff;
+      color: var(--ink-main);
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      line-height: 1.35;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .manual-guide-chip:hover {
+      background: var(--paper-tint);
+      border-color: var(--vivid-blue);
+      color: var(--vivid-blue-dark);
+    }
+
+    .manual-guide-chip.is-all {
+      border-color: var(--vivid-green);
+      background: var(--paper-green-tint);
+      color: var(--vivid-green-dark);
+    }
+
+    .manual-guide-chip.is-all:hover {
+      background: var(--vivid-green);
+      color: #ffffff;
+    }
+
     .license-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1211,6 +1302,10 @@
       .figure-pair { gap: 7px; }
       .figure-caption { font-size: 0.71rem; margin-top: 4px; line-height: 1.38; }
       .license-summary-box { margin-top: 12px; padding: 9px 0 10px; }
+      .manual-guides-box { margin-top: 10px; padding: 8px 0 9px; }
+      .manual-guides-title { font-size: 0.84rem; }
+      .manual-guides-sub, .manual-guides-lead { font-size: 0.72rem; }
+      .manual-group-tag, .manual-guide-chip { font-size: 0.68rem; padding: 2px 6px; }
       .license-cols { gap: 10px; margin-bottom: 10px; }
       .license-pane { padding: 8px 10px; }
       .license-pane-title { font-size: 0.82rem; }
@@ -1487,6 +1582,32 @@
               <img src="/images/paper-editor/mobile_write_02_flick_editor.png" data-zoom-src="/images/paper-editor/mobile_write_02_flick_editor.png" alt="キーボード表示中も広く書ける執筆画面" loading="lazy">
             </div>
             <p class="figure-caption" id="la-ba-cap9">左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面</p>
+          </div>
+        </div>
+
+        <div class="manual-guides-box">
+          <div class="manual-guides-head">
+            <h3 class="manual-guides-title serif-face" id="la-guides-title">機能別の詳しい使い方ガイド（全11編・画面拡大図解）</h3>
+            <span class="manual-guides-sub" id="la-guides-sub">クリックすると各画面の拡大解説とPDF印刷ページが開きます</span>
+          </div>
+          <p class="manual-guides-lead" id="la-guides-lead">機能が多いため、上部バーの8メニューと段落編集の3パネルを1つずつ分けて実機画面で詳しく解説しています。</p>
+          <div class="manual-guides-group">
+            <span class="manual-group-tag" id="la-guides-tag-top">上部バー（8編）</span>
+            <a href="https://linealigned.wasabikarashi.com/manual/file-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g1">1. ファイル・ドライブ</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/sample-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g2">2. 見本（全20種）</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/paper-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g3">3. 用紙・余白・行間</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/blocks-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g4">4. ＋縦/横/表・並び替え</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/image-watermark-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g5">5. 画像・前面背面・透かし</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/view-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g6">6. 表示・原稿用紙・ヘッダー</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/export-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g7">7. 印刷・出力（8種・EPUB）</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/lang-license-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g8">8. 5言語・ライセンス</a>
+          </div>
+          <div class="manual-guides-group">
+            <span class="manual-group-tag is-editor" id="la-guides-tag-ed">段落編集（3編）</span>
+            <a href="https://linealigned.wasabikarashi.com/manual/char-format-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g9">9. 文字列（全22機能・ルビ訓読）</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/line-para-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g10">10. 行・段落・箱（リスト・段組）</a>
+            <a href="https://linealigned.wasabikarashi.com/manual/table-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g11">11. 表エディタ（縦書き・横書き表）</a>
+            <a href="/linealigned/#guides" class="manual-guide-chip is-all" id="la-g-all">各編の収録内容一覧を見る →</a>
           </div>
         </div>
 
@@ -2459,6 +2580,104 @@
       'ft-terms': 'terms'
     };
 
+    const GUIDE_BOX_I18N = {
+      ja: {
+        'la-guides-title': '機能別の詳しい使い方ガイド（全11編・画面拡大図解）',
+        'la-guides-sub': 'クリックすると各画面の拡大解説とPDF印刷ページが開きます',
+        'la-guides-lead': '機能が多いため、上部バーの8メニューと段落編集の3パネルを1つずつ分けて実機画面で詳しく解説しています。',
+        'la-guides-tag-top': '上部バー（8編）',
+        'la-guides-tag-ed': '段落編集（3編）',
+        'la-g1': '1. ファイル・ドライブ',
+        'la-g2': '2. 見本（全20種）',
+        'la-g3': '3. 用紙・余白・行間',
+        'la-g4': '4. ＋縦/横/表・並び替え',
+        'la-g5': '5. 画像・前面背面・透かし',
+        'la-g6': '6. 表示・原稿用紙・ヘッダー',
+        'la-g7': '7. 印刷・出力（8種・EPUB）',
+        'la-g8': '8. 5言語・ライセンス',
+        'la-g9': '9. 文字列（全22機能・ルビ訓読）',
+        'la-g10': '10. 行・段落・箱（リスト・段組）',
+        'la-g11': '11. 表エディタ（縦書き・横書き表）',
+        'la-g-all': '各編の収録内容一覧を見る →'
+      },
+      en: {
+        'la-guides-title': 'Detailed Feature-by-Feature Visual Guides (11 Guides)',
+        'la-guides-sub': 'Interactive zoomable guides with A4 PDF print support (Japanese UI)',
+        'la-guides-lead': 'Because Line-aligned includes extensive typesetting tools, each of the 8 top-bar menus and 3 paragraph editor panels has its own step-by-step visual guide.',
+        'la-guides-tag-top': 'Top Bar (8)',
+        'la-guides-tag-ed': 'Editor Modal (3)',
+        'la-g1': '1. File & Drive',
+        'la-g2': '2. 20 Samples',
+        'la-g3': '3. Paper & Pitch',
+        'la-g4': '4. Blocks & Undo',
+        'la-g5': '5. Images & Watermarks',
+        'la-g6': '6. View & Genko Grid',
+        'la-g7': '7. Print, HTML & EPUB',
+        'la-g8': '8. 5 Languages & License',
+        'la-g9': '9. Character Format (22)',
+        'la-g10': '10. Line, Lists & Columns',
+        'la-g11': '11. Vertical/Horiz Tables',
+        'la-g-all': 'View full guide index →'
+      },
+      'zh-CN': {
+        'la-guides-title': '各项功能详细操作指南（全 11 篇・实机画面缩放图解）',
+        'la-guides-sub': '点击打开实机画面缩放说明与 A4 双栏 PDF 打印页（日文界面）',
+        'la-guides-lead': '因排版功能丰富，特别将顶部工具栏 8 项菜单与段落编辑 3 个面板逐一拆分图解说明。',
+        'la-guides-tag-top': '顶部工具栏（8 篇）',
+        'la-guides-tag-ed': '段落编辑（3 篇）',
+        'la-g1': '1. 文件与云端硬盘',
+        'la-g2': '2. 20 种内置示例',
+        'la-g3': '3. 纸张・边距・行距',
+        'la-g4': '4. 增删区块与排序',
+        'la-g5': '5. 图片・前景背景・水印',
+        'la-g6': '6. 视图・稿纸・页眉页脚',
+        'la-g7': '7. 打印与 8 种导出・EPUB',
+        'la-g8': '8. 5 语言与正式版授权',
+        'la-g9': '9. 文字格式（22 项・注音）',
+        'la-g10': '10. 行・清单・多栏・边框',
+        'la-g11': '11. 竖排/横排表格编辑器',
+        'la-g-all': '查看全 11 篇内容一览 →'
+      },
+      'zh-TW': {
+        'la-guides-title': '各項功能詳細操作指南（全 11 篇・實機畫面縮放圖解）',
+        'la-guides-sub': '點擊開啟實機畫面縮放說明與 A4 雙欄 PDF 列印頁（日文介面）',
+        'la-guides-lead': '因排版功能豐富，特別將上方工具列 8 項選單與段落編輯 3 個面板逐一獨立圖解說明。',
+        'la-guides-tag-top': '上方工具列（8 篇）',
+        'la-guides-tag-ed': '段落編輯（3 篇）',
+        'la-g1': '1. 檔案與雲端硬碟',
+        'la-g2': '2. 20 種內建範例',
+        'la-g3': '3. 紙張・邊界・行距',
+        'la-g4': '4. 新增區塊與排序',
+        'la-g5': '5. 圖片・前景背景・浮水印',
+        'la-g6': '6. 檢視・原稿紙・頁首頁尾',
+        'la-g7': '7. 列印與 8 種匯出・EPUB',
+        'la-g8': '8. 5 語言與正式版授權',
+        'la-g9': '9. 文字格式（22 項・注音）',
+        'la-g10': '10. 行・清單・多欄・框線',
+        'la-g11': '11. 直書/橫書表格編輯器',
+        'la-g-all': '查看全 11 篇內容一覽 →'
+      },
+      ko: {
+        'la-guides-title': '기능별 상세 사용 가이드 (전 11편 · 화면 확대 도해)',
+        'la-guides-sub': '클릭하면 실기 화면 확대 해설과 A4 2열 PDF 인쇄 페이지가 열립니다(일본어 UI)',
+        'la-guides-lead': '기능이 다양하므로 상단 바 8개 메뉴와 문단 편집 3개 패널을 하나씩 나누어 실기 화면으로 자세히 해설했습니다.',
+        'la-guides-tag-top': '상단 바 (8편)',
+        'la-guides-tag-ed': '문단 편집 (3편)',
+        'la-g1': '1. 파일·드라이브',
+        'la-g2': '2. 샘플 (전 20종)',
+        'la-g3': '3. 용지·여백·줄간격',
+        'la-g4': '4. 블록 추가·정렬',
+        'la-g5': '5. 이미지·전면배면·워터마크',
+        'la-g6': '6. 보기·원고지·머리말',
+        'la-g7': '7. 인쇄·출력 (8종·EPUB)',
+        'la-g8': '8. 5개 국어·라이선스',
+        'la-g9': '9. 문자열 (22기능·루비)',
+        'la-g10': '10. 행·목록·다단·테두리',
+        'la-g11': '11. 세로/가로 표 편집기',
+        'la-g-all': '전 11편 수록 내용 보기 →'
+      }
+    };
+
     function applyPortalLang(lang) {
       const target = PORTAL_I18N[lang] ? lang : DEFAULT_PORTAL_LANG;
       const d = PORTAL_I18N[target];
@@ -2468,6 +2687,12 @@
       Object.keys(ID_MAP).forEach((domId) => {
         const el = document.getElementById(domId);
         if (el) el.textContent = d[ID_MAP[domId]];
+      });
+
+      const gd = GUIDE_BOX_I18N[target] || GUIDE_BOX_I18N[DEFAULT_PORTAL_LANG];
+      Object.keys(gd).forEach((domId) => {
+        const el = document.getElementById(domId);
+        if (el) el.textContent = gd[domId];
       });
 
       const spec = VERTICAL_SPECIMEN_BY_LANG[target] || VERTICAL_SPECIMEN_BY_LANG[DEFAULT_PORTAL_LANG];
