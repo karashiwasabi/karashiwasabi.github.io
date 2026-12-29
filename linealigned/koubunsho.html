@@ -407,13 +407,16 @@
     }
 
     .modal img {
-      max-width: 96vw;
+      max-width: calc(100% - 8px);
       max-height: 92vh;
       background: #ffffff;
       border: 1px solid #cbd5e1;
     }
 
     @media (max-width: 794px) {
+      .pc-only-br {
+        display: none;
+      }
       .cta-grid,
       .shot-pair-grid,
       .compare-grid,
@@ -421,14 +424,54 @@
       .pricing-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-      .spec-table {
-        font-size: 0.75rem;
-      }
-      .spec-table th,
+    }
+
+    @media (max-width: 640px) {
+      .spec-table,
+      .spec-table tbody,
+      .spec-table tr,
       .spec-table td {
-        padding: 5px 6px;
-        white-space: normal;
-        word-break: break-word;
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead {
+        display: none;
+      }
+      .spec-table tr {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid var(--primary);
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .spec-table td {
+        border: none;
+        padding: 2px 0;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .spec-table td:nth-child(1) {
+        display: inline-block;
+        width: auto;
+        background: var(--primary-light);
+        color: var(--primary-hover);
+        border: 1px solid #93c5fd;
+        padding: 1px 7px;
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+      }
+      .spec-table td:nth-child(2) {
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: #111827;
+        margin-bottom: 3px;
+      }
+      .spec-table td:nth-child(4) {
+        color: #4b5563;
+        font-size: 0.79rem;
+        border-top: 1px dashed #cbd5e1;
+        margin-top: 4px;
+        padding-top: 4px;
       }
     }
   </style>
@@ -449,7 +492,7 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">Line-aligned 付属ツール ／ 入力文章の外部送信ゼロ・ブラウザ内完結</div>
-      <h1>内容証明・定番の罫紙・裁判書面を、<br>ブラウザ内だけで原寸A4組版</h1>
+      <h1>内容証明・定番の罫紙・裁判書面を、<br class="pc-only-br">ブラウザ内だけで原寸A4組版</h1>
       <p class="hero-lead">
         Wordではマス目や字数制限がズレやすい<strong>内容証明郵便（20字×26行・26字×20行）</strong>、契約書や合意書に使える<strong>定番の罫紙（縦13行・横24行・赤刷り／藍刷り）</strong>、日本の<strong>訴状・準備書面（37字×26行）</strong>や<strong>米国裁判書面（Pleading Paper 28行）</strong>を収録した専用ページです。入力した文章はすべてお使いのブラウザ内だけで組版・画像化され、外部サーバーへ一切送信されません（製品版ライセンスの確認時のみ認証状態を照会します）。
       </p>
@@ -599,10 +642,10 @@
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">2</span>
-            <div class="feature-title">スペースを数えない段落揃えと定型パーツ</div>
+            <div class="feature-title">スペースを数えない段落揃え・定型4パーツ・共通 .json 連携</div>
           </div>
           <p class="feature-body">
-            「上／中央／下（横書き時は左／中央／右）」「頭1字下げ」「字下げ－／＋（最大16マス）」をカーソル行や複数選択行へ一括適用できます。表題・記／以上・日付／差出人／宛名の3種パーツも1クリックで差し込めます。
+            「上／中央／下（横書き時は左／中央／右）」「頭1字下げ」「字下げ－／＋（最大16マス）」を一括適用できます。表題・記／以上・日付／差出人／宛名・契約書の署名欄の4種パーツに加え、本体や遺言・相続と共通の「署名プロフィール（.json）」をパソコンやスマホから読み込んで差出人・受取人・罫紙の甲乙欄へ反映できます。
           </p>
         </div>
 
@@ -676,7 +719,7 @@
             <ul>
               <li><strong>A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の作業データ（.json）保存</strong>を解除</li>
               <li><strong>Line-aligned 本体の全機能</strong>（行間固定・縦書き組版・Word/GDoc取込・HTML・EPUB 3出力）も同一キーで利用可能</li>
-              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別PCで入力すると自動切替）</li>
+              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別端末で入力すると自動切替）</li>
             </ul>
           </div>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
@@ -698,7 +741,6 @@
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
-      <a href="https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html" target="_blank" rel="noopener">内容証明・罫紙 使い方ガイド</a>
       <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
       <a href="souzoku.html">遺言書保管・相続一覧図</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>

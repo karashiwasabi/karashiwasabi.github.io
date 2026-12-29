@@ -407,13 +407,16 @@
     }
 
     .modal img {
-      max-width: 96vw;
+      max-width: calc(100% - 8px);
       max-height: 92vh;
       background: #ffffff;
       border: 1px solid #cbd5e1;
     }
 
     @media (max-width: 794px) {
+      .pc-only-br {
+        display: none;
+      }
       .cta-grid,
       .shot-pair-grid,
       .compare-grid,
@@ -421,14 +424,54 @@
       .pricing-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-      .spec-table {
-        font-size: 0.75rem;
-      }
-      .spec-table th,
+    }
+
+    @media (max-width: 640px) {
+      .spec-table,
+      .spec-table tbody,
+      .spec-table tr,
       .spec-table td {
-        padding: 5px 6px;
-        white-space: normal;
-        word-break: break-word;
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead {
+        display: none;
+      }
+      .spec-table tr {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid var(--primary);
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .spec-table td {
+        border: none;
+        padding: 2px 0;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .spec-table td:nth-child(1) {
+        display: inline-block;
+        width: auto;
+        background: var(--primary-light);
+        color: var(--primary-hover);
+        border: 1px solid #93c5fd;
+        padding: 1px 7px;
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+      }
+      .spec-table td:nth-child(2) {
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: #111827;
+        margin-bottom: 3px;
+      }
+      .spec-table td:nth-child(4) {
+        color: #4b5563;
+        font-size: 0.79rem;
+        border-top: 1px dashed #cbd5e1;
+        margin-top: 4px;
+        padding-top: 4px;
       }
     }
   </style>
@@ -449,9 +492,9 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">Line-aligned 付属ツール ／ 資産・家族・住所の外部送信ゼロ・ブラウザ内完結</div>
-      <h1>遺言書保管（財産目録・自書用用紙）と<br>法定相続情報一覧図を、ブラウザ内で原寸A4組版</h1>
+      <h1>遺言書保管（財産目録・自書用用紙）と<br class="pc-only-br">法定相続情報一覧図を、ブラウザ内で原寸A4組版</h1>
       <p class="hero-lead">
-        法務局の<strong>自筆証書遺言書保管制度（財産目録・法定余白の自書用罫線用紙）</strong>と、不動産登記や金融機関の手続で戸籍の束の代わりに使える<strong>法定相続情報一覧図（下部50mm認証余白・押印不要対応）</strong>・<strong>相続関係説明図（A4縦／横・持分メモ対応）</strong>をまとめた専用ページです。預貯金口座・不動産・家族関係・住所はすべてお使いのブラウザ内だけで処理され、外部サーバーへ一切送信されません（本体エディタや内容証明と共通の「署名プロフィール .json」を自分のパソコンから読み込んで再利用できます）。
+        法務局の<strong>自筆証書遺言書保管制度（財産目録・法定余白の自書用罫線用紙）</strong>と、不動産登記や金融機関の手続で戸籍の束の代わりに使える<strong>法定相続情報一覧図（下部50mm認証余白・押印不要対応）</strong>・<strong>相続関係説明図（A4縦／横・持分メモ対応）</strong>をまとめた専用ページです。預貯金口座・不動産・家族関係・住所はすべてお使いのブラウザ内だけで処理され、外部サーバーへ一切送信されません（本体エディタや内容証明と共通の「署名プロフィール .json」をパソコンやスマホから読み込んで再利用できます）。
       </p>
 
       <div class="usecase-chips">
@@ -621,7 +664,7 @@
         <ul>
           <li><strong>提出可否・法的効力の最終確認（自己責任）：</strong>本ツールの法定余白・下部50mm認証余白・記載検査および各ひな形は作成補助の参考目安です。法務局（遺言書保管所・登記所）や金融機関での受理可否、遺言・相続手続の法的効力については、必ず最寄りの法務局または弁護士・司法書士・行政書士等の専門家へ最終確認のうえ、ご自身の責任でご利用ください。</li>
           <li><strong>遺言書本文の全文自書と財産目録への毎頁署名・押印：</strong>民法968条により、自筆証書遺言の「本文・日付・氏名」は全文を遺言者本人が自書し押印する必要があります（パソコン印字の本文は無効です）。またパソコンで作成・印刷した財産目録には、印刷後に<strong>すべてのページへ本人の手書き署名と押印</strong>が必要です（法務局の保管制度ではA4片面のみ・ホチキス留め不可となります）。</li>
-          <li><strong>データの保管とA4原寸印刷：</strong>入力内容は外部送信されずブラウザにも自動保存されません。作業データは必要に応じて「保存（.json）」でパソコン内へ保管してください。印刷時は画面用の青・赤ガイド線が自動で消えますので、ブラウザの印刷設定で「余白：なし」「倍率：100%」を選択してください（パソコン版 Chrome / Edge 推奨）。</li>
+          <li><strong>データの保管とA4原寸印刷：</strong>入力内容は外部送信されずブラウザにも自動保存されません。作業データは必要に応じて「保存（.json）」でパソコンやスマホ内へ保存してください。印刷時は画面用の青・赤ガイド線が自動で消えますので、ブラウザの印刷設定で「余白：なし」「倍率：100%」を選択してください（パソコン版 Chrome / Edge 推奨）。</li>
         </ul>
       </div>
     </section>
@@ -658,7 +701,7 @@
             <ul>
               <li><strong>A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の財産目録・文書データ（.json）保存</strong>を解除</li>
               <li><strong>Line-aligned 本体</strong>（契約書・遺産分割協議書の署名欄、縦書き組版、Word/GDoc取込、HTML・EPUB 3出力）および<strong>内容証明・罫紙（全7書式）</strong>も同一キーで利用可能</li>
-              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別PCで入力すると自動切替）</li>
+              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別端末で入力すると自動切替）</li>
             </ul>
           </div>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
@@ -680,9 +723,8 @@
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
-      <a href="https://linealigned.wasabikarashi.com/manual/souzoku-guide.html" target="_blank" rel="noopener">遺言・相続 使い方ガイド</a>
-      <a href="souzoku.html">遺言書保管・相続一覧図</a>
       <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
+      <a href="souzoku.html">遺言書保管・相続一覧図</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
       <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
       <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
