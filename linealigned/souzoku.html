@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遺言書保管・相続一覧図（ブラウザ内完結）｜財産目録・自書用罫線用紙・法定相続情報一覧図｜Line-aligned</title>
+  <meta name="description" content="資産・口座・家族・住所情報を外部サーバーへ一切送信せずブラウザ内だけで作成できる、Line-aligned 付属「遺言書保管・相続一覧図」。法務局の自筆証書遺言書保管制度に対応した財産目録（区分マンション・毎頁手書き署名枠・通し番号）・法定余白の自書用罫線用紙と、法定相続情報一覧図（下部50mm認証余白・押印不要・多人数縦並び・代襲対応）・相続関係説明図を収録。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/souzoku.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/souzoku.html">
+  <meta property="og:title" content="遺言書保管・相続一覧図（ブラウザ内完結）｜Line-aligned">
+  <meta property="og:description" content="資産・家族情報を外部へ送らずブラウザ内でA4原寸組版。法務局の遺言書保管制度（財産目録・自書用罫線用紙）と法定相続情報一覧図（下50mm認証余白・多人数縦並び・代襲対応）・相続関係説明図を収録。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/souzoku_02_formats_4pack.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/souzoku_02_formats_4pack.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "入力した預貯金口座・不動産・家族関係・住所は外部サーバーへ送信されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送信されません。財産目録や相続一覧図のレイアウト計算・余白チェック・240dpi PNG画像の書き出し・A4原寸印刷はすべてお使いのブラウザ内だけで処理され、共有パソコン等にデータが残らないようブラウザへの自動保存も行いません（製品版ライセンスの有効・無効確認時のみ認証状態を照会します）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "法務局の自筆証書遺言書保管制度（財産目録・自書用用紙）の余白や署名ルールに対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "法務省令（別記第1号様式）のA4片面・法定余白（上5mm・下10mm・左20mm・右5mm以上、初期値は印字ずれを見込んだ安全余白）および通しページ番号に対応しています。財産目録は土地・戸建・区分マンション（一棟・専有部分・敷地権）・預貯金・有価証券・その他の6分類カードを備え、毎頁右下に手書き署名・押印ガイド枠を配置し、処分文言（「相続させる」等）の混入注意も表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "法定相続情報一覧図で子どもが多い場合や、代襲相続・兄弟姉妹相続・押印廃止に対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "対応しています。下部50mmの法務局認証文スペース確保と令和3年4月の作成者押印廃止に準拠し、横4枠以上になる多人数（子5名以上など）では法務局の記載例に沿った左右ツリー（縦並び）へ自動切替してA4縦1枚に収めます。孫の代襲相続や、第3順位（父母死亡日チェック付き・兄弟姉妹および甥姪の代襲相続）も線が交差しない構造で描画します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料で使える範囲と、製品版ライセンスで解除される機能は何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全3モード（財産目録・自書用用紙・法定相続情報一覧図／相続関係説明図）の編集・見本読込・法定余白チェック・共通の署名プロフィール（.json）読込と保存・1頁までの文書データ（.json）保存は無料です。A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の文書保存は、Line-aligned 本体および内容証明・罫紙と共通の製品版永久ライセンス（買い切り $7.00）で即時に解除されます。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #1e8e3e;
+      --emerald-hover: #137333;
+      --emerald-light: #eefaf2;
+      --danger: #d93025;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #bfc8d4;
+      --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    .hero,
+    .hero-inner,
+    .phase-section,
+    .spec-table-wrap,
+    .quick-launch-card,
+    .shot-panel-card,
+    .compare-box,
+    .feature-card,
+    .pricing-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 100%;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: clamp(1.32rem, 3.2vw, 1.88rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+
+    .quick-launch-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quick-launch-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 9px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .shot-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shot-panel-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-panel-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+    }
+
+    .shot-panel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .phase-title {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .phase-desc {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+      line-height: 1.68;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .compare-box {
+      padding: 12px 14px;
+    }
+
+    .compare-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #1f2937;
+    }
+
+    .compare-box li {
+      margin-bottom: 5px;
+      line-height: 1.58;
+    }
+
+    .spec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .spec-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 13px;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .feature-num {
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.38;
+    }
+
+    .feature-body {
+      font-size: 0.83rem;
+      color: #374151;
+      line-height: 1.62;
+    }
+
+    .notice-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #d93025;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: #1f2937;
+    }
+
+    .notice-box-title {
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .notice-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .notice-box li {
+      margin-bottom: 4px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pricing-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pricing-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-tag {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .price-tag small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .pricing-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .pricing-card li {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media (max-width: 794px) {
+      .cta-grid,
+      .shot-pair-grid,
+      .compare-grid,
+      .feature-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spec-table {
+        font-size: 0.75rem;
+      }
+      .spec-table th,
+      .spec-table td {
+        padding: 5px 6px;
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+  <header class="la-site-header">
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link is-current">ツール</a>
+      <a href="/#dept-reading" class="topbar-link">よみもの</a>
+      <a href="/#dept-study" class="topbar-link">書斎</a>
+      <a href="/#dept-interior" class="topbar-link">インテリア</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Line-aligned 付属ツール ／ 資産・家族・住所の外部送信ゼロ・ブラウザ内完結</div>
+      <h1>遺言書保管（財産目録・自書用用紙）と<br>法定相続情報一覧図を、ブラウザ内で原寸A4組版</h1>
+      <p class="hero-lead">
+        法務局の<strong>自筆証書遺言書保管制度（財産目録・法定余白の自書用罫線用紙）</strong>と、不動産登記や金融機関の手続で戸籍の束の代わりに使える<strong>法定相続情報一覧図（下部50mm認証余白・押印不要対応）</strong>・<strong>相続関係説明図（A4縦／横・持分メモ対応）</strong>をまとめた専用ページです。預貯金口座・不動産・家族関係・住所はすべてお使いのブラウザ内だけで処理され、外部サーバーへ一切送信されません（本体エディタや内容証明と共通の「署名プロフィール .json」を自分のパソコンから読み込んで再利用できます）。
+      </p>
+
+      <div class="usecase-chips">
+        <span class="usecase-chip">資産・戸籍情報の外部送信ゼロ</span>
+        <span class="usecase-chip">法務局・遺言書保管制度の法定余白対応</span>
+        <span class="usecase-chip">多人数縦並び・兄弟甥姪代襲を自動描画</span>
+        <span class="usecase-chip">本体・内容証明と共通 .json ＆共通ライセンス</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">登録不要・Googleログイン不要で、全3モードの編集・法定余白チェック・1頁保存まで無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/souzoku/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            遺言書保管・相続一覧図を開く（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/manual/souzoku-guide.html" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            図解付きの使い方説明書を見る
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            製品版を購入（買い切り $7.00 ／ 本体共通）
+          </a>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid">
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/souzoku_01_heir_ui.png" alt="法定相続情報一覧図（A4縦・下部50mm認証余白・共通 .json プロフィール連携）の編集画面" onclick="openImageModal('../images/paper-editor/souzoku_01_heir_ui.png')" />
+          <div class="shot-panel-label">1. 法定相続情報一覧図：下部50mm認証余白・押印不要・共通 .json 読込に対応</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/souzoku_02_formats_4pack.png" alt="全3モード収録書式（財産目録・自書用罫線用紙・子5名縦並び・兄弟甥代襲・相続関係説明図）" onclick="openImageModal('../images/paper-editor/souzoku_02_formats_4pack.png')" />
+          <div class="shot-panel-label">2. 収録書式一覧（財産目録・自書用罫線用紙・多人数縦並び・兄弟代襲・説明図）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">比較</span>
+        <h2 class="phase-title">従来の作成方法と、ブラウザ内完結ツールの違い</h2>
+      </div>
+      <p class="phase-desc">
+        遺言書保管制度の様式や法務局へ提出する法定相続情報一覧図には細かい余白・記載ルールがあり、Excelのセル罫線や外部クラウド型サービスでは次の負担が生じがちでした。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の作成方法</h3>
+          <ul>
+            <li>Excelのセル結合や図形線で家系図を引くと、相続人が増えた途端に線がズレたりA4用紙からはみ出す</li>
+            <li>法務局の法定余白（左20mm・下10mm等）や、一覧図下端50mmの認証文スペースを目分量で空けると差し戻しになりやすい</li>
+            <li>区分マンションの敷地権表示や、財産目録への処分文言（「相続させる」等）混入の注意点を自力で調べる必要がある</li>
+            <li>口座番号・不動産地番・家族の戸籍情報を外部のWebサービスへアップロードするのに強い抵抗がある</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned 付属「遺言書保管・相続一覧図」</h3>
+          <ul>
+            <li><strong>資産・家族情報はブラウザ内だけで処理</strong>し、外部送信もブラウザ自動保存も残さずA4原寸印刷・PNG化まで完結する</li>
+            <li>人物カードを埋めるだけで家系図を自動配置し、4枠以上の多人数や兄弟・甥姪代襲も<strong>法務局式の縦並び</strong>で線交差なく収める</li>
+            <li>法定余白・下部50mm認証余白・毎頁の手書き署名ガイド枠・処分文言混入注意・父母死亡日記載漏れをリアルタイムに検査する</li>
+            <li>本体エディタ（遺産分割協議書・契約書）や内容証明と共通の<strong>「署名プロフィール（.json）」</strong>で住所・氏名を相互に読み込める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">収録書式と機能</span>
+        <h2 class="phase-title">収録している全3モード（4書式）と主な機能</h2>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>書式名</th>
+              <th>用紙・余白・仕様</th>
+              <th>主な用途・対応項目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>遺言書保管</strong></td>
+              <td>財産目録（民法968条2項・省令別記第1号様式）</td>
+              <td>A4縦片面・法定余白（上5/下10/左20/右5mm以上）・通し番号・毎頁手書き署名押印ガイド枠</td>
+              <td>土地・戸建・区分マンション（一棟・専有部分・敷地権）・預貯金・有価証券・その他</td>
+            </tr>
+            <tr>
+              <td><strong>遺言書保管</strong></td>
+              <td>自書用罫線用紙 ＆ 書き写し用下書き</td>
+              <td>A4縦（縦書き／横書き）・法定余白内罫線・手書き用頁枠「（　/　）」または連番・固定字送り下書き</td>
+              <td>全文自書する遺言書本文の清書用A4罫線シート印刷、および清書前の行数・枚数確認</td>
+            </tr>
+            <tr>
+              <td><strong>相続手続</strong></td>
+              <td>法定相続情報一覧図（法務局申出用）</td>
+              <td>A4縦固定・下部50mm認証文スペース監視・令和3年押印廃止対応・横並び／法務局式縦並び自動切替</td>
+              <td>法務局の法定相続情報証明制度（配偶者・子・孫代襲・父母・兄弟姉妹＋甥姪代襲の5ひな形付）</td>
+            </tr>
+            <tr>
+              <td><strong>相続手続</strong></td>
+              <td>相続関係説明図（一般手続・協議用）</td>
+              <td>A4縦／A4横切替・各相続人枠への持分や補足メモ（「法定相続分 1/2」「相続放棄」等）併記</td>
+              <td>遺産分割協議の事前整理・金融機関や専門家への説明資料</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">1</span>
+            <div class="feature-title">資産・口座・戸籍情報を外部へ送らないローカル設計</div>
+          </div>
+          <p class="feature-body">
+            不動産の地番・預貯金の口座番号・家族の生年月日や住所はすべてブラウザ内だけで計算・SVG描画されます。外部サーバーへの送信はもちろん、共有端末に残らないようブラウザへの自動保存も行いません。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">2</span>
+            <div class="feature-title">区分マンション対応・カード分割防止の財産目録</div>
+          </div>
+          <p class="feature-body">
+            登記事項証明書どおりに入力できる区分建物（マンション・敷地権）を含む全6分類カードを備え、ページ途中でカードが分断されないよう自動改頁します。「相続させる」等の処分文言が混入した際も注意を表示します。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">3</span>
+            <div class="feature-title">子5名以上や兄弟・甥姪代襲も収まる自動ツリー描画</div>
+          </div>
+          <p class="feature-body">
+            少人数は見やすい横並び、4枠以上の多人数や第3順位（兄弟姉妹・甥姪の代襲相続）は法務局の記載例に沿った左右ツリー（縦並び）へ自動切替し、線が交差せず下部50mmの認証文スペースを確保します。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">4</span>
+            <div class="feature-title">本体（契約書・遺産分割協議書）と共通の .json 連携</div>
+          </div>
+          <p class="feature-body">
+            各人物カードの「📂 JSON読込／💾 保存」は、Line-aligned 本体の署名欄・クイックパーツや「内容証明・罫紙」と共通の署名プロフィール（.json・複数行住所対応）をそのまま相互利用できます。
+          </p>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid" style="margin-bottom: 14px;">
+        <div class="shot-panel-card" style="grid-column: 1 / -1;">
+          <img src="../images/paper-editor/souzoku_03_inventory_ui.png" alt="財産目録モード：遺言者プロフィール（共通 .json 読込・保存）、区分マンションを含む6分類カード、毎頁の手書き署名・押印ガイド枠" onclick="openImageModal('../images/paper-editor/souzoku_03_inventory_ui.png')" />
+          <div class="shot-panel-label">財産目録モード：遺言者プロフィール（共通 .json）、区分マンションを含む6分類カード、法定余白・毎頁署名枠（クリックで拡大）</div>
+        </div>
+      </div>
+
+      <div class="notice-box" role="note" aria-label="ご利用上の重要な注意書き">
+        <div class="notice-box-title">ご利用上の重要な注意書き（免責・自書要件および提出前の確認事項）</div>
+        <ul>
+          <li><strong>提出可否・法的効力の最終確認（自己責任）：</strong>本ツールの法定余白・下部50mm認証余白・記載検査および各ひな形は作成補助の参考目安です。法務局（遺言書保管所・登記所）や金融機関での受理可否、遺言・相続手続の法的効力については、必ず最寄りの法務局または弁護士・司法書士・行政書士等の専門家へ最終確認のうえ、ご自身の責任でご利用ください。</li>
+          <li><strong>遺言書本文の全文自書と財産目録への毎頁署名・押印：</strong>民法968条により、自筆証書遺言の「本文・日付・氏名」は全文を遺言者本人が自書し押印する必要があります（パソコン印字の本文は無効です）。またパソコンで作成・印刷した財産目録には、印刷後に<strong>すべてのページへ本人の手書き署名と押印</strong>が必要です（法務局の保管制度ではA4片面のみ・ホチキス留め不可となります）。</li>
+          <li><strong>データの保管とA4原寸印刷：</strong>入力内容は外部送信されずブラウザにも自動保存されません。作業データは必要に応じて「保存（.json）」でパソコン内へ保管してください。印刷時は画面用の青・赤ガイド線が自動で消えますので、ブラウザの印刷設定で「余白：なし」「倍率：100%」を選択してください（パソコン版 Chrome / Edge 推奨）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <h2 class="phase-title">無料お試し範囲と製品版ライセンス（Line-aligned 本体と共通・買い切り $7.00）</h2>
+      </div>
+      <p class="phase-desc">
+        すでに <strong>Line-aligned 本体</strong> または <strong>内容証明・罫紙</strong> で製品版ライセンスを有効化している端末では、追加料金や再入力なしで印刷・PDF・PNG保存・複数頁保存がそのまま使えます。
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <h3>無料お試し版（登録・Googleログイン不要）</h3>
+            <div class="price-tag">0<small> 円（期限なし）</small></div>
+            <ul>
+              <li>全3モード（財産目録・自書用用紙・法定相続情報一覧図／相続関係説明図）の編集と見本読込</li>
+              <li>法定余白・下部50mm認証余白・処分文言混入のリアルタイムチェック</li>
+              <li>共通「署名プロフィール（.json）」の読込・保存と、<strong>1頁までの文書データ（.json）保存</strong></li>
+            </ul>
+          </div>
+          <a href="https://linealigned.wasabikarashi.com/souzoku/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            無料で試す（登録不要）
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <div>
+            <h3>製品版永久ライセンス（本体と共通・買い切り）</h3>
+            <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
+            <ul>
+              <li><strong>A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の財産目録・文書データ（.json）保存</strong>を解除</li>
+              <li><strong>Line-aligned 本体</strong>（契約書・遺産分割協議書の署名欄、縦書き組版、Word/GDoc取込、HTML・EPUB 3出力）および<strong>内容証明・罫紙（全7書式）</strong>も同一キーで利用可能</li>
+              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別PCで入力すると自動切替）</li>
+            </ul>
+          </div>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            製品版を購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/souzoku-guide.html" target="_blank" rel="noopener">遺言・相続 使い方ガイド</a>
+      <a href="souzoku.html">遺言書保管・相続一覧図</a>
+      <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
