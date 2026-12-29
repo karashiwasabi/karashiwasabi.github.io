@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容証明・罫紙・裁判書面（ブラウザ内完結）｜赤マス目・縦13行/横24行罫紙・訴状37字×26行｜Line-aligned</title>
+  <meta name="description" content="入力文章を外部サーバーへ一切送信せずブラウザ内だけで組版できる、Line-aligned 付属「内容証明・罫紙・裁判書面」。内容証明3種（縦20字×26行・横20字×26行・横26字×20行）、定番の罫紙2種（縦13行・横24行の赤刷り/藍刷り）、訴状・準備書面（37字×26行）、米国裁判書面（Pleading Paper 28行）を収録。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/koubunsho.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/koubunsho.html">
+  <meta property="og:title" content="内容証明・罫紙・裁判書面（ブラウザ内完結）｜Line-aligned">
+  <meta property="og:description" content="入力文章を外部へ送らずブラウザ内だけで組版。内容証明3種・定番の罫紙2種（縦13行/横24行・赤刷り/藍刷り）・訴状（37字×26行）・米国裁判書面（28行）を収録。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/koubunsho_02_formats_4pack.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/koubunsho_02_formats_4pack.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "入力した内容証明や契約書の文章は外部サーバーへ送信されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送信されません。入力した文章・設定・240dpi PNG画像の生成・A4原寸印刷はすべてお使いのブラウザ内だけで処理されます。製品版ライセンスの有効・無効確認時のみ認証状態を照会しますが、本文データは一切送信しません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの書式が含まれていますか？刷り色や余白の変更もできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "内容証明3種（縦書き20字×26行の赤マス目・横書き20字×26行の赤マス目・横書き26字×20行の白紙）、定番の罫紙2種（縦書き13行・横書き24行）、裁判書面2種（訴状・準備書面37字×26行の白紙・米国連邦地裁 CV-127 準拠の Pleading Paper 28行）の計7書式を収録しています。詳細設定から刷り色（赤刷り・藍刷り・緑罫・黒線）や四辺余白を0.5mm刻みで変更できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "字数チェックや書式はそのまま提出しても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本ツールの文字数カウントや書式は作成時の参考目安です。実際の提出可否・郵便局や裁判所での受理基準・法的効力については、必ず提出先の郵便局・裁判所または専門家へ最終確認のうえ、自己責任でご利用ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料で使える範囲と、製品版ライセンスで解除される機能は何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全7書式の編集・段落揃え・字下げ・定型パーツ挿入・文字数チェック・ファイル読み込み・1頁までの作業データ（.json）保存は無料で利用できます。A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の保存は、Line-aligned 本体と共通の製品版永久ライセンス（買い切り $7.00）を登録すると即時に解除されます。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #1e8e3e;
+      --emerald-hover: #137333;
+      --emerald-light: #eefaf2;
+      --danger: #d93025;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #bfc8d4;
+      --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    .hero,
+    .hero-inner,
+    .phase-section,
+    .spec-table-wrap,
+    .quick-launch-card,
+    .shot-panel-card,
+    .compare-box,
+    .feature-card,
+    .pricing-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 100%;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: clamp(1.32rem, 3.2vw, 1.88rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+
+    .quick-launch-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quick-launch-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 9px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .shot-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shot-panel-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-panel-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+    }
+
+    .shot-panel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .phase-title {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .phase-desc {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+      line-height: 1.68;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .compare-box {
+      padding: 12px 14px;
+    }
+
+    .compare-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #1f2937;
+    }
+
+    .compare-box li {
+      margin-bottom: 5px;
+      line-height: 1.58;
+    }
+
+    .spec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .spec-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 13px;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .feature-num {
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.38;
+    }
+
+    .feature-body {
+      font-size: 0.83rem;
+      color: #374151;
+      line-height: 1.62;
+    }
+
+    .notice-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #d93025;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: #1f2937;
+    }
+
+    .notice-box-title {
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .notice-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .notice-box li {
+      margin-bottom: 4px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pricing-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pricing-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-tag {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .price-tag small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .pricing-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .pricing-card li {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media (max-width: 794px) {
+      .cta-grid,
+      .shot-pair-grid,
+      .compare-grid,
+      .feature-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spec-table {
+        font-size: 0.75rem;
+      }
+      .spec-table th,
+      .spec-table td {
+        padding: 5px 6px;
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+  <header class="la-site-header">
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link is-current">ツール</a>
+      <a href="/#dept-reading" class="topbar-link">よみもの</a>
+      <a href="/#dept-study" class="topbar-link">書斎</a>
+      <a href="/#dept-interior" class="topbar-link">インテリア</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Line-aligned 付属ツール ／ 入力文章の外部送信ゼロ・ブラウザ内完結</div>
+      <h1>内容証明・定番の罫紙・裁判書面を、<br>ブラウザ内だけで原寸A4組版</h1>
+      <p class="hero-lead">
+        Wordではマス目や字数制限がズレやすい<strong>内容証明郵便（20字×26行・26字×20行）</strong>、契約書や合意書に使える<strong>定番の罫紙（縦13行・横24行・赤刷り／藍刷り）</strong>、日本の<strong>訴状・準備書面（37字×26行）</strong>や<strong>米国裁判書面（Pleading Paper 28行）</strong>を収録した専用ページです。入力した文章はすべてお使いのブラウザ内だけで組版・画像化され、外部サーバーへ一切送信されません（製品版ライセンスの確認時のみ認証状態を照会します）。
+      </p>
+
+      <div class="usecase-chips">
+        <span class="usecase-chip">入力文章の外部送信ゼロ</span>
+        <span class="usecase-chip">実在規格の全7書式（赤・藍・緑・黒）</span>
+        <span class="usecase-chip">スペースを数えない段落揃え</span>
+        <span class="usecase-chip">Line-aligned 本体と共通ライセンス</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">登録不要・Googleログイン不要で、7書式の編集・文字数確認・1頁保存まで無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/koubunsho/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            内容証明・罫紙・裁判書面を開く（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            図解付きの使い方説明書を見る
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            製品版を購入（買い切り $7.00 ／ 本体共通）
+          </a>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid">
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/koubunsho_01_naiyo_vertical.png" alt="内容証明（縦書き・A4横・見開き2面・20字×26行・赤マス目）の編集画面" onclick="openImageModal('../images/paper-editor/koubunsho_01_naiyo_vertical.png')" />
+          <div class="shot-panel-label">1. 基本画面：内容証明 縦書き（A4横・見開き2面・赤マス目・文字数チェック）</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/koubunsho_02_formats_4pack.png" alt="全7書式と詳細設定パネルの実機画面一覧（内容証明・定番罫紙・訴状・Pleading Paper）" onclick="openImageModal('../images/paper-editor/koubunsho_02_formats_4pack.png')" />
+          <div class="shot-panel-label">2. 収録書式と詳細設定一覧（内容証明・定番罫紙2種・裁判書面2種）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">比較</span>
+        <h2 class="phase-title">従来の作成方法と、ブラウザ内完結ツールの違い</h2>
+      </div>
+      <p class="phase-desc">
+        内容証明や赤刷りの罫紙は、文字数・行数・マス目寸法に決まりがあるため、一般的なワープロや外部送信型の生成サービスでは次の悩みが生じがちでした。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の作成方法</h3>
+          <ul>
+            <li>Wordの表や均等割付でマス目を作ると、フォントや改行で文字位置がズレやすい</li>
+            <li>縦書き内容証明の見開き2面（右13行＋中央の柱＋左13行）や、横書きの行間すき間を再現する手間が大きい</li>
+            <li>丸数字や括弧の対を数える内容証明特有の換算ルールを手作業で確認すると見落としやすい</li>
+            <li>個人情報や契約内容が含まれる文書を外部のWebサーバーへ送信してPDF化するのに抵抗がある</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned 付属「内容証明・罫紙・裁判書面」</h3>
+          <ul>
+            <li><strong>本文はブラウザ内だけで処理</strong>し、外部サーバーへ一切送信せずに組版・240dpi PNG化・A4原寸印刷まで完結する</li>
+            <li>内容証明3種・定番罫紙2種・裁判書面2種の<strong>全7書式</strong>を、用紙の縦横・余白・枠線ごと最初から用意している</li>
+            <li>「上／中央／下」「頭1字下げ」「字下げ－／＋」のボタン操作だけで整数マスへ揃い、スペースを手数えする必要がない</li>
+            <li>丸数字・元号合字の2字換算や括弧対の1字換算・520字上限・英字使用注意をリアルタイムで表示する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">収録書式と機能</span>
+        <h2 class="phase-title">収録している全7書式と主な機能</h2>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>書式名</th>
+              <th>用紙・字数×行数・枠線</th>
+              <th>主な用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>内容証明</strong></td>
+              <td>内容証明（縦書き・20字×26行・赤マス目）</td>
+              <td>A4横・見開き2面（右13行＋中央「内容証明書用紙」＋左13行）・正方形マス・禁則OFF</td>
+              <td>縦書きの内容証明郵便（1枚最大520字）</td>
+            </tr>
+            <tr>
+              <td><strong>内容証明</strong></td>
+              <td>内容証明（横書き・20字×26行・赤マス目）</td>
+              <td>A4縦・20字×26行・正方形マス＋行間すき間・禁則OFF</td>
+              <td>横書きの内容証明郵便（1枚最大520字）</td>
+            </tr>
+            <tr>
+              <td><strong>内容証明</strong></td>
+              <td>内容証明（横書き・26字×20行・白紙）</td>
+              <td>A4縦・26字×20行・白紙・禁則OFF</td>
+              <td>普通紙印刷の横書き内容証明（1枚最大520字）</td>
+            </tr>
+            <tr>
+              <td><strong>罫紙</strong></td>
+              <td>罫紙（縦書き・13行・赤刷り）</td>
+              <td>A4縦・13行×20字・二重飾り枠・枠内追い出し禁則（赤／藍／緑／黒へ切替可）</td>
+              <td>契約書・規約・届出・覚書など（契約書見本付）</td>
+            </tr>
+            <tr>
+              <td><strong>罫紙</strong></td>
+              <td>罫紙（横書き・24行・赤刷り）</td>
+              <td>A4縦・24行×32字・二重飾り枠・禁則ON（赤／藍／緑／黒へ切替可）</td>
+              <td>合意書・報告書・申請書・議事録（合意書見本付）</td>
+            </tr>
+            <tr>
+              <td><strong>裁判書面</strong></td>
+              <td>訴状・準備書面（横書き・37字×26行・白紙）</td>
+              <td>A4縦・12pt・上35/下27/左30/右15mm・半角0.5マス・禁則ON・ページ番号「- 1 -」</td>
+              <td>民事訴訟の訴状・答弁書・準備書面</td>
+            </tr>
+            <tr>
+              <td><strong>裁判書面</strong></td>
+              <td>Pleading Paper（米国裁判書面・28行・行番号付）</td>
+              <td>A4縦・36字×28行・左二重黒線＋1〜28行番号＋横罫線＋下部フッター線・欧文ワードラップ</td>
+              <td>米国連邦地裁 CV-127 準拠の英文書面</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">1</span>
+            <div class="feature-title">入力文章は外部サーバーへ一切送信しない構造</div>
+          </div>
+          <p class="feature-body">
+            本文の折り返し計算・文字数カウント・SVG紙面描画・240dpi PNG書き出し・A4印刷はすべてブラウザ内で完結します。製品版ライセンスの有無を確認する際も、認証状態だけを照会し文章データは送信しません。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">2</span>
+            <div class="feature-title">スペースを数えない段落揃えと定型パーツ</div>
+          </div>
+          <p class="feature-body">
+            「上／中央／下（横書き時は左／中央／右）」「頭1字下げ」「字下げ－／＋（最大16マス）」をカーソル行や複数選択行へ一括適用できます。表題・記／以上・日付／差出人／宛名の3種パーツも1クリックで差し込めます。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">3</span>
+            <div class="feature-title">内容証明の規定に沿ったリアルタイム文字数チェック</div>
+          </div>
+          <p class="feature-body">
+            総頁・総行数・空白を除いた文字数・内容証明換算を常時表示します。丸数字・単位記号・元号の合字（㋿など）は2字換算、括弧の対は1字換算として数え、520字超過や英字使用時の注意を知らせます。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">4</span>
+            <div class="feature-title">詳細設定で刷り色4色・四辺余白・枠線を自由調整</div>
+          </div>
+          <p class="feature-body">
+            7つの書式をベースに、赤刷り・藍刷り・緑罫・黒線の4色、枠線4種、1行の字数（8〜60字）、1頁の行数（6〜50行）、四辺余白（0.5mm単位）、欄外の加除訂正欄、行番号印刷の有無を細かく切り替えられます。
+          </p>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid" style="margin-bottom: 14px;">
+        <div class="shot-panel-card" style="grid-column: 1 / -1;">
+          <img src="../images/paper-editor/koubunsho_03_details_horiz.png" alt="詳細設定パネルを開いた横書き内容証明（20字×26行・赤マス目・行間すき間）の画面" onclick="openImageModal('../images/paper-editor/koubunsho_03_details_horiz.png')" />
+          <div class="shot-panel-label">詳細設定パネル展開時：枠線・刷り色・字数・行数・四辺個別余白・各種チェックを一覧で調整可能（クリックで拡大）</div>
+        </div>
+      </div>
+
+      <div class="notice-box" role="note" aria-label="ご利用上の重要な注意書き">
+        <div class="notice-box-title">ご利用上の重要な注意書き（免責・提出前の確認事項）</div>
+        <ul>
+          <li><strong>提出可否・法的効力の最終確認（自己責任）：</strong>本ツールの文字数カウント・規格チェックおよび各種書式は、作成時の参考目安として提供するものです。実際の提出可否、郵便局・裁判所での受理基準、書面の法的効力については、必ず提出先の郵便局・裁判所または弁護士・行政書士等の専門家へ最終確認のうえ、ご自身の責任でご利用ください。</li>
+          <li><strong>入力文章の取り扱い：</strong>入力した文章はブラウザ内で処理され、外部サーバーへは一切送信されません（製品版ライセンス確認時のみ認証状態を照会します）。ブラウザを閉じると入力中の内容は消えるため、必要に応じて「保存（.json）」でパソコンやスマホ内へ保存してください。</li>
+          <li><strong>A4原寸印刷の推奨環境：</strong>印刷時はA4縦・A4横が自動指定されます。ブラウザの印刷ダイアログで「余白：なし」「倍率：100%」を選択してください（原寸での紙印刷・PDF保存はパソコン版 Chrome / Edge を推奨します）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <h2 class="phase-title">無料お試し範囲と製品版ライセンス（Line-aligned 本体と共通・買い切り $7.00）</h2>
+      </div>
+      <p class="phase-desc">
+        すでに <strong>Line-aligned 本体の製品版ライセンス</strong> を有効化している端末では、追加料金や再入力なしで印刷・PDF・PNG保存・無制限保存がそのまま使えます。
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <h3>無料お試し版（登録・Googleログイン不要）</h3>
+            <div class="price-tag">0<small> 円（期限なし）</small></div>
+            <ul>
+              <li>全7書式の入力・見本読込・段落揃え・字下げ・定型パーツ挿入</li>
+              <li>内容証明の換算カウント・520字超過チェック・詳細設定の調整</li>
+              <li><code>.txt</code> / <code>.json</code> ファイルの読み込みと、<strong>1頁までの作業データ（.json）保存</strong></li>
+            </ul>
+          </div>
+          <a href="https://linealigned.wasabikarashi.com/koubunsho/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            無料で試す（登録不要）
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <div>
+            <h3>製品版永久ライセンス（本体と共通・買い切り）</h3>
+            <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
+            <ul>
+              <li><strong>A4原寸の印刷・PDF出力、240dpi PNG保存、2頁以上の作業データ（.json）保存</strong>を解除</li>
+              <li><strong>Line-aligned 本体の全機能</strong>（行間固定・縦書き組版・Word/GDoc取込・HTML・EPUB 3出力）も同一キーで利用可能</li>
+              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別PCで入力すると自動切替）</li>
+            </ul>
+          </div>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            製品版を購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html" target="_blank" rel="noopener">内容証明・罫紙 使い方ガイド</a>
+      <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
