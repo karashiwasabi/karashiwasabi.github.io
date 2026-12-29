@@ -1,6 +1,6 @@
 # わさびとからし（wasabikarashi.com）ホームページ構造・レイアウト仕組み (`SITE_STRUCTURE.md`)
 
-- **最終更新日**: 2026年12月27日
+- **最終更新日**: 2026年12月29日
 - **リポジトリ**: `C:\work\karashiwasabi.github.io`
 - **公開URL**: `https://wasabikarashi.com/`（GitHub Pages / `main` ブランチ）
 
@@ -13,7 +13,7 @@
 | :--- | :--- | :--- |
 | トップページ | `index.html` | 4シート構成・5言語対応（`ja` / `en` / `zh-CN` / `zh-TW` / `ko`） |
 | 法務ページ | `privacy.html`, `terms.html` | トップと同一の机＋A4縦白紙＋共通ヘッダー |
-| ツール（Line-aligned） | `linealigned/index.html`, `linealigned/common.css`, ガイド10ページ | `common.css` でA4縦・共通ヘッダー・角丸ゼロを一元管理 |
+| ツール（Line-aligned） | `linealigned/index.html`, `linealigned/common.css`, ガイド10ページ, 付属ローカルツール案内2ページ（`koubunsho.html`, `souzoku.html`） | `common.css` でA4縦・共通ヘッダー・角丸ゼロを一元管理 |
 | わさびの書斎 | `study/index.html`, `study/usb-c-wiring.html` | 灰茶の書斎トーンを維持しつつ、幅（`860px`）と共通ヘッダー構造を統一 |
 | からしのインテリア | `interior/index.html`, `interior/layouts.html` | 緑×からし色のインテリアトーンで、幅（`860px`）と共通ヘッダー構造を統一（第2話に実寸図解＋商品・書籍棚） |
 
