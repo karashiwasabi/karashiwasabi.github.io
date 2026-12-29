@@ -402,6 +402,55 @@
     .step-item strong { display: block; font-size: 0.92rem; margin-bottom: 4px; color: #0f172a; }
     .step-item p { font-size: 0.83rem; color: #475569; }
 
+    .gwm-feature-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #1a73e8;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .gwm-thumb-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+    .gwm-thumb-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 6px;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .gwm-thumb-card img {
+      width: 100%;
+      max-height: 150px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .gwm-thumb-cap {
+      font-size: 0.73rem;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+    }
+    @media (max-width: 794px) {
+      .gwm-feature-box,
+      .gwm-thumb-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     footer {
       background: #0f172a;
       color: #94a3b8;
@@ -577,6 +626,26 @@
           <div class="step-num">STEP 3</div>
           <strong>縦横切替・微調整して出力</strong>
           <p>左サイドバーでページ全体を「縦罫線／横罫線／原稿用紙」に切り替えたり、段落枠の向きを調整して PDF・PNG・フォント内蔵HTML・EPUB へ出力できます。</p>
+        </div>
+      </div>
+
+      <div class="gwm-feature-box">
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 800; color: #0f172a; margin-bottom: 5px;">Google Workspace Marketplace™ から右上のアプリ一覧（9点メニュー）へ追加できます（任意）</div>
+          <p style="font-size: 0.84rem; color: #334155; line-height: 1.65; margin-bottom: 9px;">
+            通常利用にインストールは不要ですが、普段 Googleドキュメントや Chromebook をお使いの方は Google Workspace Marketplace からウェブアプリを追加しておくと、Gmail や Google ドライブ右上の「Google アプリ（9点アイコン）」一覧から1クリックで Line-aligned を開けるようになります。
+          </p>
+          <a href="https://workspace.google.com/marketplace/app/linealigned/435629186234" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 0.82rem; padding: 8px 14px;">Google Workspace Marketplace 掲載ページを開く →</a>
+        </div>
+        <div class="gwm-thumb-pair">
+          <div class="gwm-thumb-card" onclick="openImageModal('../images/paper-editor/gwm_store_and_launcher_clean.png')">
+            <img src="../images/paper-editor/gwm_store_and_launcher_clean.png" alt="Google Workspace Marketplace 掲載ページ画面" loading="lazy" />
+            <div class="gwm-thumb-cap">ストア掲載ページ（クリック拡大）</div>
+          </div>
+          <div class="gwm-thumb-card" onclick="openImageModal('../images/paper-editor/gwm_app_launcher_menu.png')">
+            <img src="../images/paper-editor/gwm_app_launcher_menu.png" alt="Google右上の9点アプリ一覧に追加されたLine-aligned" loading="lazy" />
+            <div class="gwm-thumb-cap">右上9点メニューに表示</div>
+          </div>
         </div>
       </div>
     </section>
