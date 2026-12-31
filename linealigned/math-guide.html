@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数式組版・対応 LaTeX 仕様ガイド｜分数・ルート・∑・∫・行列の穴埋め枠と行間固定プリント｜Line-aligned</title>
+  <meta name="description" content="Line-aligned の数式組版（「＋数式」穴埋め枠パネル ⇔ LaTeX 記法双方向連動）の詳しい仕様と対応コマンド一覧。地の文の「＝」と分数線の高さを数式軸で揃え、必要な整数行だけ広げてノート罫線に整列。Word（.docx）の数式読込、PDF・PNG・HTML・EPUB 3 全出力ベクター描画、および非対応範囲まで明記しています。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/math-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/math-guide.html">
+  <meta property="og:title" content="数式組版・対応 LaTeX 仕様ガイド｜穴埋め枠と記法が連動する行間固定プリント｜Line-aligned">
+  <meta property="og:description" content="四角い穴埋め枠と LaTeX（$...$ / $$...$$）が双方向連動。地の文の「＝」と分数線の高さを揃え、上下に必要な整数行だけ広げてベクターSVG出力する数式組版の仕様一覧。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/math_editor_panel_closeup.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/math_editor_panel_closeup.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "LaTeX（TeX）のコマンドを覚えていなくても、数学や理科のプリントを作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。段落編集画面の「＋数式」ボタンを押すと開くインラインパネルには、「基本・分数」「∑・∫・関数」「行列・場合分け」「記号・ギリシャ」の4タブがあり、四角い穴埋め枠をタップして数字や文字を入れるだけで分数・ルート・定積分・行列・連立場合分けを作成できます。同時に下の LaTeX 記法欄とも双方向に連動しているため、ChatGPT や Gemini が出力した LaTeX 数式を貼り付けて穴埋め枠で手直しすることも可能です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "行間固定のページに大きな分数や定積分を入れると、文字が欠けたり前後の「＝」と段差が出ませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文字欠けも段差も起きません。段落で使用している書体の「＝」の上下中心（数式軸：欧文ベースライン上 約0.25em）を測って分数線や演算子の中心を同じ高さに固定したうえで、数式軸から上に出た高さと下に潜った深さを別々に整数行へ切り上げて確保します。次の本文行からは再び設定した行間（7.0mm等）のノート罫線に揃います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Word（.docx）の数式や Markdown の $...$ 数式はそのまま読み込めますか？また対応していない機能は何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Word（.docx）標準の数式オブジェクト（<m:oMath>）および Markdown / テキスト内の $...$（行内）・$$...$$（大きく描く）はベクター数式として直接読み込まれ、「＋数式」パネルで再編集できます（金額表記の $7.00 等は誤認防止ルールにより通常の文字として保護されます）。なお、関数グラフや幾何図形の作図機能、複数行の align 環境・式番号自動採番（\\tag）は対象外のため、図形は画像貼り付け、複数行の式は段落分けまたは cases / matrix 環境をご使用ください。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #1e8e3e;
+      --emerald-hover: #137333;
+      --emerald-light: #eefaf2;
+      --danger: #d93025;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #bfc8d4;
+      --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    .hero,
+    .hero-inner,
+    .phase-section,
+    .spec-table-wrap,
+    .quick-launch-card,
+    .shot-panel-card,
+    .compare-box,
+    .feature-card,
+    .pricing-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 100%;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: clamp(1.32rem, 3.2vw, 1.86rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+
+    .quick-launch-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quick-launch-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 9px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .shot-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shot-panel-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-panel-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+    }
+
+    .shot-panel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .phase-title {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .phase-desc {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+      line-height: 1.68;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .compare-box {
+      padding: 12px 14px;
+    }
+
+    .compare-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .compare-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #1f2937;
+    }
+
+    .compare-box li {
+      margin-bottom: 5px;
+      line-height: 1.58;
+    }
+
+    .spec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .spec-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .spec-table code,
+    .feature-body code,
+    .notice-box code,
+    .hero-lead code {
+      font-family: Consolas, "SFMono-Regular", Menlo, "BIZ UDPGothic", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      font-size: 0.84em;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 13px;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .feature-num {
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.38;
+    }
+
+    .feature-body {
+      font-size: 0.83rem;
+      color: #374151;
+      line-height: 1.62;
+    }
+
+    .notice-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #d93025;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: #1f2937;
+    }
+
+    .notice-box-title {
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .notice-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .notice-box li {
+      margin-bottom: 4px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pricing-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pricing-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-tag {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .price-tag small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .pricing-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .pricing-card li {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: calc(100% - 8px);
+      max-height: 92vh;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media (max-width: 794px) {
+      .pc-only-br {
+        display: none;
+      }
+      .cta-grid,
+      .shot-pair-grid,
+      .compare-grid,
+      .feature-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .spec-table,
+      .spec-table tbody,
+      .spec-table tr,
+      .spec-table td {
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead {
+        display: none;
+      }
+      .spec-table tr {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid var(--primary);
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .spec-table td {
+        border: none;
+        padding: 2px 0;
+        font-size: 0.82rem;
+        line-height: 1.55;
+      }
+      .spec-table td:nth-child(1) {
+        display: inline-block;
+        width: auto;
+        background: var(--primary-light);
+        color: var(--primary-hover);
+        border: 1px solid #93c5fd;
+        padding: 1px 7px;
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+      }
+      .spec-table td:nth-child(2) {
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: #111827;
+        margin-bottom: 3px;
+      }
+      .spec-table td:nth-child(4) {
+        color: #4b5563;
+        font-size: 0.79rem;
+        border-top: 1px dashed #cbd5e1;
+        margin-top: 4px;
+        padding-top: 4px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+  <header class="la-site-header">
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link is-current">ツール</a>
+      <a href="/#dept-reading" class="topbar-link">よみもの</a>
+      <a href="/#dept-study" class="topbar-link">書斎</a>
+      <a href="/#dept-interior" class="topbar-link">インテリア</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Line-aligned 数式組版・対応 LaTeX 仕様ガイド ／ 穴埋め枠 ⇔ LaTeX 双方向連動・Word数式読込対応</div>
+      <h1>数式の「＝」と分数線を地の文に揃え、<br class="pc-only-br">四角い穴埋め枠と LaTeX 記法で行間固定プリントを組版</h1>
+      <p class="hero-lead">
+        数学・物理・化学・統計の授業プリントや定期テスト、論文・技術資料を作るための<strong>数式組版機能（「＋数式」インラインパネル）</strong>の仕様と対応コマンド一覧です。漢文の3枠パネルと同じく<strong>四角い穴埋め枠をタップして埋める操作</strong>と、ChatGPT や Gemini 等のAIが出力した <strong>LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）や Word（<code>.docx</code>）数式の直接読み込み</strong>が双方向に連動し、印刷（PDF）・PNG・HTMLエクスポート・EPUB 3 すべてに拡大してもぼやけないベクター図形（SVG）として出力されます。
+      </p>
+
+      <div class="usecase-chips">
+        <span class="usecase-chip">TeX 暗記不要の四角い穴埋め枠（4タブ）</span>
+        <span class="usecase-chip">AI 出力 LaTeX（$...$ / $$...$$）＆ Word 数式読込</span>
+        <span class="usecase-chip">地の文の「＝」と揃う数式軸＋上下独立の整数行</span>
+        <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 全出力ベクター描画</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">登録不要・Googleログイン不要で、数学・理科プリント見本（2頁）と「＋数式」パネルを今すぐ無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            数学・理科プリント見本を開く（無料）
+          </a>
+          <a href="https://linealigned.wasabikarashi.com/manual/math-guide.html" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            図解付きの使い方説明書を見る
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            製品版を購入（買い切り $7.00）
+          </a>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid">
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="四角い穴埋め枠と LaTeX 記法欄・仕上がりプレビューが双方向に連動する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
+          <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の穴埋め枠と LaTeX 記法がリアルタイム連動</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/math_worksheet_closeup.png" alt="地の文の「＝」と分数線の高さが揃い、必要な整数行だけ広がって罫線に並んだ数学・理科プリント" onclick="openImageModal('../images/paper-editor/math_worksheet_closeup.png')" />
+          <div class="shot-panel-label">2. 組版結果：地の文の「＝」と分数線の高さが一致し、後続の行もノート罫線に整列</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">組版の仕組み</span>
+        <h2 class="phase-title">「数式軸（＝の中心）」の固定と、上下独立の整数行確保</h2>
+      </div>
+      <p class="phase-desc">
+        行間を固定した紙面に数式を入れる際、従来のワープロや画像貼り付けで起きていた「文字欠け・段差・ぼやけ」を次の仕組みで解決しています。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>従来の数式入力で起きやすかった問題</h3>
+          <ul>
+            <li>Wordで「行間：固定値」にすると大きな分数やルートの上が欠け、「1行」に戻すと数式のある行だけ不自然に間延びする</li>
+            <li>Googleドキュメントの数式をHTML経由で取り出すと拡大できない小さな画像になり、印刷時にぼやけて文字サイズや色も変えられない</li>
+            <li>画像を文字の底（ベースライン）に乗せると分母の下端が基準になり、「よって y ＝ …」の文字と分数線が段違いに浮き上がる</li>
+            <li>LaTeX コマンドを1文字ずつ手打ちすると <code>{}</code> の閉じ忘れで手が止まりやすい</li>
+          </ul>
+        </div>
+        <div class="compare-box is-editor">
+          <h3>Line-aligned の数式軸組版と双方向パネル</h3>
+          <ul>
+            <li>段落で使っている書体の「＝」の上下中心（<strong>数式軸：欧文ベースライン上 約0.25em</strong>）を測り、地の文の「＝」と分数線・演算子を一直線に揃える</li>
+            <li>数式軸から<strong>上に出た高さ</strong>と<strong>下に潜った深さ</strong>を別々に測り、必要な整数行（<code>1 ＋ 上追加行 ＋ 下追加行</code>）だけ広げて後続のノート罫線を維持する</li>
+            <li><strong>四角い穴埋め枠（4タブ）</strong>と <strong>LaTeX 記法欄</strong>が双方向に連動し、コマンド暗記なしの入力もAI出力の貼り付け手直しも1画面で行える</li>
+            <li>外部フォント不要の<strong>ベクターSVG</strong>で描画し、段落の文字サイズ（pt）・文字色にそのまま追従して全出力形式へ鮮明に書き出す</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid">
+        <div class="shot-panel-card" style="grid-column: 1 / -1;">
+          <img src="../images/paper-editor/math_4frames_overview.png" alt="「＋数式」パネルの4分類タブ（基本・分数／∑・∫・関数／行列・場合分け）と数学・理科プリント見開き紙面" onclick="openImageModal('../images/paper-editor/math_4frames_overview.png')" />
+          <div class="shot-panel-label">4つの部品タブ（①基本・分数 ／ ②∑・∫・関数・記号 ／ ③行列・場合分けの行・列増減）と ④完成プリント見開き（クリックで拡大）</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="latex-spec" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">対応コマンド仕様</span>
+        <h2 class="phase-title">対応している数式部品・LaTeX コマンド一覧（全11区分）</h2>
+      </div>
+      <p class="phase-desc">
+        中学・高校・大学教養レベルの数学・物理・化学・統計プリントで使う構文を外部CDN非依存で内蔵しています。穴埋め枠の各スロット内にはさらに分数やルート・添字を何段でも入れ子（最大48段）にできます。
+      </p>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>組める数式・部品</th>
+              <th>対応 LaTeX コマンド・記法</th>
+              <th>動作仕様・穴埋め枠での操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>基本・分数</strong></td>
+              <td>分数・多重分数・連分数</td>
+              <td><code>\frac{分子}{分母}</code>, <code>\dfrac{A}{B}</code>, <code>\tfrac{A}{B}</code></td>
+              <td>「分数 □/□」で上下2枠を挿入。<code>\dfrac</code> は行内でも文字を縮めず、<code>\tfrac</code> は縮小サイズで描画します。</td>
+            </tr>
+            <tr>
+              <td><strong>基本・根号</strong></td>
+              <td>平方根（ルート）・n乗根</td>
+              <td><code>\sqrt{中身}</code>, <code>\sqrt[n]{中身}</code></td>
+              <td>「√□」「ⁿ√□」で挿入。中身の高さと横幅に合わせて根号記号と上線が自動で伸びます。</td>
+            </tr>
+            <tr>
+              <td><strong>添字・微分</strong></td>
+              <td>累乗・下付き添字・上下同時添字・プライム</td>
+              <td><code>x^2</code>, <code>a_{n+1}</code>, <code>x_i^2</code>, <code>f'</code>, <code>f''</code>, <code>\prime</code></td>
+              <td>「累乗 xⁿ」「添字 xₙ」「上下 xₙⁿ」に対応。斜体文字（<code>f'</code>・<code>g'</code> 等）の張り出しに合わせた斜体補正付き。</td>
+            </tr>
+            <tr>
+              <td><strong>伸縮括弧</strong></td>
+              <td>自動伸縮する括弧・絶対値・ノルム・評価縦棒</td>
+              <td><code>\left( ... \right)</code>, <code>\left[ ... \right]</code>, <code>\left\{ ... \right\}</code>, <code>\left| ... \right|</code>, <code>\left\| ... \right\|</code>, <code>\left\langle ... \right\rangle</code></td>
+              <td>中身の高さに合わせて数式軸対称に伸縮します。片側を <code>\left.</code> にした定積分の評価縦棒 <code>\left. F(x) \right|_a^b</code> 等にも対応。</td>
+            </tr>
+            <tr>
+              <td><strong>総和・積分</strong></td>
+              <td>総和（シグマ）・積分・総乗</td>
+              <td><code>\sum_{k=1}^{n}</code>, <code>\int_{a}^{b}</code>, <code>\prod_{i=1}^{n}</code></td>
+              <td>「大きく描く」ON（または <code>$$...$$</code>）では上下限を真上・真下に、行内（<code>$...$</code>）では右横に配置します。</td>
+            </tr>
+            <tr>
+              <td><strong>初等関数</strong></td>
+              <td>三角・対数・極限など正立関数（全27種＋任意名）</td>
+              <td><code>\sin</code>, <code>\cos</code>, <code>\tan</code>, <code>\cot</code>, <code>\sec</code>, <code>\csc</code>, <code>\arcsin</code>, <code>\arccos</code>, <code>\arctan</code>, <code>\sinh</code>, <code>\cosh</code>, <code>\tanh</code>, <code>\log</code>, <code>\ln</code>, <code>\lg</code>, <code>\exp</code>, <code>\deg</code>, <code>\dim</code>, <code>\ker</code> ／ 上下限対応：<code>\lim</code>, <code>\max</code>, <code>\min</code>, <code>\sup</code>, <code>\inf</code>, <code>\det</code>, <code>\gcd</code></td>
+              <td>立体（ローマン体）で描画し、連続する関数名（<code>\sin\cos</code> 等）も接触しないよう自動間隔調整。一覧外の関数名は <code>\operatorname{名前}</code> で記述できます。</td>
+            </tr>
+            <tr>
+              <td><strong>行列・連立</strong></td>
+              <td>行列・行列式・列ベクトル・条件場合分け（全7環境）</td>
+              <td><code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> ほか <code>bmatrix</code>[], <code>Bmatrix</code>{}, <code>vmatrix</code>||, <code>Vmatrix</code>‖‖, <code>matrix</code>, <code>cases</code>{</td>
+              <td>列区切り <code>&amp;</code>、行区切り <code>\\</code>。パネル上でマス目にカーソルを置くと「＋行／－行／＋列／－列」ボタンが現れ、1×1〜6×6 をワンタップ増減できます。</td>
+            </tr>
+            <tr>
+              <td><strong>ベクトル・装飾</strong></td>
+              <td>ベクトル矢印・上線・下線・ハット・時間微分ドット（全10種）</td>
+              <td><code>\vec{a}</code>, <code>\overline{AB}</code>, <code>\bar{x}</code>, <code>\underline{x}</code>, <code>\hat{x}</code>, <code>\widehat{ABC}</code>, <code>\dot{x}</code>, <code>\ddot{x}</code>, <code>\tilde{x}</code>, <code>\widetilde{xy}</code></td>
+              <td>物理のベクトル方程式や統計の平均値・推定量に対応。文字幅や斜体の傾きに合わせて記号位置を自動補正します。</td>
+            </tr>
+            <tr>
+              <td><strong>演算・関係・集合</strong></td>
+              <td>四則・不等号・近似・矢印・偏微分・集合・省略点</td>
+              <td><code>\pm</code>, <code>\mp</code>, <code>\times</code>, <code>\div</code>, <code>\cdot</code>, <code>\neq</code>(<code>\ne</code>), <code>\leq</code>(<code>\le</code>), <code>\geq</code>(<code>\ge</code>), <code>\approx</code>, <code>\equiv</code>, <code>\sim</code>, <code>\propto</code>, <code>\to</code>(<code>\rightarrow</code>), <code>\infty</code>, <code>\partial</code>, <code>\nabla</code>, <code>\in</code>, <code>\notin</code>, <code>\subset</code>, <code>\supset</code>, <code>\cup</code>, <code>\cap</code>, <code>\forall</code>, <code>\exists</code>, <code>\circ</code>, <code>\angle</code>, <code>\degree</code>, <code>\cdots</code>, <code>\ldots</code></td>
+              <td>「記号・ギリシャ」タブから主要記号をワンタップ挿入可能。添字内の関係記号（<code>k=1</code> 等）や二項記号（<code>z-1</code> 等）にも読みやすい微小余白を確保します。</td>
+            </tr>
+            <tr>
+              <td><strong>ギリシャ文字</strong></td>
+              <td>小文字24種・変体6種・大文字11種（計41種）</td>
+              <td>小文字 <code>\alpha</code>〜<code>\omega</code> ／ 変体 <code>\varepsilon</code>, <code>\vartheta</code>, <code>\varphi</code>, <code>\varpi</code>, <code>\varrho</code>, <code>\varsigma</code> ／ 大文字 <code>\Gamma</code>, <code>\Delta</code>, <code>\Theta</code>, <code>\Lambda</code>, <code>\Xi</code>, <code>\Pi</code>, <code>\Sigma</code>, <code>\Upsilon</code>, <code>\Phi</code>, <code>\Psi</code>, <code>\Omega</code></td>
+              <td>小文字は数式斜体、大文字は正立で描画します。よく使う π・θ・α・β・γ・δ・λ・μ・σ・ω・Δ・Ω はパネルにボタンを常設しています。</td>
+            </tr>
+            <tr>
+              <td><strong>文字・太字・空白</strong></td>
+              <td>数式内の日本語・単位・太字記号・微調整スペース</td>
+              <td><code>\text{かつ}</code>, <code>\mathrm{mol}</code>, <code>\mbox{...}</code>, <code>\mathbf{F}</code>, <code>\textbf{...}</code> ／ 空白：<code>\,</code>, <code>\:</code>, <code>\;</code>, <code>\!</code>, <code>\quad</code>, <code>\qquad</code></td>
+              <td><code>cases</code> 場合分けの日本語条件（「x ≧ 0 のとき」等）や化学・物理の正立単位、定積分の <code>\,dx</code> の空き調整に使えます。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">入出力と対応範囲</span>
+        <h2 class="phase-title">記法・ファイル連携の仕様と、対象外（非対応）の範囲</h2>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">1</span>
+            <div class="feature-title">行内（$...$）と大きく描く（$$...$$）の切り替え</div>
+          </div>
+          <p class="feature-body">
+            パネル左下の「分数や記号を縮めず大きく描く」チェック、または記法モード・Markdownでの <code>$...$</code>（行内）／<code>$$...$$</code>（大きく描く）で切り替えられます。独立した中央揃えの式にする場合は、段落の揃えを「中央揃え」にします。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">2</span>
+            <div class="feature-title">文字サイズ（pt）・文字色は段落側で一元管理</div>
+          </div>
+          <p class="feature-body">
+            文字サイズの食い違いを防ぐため、数式パネル内には独自のフォントサイズ欄を設けず、本文と同じ「文字列」パネルのサイズ（<code>6〜72pt</code>）・見出し・文字色に連動します。数式を選んで 14pt や赤色に変えるとベクターのまま追従します。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">3</span>
+            <div class="feature-title">金額表記（$7.00 など）の誤認防止とエスケープ</div>
+          </div>
+          <p class="feature-body">
+            文章中のドル金額を誤って数式に変換しないよう、「開き <code>$</code> の直後が空白」「閉じ <code>$</code> の直前が空白」「閉じ <code>$</code> の直後が半角数字」「改行をまたぐ単一の <code>$</code>」は通常の文字として残します。記号そのものを出す <code>\$</code> エスケープにも対応しています。
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-head">
+            <span class="feature-num">4</span>
+            <div class="feature-title">Word（.docx）数式取込と全出力ベクター描画</div>
+          </div>
+          <p class="feature-body">
+            Word 標準の数式（<code>&lt;m:oMath&gt;</code>）は直接ベクター数式として読み込まれ、穴埋め枠で再編集できます。横書き段落・表セル・縦横混在紙面に対応し、PDF・300dpi PNG・フォント埋込 <code>.html</code>・EPUB 3 すべてにベクター出力されます。
+          </p>
+        </div>
+      </div>
+
+      <div class="notice-box" role="note" aria-label="仕様上対応していない項目（対象外の範囲）">
+        <div class="notice-box-title">仕様上対応していない項目（対象外の範囲）</div>
+        <ul>
+          <li><strong>関数グラフ・幾何図形の作図機能：</strong>放物線のグラフや三角形・円などの図形作図は数式パネルの対象外です。GeoGebra 等で書き出した PNG / SVG 画像を「＋画像」または段落内への貼り付け（<code>Ctrl+V</code>）で配置してください。</li>
+          <li><strong>複数行のイコール位置揃え環境（<code>align</code> / <code>eqnarray</code>）と式番号の自動採番（<code>\tag</code>）：</strong>複数行の式展開は1行ずつ段落を分けてノート罫線に乗せるか、<code>cases</code> ／ <code>matrix</code> 環境をご使用ください（式番号は行末に <code>\quad (1)</code> 等を記述できます）。</li>
+          <li><strong>Googleドキュメント標準数式のベクター変換：</strong>Googleドキュメント自体のエクスポート仕様により数式要素は小さな画像として渡されるため、画像としてそのまま保持されます。Googleドキュメント原稿でベクター数式を使いたい場合は、本文中に <code>$...$</code> ／ <code>$$...$$</code> の LaTeX 記法で記述して読み込んでください。</li>
+          <li><strong>1数式あたりの入力上限とエラー案内：</strong>1つの数式につき最大 5,000 文字・最大入れ子深さ 48 段まで対応します。中括弧 <code>{}</code> や <code>\left...\right</code> の対応不足がある場合は、画面を止めずにパネル内へ日本語のエラー案内を表示します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <h2 class="phase-title">無料お試し範囲と製品版ライセンス（買い切り $7.00）</h2>
+      </div>
+      <p class="phase-desc">
+        数式パネル・全22サンプル（数学・理科プリント、B4国語・漢文問題など）・Word / Markdown 読込は登録不要・無料でそのまま試せます。
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <h3>無料お試し版（登録・Googleログイン不要）</h3>
+            <div class="price-tag">0<small> 円（期限なし）</small></div>
+            <ul>
+              <li>「＋数式」穴埋め枠パネル（全4タブ）・LaTeX 記法・全22サンプルの編集</li>
+              <li>パソコンやスマホ内の Word（<code>.docx</code>）・Markdown（<code>.md</code>）・テキストの読み込み</li>
+              <li><strong>1ページまでのファイル保存（<code>.json</code>）と印刷</strong>を回数制限なく試用可能</li>
+            </ul>
+          </div>
+          <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            数学プリント見本を無料で開く
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <div>
+            <h3>製品版永久ライセンス（買い切り）</h3>
+            <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
+            <ul>
+              <li><strong>2ページ以上の保存・ベクターPDF印刷・全ページ300dpi PNG・フォント埋込HTML・縦書きEPUB 3出力</strong>を無制限に解除</li>
+              <li>付属ツール（<strong>内容証明・罫紙 全7書式</strong> ／ <strong>遺言書保管・相続一覧図</strong>）も同一ライセンスキーで利用可能</li>
+              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別端末で入力すると自動切替）</li>
+            </ul>
+          </div>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            製品版を購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="math-guide.html">数式組版・対応LaTeX仕様</a>
+      <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
+      <a href="souzoku.html">遺言書保管・相続一覧図</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

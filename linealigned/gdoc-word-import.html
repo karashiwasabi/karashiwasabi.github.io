@@ -594,7 +594,7 @@
 
       <div class="hero-cta-row">
         <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn btn-emerald">ローカルファイルをインポート（無料）</a>
-        <a href="#notation-guide" class="btn btn-glass">ルビ・返り点・圏点の書き方 ↓</a>
+        <a href="#notation-guide" class="btn btn-glass">ルビ・返り点・数式の書き方 ↓</a>
         <a href="#compat-table" class="btn btn-glass">対応書式 〇×一覧表を見る ↓</a>
       </div>
     </div>
@@ -653,7 +653,7 @@
     <section id="notation-guide" class="card-section">
       <div class="sec-head">
         <span class="sec-tag" style="background: #059669;">記法早見表</span>
-        <h2 class="sec-title">Googleドキュメント／Word 原稿で使える「ルビ・漢文訓読・圏点・脚注」5行早見表</h2>
+        <h2 class="sec-title">Googleドキュメント／Word／Markdown 原稿で使える「ルビ・漢文訓読・圏点・脚注・数式」6項目早見表</h2>
       </div>
       <p class="sec-desc">
         Googleドキュメントには標準のルビ機能・傍点機能がありませんが、原稿の本文中に下記の記号をそのまま書いておくだけで、読み込み時に自動で美しいルビ・送り仮名・合体返り点・圏点・脚注に変換されます（途中で太字や文字色が変わっていても自動連結されます。<strong>Word <code>.docx</code> を直接読み込む場合は、下記記法に加えて Word 標準のルビ・傍点機能にもそのまま対応</strong>しています）。
@@ -692,6 +692,11 @@
               <td><strong>脚注（文末自動番号）</strong></td>
               <td>標準の「脚注を挿入」<br>または <code>{^脚注の文章}</code></td>
               <td>Googleドキュメント／Word メニューの「挿入 ＞ 脚注」で入れた脚注も、本文中の <code>{^注釈テキスト}</code> も、自動で該当ページ末尾に <code>[1]</code> ぶら下げ整列されます。</td>
+            </tr>
+            <tr>
+              <td><strong>数式（行内 ／ 大きく描く）</strong></td>
+              <td>行内：<code>$数式$</code><br>大きく描く：<code>$$数式$$</code></td>
+              <td>例：<code>$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$</code> ／ <code>$$\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$$</code><br>地の文の「＝」と分数線の高さを揃えたベクター数式に変換され、「＋数式」穴埋め枠パネルで手直しできます（ドル金額の <code>$7.00</code> 等は通常の文字として保護。対応コマンド一覧は <a href="math-guide.html" style="color:#1a73e8;font-weight:700;">数式組版・対応LaTeX仕様ガイド →</a>）。</td>
             </tr>
           </tbody>
         </table>
@@ -868,7 +873,7 @@
               <td><strong>挿入した数式（<code>&lt;m:oMath&gt;</code> ＆ <code>$...$</code> / <code>$$...$$</code> 記法）</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
-              <td>Word の数式（分数・根号・総和・積分・行列等）は地の文の「＝」と高さを揃えたベクター数式として直接取り込み、「＋数式」穴埋め枠パネルで再編集できます（Googleドキュメントの数式画像もそのまま保持）。</td>
+              <td>Word の数式（分数・根号・総和・積分・行列等）は地の文の「＝」と高さを揃えたベクター数式として直接取り込み、「＋数式」穴埋め枠パネルで再編集できます（Googleドキュメントの数式画像もそのまま保持。詳細は <a href="math-guide.html" style="color:#1a73e8;font-weight:700;">数式仕様ガイド →</a>）。</td>
             </tr>
             <tr>
               <td><strong>ヘッダー・フッター（柱テキスト）＆ 1頁目ページ番号非表示</strong></td>
@@ -958,6 +963,7 @@
       <a href="/linealigned/">Line-aligned トップ</a>
       <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
       <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="math-guide.html">数式組版・対応LaTeX仕様</a>
       <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
       <a href="souzoku.html">遺言書保管・相続一覧図</a>
       <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
