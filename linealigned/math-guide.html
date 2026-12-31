@@ -10,13 +10,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>数式組版・対応 LaTeX 仕様ガイド｜分数・ルート・∑・∫・行列の穴埋め枠と行間固定プリント｜Line-aligned</title>
-  <meta name="description" content="Line-aligned の数式組版（「＋数式」穴埋め枠パネル ⇔ LaTeX 記法双方向連動）の詳しい仕様と対応コマンド一覧。地の文の「＝」と分数線の高さを数式軸で揃え、必要な整数行だけ広げてノート罫線に整列。Word（.docx）の数式読込、PDF・PNG・HTML・EPUB 3 全出力ベクター描画、および非対応範囲まで明記しています。">
+  <title>数式入力・対応 LaTeX 仕様ガイド｜ガイド枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned</title>
+  <meta name="description" content="Line-aligned の数式機能（「＋数式」パネル）の仕様と対応 LaTeX コマンド一覧。分数やルートの入力枠と LaTeX コード欄がリアルタイムに同期。本文の「＝」と分数の線の高さが揃い、Word（.docx）の数式読み込みや PDF・PNG・HTML・EPUB 3 へのベクター形式（SVG）出力に対応しています。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/math-guide.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/math-guide.html">
-  <meta property="og:title" content="数式組版・対応 LaTeX 仕様ガイド｜穴埋め枠と記法が連動する行間固定プリント｜Line-aligned">
-  <meta property="og:description" content="四角い穴埋め枠と LaTeX（$...$ / $$...$$）が双方向連動。地の文の「＝」と分数線の高さを揃え、上下に必要な整数行だけ広げてベクターSVG出力する数式組版の仕様一覧。">
+  <meta property="og:title" content="数式入力・対応 LaTeX 仕様ガイド｜ガイド枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned">
+  <meta property="og:description" content="ガイド枠入力と LaTeX（$...$ / $$...$$）がリアルタイムに同期。本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列してベクター形式で出力できる数式機能の仕様一覧。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/math_editor_panel_closeup.png">
@@ -28,26 +28,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "LaTeX（TeX）のコマンドを覚えていなくても、数学や理科のプリントを作れますか？",
+      "name": "LaTeX コマンドを覚えていなくても、数学や理科のプリントを作れますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。段落編集画面の「＋数式」ボタンを押すと開くインラインパネルには、「基本・分数」「∑・∫・関数」「行列・場合分け」「記号・ギリシャ」の4タブがあり、四角い穴埋め枠をタップして数字や文字を入れるだけで分数・ルート・定積分・行列・連立場合分けを作成できます。同時に下の LaTeX 記法欄とも双方向に連動しているため、ChatGPT や Gemini が出力した LaTeX 数式を貼り付けて穴埋め枠で手直しすることも可能です。"
+        "text": "はい。段落編集画面の「＋数式」ボタンを押すと開くパネルには、「基本・分数」「∑・∫・関数」「行列・場合分け」「記号・ギリシャ」の4タブがあり、分数やルートの入力枠をクリックして埋めるだけで数式を作成できます。同時に LaTeX コード欄ともリアルタイムに同期しているため、ChatGPT や Gemini などの AI が出力した LaTeX 数式を貼り付けて手直しすることも可能です。"
       }
     },
     {
       "@type": "Question",
-      "name": "行間固定のページに大きな分数や定積分を入れると、文字が欠けたり前後の「＝」と段差が出ませんか？",
+      "name": "行間を固定したページに大きな分数や定積分を入れると、文字が欠けたり本文の「＝」とズレませんか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "文字欠けも段差も起きません。段落で使用している書体の「＝」の上下中心（数式軸：欧文ベースライン上 約0.25em）を測って分数線や演算子の中心を同じ高さに固定したうえで、数式軸から上に出た高さと下に潜った深さを別々に整数行へ切り上げて確保します。次の本文行からは再び設定した行間（7.0mm等）のノート罫線に揃います。"
+        "text": "文字欠けも高さのズレも起きません。段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にして本文の「＝」と分数の線・演算子を一直線に揃え、中心位置から上に出る高さと下に伸びる深さを別々に測って必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレません。"
       }
     },
     {
       "@type": "Question",
-      "name": "Word（.docx）の数式や Markdown の $...$ 数式はそのまま読み込めますか？また対応していない機能は何ですか？",
+      "name": "Word（.docx）の数式や Markdown の $...$ 数式は読み込めますか？また非対応の項目は何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Word（.docx）標準の数式オブジェクト（<m:oMath>）および Markdown / テキスト内の $...$（行内）・$$...$$（大きく描く）はベクター数式として直接読み込まれ、「＋数式」パネルで再編集できます（金額表記の $7.00 等は誤認防止ルールにより通常の文字として保護されます）。なお、関数グラフや幾何図形の作図機能、複数行の align 環境・式番号自動採番（\\tag）は対象外のため、図形は画像貼り付け、複数行の式は段落分けまたは cases / matrix 環境をご使用ください。"
+        "text": "Word の標準機能で作成された数式（OMML形式）や Markdown / テキスト内の $...$（行内）・$$...$$（拡大表示）はベクター数式として読み込まれ、パネルの入力枠から再編集できます（$7.00 などのドル金額は誤変換防止ルールにより通常の文字として扱われます）。なお、関数グラフ・図形の作図機能、複数行の「＝」位置揃え（align / eqnarray）や式番号の自動採番（\\tag）、Google ドキュメント標準数式のベクター変換は非対応です。"
       }
     }
   ]
@@ -497,21 +497,22 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">Line-aligned 数式組版・対応 LaTeX 仕様ガイド ／ 穴埋め枠 ⇔ LaTeX 双方向連動・Word数式読込対応</div>
-      <h1>数式の「＝」と分数線を地の文に揃え、<br class="pc-only-br">四角い穴埋め枠と LaTeX 記法で行間固定プリントを組版</h1>
+      <div class="hero-badge">Line-aligned 数式入力・対応 LaTeX 仕様ガイド ／ ガイド枠入力・LaTeX 同期・Word 数式読込対応</div>
+      <h1>数式の「＝」や分数の線が本文とズレない。<br class="pc-only-br">ガイド枠と LaTeX で、行間の揃ったプリントを作成</h1>
       <p class="hero-lead">
-        数学・物理・化学・統計の授業プリントや定期テスト、論文・技術資料を作るための<strong>数式組版機能（「＋数式」インラインパネル）</strong>の仕様と対応コマンド一覧です。漢文の3枠パネルと同じく<strong>四角い穴埋め枠をタップして埋める操作</strong>と、ChatGPT や Gemini 等のAIが出力した <strong>LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）や Word（<code>.docx</code>）数式の直接読み込み</strong>が双方向に連動し、印刷（PDF）・PNG・HTMLエクスポート・EPUB 3 すべてに拡大してもぼやけないベクター図形（SVG）として出力されます。
+        数学・物理・化学・統計の授業プリントや定期テスト、論文・技術資料をきれいに作るための<strong>数式機能（「＋数式」パネル）</strong>の仕様と対応コマンド一覧です。<br>
+        分数やルートの入力枠をクリックして埋める操作と、LaTeX コード欄の直接編集がリアルタイムに同期します。ChatGPT や Gemini などの AI が出力した LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）の貼り付けや、Word（<code>.docx</code>）の数式読み込みにも対応し、PDF 印刷・PNG・HTML・EPUB 3 のすべてに拡大してもぼやけないベクター形式（SVG）で出力されます。
       </p>
 
       <div class="usecase-chips">
-        <span class="usecase-chip">TeX 暗記不要の四角い穴埋め枠（4タブ）</span>
-        <span class="usecase-chip">AI 出力 LaTeX（$...$ / $$...$$）＆ Word 数式読込</span>
-        <span class="usecase-chip">地の文の「＝」と揃う数式軸＋上下独立の整数行</span>
-        <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 全出力ベクター描画</span>
+        <span class="usecase-chip">コマンド暗記不要のガイド枠入力（4分類タブ）</span>
+        <span class="usecase-chip">AI 出力の LaTeX（$...$ / $$...$$）＆ Word 数式の読み込みに対応</span>
+        <span class="usecase-chip">本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列</span>
+        <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 すべてに鮮明なベクター形式で出力</span>
       </div>
 
       <div class="quick-launch-card">
-        <div class="quick-launch-title">登録不要・Googleログイン不要で、数学・理科プリント見本（2頁）と「＋数式」パネルを今すぐ無料で試せます</div>
+        <div class="quick-launch-title">登録不要・Google ログイン不要で、数学・理科プリント見本（2ページ）と「＋数式」パネルを今すぐ無料で試せます</div>
         <div class="cta-grid">
           <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
             数学・理科プリント見本を開く（無料）
@@ -527,12 +528,12 @@
 
       <div class="shot-pair-grid">
         <div class="shot-panel-card">
-          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="四角い穴埋め枠と LaTeX 記法欄・仕上がりプレビューが双方向に連動する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
-          <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の穴埋め枠と LaTeX 記法がリアルタイム連動</div>
+          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="ガイド枠と LaTeX コード欄・仕上がりプレビューがリアルタイムに同期する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
+          <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の入力枠と LaTeX コード欄がリアルタイムに同期</div>
         </div>
         <div class="shot-panel-card">
-          <img src="../images/paper-editor/math_worksheet_closeup.png" alt="地の文の「＝」と分数線の高さが揃い、必要な整数行だけ広がって罫線に並んだ数学・理科プリント" onclick="openImageModal('../images/paper-editor/math_worksheet_closeup.png')" />
-          <div class="shot-panel-label">2. 組版結果：地の文の「＝」と分数線の高さが一致し、後続の行もノート罫線に整列</div>
+          <img src="../images/paper-editor/math_worksheet_closeup.png" alt="本文の「＝」と分数の線の高さが揃い、必要な行数だけ広がって罫線に並んだ数学・理科プリント" onclick="openImageModal('../images/paper-editor/math_worksheet_closeup.png')" />
+          <div class="shot-panel-label">2. 仕上がり：本文の「＝」と分数の線の高さが一致し、続く行もノートの罫線に整列</div>
         </div>
       </div>
     </div>
@@ -542,38 +543,38 @@
 
     <section class="phase-section">
       <div class="phase-header">
-        <span class="phase-badge">組版の仕組み</span>
-        <h2 class="phase-title">「数式軸（＝の中心）」の固定と、上下独立の整数行確保</h2>
+        <span class="phase-badge">行間・位置合わせの仕組み</span>
+        <h2 class="phase-title">本文と「＝」の高さを揃え、ノートの罫線も崩さない設計</h2>
       </div>
       <p class="phase-desc">
-        行間を固定した紙面に数式を入れる際、従来のワープロや画像貼り付けで起きていた「文字欠け・段差・ぼやけ」を次の仕組みで解決しています。
+        行間を固定した紙面に数式を入れる際、従来のワープロソフトや画像貼り付けで起きやすかった「文字欠け・高さのズレ・印刷のぼやけ」を次の仕組みで解消しています。
       </p>
 
       <div class="compare-grid">
         <div class="compare-box">
           <h3>従来の数式入力で起きやすかった問題</h3>
           <ul>
-            <li>Wordで「行間：固定値」にすると大きな分数やルートの上が欠け、「1行」に戻すと数式のある行だけ不自然に間延びする</li>
-            <li>Googleドキュメントの数式をHTML経由で取り出すと拡大できない小さな画像になり、印刷時にぼやけて文字サイズや色も変えられない</li>
-            <li>画像を文字の底（ベースライン）に乗せると分母の下端が基準になり、「よって y ＝ …」の文字と分数線が段違いに浮き上がる</li>
-            <li>LaTeX コマンドを1文字ずつ手打ちすると <code>{}</code> の閉じ忘れで手が止まりやすい</li>
+            <li>Word で行間を「固定値」にすると大きな分数やルートの上下が欠け、「1行」に戻すと数式のある行だけ不自然に間延びする</li>
+            <li>Google ドキュメントの数式を HTML 経由で取り出すと小さな画像になり、印刷するとぼやけるうえ、文字サイズや色も変更できない</li>
+            <li>数式画像を文字の下端（ベースライン）に合わせて置くと分母の下端が基準になり、「よって y ＝ …」の本文と分数の線がズレて浮き上がる</li>
+            <li>LaTeX コマンドを1文字ずつ手打ちすると、中括弧 <code>{}</code> の閉じ忘れなどで手が止まりやすい</li>
           </ul>
         </div>
         <div class="compare-box is-editor">
-          <h3>Line-aligned の数式軸組版と双方向パネル</h3>
+          <h3>Line-aligned の自動位置合わせと数式パネル</h3>
           <ul>
-            <li>段落で使っている書体の「＝」の上下中心（<strong>数式軸：欧文ベースライン上 約0.25em</strong>）を測り、地の文の「＝」と分数線・演算子を一直線に揃える</li>
-            <li>数式軸から<strong>上に出た高さ</strong>と<strong>下に潜った深さ</strong>を別々に測り、必要な整数行（<code>1 ＋ 上追加行 ＋ 下追加行</code>）だけ広げて後続のノート罫線を維持する</li>
-            <li><strong>四角い穴埋め枠（4タブ）</strong>と <strong>LaTeX 記法欄</strong>が双方向に連動し、コマンド暗記なしの入力もAI出力の貼り付け手直しも1画面で行える</li>
-            <li>外部フォント不要の<strong>ベクターSVG</strong>で描画し、段落の文字サイズ（pt）・文字色にそのまま追従して全出力形式へ鮮明に書き出す</li>
+            <li>段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にし、本文の「＝」と分数の線・演算子を一直線に揃える</li>
+            <li>中心位置から上に出る高さと下に伸びる深さを別々に測り、必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレない</li>
+            <li>ガイド枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、コマンドを覚えずに作る入力も、AI が出力した数式の貼り付け・手直しも1画面で行える</li>
+            <li>外部フォント不要のベクター形式（SVG）で描画し、本文の文字サイズ（pt）や文字色にそのまま連動して、すべての出力形式へ鮮明に書き出す</li>
           </ul>
         </div>
       </div>
 
       <div class="shot-pair-grid">
         <div class="shot-panel-card" style="grid-column: 1 / -1;">
-          <img src="../images/paper-editor/math_4frames_overview.png" alt="「＋数式」パネルの4分類タブ（基本・分数／∑・∫・関数／行列・場合分け）と数学・理科プリント見開き紙面" onclick="openImageModal('../images/paper-editor/math_4frames_overview.png')" />
-          <div class="shot-panel-label">4つの部品タブ（①基本・分数 ／ ②∑・∫・関数・記号 ／ ③行列・場合分けの行・列増減）と ④完成プリント見開き（クリックで拡大）</div>
+          <img src="../images/paper-editor/math_4frames_overview.png" alt="「＋数式」パネルの部品タブ（基本・分数／∑・∫・関数／行列・場合分け）と、数学・理科プリントの見開き画面" onclick="openImageModal('../images/paper-editor/math_4frames_overview.png')" />
+          <div class="shot-panel-label">パネルの部品タブ（①基本・分数 ／ ②∑・∫・関数・記号 ／ ③行列・場合分けの行数・列数変更）と ④完成プリント見開き（クリックで拡大）</div>
         </div>
       </div>
     </section>
@@ -581,10 +582,10 @@
     <section id="latex-spec" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge step3">対応コマンド仕様</span>
-        <h2 class="phase-title">対応している数式部品・LaTeX コマンド一覧（全11区分）</h2>
+        <h2 class="phase-title">対応している数式パーツ・LaTeX コマンド一覧（全11区分）</h2>
       </div>
       <p class="phase-desc">
-        中学・高校・大学教養レベルの数学・物理・化学・統計プリントで使う構文を外部CDN非依存で内蔵しています。穴埋め枠の各スロット内にはさらに分数やルート・添字を何段でも入れ子（最大48段）にできます。
+        中学・高校から大学教養レベルの数学・物理・化学・統計プリントでよく使う記法を標準内蔵しています（ネット接続・外部サーバー不要）。各入力枠の中には、さらに分数やルート・添字を最大 48 段まで入れ子にできます。
       </p>
 
       <div class="spec-table-wrap">
@@ -592,77 +593,77 @@
           <thead>
             <tr>
               <th>区分</th>
-              <th>組める数式・部品</th>
+              <th>入力できる数式</th>
               <th>対応 LaTeX コマンド・記法</th>
-              <th>動作仕様・穴埋め枠での操作</th>
+              <th>動作仕様・パネルでの操作</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>基本・分数</strong></td>
-              <td>分数・多重分数・連分数</td>
+              <td>分数・繁分数（多重分数）・連分数</td>
               <td><code>\frac{分子}{分母}</code>, <code>\dfrac{A}{B}</code>, <code>\tfrac{A}{B}</code></td>
-              <td>「分数 □/□」で上下2枠を挿入。<code>\dfrac</code> は行内でも文字を縮めず、<code>\tfrac</code> は縮小サイズで描画します。</td>
+              <td>「分数 □/□」ボタンで上下2つの入力枠を挿入します。<code>\dfrac</code> は行内でも文字を縮小せず、<code>\tfrac</code> は小さめの文字で描画します。</td>
             </tr>
             <tr>
               <td><strong>基本・根号</strong></td>
               <td>平方根（ルート）・n乗根</td>
               <td><code>\sqrt{中身}</code>, <code>\sqrt[n]{中身}</code></td>
-              <td>「√□」「ⁿ√□」で挿入。中身の高さと横幅に合わせて根号記号と上線が自動で伸びます。</td>
+              <td>「√□」「ⁿ√□」ボタンで挿入します。中身の高さや横幅に合わせて、ルートの記号と上の線が自動で伸びます。</td>
             </tr>
             <tr>
               <td><strong>添字・微分</strong></td>
-              <td>累乗・下付き添字・上下同時添字・プライム</td>
+              <td>累乗・下付き添字・上下付きの添字・微分記号（プライム）</td>
               <td><code>x^2</code>, <code>a_{n+1}</code>, <code>x_i^2</code>, <code>f'</code>, <code>f''</code>, <code>\prime</code></td>
-              <td>「累乗 xⁿ」「添字 xₙ」「上下 xₙⁿ」に対応。斜体文字（<code>f'</code>・<code>g'</code> 等）の張り出しに合わせた斜体補正付き。</td>
+              <td>「累乗 xⁿ」「添字 xₙ」「上下 xₙⁿ」に対応。斜体文字（<code>f'</code>・<code>g'</code> など）と重ならないよう、文字の傾きに合わせて位置を自動調整します。</td>
             </tr>
             <tr>
-              <td><strong>伸縮括弧</strong></td>
-              <td>自動伸縮する括弧・絶対値・ノルム・評価縦棒</td>
+              <td><strong>括弧・絶対値</strong></td>
+              <td>高さに合わせて伸びる括弧・絶対値・ノルム・定積分の縦線</td>
               <td><code>\left( ... \right)</code>, <code>\left[ ... \right]</code>, <code>\left\{ ... \right\}</code>, <code>\left| ... \right|</code>, <code>\left\| ... \right\|</code>, <code>\left\langle ... \right\rangle</code></td>
-              <td>中身の高さに合わせて数式軸対称に伸縮します。片側を <code>\left.</code> にした定積分の評価縦棒 <code>\left. F(x) \right|_a^b</code> 等にも対応。</td>
+              <td>中身の高さに合わせて上下均等に伸縮します。片側を <code>\left.</code> にした定積分の縦線（<code>\left. F(x) \right|_a^b</code> など）にも対応しています。</td>
             </tr>
             <tr>
               <td><strong>総和・積分</strong></td>
               <td>総和（シグマ）・積分・総乗</td>
               <td><code>\sum_{k=1}^{n}</code>, <code>\int_{a}^{b}</code>, <code>\prod_{i=1}^{n}</code></td>
-              <td>「大きく描く」ON（または <code>$$...$$</code>）では上下限を真上・真下に、行内（<code>$...$</code>）では右横に配置します。</td>
+              <td>拡大表示（「大きく描く」ON または <code>$$...$$</code>）では上下の範囲を記号の真上・真下に、行内数式（<code>$...$</code>）では右横に配置します。</td>
             </tr>
             <tr>
               <td><strong>初等関数</strong></td>
-              <td>三角・対数・極限など正立関数（全27種＋任意名）</td>
-              <td><code>\sin</code>, <code>\cos</code>, <code>\tan</code>, <code>\cot</code>, <code>\sec</code>, <code>\csc</code>, <code>\arcsin</code>, <code>\arccos</code>, <code>\arctan</code>, <code>\sinh</code>, <code>\cosh</code>, <code>\tanh</code>, <code>\log</code>, <code>\ln</code>, <code>\lg</code>, <code>\exp</code>, <code>\deg</code>, <code>\dim</code>, <code>\ker</code> ／ 上下限対応：<code>\lim</code>, <code>\max</code>, <code>\min</code>, <code>\sup</code>, <code>\inf</code>, <code>\det</code>, <code>\gcd</code></td>
-              <td>立体（ローマン体）で描画し、連続する関数名（<code>\sin\cos</code> 等）も接触しないよう自動間隔調整。一覧外の関数名は <code>\operatorname{名前}</code> で記述できます。</td>
+              <td>三角関数・対数・極限などの関数名（全27種＋任意の関数名）</td>
+              <td><code>\sin</code>, <code>\cos</code>, <code>\tan</code>, <code>\cot</code>, <code>\sec</code>, <code>\csc</code>, <code>\arcsin</code>, <code>\arccos</code>, <code>\arctan</code>, <code>\sinh</code>, <code>\cosh</code>, <code>\tanh</code>, <code>\log</code>, <code>\ln</code>, <code>\lg</code>, <code>\exp</code>, <code>\deg</code>, <code>\dim</code>, <code>\ker</code> ／ 下付き条件に対応：<code>\lim</code>, <code>\max</code>, <code>\min</code>, <code>\sup</code>, <code>\inf</code>, <code>\det</code>, <code>\gcd</code></td>
+              <td>斜体ではなく立体（ローマン体）で描画し、関数名が続く場合（<code>\sin\cos</code> など）も文字がくっつかないよう自動で間隔を空けます。一覧にない関数名は <code>\operatorname{名前}</code> で入力できます。</td>
             </tr>
             <tr>
-              <td><strong>行列・連立</strong></td>
-              <td>行列・行列式・列ベクトル・条件場合分け（全7環境）</td>
-              <td><code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> ほか <code>bmatrix</code>[], <code>Bmatrix</code>{}, <code>vmatrix</code>||, <code>Vmatrix</code>‖‖, <code>matrix</code>, <code>cases</code>{</td>
-              <td>列区切り <code>&amp;</code>、行区切り <code>\\</code>。パネル上でマス目にカーソルを置くと「＋行／－行／＋列／－列」ボタンが現れ、1×1〜6×6 をワンタップ増減できます。</td>
+              <td><strong>行列・場合分け</strong></td>
+              <td>行列・行列式・列ベクトル・連立方程式／場合分け（全7種）</td>
+              <td><code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> ほか <code>bmatrix</code>（角括弧）、<code>Bmatrix</code>（波括弧）、<code>vmatrix</code>（縦線）、<code>Vmatrix</code>（二重縦線）、<code>matrix</code>（括弧なし）、<code>cases</code>（場合分け）</td>
+              <td>列の区切りは <code>&amp;</code>、行の区切りは <code>\\</code> です。パネル上のマス目にカーソルを置くと「＋行／－行／＋列／－列」ボタンが表示され、1×1〜6×6 までクリックだけで増減できます。</td>
             </tr>
             <tr>
-              <td><strong>ベクトル・装飾</strong></td>
-              <td>ベクトル矢印・上線・下線・ハット・時間微分ドット（全10種）</td>
+              <td><strong>ベクトル・記号</strong></td>
+              <td>ベクトル矢印・上線・下線・ハット・微分ドットなど（全10種）</td>
               <td><code>\vec{a}</code>, <code>\overline{AB}</code>, <code>\bar{x}</code>, <code>\underline{x}</code>, <code>\hat{x}</code>, <code>\widehat{ABC}</code>, <code>\dot{x}</code>, <code>\ddot{x}</code>, <code>\tilde{x}</code>, <code>\widetilde{xy}</code></td>
-              <td>物理のベクトル方程式や統計の平均値・推定量に対応。文字幅や斜体の傾きに合わせて記号位置を自動補正します。</td>
+              <td>物理のベクトルや時間微分、統計の平均値・推定量などの表記に対応。文字の幅や斜体の傾きに合わせて、記号の位置を自動で整えます。</td>
             </tr>
             <tr>
               <td><strong>演算・関係・集合</strong></td>
-              <td>四則・不等号・近似・矢印・偏微分・集合・省略点</td>
+              <td>四則演算・不等号・近似・矢印・偏微分・集合・三点リーダー</td>
               <td><code>\pm</code>, <code>\mp</code>, <code>\times</code>, <code>\div</code>, <code>\cdot</code>, <code>\neq</code>(<code>\ne</code>), <code>\leq</code>(<code>\le</code>), <code>\geq</code>(<code>\ge</code>), <code>\approx</code>, <code>\equiv</code>, <code>\sim</code>, <code>\propto</code>, <code>\to</code>(<code>\rightarrow</code>), <code>\infty</code>, <code>\partial</code>, <code>\nabla</code>, <code>\in</code>, <code>\notin</code>, <code>\subset</code>, <code>\supset</code>, <code>\cup</code>, <code>\cap</code>, <code>\forall</code>, <code>\exists</code>, <code>\circ</code>, <code>\angle</code>, <code>\degree</code>, <code>\cdots</code>, <code>\ldots</code></td>
-              <td>「記号・ギリシャ」タブから主要記号をワンタップ挿入可能。添字内の関係記号（<code>k=1</code> 等）や二項記号（<code>z-1</code> 等）にも読みやすい微小余白を確保します。</td>
+              <td>「記号・ギリシャ」タブから主な記号をクリックで挿入できます。添字の中の「＝」や「－」（<code>k=1</code>、<code>z-1</code> など）も詰まりすぎないよう適度な余白が入ります。</td>
             </tr>
             <tr>
               <td><strong>ギリシャ文字</strong></td>
-              <td>小文字24種・変体6種・大文字11種（計41種）</td>
+              <td>小文字24種・変体字6種・大文字11種（計41種）</td>
               <td>小文字 <code>\alpha</code>〜<code>\omega</code> ／ 変体 <code>\varepsilon</code>, <code>\vartheta</code>, <code>\varphi</code>, <code>\varpi</code>, <code>\varrho</code>, <code>\varsigma</code> ／ 大文字 <code>\Gamma</code>, <code>\Delta</code>, <code>\Theta</code>, <code>\Lambda</code>, <code>\Xi</code>, <code>\Pi</code>, <code>\Sigma</code>, <code>\Upsilon</code>, <code>\Phi</code>, <code>\Psi</code>, <code>\Omega</code></td>
-              <td>小文字は数式斜体、大文字は正立で描画します。よく使う π・θ・α・β・γ・δ・λ・μ・σ・ω・Δ・Ω はパネルにボタンを常設しています。</td>
+              <td>小文字は斜体（イタリック）、大文字は立体（ローマン体）で描画します。よく使う π・θ・α・β・γ・δ・λ・μ・σ・ω・Δ・Ω はパネルのボタンからすぐに入力できます。</td>
             </tr>
             <tr>
               <td><strong>文字・太字・空白</strong></td>
-              <td>数式内の日本語・単位・太字記号・微調整スペース</td>
+              <td>数式内の日本語・単位・太字・スペース調整</td>
               <td><code>\text{かつ}</code>, <code>\mathrm{mol}</code>, <code>\mbox{...}</code>, <code>\mathbf{F}</code>, <code>\textbf{...}</code> ／ 空白：<code>\,</code>, <code>\:</code>, <code>\;</code>, <code>\!</code>, <code>\quad</code>, <code>\qquad</code></td>
-              <td><code>cases</code> 場合分けの日本語条件（「x ≧ 0 のとき」等）や化学・物理の正立単位、定積分の <code>\,dx</code> の空き調整に使えます。</td>
+              <td>場合分け（<code>cases</code>）の日本語条件（「x ≧ 0 のとき」など）や、化学・物理の単位（立体表記）、積分記号の後ろ（<code>\,dx</code>）の間隔調整に使えます。</td>
             </tr>
           </tbody>
         </table>
@@ -672,58 +673,58 @@
     <section class="phase-section">
       <div class="phase-header">
         <span class="phase-badge">入出力と対応範囲</span>
-        <h2 class="phase-title">記法・ファイル連携の仕様と、対象外（非対応）の範囲</h2>
+        <h2 class="phase-title">ファイル連携・記法の仕様と、非対応の項目</h2>
       </div>
 
       <div class="feature-grid">
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">1</span>
-            <div class="feature-title">行内（$...$）と大きく描く（$$...$$）の切り替え</div>
+            <div class="feature-title">行内数式（$...$）と拡大表示（$$...$$）の切り替え</div>
           </div>
           <p class="feature-body">
-            パネル左下の「分数や記号を縮めず大きく描く」チェック、または記法モード・Markdownでの <code>$...$</code>（行内）／<code>$$...$$</code>（大きく描く）で切り替えられます。独立した中央揃えの式にする場合は、段落の揃えを「中央揃え」にします。
+            パネル左下の「分数や記号を縮めず大きく描く」チェックボックス、または Markdown・LaTeX 記法の <code>$...$</code>（行内）／<code>$$...$$</code>（拡大表示）で切り替えられます。数式を独立した行で中央に配置したい場合は、段落自体の配置を「中央揃え」にします。
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">2</span>
-            <div class="feature-title">文字サイズ（pt）・文字色は段落側で一元管理</div>
+            <div class="feature-title">文字サイズ（pt）・文字色は本文と自動連動</div>
           </div>
           <p class="feature-body">
-            文字サイズの食い違いを防ぐため、数式パネル内には独自のフォントサイズ欄を設けず、本文と同じ「文字列」パネルのサイズ（<code>6〜72pt</code>）・見出し・文字色に連動します。数式を選んで 14pt や赤色に変えるとベクターのまま追従します。
+            本文と数式のサイズが不揃いになるのを防ぐため、数式パネル側には個別のフォントサイズ設定を設けず、「文字列」パネルの文字サイズ（<code>6〜72pt</code>）・見出し設定・文字色に連動させています。数式を選択して 14pt や赤文字に変更すると、くっきりしたベクター描画のまま反映されます。
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">3</span>
-            <div class="feature-title">金額表記（$7.00 など）の誤認防止とエスケープ</div>
+            <div class="feature-title">ドル金額（$7.00 など）の誤変換防止とエスケープ</div>
           </div>
           <p class="feature-body">
-            文章中のドル金額を誤って数式に変換しないよう、「開き <code>$</code> の直後が空白」「閉じ <code>$</code> の直前が空白」「閉じ <code>$</code> の直後が半角数字」「改行をまたぐ単一の <code>$</code>」は通常の文字として残します。記号そのものを出す <code>\$</code> エスケープにも対応しています。
+            文章中のドル表記を誤って数式に変換しないよう、「開始の <code>$</code> の直後が空白」「終了の <code>$</code> の直前が空白」「終了の <code>$</code> の直後が半角数字」「改行をまたぐ単独の <code>$</code>」は通常の文字として扱います。ドル記号そのものを表示する <code>\$</code> の記述にも対応しています。
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">4</span>
-            <div class="feature-title">Word（.docx）数式取込と全出力ベクター描画</div>
+            <div class="feature-title">Word（.docx）の数式読み込みと高画質なベクター出力</div>
           </div>
           <p class="feature-body">
-            Word 標準の数式（<code>&lt;m:oMath&gt;</code>）は直接ベクター数式として読み込まれ、穴埋め枠で再編集できます。横書き段落・表セル・縦横混在紙面に対応し、PDF・300dpi PNG・フォント埋込 <code>.html</code>・EPUB 3 すべてにベクター出力されます。
+            Word の標準機能で作成された数式（OMML形式）はそのままベクター数式として読み込まれ、パネルの入力枠から再編集できます。横書きの文章・表のセル内・縦書きと横書きが混在した紙面に対応し、PDF・300dpi PNG・フォント埋め込み HTML・EPUB 3 のすべてにベクター形式で出力されます。
           </p>
         </div>
       </div>
 
-      <div class="notice-box" role="note" aria-label="仕様上対応していない項目（対象外の範囲）">
-        <div class="notice-box-title">仕様上対応していない項目（対象外の範囲）</div>
+      <div class="notice-box" role="note" aria-label="非対応の項目と入力制限">
+        <div class="notice-box-title">非対応の項目と入力制限</div>
         <ul>
-          <li><strong>関数グラフ・幾何図形の作図機能：</strong>放物線のグラフや三角形・円などの図形作図は数式パネルの対象外です。GeoGebra 等で書き出した PNG / SVG 画像を「＋画像」または段落内への貼り付け（<code>Ctrl+V</code>）で配置してください。</li>
-          <li><strong>複数行のイコール位置揃え環境（<code>align</code> / <code>eqnarray</code>）と式番号の自動採番（<code>\tag</code>）：</strong>複数行の式展開は1行ずつ段落を分けてノート罫線に乗せるか、<code>cases</code> ／ <code>matrix</code> 環境をご使用ください（式番号は行末に <code>\quad (1)</code> 等を記述できます）。</li>
-          <li><strong>Googleドキュメント標準数式のベクター変換：</strong>Googleドキュメント自体のエクスポート仕様により数式要素は小さな画像として渡されるため、画像としてそのまま保持されます。Googleドキュメント原稿でベクター数式を使いたい場合は、本文中に <code>$...$</code> ／ <code>$$...$$</code> の LaTeX 記法で記述して読み込んでください。</li>
-          <li><strong>1数式あたりの入力上限とエラー案内：</strong>1つの数式につき最大 5,000 文字・最大入れ子深さ 48 段まで対応します。中括弧 <code>{}</code> や <code>\left...\right</code> の対応不足がある場合は、画面を止めずにパネル内へ日本語のエラー案内を表示します。</li>
+          <li><strong>関数グラフ・図形の作図機能：</strong>放物線のグラフや三角形・円などの作図は数式パネルの対象外です。GeoGebra などで書き出した PNG / SVG 画像を「＋画像」ボタン、または本文への貼り付け（<code>Ctrl+V</code>）で配置してください。</li>
+          <li><strong>複数行の「＝」位置揃え（<code>align</code> / <code>eqnarray</code>）と式番号の自動採番（<code>\tag</code>）：</strong>複数行にわたる式展開は、1行ずつ段落を分けてノートの罫線に乗せるか、<code>cases</code> ／ <code>matrix</code> をご利用ください（式番号を入れる場合は、行末に <code>\quad (1)</code> などを記述できます）。</li>
+          <li><strong>Google ドキュメント標準数式のベクター変換：</strong>Google ドキュメント側の書き出し仕様により、標準の数式は小さな画像データとして出力されるため、本ツールでも画像のまま読み込まれます。Google ドキュメントの原稿をベクター数式として読み込みたい場合は、本文中に <code>$...$</code> ／ <code>$$...$$</code> の LaTeX 記法で記述してください。</li>
+          <li><strong>1数式あたりの文字数上限とエラー表示：</strong>1つの数式につき最大 5,000 文字、入れ子は最大 48 段まで対応しています。中括弧 <code>{}</code> や <code>\left</code> 〜 <code>\right</code> の閉じ忘れなどがある場合は、動作を止めずにパネル内へ日本語のエラー案内を表示します。</li>
         </ul>
       </div>
     </section>
@@ -731,21 +732,21 @@
     <section id="license" class="phase-section">
       <div class="phase-header">
         <span class="phase-badge step2">料金</span>
-        <h2 class="phase-title">無料お試し範囲と製品版ライセンス（買い切り $7.00）</h2>
+        <h2 class="phase-title">無料お試し版と製品版ライセンス（買い切り $7.00）</h2>
       </div>
       <p class="phase-desc">
-        数式パネル・全22サンプル（数学・理科プリント、B4国語・漢文問題など）・Word / Markdown 読込は登録不要・無料でそのまま試せます。
+        数式パネル・全22種類のサンプル（数学・理科プリント、B4国語・漢文問題など）・Word / Markdown ファイルの読み込みは、ユーザー登録不要・無料ですぐに試せます。
       </p>
 
       <div class="pricing-grid">
         <div class="pricing-card">
           <div>
-            <h3>無料お試し版（登録・Googleログイン不要）</h3>
-            <div class="price-tag">0<small> 円（期限なし）</small></div>
+            <h3>無料お試し版（登録・Google ログイン不要）</h3>
+            <div class="price-tag">0<small> 円（期間制限なし）</small></div>
             <ul>
-              <li>「＋数式」穴埋め枠パネル（全4タブ）・LaTeX 記法・全22サンプルの編集</li>
-              <li>パソコンやスマホ内の Word（<code>.docx</code>）・Markdown（<code>.md</code>）・テキストの読み込み</li>
-              <li><strong>1ページまでのファイル保存（<code>.json</code>）と印刷</strong>を回数制限なく試用可能</li>
+              <li>「＋数式」パネル（全4タブ）・LaTeX 入力・全22サンプルの編集</li>
+              <li>パソコンやスマホ内の Word（<code>.docx</code>）・Markdown（<code>.md</code>）・テキストファイルの読み込み</li>
+              <li><strong>1ページまでのファイル保存（<code>.json</code>）と印刷</strong>を回数制限なく利用可能</li>
             </ul>
           </div>
           <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
@@ -755,12 +756,12 @@
 
         <div class="pricing-card is-pro">
           <div>
-            <h3>製品版永久ライセンス（買い切り）</h3>
+            <h3>製品版ライセンス（買い切り）</h3>
             <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
             <ul>
-              <li><strong>2ページ以上の保存・ベクターPDF印刷・全ページ300dpi PNG・フォント埋込HTML・縦書きEPUB 3出力</strong>を無制限に解除</li>
-              <li>付属ツール（<strong>内容証明・罫紙 全7書式</strong> ／ <strong>遺言書保管・相続一覧図</strong>）も同一ライセンスキーで利用可能</li>
-              <li><strong>Googleアカウント不要・キー入力のみで即有効化</strong>（同時1台・別端末で入力すると自動切替）</li>
+              <li><strong>2ページ以上の保存・ベクターPDF印刷・全ページ 300dpi PNG・フォント埋め込み HTML・縦書き EPUB 3 出力</strong>がページ数制限なしですべて利用可能</li>
+              <li>付属ツール（<strong>内容証明・罫紙 全7書式</strong> ／ <strong>遺言書保管・相続一覧図</strong>）も同じライセンスキーで利用可能</li>
+              <li><strong>Google アカウント不要・ライセンスキーの入力ですぐに有効化</strong>（同時利用1台・別の端末で入力すると自動切り替え）</li>
             </ul>
           </div>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
