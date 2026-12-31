@@ -89,7 +89,7 @@
 
 ## 4. サンプル一覧 1:1 同期ルール
 
-- 代表ページ（`linealigned/index.html`）の見本一覧は、**アプリ本体（`C:\work\line-editor\index.html` の `#sampleSelect`）の全21種および付属ローカル2ツール（`koubunsho/`・`souzoku/`）と常に 1:1 で一致**させる。
+- 代表ページ（`linealigned/index.html`）の見本一覧は、**アプリ本体（`C:\work\line-editor\index.html` の `#sampleSelect`）の全22種および付属ローカル2ツール（`koubunsho/`・`souzoku/`）と常に 1:1 で一致**させる。
 - アプリ本体へ見本・専用書式や説明書ガイド（全13編＋全体マップ＝計14頁）を追加・削除した場合は、必ず代表ページの見本一覧・`#guides`・トップページのガイド一覧も同時に更新する。
 
 ---

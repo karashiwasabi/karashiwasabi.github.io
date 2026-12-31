@@ -714,7 +714,7 @@
           <li><strong>表の周囲への本文テキスト折り返し（浮動表）：</strong>表は常に折り返しなしの独立ブロックとして配置されます。Googleドキュメントの「クイック レイアウト」による浮動表ではなく、通常の「表のプロパティ ＞ 表の配置（左・中央・右・左インデント）」をご使用ください。</li>
           <li><strong>ヘッダー・フッター内の表や画像、ページ別（奇偶別・1頁目別）の柱テキスト出し分け：</strong>天地の柱（ヘッダー・フッター）は全ページ共通の1行テキストとして取り込まれます（「1ページ目のページ番号のみ非表示」には対応しています）。</li>
           <li><strong>Googleドキュメントへ変換した際に消えた元 Word の標準ルビ・傍点データ：</strong>Googleドキュメント自体が <code>.docx</code> を開く際に Word 標準ルビ・傍点を消去する仕様のため、Googleドキュメント上では上の <code>{漢字|ルビ}</code>・<code>《《圏点》》</code> 記法をお使いください（<strong>Word <code>.docx</code> ファイルを直接 Line-aligned で開く場合は、Word 標準のルビ・傍点もそのまま取り込めます</strong>）。</li>
-          <li><strong>Word のオートシェイプ図形・グラフ・SmartArt・Google描画キャンバス：</strong>ベクター描画オブジェクトは直接変換されません。PNG / JPEG 画像として貼り付けた図版・写真はすべて取り込めます（また、Word の数式オブジェクトは2次元画像ではなく <code>x=(-b±√(b²-4ac))/(2a)</code> のような1行の数式テキストとして本文へ復元されます）。</li>
+          <li><strong>Word のオートシェイプ図形・グラフ・SmartArt・Google描画キャンバス：</strong>図形シェイプやグラフXMLは直接変換されません。PNG / JPEG 画像として貼り付けた図版・写真はすべて取り込めます（なお、<strong>Word の数式オブジェクト <code>&lt;m:oMath&gt;</code> はベクター数式組版として直接取り込まれ、「＋数式」パネルや LaTeX 記法で編集できます</strong>）。</li>
         </ol>
       </div>
 
@@ -865,10 +865,10 @@
               <td>本文中に上付き番号を振り、そのページの末尾へ自動で区切り線＋ぶら下げ脚注を配置します。</td>
             </tr>
             <tr>
-              <td><strong>挿入した数式</strong></td>
+              <td><strong>挿入した数式（<code>&lt;m:oMath&gt;</code> ＆ <code>$...$</code> / <code>$$...$$</code> 記法）</strong></td>
               <td class="col-center"><span class="mark-ok">〇</span></td>
-              <td class="col-center"><span class="mark-part">△</span></td>
-              <td>Googleドキュメントの数式は2次元数式画像として保持。Word の数式は <code>x=(-b±√(b²-4ac))/(2a)</code> 形式の1行テキストとして本文へ復元します。</td>
+              <td class="col-center"><span class="mark-ok">〇</span></td>
+              <td>Word の数式（分数・根号・総和・積分・行列等）は地の文の「＝」と高さを揃えたベクター数式として直接取り込み、「＋数式」穴埋め枠パネルで再編集できます（Googleドキュメントの数式画像もそのまま保持）。</td>
             </tr>
             <tr>
               <td><strong>ヘッダー・フッター（柱テキスト）＆ 1頁目ページ番号非表示</strong></td>
