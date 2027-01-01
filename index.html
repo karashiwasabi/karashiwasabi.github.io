@@ -719,6 +719,10 @@
       color: var(--vivid-green-dark);
     }
 
+    .hub-paren-label.is-intro-label {
+      color: var(--vivid-blue-dark);
+    }
+
     .hub-paren-label.is-manual-label {
       color: var(--ink-body);
     }
@@ -1287,7 +1291,7 @@
       <div>
         <div class="section-rule-head">
           <h2 class="section-rule-title serif-face" id="la-hub-heading">機能・サンプル・マニュアル</h2>
-          <span class="section-rule-note" id="la-hub-note">画面付きマニュアルをクリックすると、詳しい解説と印刷用ページが開きます</span>
+          <span class="section-rule-note"><span id="la-hub-note">画面付きマニュアルをクリックすると、詳しい解説と印刷用ページが開きます</span>（<a href="https://linealigned.wasabikarashi.com/manual/index.html" target="_blank" rel="noopener" class="hub-link-manual" id="la-hub-all-map">全体画面マップ</a>）</span>
         </div>
 
         <div class="feature-hub-grid" id="featureHubGrid">
@@ -1302,11 +1306,11 @@
               <img src="/images/paper-editor/kanbun_3box_closeup.png" data-zoom-src="/images/paper-editor/kanbun_3box_closeup.png" alt="漢字を囲む3枠の漢文・ふりがな入力" class="feature-hub-thumb" loading="eager">
             </div>
             <div class="feature-hub-links">
-              <a href="/linealigned/kanbun-print.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-intro-label">機能紹介（</span><a href="/linealigned/kanbun-print.html" class="hub-link-intro">国語・漢文</a><span class="hub-in-gap"> </span><a href="/linealigned/ruby-guide.html" class="hub-link-intro">ルビ訓読図解</a><span class="hub-paren-label is-intro-label">）</span></span>
               <span class="hub-sep">／</span>
-              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" class="hub-link-sample">古文・漢文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=korean" target="_blank" rel="noopener" class="hub-link-sample">多言語テスト</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" class="hub-link-sample">古文・漢文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=korean" target="_blank" rel="noopener" class="hub-link-sample">多言語テスト</a><span class="hub-in-gap"> </span><a href="/linealigned/sample-kanbun-html.html" target="_blank" rel="noopener" class="hub-link-sample">HTML出力例</a><span class="hub-paren-label">）</span></span>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html" target="_blank" rel="noopener" class="hub-link-manual">テスト作成</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/char-format-guide.html" target="_blank" rel="noopener" class="hub-link-manual">文字・ルビ</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1360,7 +1364,7 @@
               <span class="hub-sep">／</span>
               <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=paper_medical" target="_blank" rel="noopener" class="hub-link-sample">論文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=paper_patent" target="_blank" rel="noopener" class="hub-link-sample">特許明細書</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="hub-link-sample">全機能見本</a><span class="hub-paren-label">）</span></span>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/column-paper-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/column-paper-guide.html" target="_blank" rel="noopener" class="hub-link-manual">段組・論文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/line-para-guide.html" target="_blank" rel="noopener" class="hub-link-manual">行・段落</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1396,7 +1400,7 @@
               <span class="hub-sep">／</span>
               <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html" target="_blank" rel="noopener" class="hub-link-manual">原稿用紙・MD</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/view-guide.html" target="_blank" rel="noopener" class="hub-link-manual">表示・ヘッダー</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1410,11 +1414,11 @@
               <img src="/images/paper-editor/15_novel_b6_spread.png" data-zoom-src="/images/paper-editor/15_novel_b6_spread.png" alt="縦書き小説の見開き画面" class="feature-hub-thumb" loading="lazy">
             </div>
             <div class="feature-hub-links">
-              <a href="/linealigned/novel-kindle.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-intro-label">機能紹介（</span><a href="/linealigned/novel-kindle.html" class="hub-link-intro">小説・EPUB</a><span class="hub-in-gap"> </span><a href="/linealigned/novel-epub-guide.html" class="hub-link-intro">書籍化図解</a><span class="hub-paren-label is-intro-label">）</span></span>
               <span class="hub-sep">／</span>
               <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="hub-link-sample">小説</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=gsite_novel" target="_blank" rel="noopener" class="hub-link-sample">試し読み</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=script" target="_blank" rel="noopener" class="hub-link-sample">台本</a><span class="hub-paren-label">）</span></span>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html" target="_blank" rel="noopener" class="hub-link-manual">小説・台本</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/export-guide.html" target="_blank" rel="noopener" class="hub-link-manual">印刷・出力</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1448,7 +1452,7 @@
             <div class="feature-hub-links">
               <a href="/linealigned/vertical-html.html" class="hub-link-intro">機能紹介</a>
               <span class="hub-sep">／</span>
-              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">B5お品書き</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">Webお品書き</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">B5お品書き</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">Webお品書き</a><span class="hub-in-gap"> </span><a href="/linealigned/sample-oshinagaki.html" target="_blank" rel="noopener" class="hub-link-sample">B5出力HTML</a><span class="hub-in-gap"> </span><a href="/linealigned/sample-gsite-oshinagaki.html" target="_blank" rel="noopener" class="hub-link-sample">スマホ出力HTML</a><span class="hub-paren-label">）</span></span>
               <span class="hub-sep">／</span>
               <a href="https://linealigned.wasabikarashi.com/manual/oshinagaki-html-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
@@ -1468,7 +1472,7 @@
               <span class="hub-sep">／</span>
               <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=certificate" target="_blank" rel="noopener" class="hub-link-sample">賞状</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=ceremony" target="_blank" rel="noopener" class="hub-link-sample">式辞</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=guestbook" target="_blank" rel="noopener" class="hub-link-sample">芳名帳</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="hub-link-sample">のし紙</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="hub-link-sample">縦封筒</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=envelope_yoko" target="_blank" rel="noopener" class="hub-link-sample">横封筒</a><span class="hub-paren-label">）</span></span>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html" target="_blank" rel="noopener" class="hub-link-manual">賞状・封筒</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/sample-guide.html" target="_blank" rel="noopener" class="hub-link-manual">見本メニュー</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1486,7 +1490,7 @@
               <span class="hub-sep">／</span>
               <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html" target="_blank" rel="noopener" class="hub-link-manual">はがき・番組表</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/paper-guide.html" target="_blank" rel="noopener" class="hub-link-manual">用紙・余白</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1504,7 +1508,7 @@
               <span class="hub-sep">／</span>
               <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
               <span class="hub-sep">／</span>
-              <a href="https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html" target="_blank" rel="noopener" class="hub-link-manual">スマホ執筆</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/lang-license-guide.html" target="_blank" rel="noopener" class="hub-link-manual">言語・ライセンス</a><span class="hub-paren-label is-manual-label">）</span></span>
             </div>
           </div>
 
@@ -1549,6 +1553,7 @@
         <div class="license-summary-box">
           <div class="section-rule-head is-green-rule">
             <h2 class="section-rule-title serif-face" id="la-price-heading">料金</h2>
+            <span class="section-rule-note"><a href="/linealigned/" class="hub-link-intro" id="la-all-spec-link">全体概要・よくある質問</a><span class="hub-sep"> ／ </span><a href="/linealigned/terms.html" class="hub-link-manual" id="la-tool-terms">利用規約</a><span class="hub-sep"> ／ </span><a href="/linealigned/privacy.html" class="hub-link-manual" id="la-tool-privacy">プライバシーポリシー</a></span>
           </div>
 
           <div class="license-cols">
@@ -1791,17 +1796,25 @@
       }
     };
 
-    /* 14項目の統合ハブ定義（国語・理系教材を先頭強調、全機能ページ・全サンプル・全専用マニュアルを完全網羅） */
+    /* 14項目の統合ハブ定義（/linealigned/ 全22頁・全サンプル・/manual/ 全24頁をトップ直下1階層で100%直結） */
     const HUB_CARDS_BASE = [
       {
         accent: 'red',
         introHref: '/linealigned/kanbun-print.html',
+        intros: [
+          { href: '/linealigned/kanbun-print.html', label: { ja: '国語・漢文', en: 'Kanbun', 'zh-CN': '古文汉文', 'zh-TW': '古文漢文', ko: '국어·한문' } },
+          { href: '/linealigned/ruby-guide.html', label: { ja: 'ルビ訓読図解', en: 'Ruby Guide', 'zh-CN': '注音图解', 'zh-TW': '注音圖解', ko: '루비 도해' } }
+        ],
         thumb: '/images/paper-editor/kanbun_3box_closeup.png',
         samples: [
           { href: 'https://linealigned.wasabikarashi.com/?sample=exam_b4', label: { ja: '古文・漢文', en: 'Kanbun', 'zh-CN': '古文汉文', 'zh-TW': '古文漢文', ko: '고문·한문' } },
-          { href: 'https://linealigned.wasabikarashi.com/?sample=korean', label: { ja: '多言語テスト', en: 'TW/KR Exam', 'zh-CN': '多语竖排试卷', 'zh-TW': '台韓直書試卷', ko: '다국어 시험지' } }
+          { href: 'https://linealigned.wasabikarashi.com/?sample=korean', label: { ja: '多言語テスト', en: 'TW/KR Exam', 'zh-CN': '多语竖排试卷', 'zh-TW': '台韓直書試卷', ko: '다국어 시험지' } },
+          { href: '/linealigned/sample-kanbun-html.html', label: { ja: 'HTML出力例', en: 'HTML Output', 'zh-CN': 'HTML输出例', 'zh-TW': 'HTML輸出例', ko: 'HTML 출력예' } }
         ],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html', label: { ja: 'テスト作成', en: 'Exams', 'zh-CN': '试卷制作', 'zh-TW': '試卷製作', ko: '시험지 작성' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/char-format-guide.html', label: { ja: '文字・ルビ', en: 'Ruby & Marks', 'zh-CN': '文字注音', 'zh-TW': '文字注音', ko: '문자·루비' } }
+        ],
         text: {
           ja: ['国語・古文・漢文テスト', 'ふりがな、返り点・送り仮名、傍線、空欄枠、解答欄つきのB4横テストを作成できます。'],
           en: ['Japanese & Kanbun Exam Sheets', 'Create B4 landscape exams with furigana, Kanbun return marks, outer side-lines, and blank boxes.'],
@@ -1845,7 +1858,10 @@
           { href: 'https://linealigned.wasabikarashi.com/?sample=paper_patent', label: { ja: '特許明細書', en: 'Patent', 'zh-CN': '专利说明书', 'zh-TW': '專利說明書', ko: '특허명세서' } },
           { href: 'https://linealigned.wasabikarashi.com/?sample=all_tags', label: { ja: '全機能見本', en: 'All Features', 'zh-CN': '全功能范例', 'zh-TW': '全功能範例', ko: '전체 기능' } }
         ],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/column-paper-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/column-paper-guide.html', label: { ja: '段組・論文', en: 'Columns', 'zh-CN': '分栏论文', 'zh-TW': '分欄論文', ko: '다단·논문' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/line-para-guide.html', label: { ja: '行・段落', en: 'Paragraphs', 'zh-CN': '行与段落', 'zh-TW': '行與段落', ko: '줄·단락' } }
+        ],
         text: {
           ja: ['行間固定・2段／3段組み・論文', '見出しやルビを入れても行間が広がらず、左右の段で行の位置が揃う論文・技術資料を組めます。'],
           en: ['Fixed Pitch, 2/3 Columns & Papers', 'Keep rows aligned across columns with footnotes and headings that never bloat or clip.'],
@@ -1873,7 +1889,10 @@
         introHref: '/linealigned/genko-markdown.html',
         thumb: '/images/paper-editor/md_imported_vertical_closeup.png',
         samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=gsite_genko', key: 'try' }],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html', label: { ja: '原稿用紙・MD', en: 'Grid & MD', 'zh-CN': '稿纸与MD', 'zh-TW': '稿紙與MD', ko: '원고지·MD' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/view-guide.html', label: { ja: '表示・ヘッダー', en: 'View & Header', 'zh-CN': '显示与页眉', 'zh-TW': '顯示與頁首', ko: '표시·머리글' } }
+        ],
         text: {
           ja: ['原稿用紙・Markdownの読み込み', 'Markdown（.md）やテキスト（.txt）を読み込み、200字・400字詰め原稿用紙として組めます。'],
           en: ['Manuscript Grid & Markdown Import', 'Import Markdown (.md) or plain text (.txt) directly into 200- or 400-cell manuscript grids.'],
@@ -1884,13 +1903,20 @@
       },
       {
         introHref: '/linealigned/novel-kindle.html',
+        intros: [
+          { href: '/linealigned/novel-kindle.html', label: { ja: '小説・EPUB', en: 'Novel & EPUB', 'zh-CN': '小说EPUB', 'zh-TW': '小說EPUB', ko: '소설·EPUB' } },
+          { href: '/linealigned/novel-epub-guide.html', label: { ja: '書籍化図解', en: 'Book Guide', 'zh-CN': '成书图解', 'zh-TW': '成書圖解', ko: '서적화 도해' } }
+        ],
         thumb: '/images/paper-editor/15_novel_b6_spread.png',
         samples: [
           { href: 'https://linealigned.wasabikarashi.com/?sample=novel', label: { ja: '小説', en: 'Novel', 'zh-CN': '小说', 'zh-TW': '小說', ko: '소설' } },
           { href: 'https://linealigned.wasabikarashi.com/?sample=gsite_novel', label: { ja: '試し読み', en: 'Web Preview', 'zh-CN': '网页试读', 'zh-TW': '網頁試讀', ko: '미리보기' } },
           { href: 'https://linealigned.wasabikarashi.com/?sample=script', label: { ja: '台本', en: 'Script', 'zh-CN': '剧本', 'zh-TW': '劇本', ko: '대본' } }
         ],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html', label: { ja: '小説・台本', en: 'Novel & Script', 'zh-CN': '小说剧本', 'zh-TW': '小說劇本', ko: '소설·대본' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/export-guide.html', label: { ja: '印刷・出力', en: 'Print & Export', 'zh-CN': '打印导出', 'zh-TW': '列印匯出', ko: '인쇄·출력' } }
+        ],
         text: {
           ja: ['縦書き小説・電子書籍（EPUB 3）', '書籍サイズでのど余白やページ番号を設定し、表紙・目次つきの縦書きEPUB 3を書き出せます。'],
           en: ['Vertical Novels, Scripts & EPUB 3', 'Set book trim sizes, spine gutters, and page numbers, and export vertical EPUB 3 eBooks.'],
@@ -1924,7 +1950,9 @@
         thumb: '/images/paper-editor/v121311_oshinagaki_frame_watermark.png',
         samples: [
           { href: 'https://linealigned.wasabikarashi.com/?sample=oshinagaki', label: { ja: 'B5お品書き', en: 'B5 Menu', 'zh-CN': 'B5菜单', 'zh-TW': 'B5菜單', ko: 'B5 메뉴판' } },
-          { href: 'https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki', label: { ja: 'Webお品書き', en: 'Web Menu', 'zh-CN': '网页菜单', 'zh-TW': '網頁菜單', ko: '웹 메뉴판' } }
+          { href: 'https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki', label: { ja: 'Webお品書き', en: 'Web Menu', 'zh-CN': '网页菜单', 'zh-TW': '網頁菜單', ko: '웹 메뉴판' } },
+          { href: '/linealigned/sample-oshinagaki.html', label: { ja: 'B5出力HTML', en: 'B5 HTML', 'zh-CN': 'B5输出HTML', 'zh-TW': 'B5輸出HTML', ko: 'B5 출력HTML' } },
+          { href: '/linealigned/sample-gsite-oshinagaki.html', label: { ja: 'スマホ出力HTML', en: 'Mobile HTML', 'zh-CN': '手机输出HTML', 'zh-TW': '手機輸出HTML', ko: '모바일HTML' } }
         ],
         manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/oshinagaki-html-guide.html', key: 'manual' }],
         text: {
@@ -1946,7 +1974,10 @@
           { href: 'https://linealigned.wasabikarashi.com/?sample=envelope', label: { ja: '縦封筒', en: 'V-Envelope', 'zh-CN': '竖信封', 'zh-TW': '直信封', ko: '세로봉투' } },
           { href: 'https://linealigned.wasabikarashi.com/?sample=envelope_yoko', label: { ja: '横封筒', en: 'H-Envelope', 'zh-CN': '横信封', 'zh-TW': '橫信封', ko: '가로봉투' } }
         ],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html', label: { ja: '賞状・封筒', en: 'Ceremony', 'zh-CN': '奖状信封', 'zh-TW': '獎狀信封', ko: '상장·봉투' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/sample-guide.html', label: { ja: '見本メニュー', en: 'Samples Menu', 'zh-CN': '范例菜单', 'zh-TW': '範例選單', ko: '샘플 메뉴' } }
+        ],
         text: {
           ja: ['賞状・のし紙・封筒・式辞', '飾り枠つきの賞状、表書きを編集できるのし紙、封筒宛名、式辞・芳名帳を印刷できます。'],
           en: ['Certificates, Noshi, Envelopes & Speeches', 'Print ornamental certificates, gift-wrap noshi, foldable A4 envelopes, speeches, and guestbooks.'],
@@ -1959,7 +1990,10 @@
         introHref: '/linealigned/program-postcard.html',
         thumb: '/images/paper-editor/postcard_invitation.svg',
         samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=postcard', key: 'try' }],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html', label: { ja: 'はがき・番組表', en: 'Postcards', 'zh-CN': '明信片节目单', 'zh-TW': '明信片節目表', ko: '엽서·프로그램' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/paper-guide.html', label: { ja: '用紙・余白', en: 'Paper Setup', 'zh-CN': '纸张与边距', 'zh-TW': '紙張與邊距', ko: '용지·여백' } }
+        ],
         text: {
           ja: ['はがき・番組表・プログラム', '案内はがきやイベントの進行表・プログラムを用紙サイズに合わせて作成できます。'],
           en: ['Postcards, Event Programs & Schedules', 'Design vertical greeting postcards and multi-tier stage or event programs to exact paper sizes.'],
@@ -1972,7 +2006,10 @@
         introHref: '/linealigned/android-tablet.html',
         thumb: '/images/paper-editor/mobile_write_01_genko_board.png',
         samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=gsite_genko', key: 'try' }],
-        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html', key: 'manual' }],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html', label: { ja: 'スマホ執筆', en: 'Mobile UI', 'zh-CN': '手机撰写', 'zh-TW': '手機撰寫', ko: '모바일 집필' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/lang-license-guide.html', label: { ja: '言語・ライセンス', en: 'Language & Key', 'zh-CN': '语言与授权', 'zh-TW': '語言與授權', ko: '언어·라이선스' } }
+        ],
         text: {
           ja: ['タブレット・スマホでのブラウザ執筆', 'iPadやSurfaceがなくても、Androidタブレット・スマホ・PCのブラウザでそのまま執筆できます。'],
           en: ['Browser Writing on Tablets & Phones', 'Write and pinch-zoom smoothly in Android tablet, smartphone, Chromebook, and PC browsers.'],
@@ -2044,6 +2081,8 @@
         laBtnBuy: '製品版を購入（$7.00）',
         laHubHeading: '機能・サンプル・マニュアル',
         laHubNote: '画面付きマニュアルをクリックすると、詳しい解説と印刷用ページが開きます',
+        laHubAllMap: '全体画面マップ',
+        laAllSpecLink: '全体概要・よくある質問',
         laPriceHeading: '料金',
         licFreeTitle: '無料お試し',
         licFreeDesc: '編集機能、サンプル、ファイル読み込み、1ページ分の保存と印刷を試せます。',
@@ -2120,6 +2159,8 @@
         laBtnBuy: 'Buy Full Version ($7.00)',
         laHubHeading: 'Features, Samples & Visual Manuals',
         laHubNote: 'Click any visual manual to open screen-by-screen explanations and a printable PDF page',
+        laHubAllMap: '12-Screen Map',
+        laAllSpecLink: 'Full Overview & FAQ',
         laPriceHeading: 'Pricing',
         licFreeTitle: 'Free Trial',
         licFreeDesc: 'Try editing tools, samples, file import, and single-page saving and printing.',
@@ -2196,6 +2237,8 @@
         laBtnBuy: '购买正式版（$7.00）',
         laHubHeading: '功能·范例·操作手册',
         laHubNote: '点击画面图解手册即可打开带实机画面的详细说明与打印页',
+        laHubAllMap: '全局画面地图',
+        laAllSpecLink: '完整说明与常见问题',
         laPriceHeading: '价格',
         licFreeTitle: '免费试用',
         licFreeDesc: '可体验编辑功能、内置范例、文件导入以及单页保存与打印。',
@@ -2272,6 +2315,8 @@
         laBtnBuy: '購買正式版（$7.00）',
         laHubHeading: '功能・範例・操作手冊',
         laHubNote: '點擊畫面圖解手冊即可開啟附實機畫面的詳細解說與列印用頁面',
+        laHubAllMap: '全畫面導覽圖',
+        laAllSpecLink: '完整說明與常見問題',
         laPriceHeading: '價格',
         licFreeTitle: '免費試用',
         licFreeDesc: '可體驗編輯功能、範例、檔案讀取以及單頁儲存與列印。',
@@ -2348,6 +2393,8 @@
         laBtnBuy: '정식판 구매 ($7.00)',
         laHubHeading: '기능·샘플·매뉴얼',
         laHubNote: '화면 매뉴얼을 클릭하면 화면이 포함된 상세 해설과 인쇄용 페이지가 열립니다',
+        laHubAllMap: '전체 화면 맵',
+        laAllSpecLink: '전체 개요·자주 묻는 질문',
         laPriceHeading: '요금',
         licFreeTitle: '무료 체험',
         licFreeDesc: '편집 기능, 샘플, 파일 불러오기, 1페이지 저장 및 인쇄를 체험할 수 있습니다.',
@@ -2419,7 +2466,11 @@
       'la-btn-buy-bot': 'laBtnBuy',
       'la-hub-heading': 'laHubHeading',
       'la-hub-note': 'laHubNote',
+      'la-hub-all-map': 'laHubAllMap',
       'la-price-heading': 'laPriceHeading',
+      'la-all-spec-link': 'laAllSpecLink',
+      'la-tool-terms': 'terms',
+      'la-tool-privacy': 'privacy',
       'lic-free-title': 'licFreeTitle',
       'lic-free-desc': 'licFreeDesc',
       'lic-paid-title': 'licPaidTitle',
@@ -2478,13 +2529,14 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderGroupedActionLinks(entries, groupPrefix, linkClass, labelClass, labels, lang) {
+    function renderGroupedActionLinks(entries, groupPrefix, linkClass, labelClass, labels, lang, sameTab) {
+      const targetAttr = sameTab ? '' : ' target="_blank" rel="noopener"';
       if (entries.length === 1 && entries[0].key) {
-        return '<a href="' + escapeHtml(entries[0].href) + '" target="_blank" rel="noopener" class="' + linkClass + '">' + escapeHtml(labels[entries[0].key]) + '</a>';
+        return '<a href="' + escapeHtml(entries[0].href) + '"' + targetAttr + ' class="' + linkClass + '">' + escapeHtml(labels[entries[0].key]) + '</a>';
       }
       const inner = entries.map((entry) => {
         const lbl = entry.label ? (entry.label[lang] || entry.label[DEFAULT_PORTAL_LANG]) : labels[entry.key];
-        return '<a href="' + escapeHtml(entry.href) + '" target="_blank" rel="noopener" class="' + linkClass + '">' + escapeHtml(lbl) + '</a>';
+        return '<a href="' + escapeHtml(entry.href) + '"' + targetAttr + ' class="' + linkClass + '">' + escapeHtml(lbl) + '</a>';
       }).join('<span class="hub-in-gap"> </span>');
       return (
         '<span class="hub-paren-group">' +
@@ -2505,8 +2557,10 @@
         const desc = escapeHtml(pair[1]);
         const accentCls = item.accent === 'red' ? ' is-accent-red' : (item.accent === 'blue' ? ' is-accent-blue' : '');
 
-        const sampleLinks = renderGroupedActionLinks(item.samples, labels.sampleGroup, 'hub-link-sample', 'hub-paren-label', labels, lang);
-        const manualLinks = renderGroupedActionLinks(item.manuals, labels.manual, 'hub-link-manual', 'hub-paren-label is-manual-label', labels, lang);
+        const introEntries = Array.isArray(item.intros) ? item.intros : [{ href: item.introHref, key: 'intro' }];
+        const introLinks = renderGroupedActionLinks(introEntries, labels.intro, 'hub-link-intro', 'hub-paren-label is-intro-label', labels, lang, true);
+        const sampleLinks = renderGroupedActionLinks(item.samples, labels.sampleGroup, 'hub-link-sample', 'hub-paren-label', labels, lang, false);
+        const manualLinks = renderGroupedActionLinks(item.manuals, labels.manual, 'hub-link-manual', 'hub-paren-label is-manual-label', labels, lang, false);
 
         return (
           '<div class="feature-hub-card' + accentCls + '">' +
@@ -2518,7 +2572,7 @@
               '<img src="' + escapeHtml(item.thumb) + '" data-zoom-src="' + escapeHtml(item.thumb) + '" alt="' + title + '" class="feature-hub-thumb" loading="lazy">' +
             '</div>' +
             '<div class="feature-hub-links">' +
-              '<a href="' + escapeHtml(item.introHref) + '" class="hub-link-intro">' + escapeHtml(labels.intro) + '</a>' +
+              introLinks +
               '<span class="hub-sep">／</span>' +
               sampleLinks +
               '<span class="hub-sep">／</span>' +
