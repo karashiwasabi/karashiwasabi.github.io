@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-310XSTTWSM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-310XSTTWSM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIで下書き・読み込みガイド｜普段の無料AIで原稿用紙・漢文テスト・数学プリント・お品書きを下書き｜Line-aligned</title>
+  <meta name="description" content="ChatGPT・Gemini・Copilot・Claude など普段使っているブラウザAI（無料版）に7種類の専用ルールを貼り付けて下書きを作り、Line-aligned の紙面へそのまま読み込む方法。APIキーや初期設定不要で、原稿用紙・漢文テスト・数学プリント・飾り枠つきお品書きの下書きを作成できます。">
+  <link rel="canonical" href="https://wasabikarashi.com/linealigned/ai-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wasabikarashi.com/linealigned/ai-guide.html">
+  <meta property="og:title" content="AIで下書き・読み込みガイド｜普段の無料AIで下書きを作り、そのまま紙面に読み込む｜Line-aligned">
+  <meta property="og:description" content="専用の設定やAPIキー不要。普段の無料AIに作りたい文書のルールを貼り付けるだけで、原稿用紙・漢文テスト・数学プリント・飾り枠つきお品書きの下書きを読み込めます。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/ai_bridge_modal_closeup.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wasabikarashi.com/images/paper-editor/ai_bridge_modal_closeup.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "APIキーの登録や有料のAIプランは必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "@id": "#faq-1",
+        "text": "どちらも不要です。普段ブラウザで使っている ChatGPT・Gemini・Microsoft Copilot・Claude などの無料版に、アプリ内でコピーしたルールを貼り付けるだけで利用できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのような文書の下書きを作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "@id": "#faq-2",
+        "text": "「原稿用紙・小説」「古文・漢文・国語テスト」「数学・理科プリント」「賞状・式辞・案内状」「演劇・朗読台本」「縦書きお品書き（和風・中華風・洋風の飾り枠つき）」「その他（自由作成）」の7種類のルールを用意しています。また、AIが出力した $...$ 数式入りの Markdown 文章をそのまま貼り付けて読み込むこともできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "読み込んだあとで文字や飾り枠を手直しできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "@id": "#faq-3",
+        "text": "はい。読み込んだ下書きは通常の原稿とまったく同じように画面上で文字の書き換えや配置の調整ができます。また「編集中の原稿も一緒に渡す」にチェックを入れてルールをコピーすれば、続きの執筆や問題数の追加、お品書きの額縁デザインの変更をAIに頼むこともできます。"
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-light: #e8f0fe;
+      --emerald: #1e8e3e;
+      --emerald-hover: #137333;
+      --emerald-light: #eefaf2;
+      --danger: #d93025;
+      --danger-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #bfc8d4;
+      --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    .hero,
+    .hero-inner,
+    .phase-section,
+    .spec-table-wrap,
+    .quick-launch-card,
+    .shot-panel-card,
+    .step-box,
+    .pricing-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 100%;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: clamp(1.32rem, 3.2vw, 1.86rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .usecase-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+
+    .quick-launch-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quick-launch-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 9px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .shot-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shot-panel-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-panel-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+    }
+
+    .shot-panel-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .phase-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .phase-title {
+      font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .phase-desc {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+      line-height: 1.68;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid var(--primary);
+      padding: 12px 13px;
+    }
+
+    .step-box.is-step2 { border-top-color: var(--emerald); }
+    .step-box.is-step3 { border-top-color: #d97706; }
+
+    .step-num {
+      display: inline-block;
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+      line-height: 1.42;
+    }
+
+    .step-box p {
+      font-size: 0.84rem;
+      color: #374151;
+      line-height: 1.64;
+    }
+
+    .spec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .spec-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .spec-table code,
+    .hero-lead code,
+    .info-box code,
+    .notice-box code {
+      font-family: Consolas, "SFMono-Regular", Menlo, "BIZ UDPGothic", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      font-size: 0.84em;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .info-box {
+      background: #f0f6ff;
+      border: 1px solid #93c5fd;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.68;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
+    .info-box-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: #1f2937;
+    }
+
+    .notice-box-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pricing-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pricing-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-tag {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .price-tag small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .pricing-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .pricing-card li {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .modal img {
+      max-width: calc(100% - 8px);
+      max-height: 92vh;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media (max-width: 794px) {
+      .pc-only-br { display: none; }
+      .cta-grid,
+      .shot-pair-grid,
+      .steps-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .spec-table,
+      .spec-table tbody,
+      .spec-table tr,
+      .spec-table td {
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead {
+        display: none;
+      }
+      .spec-table tr {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid var(--primary);
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .spec-table td {
+        border: none;
+        padding: 2px 0;
+        font-size: 0.83rem;
+        line-height: 1.58;
+      }
+      .spec-table td:nth-child(1) {
+        display: inline-block;
+        width: auto;
+        background: var(--primary-light);
+        color: var(--primary-hover);
+        border: 1px solid #93c5fd;
+        padding: 1px 8px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+  <header class="la-site-header">
+    <nav class="topbar-nav" aria-label="サイトメニュー">
+      <a href="/" class="topbar-link">HOME</a>
+      <a href="/#dept-tools" class="topbar-link is-current">ツール</a>
+      <a href="/#dept-reading" class="topbar-link">よみもの</a>
+      <a href="/#dept-study" class="topbar-link">書斎</a>
+      <a href="/#dept-interior" class="topbar-link">インテリア</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Line-aligned AIで下書き・読み込みガイド ／ 設定・APIキー不要・無料版AI対応</div>
+      <h1>普段使っているAI（無料版）で下書きを作り、<br class="pc-only-br">そのまま紙面に読み込む</h1>
+      <p class="hero-lead">
+        ChatGPT・Gemini・Copilot・Claude など、普段ブラウザで使っているAI（無料版）に作りたい文書のルールをコピーして貼り付けるだけで、原稿用紙の文章、送り仮名や返り点つきの漢文テスト、数式入りのプリント、飾り枠つきのお品書きなどの下書きを作り、Line-aligned の紙面へそのまま読み込めます。<br>
+        専用の設定やAPIキーの登録、追加料金は必要ありません。AIが出力した数式（<code>$...$</code> ／ <code>$$...$$</code>）入りの Markdown 文章をそのまま貼り付けて読み込むこともできます。
+      </p>
+
+      <div class="usecase-chips">
+        <span class="usecase-chip">ChatGPT・Gemini・Copilot・Claude の無料版に対応</span>
+        <span class="usecase-chip">APIキー登録・初期設定・追加料金なし</span>
+        <span class="usecase-chip">7種類の文書別ルール（原稿用紙・漢文・数式・賞状・台本・お品書き）</span>
+        <span class="usecase-chip">$...$ 数式入り Markdown の直接貼り付けにも対応</span>
+      </div>
+
+      <div class="quick-launch-card">
+        <div class="quick-launch-title">登録不要・Google ログイン不要で、「ファイル ＞ AIで下書き・読み込み」を今すぐ無料で試せます</div>
+        <div class="cta-grid">
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            エディタを開いて試す（無料）
+          </a>
+          <a href="/linealigned/" class="cta-btn cta-btn-outline">
+            Line-aligned トップ・全22見本へ
+          </a>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
+            製品版を購入（買い切り $7.00）
+          </a>
+        </div>
+      </div>
+
+      <div class="shot-pair-grid">
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/ai_bridge_modal_closeup.png" alt="作りたい文書の種類を選んでAI用のルールをコピーし、クリップボードから読み込む画面" onclick="openImageModal('../images/paper-editor/ai_bridge_modal_closeup.png')" />
+          <div class="shot-panel-label">1. 「AIで下書き・読み込み」画面：作りたい文書の種類を選んでルールをコピーし、ワンクリックで反映</div>
+        </div>
+        <div class="shot-panel-card">
+          <img src="../images/paper-editor/ai_draft_results_showcase.png" alt="AIで作った下書きを読み込んだB4横の漢文小テストと中華風飾り枠つきのお品書き" onclick="openImageModal('../images/paper-editor/ai_draft_results_showcase.png')" />
+          <div class="shot-panel-label">2. 読み込み例：B4横の漢文小テスト（返り点・傍線・解答表）や、お店の雰囲気に合わせた飾り枠つきお品書き</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge">基本の使い方</span>
+        <h2 class="phase-title">3つの手順で下書きを読み込む</h2>
+      </div>
+      <p class="phase-desc">
+        白紙から1文字ずつ打ち込む代わりに、普段お使いのAIでたたき台を作り、クリップボード経由で紙面に流し込みます。
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">手順 1</span>
+          <h3>作りたい文書を選んで、AI用のルールをコピーする</h3>
+          <p>エディタ上部の「ファイル ＞ AIで下書き・読み込み」を開き、作りたい文書の種類（原稿用紙・小説 ／ 古文・漢文・国語テスト ／ 数学・理科プリント ／ 賞状・式辞・案内状 ／ 演劇・朗読台本 ／ 縦書きお品書き ／ その他）を選んで「ルールをコピー」を押します。</p>
+        </div>
+        <div class="step-box is-step2">
+          <span class="step-num">手順 2</span>
+          <h3>普段のAIにルールを貼り付け、次のメッセージで内容を頼む</h3>
+          <p>いつも使っているAIのチャット欄にコピーしたルールを貼り付けて送信します。「準備ができました」と返ってきたら、「高校1年向けの論語の小テストを作って」「このメニュー一覧で中華風の赤い飾り枠のお品書きを作って」のように普段の言葉で頼みます。</p>
+        </div>
+        <div class="step-box is-step3">
+          <span class="step-num">手順 3</span>
+          <h3>AIが出したコードをコピーして、紙面に読み込む</h3>
+          <p>AIが出力したコード枠の「コピー」ボタンを押し、Line-aligned に戻って「クリップボードから読み込む」を押すと、行間の揃った紙面に反映されます。読み込んだあとは、文字の書き換えや位置の調整を画面上で自由に行えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step3">7種類の専用ルール</span>
+        <h2 class="phase-title">選べる7種類のルールと作れるもの</h2>
+      </div>
+      <p class="phase-desc">
+        各ルールには実際の完成見本と同じ組み方（用紙サイズ・行間・表の揃え方・飾り枠の描き方など）があらかじめ組み込まれています。
+      </p>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>種類</th>
+              <th>AIで作れる下書きの内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>原稿用紙・小説</strong></td>
+              <td>400字・200字の原稿用紙やB6小説サイズに、段落の字下げ・ふりがな・傍点が入った縦書き文章を読み込めます。</td>
+            </tr>
+            <tr>
+              <td><strong>古文・漢文・国語テスト</strong></td>
+              <td>B4横の試験用紙に、送り仮名・返り点・番号つきの傍線・穴埋め枠・解答欄の表が入った問題を作れます。</td>
+            </tr>
+            <tr>
+              <td><strong>数学・理科プリント</strong></td>
+              <td>A4縦の明朝体紙面に、分数・ルート・積分・行列などの数式と公式まとめ表が入った演習プリントを作れます。</td>
+            </tr>
+            <tr>
+              <td><strong>賞状・式辞・案内状</strong></td>
+              <td>金茶の飾り枠が入った表彰状・感謝状や、式辞・はがき案内状の下書きを縦書きで作れます。</td>
+            </tr>
+            <tr>
+              <td><strong>演劇・朗読台本</strong></td>
+              <td>B5横の縦書きで、上の段に役名、下の段にセリフとト書きが並ぶ上演台本を作れます。</td>
+            </tr>
+            <tr>
+              <td><strong>縦書きお品書き</strong></td>
+              <td>料理名を上、値段を下に揃えたお品書きを作れます。お店の雰囲気（和風・中華風・洋風など）を伝えると、色や角飾りを合わせた額縁も一緒に描かれます。</td>
+            </tr>
+            <tr>
+              <td><strong>その他（自由作成）</strong></td>
+              <td>会報・お知らせ・議事録など、任意の用紙サイズで縦書き・横書きの文書を作れます。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">いま開いている原稿の手直し・続きの執筆</div>
+        「編集中の原稿も一緒に渡す」にチェックを入れてルールをコピーすると、いま開いている原稿の文字データと飾り枠もあわせてAIに渡せます。「続きを書いて」「設問をあと2問増やして」「お品書きの額縁を和風から中華風に変えて」といった手直しに使えます（貼り付けた写真データは送られません）。
+      </div>
+
+      <div class="notice-box" role="note" aria-label="ご利用上の注意">
+        <div class="notice-box-title">ご利用上の注意</div>
+        AIが出力する文章や問題の正確さ、1ページあたりの分量の収まりにはばらつきがあります。白紙から打ち込む手間を減らす下書き機能として使い、印刷や公開の前に画面上で内容と配置を手直しして仕上げてください。
+      </div>
+    </section>
+
+    <section id="license" class="phase-section">
+      <div class="phase-header">
+        <span class="phase-badge step2">料金</span>
+        <h2 class="phase-title">無料お試し版と製品版ライセンス（買い切り $7.00）</h2>
+      </div>
+      <p class="phase-desc">
+        「AIで下書き・読み込み」機能、全22種類の見本、Word / Markdown / テキストファイルの読み込みは、登録や Google ログイン不要・無料ですぐに試せます。
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <h3>無料お試し版（登録・Google ログイン不要）</h3>
+            <div class="price-tag">0<small> 円（期間制限なし）</small></div>
+            <ul>
+              <li>「AIで下書き・読み込み」（全7種類のルール）・全22見本の編集</li>
+              <li>パソコンやスマホ内の Word（<code>.docx</code>）・Markdown（<code>.md</code>）・テキストファイルの読み込み</li>
+              <li><strong>1ページまでのファイル保存（<code>.json</code>）と印刷</strong>を回数制限なく利用可能</li>
+            </ul>
+          </div>
+          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            無料でエディタを開く
+          </a>
+        </div>
+
+        <div class="pricing-card is-pro">
+          <div>
+            <h3>製品版ライセンス（買い切り）</h3>
+            <div class="price-tag">$7.00<small>（買い切り・先着特別価格 ／ 通常 $19・月額課金なし）</small></div>
+            <ul>
+              <li><strong>2ページ以上の保存・印刷（PDF）・全ページ 300dpi PNG・フォント埋め込み HTML・縦書き EPUB 3 出力</strong>がページ数制限なしですべて利用可能</li>
+              <li>付属ツール（<strong>内容証明・罫紙 全7書式</strong> ／ <strong>遺言書保管・相続一覧図</strong>）も同じライセンスキーで利用可能</li>
+              <li><strong>Google アカウント不要・ライセンスキーの入力ですぐに有効化</strong>（同時利用1台・別の端末で入力すると自動切り替え）</li>
+            </ul>
+          </div>
+          <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-emerald">
+            製品版を購入する（買い切り $7.00・即時発行）
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="拡大プレビュー" />
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">わさびとからし</a>
+      <a href="/linealigned/">Line-aligned トップ</a>
+      <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener">エディタを開く</a>
+      <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener">使い方説明書</a>
+      <a href="ai-guide.html">AIで下書き・読み込み</a>
+      <a href="math-guide.html">数式組版・対応LaTeX仕様</a>
+      <a href="koubunsho.html">内容証明・罫紙・裁判書面</a>
+      <a href="souzoku.html">遺言書保管・相続一覧図</a>
+      <a href="android-tablet.html">Androidタブレット縦書き執筆</a>
+      <a href="gdoc-word-import.html">Googleドキュメント・Word読込</a>
+      <a href="genko-markdown.html">400字原稿用紙・Markdown縦書き</a>
+      <a href="kanbun-print.html">漢文プリント・返り点ガイド</a>
+      <a href="paper-layout.html">論文・特許風2段組みガイド</a>
+      <a href="program-postcard.html">はがき案内状・番組表ガイド</a>
+      <a href="envelope-noshi.html">A4定形封筒・のし紙10種ガイド</a>
+      <a href="school-newspaper.html">会報・広報紙作成ガイド</a>
+      <a href="novel-kindle.html">小説・Kindle出版ガイド</a>
+      <a href="vertical-html.html">HTMLエクスポート</a>
+      <a href="ruby-guide.html">図解手順書：ルビ・訓読</a>
+      <a href="novel-epub-guide.html">図解手順書：小説・EPUB</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 Line-aligned. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
