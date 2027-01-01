@@ -506,8 +506,8 @@
 
       <div class="usecase-chips">
         <span class="usecase-chip">コマンド暗記不要のガイド枠入力（4分類タブ）</span>
-        <span class="usecase-chip">LaTeX（$...$ / $$...$$）直接入力・編集 ＆ Word 数式の読み込みに対応</span>
-        <span class="usecase-chip">本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列</span>
+        <span class="usecase-chip">教科書標準の数式イタリック書体（STIX Two）を標準内蔵</span>
+        <span class="usecase-chip">LaTeX 直接編集切替・AI下書き貼付・Word 数式読込に対応</span>
         <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 すべてに鮮明なベクター形式で出力</span>
       </div>
 
@@ -565,8 +565,8 @@
           <ul>
             <li>段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にし、本文の「＝」と分数の線・演算子を一直線に揃える</li>
             <li>中心位置から上に出る高さと下に伸びる深さを別々に測り、必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレない</li>
-            <li>ガイド枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、コマンドを覚えずに枠を埋める入力も、LaTeX の直接入力・編集も1画面で行える</li>
-            <li>外部フォント不要のベクター形式（SVG）で描画し、本文の文字サイズ（pt）や文字色にそのまま連動して、すべての出力形式へ鮮明に書き出す</li>
+            <li>ガイド枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、パネル右上の「<code>$LaTeX$ 直接編集</code>」ボタンから段落全体の記法編集へ1クリックで切り替えられる</li>
+            <li>教科書標準の数式イタリック書体（<code>STIX Two Text</code> サブセット）をアプリ内に内蔵し、OSを問わず滑らかな数式字形（<code>x, f</code> やギリシャ文字）のまま全出力形式へベクター描画する</li>
           </ul>
         </div>
       </div>
@@ -710,10 +710,10 @@
         <div class="feature-card">
           <div class="feature-head">
             <span class="feature-num">4</span>
-            <div class="feature-title">Word（.docx）の数式読み込みと高画質なベクター出力</div>
+            <div class="feature-title">Word（.docx）・AI下書きの読み込みとベクター出力</div>
           </div>
           <p class="feature-body">
-            Word の標準機能で作成された数式（OMML形式）はそのままベクター数式として読み込まれ、パネルの入力枠から再編集できます。横書きの文章・表のセル内・縦書きと横書きが混在した紙面に対応し、PDF・300dpi PNG・フォント埋め込み HTML・EPUB 3 のすべてにベクター形式で出力されます。
+            Word の標準機能で作成された数式（OMML形式）に加え、「ファイル ＞ AIで下書き・貼付読込」から普段お使いのAIが出力した <code>$...$</code> ／ <code>$$...$$</code> 入り Markdown 文章や演習プリントデータの直接貼り付けに対応しています。PDF・300dpi PNG・フォント埋め込み HTML・EPUB 3 のすべてに教科書標準書体のベクター形式で出力されます。
           </p>
         </div>
       </div>
