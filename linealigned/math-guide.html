@@ -10,13 +10,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>数式入力・対応 LaTeX 仕様ガイド｜ガイド枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned</title>
+  <title>数式入力・対応 LaTeX 仕様ガイド｜四角い入力枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned</title>
   <meta name="description" content="Line-aligned の数式機能（「＋数式」パネル）の仕様と対応 LaTeX コマンド一覧。分数やルートの入力枠と LaTeX コード欄がリアルタイムに同期。本文の「＝」と分数の線の高さが揃い、Word（.docx）の数式読み込みや PDF・PNG・HTML・EPUB 3 へのベクター形式（SVG）出力に対応しています。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/math-guide.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/math-guide.html">
-  <meta property="og:title" content="数式入力・対応 LaTeX 仕様ガイド｜ガイド枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned">
-  <meta property="og:description" content="ガイド枠入力と LaTeX（$...$ / $$...$$）がリアルタイムに同期。本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列してベクター形式で出力できる数式機能の仕様一覧。">
+  <meta property="og:title" content="数式入力・対応 LaTeX 仕様ガイド｜四角い入力枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned">
+  <meta property="og:description" content="数式入力枠と LaTeX（$...$ / $$...$$）がリアルタイムに同期。本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列してベクター形式で出力できる数式機能の仕様一覧。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/math_editor_panel_closeup.png">
@@ -36,7 +36,7 @@
     },
     {
       "@type": "Question",
-      "name": "行間を固定したページに大きな分数や定積分を入れると、文字が欠けたり本文の「＝」とズレませんか？",
+      "name": "行間を固定したページに大きな分数や定積分を入れると、文字が欠けたり本文の「＝」とズレたりしませんか？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "文字欠けも高さのズレも起きません。段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にして本文の「＝」と分数の線・演算子を一直線に揃え、中心位置から上に出る高さと下に伸びる深さを別々に測って必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレません。"
@@ -534,15 +534,15 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">Line-aligned 数式入力・対応 LaTeX 仕様ガイド ／ ガイド枠入力・LaTeX 同期・Word 数式読込対応</div>
-      <h1>数式の「＝」や分数の線が本文とズレない。<br class="pc-only-br">ガイド枠と LaTeX で、行間の揃ったプリントを作成</h1>
+      <div class="hero-badge">Line-aligned 数式入力・対応 LaTeX 仕様ガイド ／ 数式入力枠・LaTeX 同期・Word 数式読込対応</div>
+      <h1>数式の「＝」や分数の線が本文とズレない。<br class="pc-only-br">四角い入力枠と LaTeX で、行間の揃ったプリントを作成</h1>
       <p class="hero-lead">
         数学・物理・化学・統計の授業プリントや定期テスト、論文・技術資料をきれいに作るための<strong>数式機能（「＋数式」パネル）</strong>の仕様と対応コマンド一覧です。<br>
         分数やルートの入力枠をクリックして埋める操作と、LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）の直接入力・編集がリアルタイムに同期します。手慣れたコマンドでの記述や Word（<code>.docx</code>）・Markdown 原稿の読み込みにも対応し、PDF 印刷・PNG・HTML・EPUB 3 のすべてに拡大してもぼやけないベクター形式（SVG）で出力されます。
       </p>
 
       <div class="usecase-chips">
-        <span class="usecase-chip">コマンド暗記不要のガイド枠入力（4分類タブ）</span>
+        <span class="usecase-chip">コマンド暗記不要の数式入力枠（4分類タブ）</span>
         <span class="usecase-chip">教科書標準の数式イタリック書体（STIX Two）を標準内蔵</span>
         <span class="usecase-chip">LaTeX 直接編集切替・AI下書き貼付・Word 数式読込に対応</span>
         <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 すべてに鮮明なベクター形式で出力</span>
@@ -565,7 +565,7 @@
 
       <div class="shot-pair-grid">
         <div class="shot-panel-card">
-          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="ガイド枠と LaTeX コード欄・仕上がりプレビューがリアルタイムに同期する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
+          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="四角い入力枠と LaTeX コード欄・仕上がりプレビューがリアルタイムに同期する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
           <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の入力枠と LaTeX コード欄がリアルタイムに同期</div>
         </div>
         <div class="shot-panel-card">
@@ -602,7 +602,7 @@
           <ul>
             <li>段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にし、本文の「＝」と分数の線・演算子を一直線に揃える</li>
             <li>中心位置から上に出る高さと下に伸びる深さを別々に測り、必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレない</li>
-            <li>ガイド枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、パネル右上の「<code>$LaTeX$ 直接編集</code>」ボタンから段落全体の記法編集へ1クリックで切り替えられる</li>
+            <li>四角い入力枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、パネル右上の「<code>$LaTeX$ 直接編集</code>」ボタンから段落全体の記法編集へ1クリックで切り替えられる</li>
             <li>教科書標準の数式イタリック書体（<code>STIX Two Text</code> サブセット）をアプリ内に内蔵し、OSを問わず滑らかな数式字形（<code>x, f</code> やギリシャ文字）のまま全出力形式へベクター描画する</li>
           </ul>
         </div>
