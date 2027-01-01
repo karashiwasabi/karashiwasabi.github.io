@@ -10,13 +10,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>数式入力・対応 LaTeX 仕様ガイド｜四角い入力枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned</title>
-  <meta name="description" content="Line-aligned の数式機能（「＋数式」パネル）の仕様と対応 LaTeX コマンド一覧。分数やルートの入力枠と LaTeX コード欄がリアルタイムに同期。本文の「＝」と分数の線の高さが揃い、Word（.docx）の数式読み込みや PDF・PNG・HTML・EPUB 3 へのベクター形式（SVG）出力に対応しています。">
+  <title>数式入力・対応 LaTeX 仕様ガイド｜ボタン操作と LaTeX 記法で行間の揃ったプリントを作成｜Line-aligned</title>
+  <meta name="description" content="Line-aligned の数式機能（「＋数式」パネル）の仕様と対応 LaTeX コマンド一覧。ボタンから選んで入力できる数式テンプレートと LaTeX コード欄がリアルタイムに同期。本文の「＝」と分数の線の高さが揃い、Word（.docx）の数式読み込みや PDF・PNG・HTML・EPUB 3 へのベクター形式（SVG）出力に対応しています。">
   <link rel="canonical" href="https://wasabikarashi.com/linealigned/math-guide.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wasabikarashi.com/linealigned/math-guide.html">
-  <meta property="og:title" content="数式入力・対応 LaTeX 仕様ガイド｜四角い入力枠と LaTeX で行間の揃ったプリントを作成｜Line-aligned">
-  <meta property="og:description" content="数式入力枠と LaTeX（$...$ / $$...$$）がリアルタイムに同期。本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列してベクター形式で出力できる数式機能の仕様一覧。">
+  <meta property="og:title" content="数式入力・対応 LaTeX 仕様ガイド｜ボタン操作と LaTeX 記法で行間の揃ったプリントを作成｜Line-aligned">
+  <meta property="og:description" content="ボタン操作の数式テンプレートと LaTeX（$...$ / $$...$$）がリアルタイムに同期。本文と「＝」の高さが揃い、大きな数式もノートの罫線に整列してベクター形式で出力できる数式機能の仕様一覧。">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/paper-editor/icon_64x64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <meta property="og:image" content="https://wasabikarashi.com/images/paper-editor/math_editor_panel_closeup.png">
@@ -31,7 +31,7 @@
       "name": "LaTeX コマンドを覚えていなくても、数学や理科のプリントを作れますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。段落編集画面の「＋数式」ボタンを押すと開くパネルには、「基本・分数」「∑・∫・関数」「行列・場合分け」「記号・ギリシャ」の4タブがあり、分数やルートの入力枠をクリックして埋めるだけで数式を作成できます。同時に LaTeX コード欄ともリアルタイムに同期しているため、LaTeX の直接入力・編集も1画面で行えます。"
+        "text": "はい。段落編集画面の「＋数式」ボタンを押すと開くパネルには、「基本・分数」「∑・∫・関数」「行列・場合分け」「記号・ギリシャ」の4タブがあり、分数やルートなどの数式テンプレートを選んで埋めるだけで数式を作成できます。同時に LaTeX コード欄ともリアルタイムに同期しているため、LaTeX の直接入力・編集も1画面で行えます。"
       }
     },
     {
@@ -47,7 +47,7 @@
       "name": "Word（.docx）の数式や Markdown の $...$ 数式は読み込めますか？また非対応の項目は何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Word の標準機能で作成された数式（OMML形式）や Markdown / テキスト内の $...$（行内）・$$...$$（拡大表示）はベクター数式として読み込まれ、パネルの入力枠から再編集できます（$7.00 などのドル金額は誤変換防止ルールにより通常の文字として扱われます）。なお、関数グラフ・図形の作図機能、式番号の自動採番（\\tag）、Google ドキュメント標準数式のベクター変換は非対応です。"
+        "text": "Word の標準機能で作成された数式（OMML形式）や Markdown / テキスト内の $...$（行内）・$$...$$（拡大表示）はベクター数式として読み込まれ、パネルの数式テンプレートやコード欄から再編集できます（$7.00 などのドル金額は誤変換防止ルールにより通常の文字として扱われます）。なお、関数グラフ・図形の作図機能、式番号の自動採番（\\tag）、Google ドキュメント標準数式のベクター変換は非対応です。"
       }
     }
   ]
@@ -534,15 +534,15 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">Line-aligned 数式入力・対応 LaTeX 仕様ガイド ／ 数式入力枠・LaTeX 同期・Word 数式読込対応</div>
-      <h1>数式の「＝」や分数の線が本文とズレない。<br class="pc-only-br">四角い入力枠と LaTeX で、行間の揃ったプリントを作成</h1>
+      <div class="hero-badge">Line-aligned 数式入力・対応 LaTeX 仕様ガイド ／ 数式テンプレート・LaTeX 同期・Word 数式読込対応</div>
+      <h1>数式の「＝」や分数の線が本文とズレない。<br class="pc-only-br">ボタン操作と LaTeX 記法で、行間の揃ったプリントを作成</h1>
       <p class="hero-lead">
         数学・物理・化学・統計の授業プリントや定期テスト、論文・技術資料をきれいに作るための<strong>数式機能（「＋数式」パネル）</strong>の仕様と対応コマンド一覧です。<br>
-        分数やルートの入力枠をクリックして埋める操作と、LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）の直接入力・編集がリアルタイムに同期します。手慣れたコマンドでの記述や Word（<code>.docx</code>）・Markdown 原稿の読み込みにも対応し、PDF 印刷・PNG・HTML・EPUB 3 のすべてに拡大してもぼやけないベクター形式（SVG）で出力されます。
+        分数やルートなどの数式テンプレートを選んで埋めるボタン操作と、LaTeX 記法（<code>$...$</code> ／ <code>$$...$$</code>）の直接入力・編集がリアルタイムに同期します。手慣れたコマンドでの記述や Word（<code>.docx</code>）・Markdown 原稿の読み込みにも対応し、PDF 印刷・PNG・HTML・EPUB 3 のすべてに拡大してもぼやけないベクター形式（SVG）で出力されます。
       </p>
 
       <div class="usecase-chips">
-        <span class="usecase-chip">コマンド暗記不要の数式入力枠（4分類タブ）</span>
+        <span class="usecase-chip">コマンド暗記不要の数式テンプレート（4分類タブ）</span>
         <span class="usecase-chip">教科書標準の数式イタリック書体（STIX Two）を標準内蔵</span>
         <span class="usecase-chip">LaTeX 直接編集切替・AI下書き貼付・Word 数式読込に対応</span>
         <span class="usecase-chip">PDF・PNG・HTML・EPUB 3 すべてに鮮明なベクター形式で出力</span>
@@ -565,8 +565,8 @@
 
       <div class="shot-pair-grid">
         <div class="shot-panel-card">
-          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="四角い入力枠と LaTeX コード欄・仕上がりプレビューがリアルタイムに同期する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
-          <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の入力枠と LaTeX コード欄がリアルタイムに同期</div>
+          <img src="../images/paper-editor/math_editor_panel_closeup.png" alt="数式テンプレートと LaTeX コード欄・仕上がりプレビューがリアルタイムに同期する「＋数式」パネル" onclick="openImageModal('../images/paper-editor/math_editor_panel_closeup.png')" />
+          <div class="shot-panel-label">1. 「＋数式」パネル：分数・ルート・∑・∫・行列の数式テンプレートと LaTeX コード欄がリアルタイムに同期</div>
         </div>
         <div class="shot-panel-card">
           <img src="../images/paper-editor/math_worksheet_closeup.png" alt="本文の「＝」と分数の線の高さが揃い、必要な行数だけ広がって罫線に並んだ数学・理科プリント" onclick="openImageModal('../images/paper-editor/math_worksheet_closeup.png')" />
@@ -602,7 +602,7 @@
           <ul>
             <li>段落で使っているフォントの「＝」の中心位置（欧文ベースラインから約 0.25em 上）を基準にし、本文の「＝」と分数の線・演算子を一直線に揃える</li>
             <li>中心位置から上に出る高さと下に伸びる深さを別々に測り、必要な行数単位（1行単位）で余白を広げるため、続く行もノートの罫線からズレない</li>
-            <li>四角い入力枠（4タブ）と LaTeX コード欄がリアルタイムに同期し、パネル右上の「<code>$LaTeX$ 直接編集</code>」ボタンから段落全体の記法編集へ1クリックで切り替えられる</li>
+            <li>数式テンプレート（4タブ）と LaTeX コード欄がリアルタイムに同期し、パネル右上の「<code>$LaTeX$ 直接編集</code>」ボタンから段落全体の記法編集へ1クリックで切り替えられる</li>
             <li>教科書標準の数式イタリック書体（<code>STIX Two Text</code> サブセット）をアプリ内に内蔵し、OSを問わず滑らかな数式字形（<code>x, f</code> やギリシャ文字）のまま全出力形式へベクター描画する</li>
           </ul>
         </div>
@@ -666,7 +666,7 @@
         <h2 class="phase-title">対応している数式パーツ・LaTeX コマンド一覧（全11区分）</h2>
       </div>
       <p class="phase-desc">
-        中学・高校から大学教養レベルの数学・物理・化学・統計プリントでよく使う記法を標準内蔵しています（ネット接続・外部サーバー不要）。各入力枠の中には、さらに分数やルート・添字を最大 48 段まで入れ子にできます。
+        中学・高校から大学教養レベルの数学・物理・化学・統計プリントでよく使う記法を標準内蔵しています（ネット接続・外部サーバー不要）。数式テンプレートの各項目の中には、さらに分数やルート・添字を最大 48 段まで入れ子にできます。
       </p>
 
       <div class="spec-table-wrap">
