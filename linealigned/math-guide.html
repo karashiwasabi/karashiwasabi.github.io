@@ -47,7 +47,7 @@
       "name": "Word（.docx）の数式や Markdown の $...$ 数式は読み込めますか？また非対応の項目は何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Word の標準機能で作成された数式（OMML形式）や Markdown / テキスト内の $...$（行内）・$$...$$（拡大表示）はベクター数式として読み込まれ、パネルの入力枠から再編集できます（$7.00 などのドル金額は誤変換防止ルールにより通常の文字として扱われます）。なお、関数グラフ・図形の作図機能、複数行の「＝」位置揃え（align / eqnarray）や式番号の自動採番（\\tag）、Google ドキュメント標準数式のベクター変換は非対応です。"
+        "text": "Word の標準機能で作成された数式（OMML形式）や Markdown / テキスト内の $...$（行内）・$$...$$（拡大表示）はベクター数式として読み込まれ、パネルの入力枠から再編集できます（$7.00 などのドル金額は誤変換防止ルールにより通常の文字として扱われます）。なお、関数グラフ・図形の作図機能、式番号の自動採番（\\tag）、Google ドキュメント標準数式のベクター変換は非対応です。"
       }
     }
   ]
@@ -600,10 +600,10 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>基本・分数</strong></td>
-              <td>分数・繁分数（多重分数）・連分数</td>
-              <td><code>\frac{分子}{分母}</code>, <code>\dfrac{A}{B}</code>, <code>\tfrac{A}{B}</code></td>
-              <td>「分数 □/□」ボタンで上下2つの入力枠を挿入します。<code>\dfrac</code> は行内でも文字を縮小せず、<code>\tfrac</code> は小さめの文字で描画します。</td>
+              <td><strong>基本・分数・囲み枠</strong></td>
+              <td>分数・二項係数・共通テスト空欄枠・約分斜線</td>
+              <td><code>\frac{分子}{分母}</code>, <code>\dfrac{A}{B}</code>, <code>\tfrac{A}{B}</code>, <code>\binom{n}{k}</code>, <code>\fbox{ア}</code>, <code>\boxed{x=2}</code>, <code>\cancel{x}</code></td>
+              <td>「分数 □/□」「空欄枠 □」ボタンで挿入できます。<code>\fbox</code>・<code>\boxed</code> はテストの四角い空欄や答えの囲み枠を、<code>\cancel</code> は約分の斜線を描画します。</td>
             </tr>
             <tr>
               <td><strong>基本・根号</strong></td>
@@ -619,15 +619,15 @@
             </tr>
             <tr>
               <td><strong>括弧・絶対値</strong></td>
-              <td>高さに合わせて伸びる括弧・絶対値・ノルム・定積分の縦線</td>
-              <td><code>\left( ... \right)</code>, <code>\left[ ... \right]</code>, <code>\left\{ ... \right\}</code>, <code>\left| ... \right|</code>, <code>\left\| ... \right\|</code>, <code>\left\langle ... \right\rangle</code></td>
-              <td>中身の高さに合わせて上下均等に伸縮します。片側を <code>\left.</code> にした定積分の縦線（<code>\left. F(x) \right|_a^b</code> など）にも対応しています。</td>
+              <td>自動伸縮括弧・サイズ指定括弧・ガウス記号・中間縦線</td>
+              <td><code>\left( ... \middle| ... \right)</code>, <code>\left[ ... \right]</code>, <code>\left\{ ... \right\}</code>, <code>\left| ... \right|</code>, <code>\lfloor ... \rfloor</code>, <code>\lceil ... \rceil</code>, <code>\Bigl( ... \Bigr)</code>（<code>\big</code>〜<code>\Bigg</code>）</td>
+              <td>中身の高さに合わせて上下均等に伸縮します。定積分の片側縦線（<code>\left. F(x) \right|_a^b</code>）、条件付き確率や集合の <code>\middle|</code>、手動サイズ括弧にも対応しています。</td>
             </tr>
             <tr>
               <td><strong>総和・積分</strong></td>
-              <td>総和（シグマ）・積分・総乗</td>
-              <td><code>\sum_{k=1}^{n}</code>, <code>\int_{a}^{b}</code>, <code>\prod_{i=1}^{n}</code></td>
-              <td>拡大表示（「大きく描く」ON または <code>$$...$$</code>）では上下の範囲を記号の真上・真下に、行内数式（<code>$...$</code>）では右横に配置します。</td>
+              <td>総和（シグマ）・積分・重積分・周回積分・総乗</td>
+              <td><code>\sum_{k=1}^{n}</code>, <code>\int_{a}^{b}</code>, <code>\iint_{D}</code>, <code>\iiint_{V}</code>, <code>\oint_{C}</code>, <code>\prod_{i=1}^{n}</code></td>
+              <td>拡大表示（「大きく描く」ON または <code>$$...$$</code>）では総和・総乗の範囲を記号の真上・真下に、積分および行内数式（<code>$...$</code>）では右横に配置します。</td>
             </tr>
             <tr>
               <td><strong>初等関数</strong></td>
@@ -636,27 +636,27 @@
               <td>斜体ではなく立体（ローマン体）で描画し、関数名が続く場合（<code>\sin\cos</code> など）も文字がくっつかないよう自動で間隔を空けます。一覧にない関数名は <code>\operatorname{名前}</code> で入力できます。</td>
             </tr>
             <tr>
-              <td><strong>行列・場合分け</strong></td>
-              <td>行列・行列式・列ベクトル・連立方程式／場合分け（全7種）</td>
-              <td><code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> ほか <code>bmatrix</code>（角括弧）、<code>Bmatrix</code>（波括弧）、<code>vmatrix</code>（縦線）、<code>Vmatrix</code>（二重縦線）、<code>matrix</code>（括弧なし）、<code>cases</code>（場合分け）</td>
+              <td><strong>行列・場合分け・増減表</strong></td>
+              <td>行列・行列式・場合分け・罫線表（増減表）・複数行「＝」揃え</td>
+              <td><code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> ほか <code>bmatrix</code>, <code>Bmatrix</code>, <code>vmatrix</code>, <code>Vmatrix</code>, <code>matrix</code>, <code>cases</code>（場合分け）, <code>array</code>（<code>{c|ccc}</code>・<code>\hline</code> 増減表）, <code>aligned</code>（複数行 <code>&amp;=</code> 揃え）</td>
               <td>列の区切りは <code>&amp;</code>、行の区切りは <code>\\</code> です。パネル上のマス目にカーソルを置くと「＋行／－行／＋列／－列」ボタンが表示され、1×1〜6×6 までクリックだけで増減できます。</td>
             </tr>
             <tr>
-              <td><strong>ベクトル・記号</strong></td>
-              <td>ベクトル矢印・上線・下線・ハット・微分ドットなど（全10種）</td>
-              <td><code>\vec{a}</code>, <code>\overline{AB}</code>, <code>\bar{x}</code>, <code>\underline{x}</code>, <code>\hat{x}</code>, <code>\widehat{ABC}</code>, <code>\dot{x}</code>, <code>\ddot{x}</code>, <code>\tilde{x}</code>, <code>\widetilde{xy}</code></td>
-              <td>物理のベクトルや時間微分、統計の平均値・推定量などの表記に対応。文字の幅や斜体の傾きに合わせて、記号の位置を自動で整えます。</td>
+              <td><strong>ベクトル・上下波括弧</strong></td>
+              <td>ベクトル長矢印・上下波括弧・文字付き矢印・上線・ハット</td>
+              <td><code>\vec{a}</code>, <code>\overrightarrow{AB}</code>, <code>\overline{AB}</code>, <code>\underline{x}</code>, <code>\overbrace{...}^{上}</code>, <code>\underbrace{...}_{下}</code>, <code>\xrightarrow[下]{上}</code>, <code>\hat{x}</code>, <code>\dot{x}</code>, <code>\ddot{x}</code>, <code>\tilde{x}</code></td>
+              <td>2文字以上のベクトル長矢印（<code>\overrightarrow{AB}</code>）や項数を示す上下の波括弧、化学・写像の文字付き矢印に対応し、文字幅に合わせて自動で伸縮します。</td>
             </tr>
             <tr>
-              <td><strong>演算・関係・集合</strong></td>
-              <td>四則演算・不等号・近似・矢印・偏微分・集合・三点リーダー</td>
-              <td><code>\pm</code>, <code>\mp</code>, <code>\times</code>, <code>\div</code>, <code>\cdot</code>, <code>\neq</code>(<code>\ne</code>), <code>\leq</code>(<code>\le</code>), <code>\geq</code>(<code>\ge</code>), <code>\approx</code>, <code>\equiv</code>, <code>\sim</code>, <code>\propto</code>, <code>\to</code>(<code>\rightarrow</code>), <code>\infty</code>, <code>\partial</code>, <code>\nabla</code>, <code>\in</code>, <code>\notin</code>, <code>\subset</code>, <code>\supset</code>, <code>\cup</code>, <code>\cap</code>, <code>\forall</code>, <code>\exists</code>, <code>\circ</code>, <code>\angle</code>, <code>\degree</code>, <code>\cdots</code>, <code>\ldots</code></td>
-              <td>「記号・ギリシャ」タブから主な記号をクリックで挿入できます。添字の中の「＝」や「－」（<code>k=1</code>、<code>z-1</code> など）も詰まりすぎないよう適度な余白が入ります。</td>
+              <td><strong>演算・高校数学・図形記号</strong></td>
+              <td>四則・高校数学の二重線不等号・近似・図形・論理・集合</td>
+              <td><code>\pm</code>, <code>\mp</code>, <code>\times</code>, <code>\div</code>, <code>\cdot</code>, <code>\neq</code>, <code>\leqq</code>, <code>\geqq</code>, <code>\leq</code>, <code>\geq</code>, <code>\fallingdotseq</code>, <code>\approx</code>, <code>\equiv</code>, <code>\pmod{m}</code>, <code>\cong</code>, <code>\sim</code>, <code>\propto</code>, <code>\to</code>, <code>\Rightarrow</code>, <code>\Leftrightarrow</code>, <code>\mapsto</code>, <code>\nearrow</code>, <code>\searrow</code>, <code>\infty</code>, <code>\partial</code>, <code>\nabla</code>, <code>\in</code>, <code>\notin</code>, <code>\subset</code>, <code>\subseteq</code>, <code>\cup</code>, <code>\cap</code>, <code>\emptyset</code>, <code>\forall</code>, <code>\exists</code>, <code>\therefore</code>, <code>\because</code>, <code>\triangle</code>, <code>\parallel</code>, <code>\perp</code>, <code>\angle</code>, <code>\degree</code>, <code>\cdots</code>, <code>\vdots</code>, <code>\ddots</code></td>
+              <td>高校教科書の二重線不等号（≦・≧）やニアリーイコール（≒）、三角形・平行・垂直・ゆえに等の記号も専用ベクターパスで鮮明に描画します。</td>
             </tr>
             <tr>
-              <td><strong>ギリシャ文字</strong></td>
-              <td>小文字24種・変体字6種・大文字11種（計41種）</td>
-              <td>小文字 <code>\alpha</code>〜<code>\omega</code> ／ 変体 <code>\varepsilon</code>, <code>\vartheta</code>, <code>\varphi</code>, <code>\varpi</code>, <code>\varrho</code>, <code>\varsigma</code> ／ 大文字 <code>\Gamma</code>, <code>\Delta</code>, <code>\Theta</code>, <code>\Lambda</code>, <code>\Xi</code>, <code>\Pi</code>, <code>\Sigma</code>, <code>\Upsilon</code>, <code>\Phi</code>, <code>\Psi</code>, <code>\Omega</code></td>
+              <td><strong>ギリシャ文字・数集合</strong></td>
+              <td>小文字24種・変体字6種・大文字11種＋数集合記号</td>
+              <td>小文字 <code>\alpha</code>〜<code>\omega</code> ／ 変体 <code>\varepsilon</code>, <code>\vartheta</code>, <code>\varphi</code>, <code>\varpi</code>, <code>\varrho</code>, <code>\varsigma</code> ／ 大文字 <code>\Gamma</code>〜<code>\Omega</code> ／ 数集合 <code>\mathbb{R}</code>（ℕ, ℤ, ℚ, ℝ, ℂ）</td>
               <td>小文字は斜体（イタリック）、大文字は立体（ローマン体）で描画します。よく使う π・θ・α・β・γ・δ・λ・μ・σ・ω・Δ・Ω はパネルのボタンからすぐに入力できます。</td>
             </tr>
             <tr>
@@ -722,7 +722,7 @@
         <div class="notice-box-title">非対応の項目と入力制限</div>
         <ul>
           <li><strong>関数グラフ・図形の作図機能：</strong>放物線のグラフや三角形・円などの作図は数式パネルの対象外です。GeoGebra などで書き出した PNG / SVG 画像を「＋画像」ボタン、または本文への貼り付け（<code>Ctrl+V</code>）で配置してください。</li>
-          <li><strong>複数行の「＝」位置揃え（<code>align</code> / <code>eqnarray</code>）と式番号の自動採番（<code>\tag</code>）：</strong>複数行にわたる式展開は、1行ずつ段落を分けてノートの罫線に乗せるか、<code>cases</code> ／ <code>matrix</code> をご利用ください（式番号を入れる場合は、行末に <code>\quad (1)</code> などを記述できます）。</li>
+          <li><strong>式番号の自動採番（<code>\tag</code> / <code>eqnarray</code>）：</strong>複数行の「＝」位置揃えには <code>aligned</code> 環境（または1行ずつ段落を分けてノートの罫線に乗せる方法）が使えます。式番号を入れる場合は、行末に <code>\quad (1)</code> などを記述できます。</li>
           <li><strong>Google ドキュメント標準数式のベクター変換：</strong>Google ドキュメント側の書き出し仕様により、標準の数式は小さな画像データとして出力されるため、本ツールでも画像のまま読み込まれます。Google ドキュメントの原稿をベクター数式として読み込みたい場合は、本文中に <code>$...$</code> ／ <code>$$...$$</code> の LaTeX 記法で記述してください。</li>
           <li><strong>1数式あたりの文字数上限とエラー表示：</strong>1つの数式につき最大 5,000 文字、入れ子は最大 48 段まで対応しています。中括弧 <code>{}</code> や <code>\left</code> 〜 <code>\right</code> の閉じ忘れなどがある場合は、動作を止めずにパネル内へ日本語のエラー案内を表示します。</li>
         </ul>
