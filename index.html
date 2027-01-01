@@ -16,7 +16,7 @@
   <title>わさびとからし</title>
   <meta name="apple-mobile-web-app-title" content="わさびとからし">
   <meta name="application-name" content="わさびとからし">
-  <meta name="description" content="わさびとからし（wasabikarashi.com）：GoogleドキュメントやWord（.docx）を読み込み、ルーズリーフのように行間を固定して縦書き・漢文ルビを組めるWebソフト「Line-aligned」と、地図と一緒に読む古典・世界文学シリーズを公開しています。">
+  <meta name="description" content="わさびとからし（wasabikarashi.com）：AI下書きやWord・Markdownを読み込み、ルーズリーフのように行間を固定して縦書き・漢文・LaTeX数式を組めるWebソフト「Line-aligned」と、地図と一緒に読む古典・世界文学シリーズを公開しています。">
   <link rel="canonical" href="https://wasabikarashi.com/">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
@@ -40,9 +40,9 @@
       /* A4縦 基準寸法（画面最大860px＝スマホ最大430px×2列 ／ 印刷物理幅 210mm） */
       --sheet-a4-screen-max-width-px: 860px;
       --sheet-a4-width-mm: 210mm;
-      --screen-pad-y-px: 24px;
+      --screen-pad-y-px: 22px;
       --screen-pad-x-px: 28px;
-      --screen-sheet-gap-px: 24px;
+      --screen-sheet-gap-px: 20px;
 
       /* 机（余白）の定数（PC / スマホ） */
       --desk-pad-top-px: 18px;
@@ -59,17 +59,26 @@
       --sheet-print-pad-y-mm: 10mm;
       --sheet-print-pad-x-mm: 13mm;
 
-      /* 縦書き実演枠の固定列ピッチ・高さ（画面 / スマホ / 印刷） */
+      /* 上段：横書き数式実演枠 ＆ 下段：縦書き実演枠の固定ピッチ・高さ（画面 / スマホ / 印刷） */
       --v-col-pitch-screen-px: 34px;
-      --v-box-height-screen-px: 256px;
+      --v-box-height-screen-px: 194px;
       --v-col-pitch-mm: 8.6mm;
       --v-col-pitch-mobile-mm: 8.5mm;
-      --v-box-height-pc-mm: 62mm;
-      --v-box-height-mobile-mm: 63mm;
-      --h-ruled-pitch-screen-px: 27px;
-      --h-ruled-pitch-mm: 6.6mm;
-      --en-specimen-width-screen-px: 272px;
+      --v-box-height-pc-mm: 49mm;
+      --v-box-height-mobile-mm: 51mm;
+      --h-ruled-pitch-screen-px: 26px;
+      --h-ruled-pitch-mm: 6.5mm;
+      --math-spec-row-height-px: 34px;
+      --math-spec-svg-height-px: 28px;
+      --en-specimen-width-screen-px: 260px;
       --en-specimen-width-mm: 64mm;
+
+      /* 統合ハブカード（機能紹介／サンプル／マニュアル）寸法定数 */
+      --hub-thumb-width-px: 92px;
+      --hub-thumb-height-px: 64px;
+      --hub-card-pad-y-px: 11px;
+      --hub-card-pad-x-px: 13px;
+      --hub-card-gap-px: 8px;
 
       /* ナビゲーション・罫線・グリッド定数（PC 2列 ⇔ スマホ 1列の1本ルール） */
       --topbar-height-px: 42px;
@@ -77,11 +86,8 @@
       --rule-accent-px: 3px;
       --rule-thick-px: 2px;
       --rule-thin-px: 1px;
-      --thumb-pair-gap-px: 8px;
-      --figure-grid-gap-y-px: 18px;
-      --figure-grid-gap-x-px: 18px;
 
-      /* ビビッド印刷カラーパレット（澄んだ上質白紙＋高彩度インク発色） */
+      /* Google / Chrome 公式トーン準拠カラーパレット（白紙＋高コントラスト4色） */
       --desk-bg: #e4e8ee;
       --topbar-bg: rgba(255, 255, 255, 0.96);
       --paper-bg: #ffffff;
@@ -122,7 +128,7 @@
       font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
       color: var(--ink-main);
       background-color: var(--desk-bg);
-      line-height: 1.66;
+      line-height: 1.64;
       -webkit-font-smoothing: antialiased;
       max-width: 100%;
       overflow-x: clip;
@@ -220,7 +226,7 @@
 
     .paper-sheet.is-first-sheet {
       border-top: none;
-      padding-top: 20px;
+      padding-top: 18px;
       scroll-margin-top: 56px;
     }
 
@@ -228,7 +234,7 @@
       scroll-margin-top: 56px;
     }
 
-    /* ノンブル（ページ番号）は印刷時のみ表示し、画面上では余分なスペースを取らない */
+    /* ページ番号は印刷時のみ表示 */
     .sheet-folio {
       display: none;
       margin-top: 10px;
@@ -243,13 +249,13 @@
     }
 
     /* ==========================================================================
-       第1面：題字 ＋ 縦横混在組版 ＋ 代表サンプル9選
+       第1面：題字 ＋ 7つの要点 ＋ 縦書き実演枠 ＋ 2ボタン
        ========================================================================== */
     .masthead {
       border-top: var(--rule-accent-px) solid var(--vivid-blue);
       border-bottom: var(--rule-thin-px) solid var(--rule-strong);
       padding: 8px 0 7px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -267,7 +273,7 @@
     }
 
     .masthead-brand {
-      font-size: 1.64rem;
+      font-size: 1.62rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--ink-main);
@@ -284,23 +290,58 @@
     .mixed-hero-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
-      padding-bottom: 20px;
-      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      margin-bottom: 20px;
+    }
+
+    .hero-horizontal-col {
+      min-width: 0;
     }
 
     .vertical-specimen-frame {
       border: var(--rule-thin-px) solid var(--vivid-blue);
       border-top: var(--rule-accent-px) solid var(--vivid-blue);
       background-color: #ffffff;
-      padding: 12px 14px 10px;
+      padding: 10px 14px 10px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       max-width: 100%;
       overflow: hidden;
+    }
+
+    .math-specimen-top {
+      width: 100%;
+      padding: 2px 2px 4px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--math-spec-row-height-px) - 1px),
+        var(--rule-grid) calc(var(--math-spec-row-height-px) - 1px),
+        var(--rule-grid) var(--math-spec-row-height-px)
+      );
+      display: flex;
+      flex-direction: column;
+    }
+
+    .math-specimen-row {
+      height: var(--math-spec-row-height-px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .math-specimen-row svg {
+      height: var(--math-spec-svg-height-px);
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .specimen-tier-divider {
+      width: 100%;
+      border-top: var(--rule-thin-px) dashed var(--rule-light);
+      margin: 6px 0 7px;
     }
 
     .vertical-specimen-body {
@@ -431,9 +472,9 @@
     }
 
     .product-headline {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.36;
       margin-bottom: 10px;
       letter-spacing: 0.01em;
     }
@@ -452,83 +493,49 @@
     .ruled-points {
       list-style: none;
       border-top: var(--rule-thin-px) solid var(--vivid-blue);
-      margin-bottom: 11px;
+      margin-bottom: 14px;
     }
 
     .ruled-points li {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.56;
-      padding: 5px 0 5px 1.5em;
-      text-indent: -1.5em;
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.54;
+      padding: 5px 0 5px 1.1em;
+      text-indent: -1.1em;
       border-bottom: var(--rule-thin-px) dotted #93c5fd;
     }
 
-    .product-lead {
-      font-size: 0.88rem;
-      color: var(--ink-body);
-      line-height: 1.66;
-      margin-bottom: 11px;
+    .ruled-points li strong {
+      color: var(--ink-main);
+      font-weight: 700;
     }
 
-    .editorial-note {
-      border: var(--rule-thin-px) solid #6ee7b7;
-      border-left: var(--rule-accent-px) solid var(--vivid-green);
-      background: var(--paper-green-tint);
-      padding: 8px 12px;
-      font-size: 0.82rem;
+    .ruled-points li.is-emphasis-red,
+    .ruled-points li.is-emphasis-red strong {
+      color: var(--vivid-red);
       font-weight: 700;
-      color: var(--vivid-green-dark);
-      line-height: 1.56;
-      margin-bottom: 12px;
+    }
+
+    .ruled-points li.is-emphasis-blue,
+    .ruled-points li.is-emphasis-blue strong {
+      color: var(--vivid-blue);
+      font-weight: 700;
+    }
+
+    .ruled-points li a {
+      color: var(--vivid-blue-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .ruled-points li a:hover {
+      color: var(--vivid-blue);
     }
 
     .ink-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-ink-primary {
-      grid-column: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--vivid-blue);
-      color: #ffffff;
-      border: var(--rule-thin-px) solid var(--vivid-blue-dark);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 9px 12px;
-      text-align: center;
-      transition: background 0.14s;
-    }
-
-    .btn-ink-primary:hover {
-      background: var(--vivid-blue-dark);
-    }
-
-    .btn-ink-manual {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: var(--vivid-blue-dark);
-      border: var(--rule-thin-px) solid var(--vivid-blue);
-      border-bottom: var(--rule-thick-px) solid var(--vivid-blue);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 9px 12px;
-      text-align: center;
-      transition: background 0.14s;
-    }
-
-    .btn-ink-manual:hover {
-      background: var(--paper-tint);
+      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
+      gap: 10px;
     }
 
     .btn-ink-green {
@@ -539,9 +546,9 @@
       color: #ffffff;
       border: var(--rule-thin-px) solid var(--vivid-green-dark);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 9px 12px;
+      padding: 10px 14px;
       text-align: center;
       transition: background 0.14s;
     }
@@ -559,9 +566,9 @@
       border: var(--rule-thin-px) solid var(--vivid-yellow);
       border-bottom: var(--rule-thick-px) solid var(--vivid-amber-border);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 9px 12px;
+      padding: 10px 14px;
       text-align: center;
       transition: background 0.14s;
     }
@@ -570,267 +577,217 @@
       background: #fef08a;
     }
 
+    /* ==========================================================================
+       第2面：機能・サンプル・マニュアル統合一覧（1項目ずつ3導線セット）＋ 料金
+       ========================================================================== */
     .section-rule-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 4px 12px;
-      border-top: var(--rule-thick-px) solid var(--vivid-green);
+      border-top: var(--rule-thick-px) solid var(--vivid-blue);
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
       padding: 6px 0;
       margin-bottom: 12px;
     }
 
-    .section-rule-head.is-blue-rule {
-      border-top-color: var(--vivid-blue);
-      margin-bottom: 16px;
+    .section-rule-head.is-green-rule {
+      border-top-color: var(--vivid-green);
     }
 
     .section-rule-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink-main);
     }
 
     .section-rule-note {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--ink-muted);
     }
 
-    .sample-index-table {
+    .feature-hub-grid {
       display: grid;
       grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
       border-top: var(--rule-thin-px) solid var(--rule-mid);
       border-left: var(--rule-thin-px) solid var(--rule-mid);
     }
 
-    .sample-index-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
-      padding: 8px 11px;
-      text-decoration: none;
-      color: var(--ink-main);
+    .feature-hub-card {
+      min-width: 0;
+      padding: var(--hub-card-pad-y-px) var(--hub-card-pad-x-px);
       background: #ffffff;
       border-right: var(--rule-thin-px) solid var(--rule-mid);
       border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      transition: background 0.12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--hub-card-gap-px);
     }
 
-    .sample-index-item:hover {
-      background: var(--paper-tint);
+    .feature-hub-card.is-accent-red {
+      box-shadow: inset 0 var(--rule-accent-px) 0 var(--vivid-red);
     }
 
-    .sample-index-item.is-wide-first {
-      grid-column: 1 / -1;
-      background: var(--paper-tint);
-      border-left: var(--rule-accent-px) solid var(--vivid-blue);
+    .feature-hub-card.is-accent-red .feature-hub-title a {
+      color: var(--vivid-red);
     }
 
-    .sample-index-title {
-      font-size: 0.88rem;
+    .feature-hub-card.is-accent-blue {
+      box-shadow: inset 0 var(--rule-accent-px) 0 var(--vivid-blue);
+    }
+
+    .feature-hub-card.is-accent-blue .feature-hub-title a {
+      color: var(--vivid-blue);
+    }
+
+    .feature-hub-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--hub-thumb-width-px);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .feature-hub-text {
+      min-width: 0;
+    }
+
+    .feature-hub-title {
+      font-size: 0.92rem;
       font-weight: 700;
       line-height: 1.38;
       color: var(--ink-main);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
+      margin-bottom: 3px;
     }
 
-    .sample-index-title::after {
-      content: "→";
-      font-size: 0.82rem;
-      font-weight: 700;
+    .feature-hub-title a {
+      color: var(--ink-main);
+      text-decoration: none;
+    }
+
+    .feature-hub-title a:hover {
       color: var(--vivid-blue);
+      text-decoration: underline;
+    }
+
+    .feature-hub-desc {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .feature-hub-thumb {
+      width: var(--hub-thumb-width-px);
+      height: var(--hub-thumb-height-px);
+      object-fit: cover;
+      object-position: top center;
+      background: #f8fafc;
+      border: var(--rule-thin-px) solid var(--rule-light);
+      display: block;
+      cursor: zoom-in;
       flex-shrink: 0;
     }
 
-    .sample-index-sub {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      line-height: 1.38;
+    .feature-hub-thumb:hover {
+      border-color: var(--vivid-blue);
     }
 
-    /* ==========================================================================
-       第2面・第3面：特徴図版一覧 ＆ ライセンス対照
-       ========================================================================== */
-    .figure-catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
-      gap: var(--figure-grid-gap-y-px) var(--figure-grid-gap-x-px);
-    }
-
-    .figure-plate {
-      border-bottom: var(--rule-thin-px) solid var(--rule-light);
-      padding-bottom: 14px;
+    .feature-hub-links {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      padding-top: 6px;
+      border-top: var(--rule-thin-px) dotted var(--rule-light);
+      font-size: 0.78rem;
+      line-height: 1.45;
     }
 
-    .figure-plate-head {
-      font-size: 0.94rem;
+    .hub-sep {
+      color: var(--rule-mid);
+      user-select: none;
+    }
+
+    .hub-paren-group {
+      display: inline;
+    }
+
+    .hub-paren-label {
       font-weight: 700;
-      line-height: 1.4;
-      margin-bottom: 8px;
+      color: var(--vivid-green-dark);
     }
 
-    .figure-plate-head a {
-      color: var(--vivid-blue);
+    .hub-paren-label.is-manual-label {
+      color: var(--ink-body);
+    }
+
+    .hub-in-gap {
+      display: inline-block;
+      width: 0.45em;
+      user-select: none;
+    }
+
+    .hub-link-intro {
+      color: var(--vivid-blue-dark);
+      font-weight: 700;
       text-decoration: none;
-      border-bottom: var(--rule-thin-px) dotted #93c5fd;
+      border-bottom: var(--rule-thin-px) solid rgba(26, 115, 232, 0.35);
+      white-space: nowrap;
     }
 
-    .figure-plate-head a:hover {
+    .hub-link-intro:hover {
+      color: var(--vivid-blue);
+      border-bottom-color: var(--vivid-blue);
+    }
+
+    .hub-link-sample {
+      color: var(--vivid-green-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: var(--rule-thin-px) solid rgba(30, 142, 62, 0.38);
+      white-space: nowrap;
+    }
+
+    .hub-link-sample:hover {
+      color: var(--vivid-green);
+      border-bottom-color: var(--vivid-green);
+    }
+
+    .hub-link-manual {
+      color: var(--ink-body);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: var(--rule-thin-px) dotted var(--rule-mid);
+      white-space: nowrap;
+    }
+
+    .hub-link-manual:hover {
       color: var(--vivid-blue-dark);
       border-bottom-style: solid;
       border-bottom-color: var(--vivid-blue);
     }
 
-    .figure-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--thumb-pair-gap-px);
-    }
-
-    .figure-pair img {
-      width: 100%;
-      aspect-ratio: 16 / 11;
-      object-fit: contain;
-      background: #ffffff;
-      border: var(--rule-thin-px) solid var(--rule-light);
-      padding: 3px;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .figure-pair img:hover {
-      border-color: var(--vivid-blue);
-    }
-
-    .figure-caption {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      line-height: 1.48;
-      margin-top: 7px;
-    }
-
     .license-summary-box {
-      margin-top: 22px;
-      border-top: var(--rule-thick-px) solid var(--vivid-green);
-      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      padding: 14px 0 16px;
-    }
-
-    .manual-guides-box {
-      margin-top: 18px;
-      border-top: var(--rule-thick-px) solid var(--vivid-blue);
-      border-bottom: var(--rule-thin-px) solid var(--rule-mid);
-      padding: 12px 0 14px;
-    }
-
-    .manual-guides-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 4px 12px;
-      margin-bottom: 6px;
-    }
-
-    .manual-guides-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ink-main);
-    }
-
-    .manual-guides-sub {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
-    .manual-guides-lead {
-      font-size: 0.82rem;
-      color: var(--ink-body);
-      line-height: 1.56;
-      margin-bottom: 9px;
-    }
-
-    .manual-guides-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-
-    .manual-guides-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .manual-group-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: var(--vivid-blue);
-      padding: 3px 7px;
-      white-space: nowrap;
-    }
-
-    .manual-group-tag.is-editor {
-      background: var(--vivid-green);
-    }
-
-    .manual-guide-chip {
-      display: inline-flex;
-      align-items: center;
-      border: var(--rule-thin-px) solid var(--rule-mid);
-      background: #ffffff;
-      color: var(--ink-main);
-      text-decoration: none;
-      font-size: 0.77rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      line-height: 1.35;
-      white-space: nowrap;
-      transition: background 0.12s, border-color 0.12s, color 0.12s;
-    }
-
-    .manual-guide-chip:hover {
-      background: var(--paper-tint);
-      border-color: var(--vivid-blue);
-      color: var(--vivid-blue-dark);
-    }
-
-    .manual-guide-chip.is-all {
-      border-color: var(--vivid-green);
-      background: var(--paper-green-tint);
-      color: var(--vivid-green-dark);
-    }
-
-    .manual-guide-chip.is-all:hover {
-      background: var(--vivid-green);
-      color: #ffffff;
+      margin-top: 20px;
     }
 
     .license-cols {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
     }
 
     .license-pane {
-      border: var(--rule-thin-px) solid var(--rule-light);
+      border: var(--rule-thin-px) solid var(--rule-mid);
       padding: 12px 15px;
       background: #ffffff;
     }
 
     .license-pane.is-paid {
-      border-color: var(--vivid-blue);
+      border: var(--rule-thick-px) solid var(--vivid-blue);
       background: var(--paper-tint);
     }
 
@@ -842,10 +799,11 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 8px;
     }
 
     .license-price-badge {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--vivid-blue-dark);
     }
@@ -858,21 +816,12 @@
 
     .sheet-bottom-actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr));
       gap: 10px;
     }
 
-    .sheet-bottom-actions .btn-ink-primary,
-    .sheet-bottom-actions .btn-ink-manual,
-    .sheet-bottom-actions .btn-ink-green,
-    .sheet-bottom-actions .btn-ink-outline {
-      grid-column: auto;
-      font-size: 0.88rem;
-      padding: 10px 12px;
-    }
-
     /* ==========================================================================
-       第4面：よみもの5作 ＋ わさびの書斎 ＋ からしのインテリア ＋ 奥付
+       第3面：よみもの5作 ＋ わさびの書斎 ＋ からしのインテリア ＋ 奥付
        ========================================================================== */
     .catalog-dept-block {
       margin-bottom: 20px;
@@ -919,6 +868,7 @@
     }
 
     .editorial-cell {
+      min-width: 0;
       padding: 11px 14px;
       border-right: var(--rule-thin-px) solid var(--rule-light);
       border-bottom: var(--rule-thin-px) solid var(--rule-light);
@@ -1018,17 +968,6 @@
       color: #ffffff;
     }
 
-    .entry-status-tag {
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      border: var(--rule-thin-px) solid var(--rule-mid);
-      color: var(--ink-muted);
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      white-space: nowrap;
-    }
-
     .colophon-box {
       border-top: var(--rule-thin-px) solid var(--rule-strong);
       border-bottom: var(--rule-thin-px) solid var(--rule-strong);
@@ -1044,6 +983,7 @@
 
     .colophon-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
     }
 
@@ -1127,8 +1067,7 @@
       .specimen-spec-dl {
         width: 100%;
       }
-      .sample-index-table,
-      .figure-catalog-grid,
+      .feature-hub-grid,
       .license-cols,
       .sheet-bottom-actions,
       .editorial-grid-two,
@@ -1140,8 +1079,7 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 6px;
       }
-      .editorial-cell.is-span-two .entry-open-link,
-      .entry-status-tag {
+      .editorial-cell.is-span-two .entry-open-link {
         align-self: flex-start;
       }
     }
@@ -1192,13 +1130,15 @@
         font-size: 1.08rem;
       }
       .ruled-points li {
-        font-size: 0.82rem;
+        font-size: 0.81rem;
       }
-      .product-lead {
-        font-size: 0.8rem;
+      .feature-hub-top {
+        grid-template-columns: minmax(0, 1fr) 78px;
+        gap: 8px;
       }
-      .editorial-note {
-        font-size: 0.75rem;
+      .feature-hub-thumb {
+        width: 78px;
+        height: 56px;
       }
     }
 
@@ -1211,7 +1151,7 @@
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
-        line-height: 1.56 !important;
+        line-height: 1.54 !important;
         overflow: visible !important;
       }
       .paper-sticky-nav,
@@ -1241,91 +1181,11 @@
         page-break-after: auto;
       }
       .sheet-folio { display: flex; font-size: 0.68rem; margin-top: 8px; padding-top: 4px; }
-      .masthead { padding: 5px 0 4px; margin-bottom: 10px; }
-      .masthead-brand { font-size: 1.38rem; }
-      .masthead-domain { font-size: 0.74rem; }
-      .mixed-hero-layout { gap: 14px; padding-bottom: 11px; margin-bottom: 11px; }
-      .vertical-specimen-frame { padding: 8px 9px 7px; }
-      .vertical-specimen-body {
-        height: var(--v-box-height-pc-mm);
-        background-image: repeating-linear-gradient(
-          to left,
-          transparent 0,
-          transparent calc(var(--v-col-pitch-mm) - 1px),
-          var(--rule-grid) calc(var(--v-col-pitch-mm) - 1px),
-          var(--rule-grid) var(--v-col-pitch-mm)
-        );
-      }
-      .v-col { width: var(--v-col-pitch-mm); font-size: 0.8rem; letter-spacing: 0.04em; }
-      .v-col.is-lead-title { font-size: 0.92rem; }
-      .vertical-specimen-caption { font-size: 0.65rem; margin-top: 5px; padding-top: 3px; }
-      .specimen-spec-dl { font-size: 0.66rem; margin-top: 4px; padding-top: 4px; line-height: 1.46; }
-      html[lang="en"] .vertical-specimen-frame { width: var(--en-specimen-width-mm); }
-      html[lang="en"] .vertical-specimen-body {
-        background-image: repeating-linear-gradient(
-          to bottom,
-          transparent 0,
-          transparent calc(var(--h-ruled-pitch-mm) - 1px),
-          var(--rule-grid) calc(var(--h-ruled-pitch-mm) - 1px),
-          var(--rule-grid) var(--h-ruled-pitch-mm)
-        );
-      }
-      html[lang="en"] .v-col { width: 100%; height: var(--h-ruled-pitch-mm); font-size: 0.72rem; }
-      html[lang="en"] .v-col.is-lead-title { font-size: 0.78rem; }
-      .kicker-tag { font-size: 0.68rem; padding: 1px 7px; }
-      .kicker-sub { font-size: 0.74rem; }
-      .product-headline { font-size: 1.06rem; margin-bottom: 5px; }
-      .ruled-points { margin-bottom: 6px; }
-      .ruled-points li { font-size: 0.78rem; line-height: 1.42; padding: 2.5px 0 2.5px 1.4em; }
-      .product-lead { font-size: 0.75rem; line-height: 1.5; margin-bottom: 6px; }
-      .editorial-note { font-size: 0.71rem; line-height: 1.44; padding: 4px 8px; margin-bottom: 7px; }
-      .ink-actions { gap: 5px; }
-      .btn-ink-primary { font-size: 0.82rem; padding: 5px 10px; }
-      .btn-ink-green, .btn-ink-outline { font-size: 0.77rem; padding: 5px 8px; }
-      .section-rule-head { padding: 3px 0; margin-bottom: 7px; }
-      .section-rule-head.is-blue-rule { margin-bottom: 10px; }
-      .section-rule-title { font-size: 0.88rem; }
-      .section-rule-note { font-size: 0.71rem; }
-      .sample-index-table { grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr)); }
-      .sample-index-item { padding: 4.5px 8px; gap: 1px; }
-      .sample-index-title { font-size: 0.76rem; line-height: 1.3; }
-      .sample-index-sub { font-size: 0.68rem; line-height: 1.3; }
-      html[lang="en"] .ruled-points li { font-size: 0.74rem; line-height: 1.36; padding: 2px 0 2px 1.35em; }
-      html[lang="en"] .product-lead { font-size: 0.72rem; line-height: 1.42; margin-bottom: 5px; }
-      html[lang="en"] .editorial-note { font-size: 0.69rem; line-height: 1.4; padding: 3.5px 7px; margin-bottom: 5px; }
-      html[lang="en"] .sample-index-item { padding: 3.5px 7px; }
-      html[lang="en"] .sample-index-title { font-size: 0.72rem; line-height: 1.24; }
-      html[lang="en"] .sample-index-sub { font-size: 0.66rem; line-height: 1.24; }
-      .figure-catalog-grid { gap: 12px 14px; }
-      .figure-plate { padding-bottom: 9px; }
-      .figure-plate-head { font-size: 0.8rem; margin-bottom: 5px; }
-      .figure-pair { gap: 7px; }
-      .figure-caption { font-size: 0.71rem; margin-top: 4px; line-height: 1.38; }
-      .license-summary-box { margin-top: 12px; padding: 9px 0 10px; }
-      .manual-guides-box { margin-top: 10px; padding: 8px 0 9px; }
-      .manual-guides-title { font-size: 0.84rem; }
-      .manual-guides-sub, .manual-guides-lead { font-size: 0.72rem; }
-      .manual-group-tag, .manual-guide-chip { font-size: 0.68rem; padding: 2px 6px; }
-      .license-cols { gap: 10px; margin-bottom: 10px; }
-      .license-pane { padding: 8px 10px; }
-      .license-pane-title { font-size: 0.82rem; }
-      .license-price-badge { font-size: 0.86rem; }
-      .license-pane-desc { font-size: 0.74rem; }
-      .sheet-bottom-actions { gap: 6px; }
-      .sheet-bottom-actions .btn-ink-primary,
-      .sheet-bottom-actions .btn-ink-green,
-      .sheet-bottom-actions .btn-ink-outline { font-size: 0.77rem; padding: 7px 8px; }
-      .catalog-dept-block { margin-bottom: 12px; }
-      .catalog-dept-head { padding: 4px 0; margin-bottom: 7px; }
-      .catalog-dept-title { font-size: 0.98rem; }
-      .catalog-dept-sub { font-size: 0.73rem; }
-      .editorial-cell { padding: 7px 10px; gap: 5px; }
-      .entry-title { font-size: 0.86rem; }
-      .entry-meta { font-size: 0.69rem; margin-bottom: 3px; }
-      .entry-desc { font-size: 0.73rem; line-height: 1.46; }
-      .entry-open-link { font-size: 0.72rem; padding: 3px 9px; }
-      .entry-status-tag { font-size: 0.71rem; padding: 3px 8px; }
-      .colophon-box { padding: 6px 0; font-size: 0.72rem; }
+      .feature-hub-grid { grid-template-columns: repeat(var(--grid-cols-two), minmax(0, 1fr)); }
+      .feature-hub-card { padding: 6px 8px; gap: 4px; break-inside: avoid; }
+      .feature-hub-title { font-size: 0.8rem; }
+      .feature-hub-desc { font-size: 0.69rem; }
+      .feature-hub-links { font-size: 0.68rem; padding-top: 4px; }
     }
   </style>
 </head>
@@ -1333,7 +1193,7 @@
 
   <main class="desk-stage">
 
-    <!-- 固定ナビゲーションバー：A4用紙（スマホは100mm紙面）の内部上端として一体化（印刷時は自動除外） -->
+    <!-- 全ページ共通の固定ナビゲーションバー -->
     <header class="paper-sticky-nav">
       <nav class="topbar-nav" aria-label="サイトメニュー">
         <a href="#sheet-p1" class="topbar-link is-current" id="jump-top">HOME</a>
@@ -1352,7 +1212,7 @@
     </header>
 
     <!-- ======================================================================
-         第1面（1 / 4）：題字 ＋ 縦横混在組版 ＋ 代表サンプル9選（A4 210×297mm 厳密収容）
+         第1面（1 / 3）：題字 ＋ Line-aligned 7つの要点 ＋ 縦書き表示例 ＋ 2ボタン
          ====================================================================== -->
     <article class="paper-sheet is-first-sheet" id="sheet-p1">
       <div>
@@ -1366,44 +1226,44 @@
             <div class="hero-horizontal-col">
               <div class="dept-kicker">
                 <span class="kicker-tag" id="tools-heading">ツール</span>
-                <span class="kicker-sub" id="tools-sub">ブラウザですぐ使える行間固定・縦書き組版ソフト</span>
+                <span class="kicker-sub" id="tools-sub">行間固定・縦書き組版ソフト</span>
               </div>
 
               <h2 class="product-headline serif-face">
-                <a href="/linealigned/" id="la-title">Line-aligned — 行間固定・縦書き組版ソフト</a>
+                <a href="/linealigned/" id="la-title">Line-aligned</a>
               </h2>
 
-              <ul class="ruled-points">
-                <li id="la-s1">1. iPad・Surface不要。Androidタブレット・スマホ・PCのブラウザでそのまま使える。</li>
-                <li id="la-s2">2. Word（.docx）・Googleドキュメント・Markdown（.md）・テキストをインポート。</li>
-                <li id="la-s3">3. ルーズリーフのように行間固定（左右の行が揃う2段・3段組み）。</li>
-                <li id="la-s4">4. 縦書きとふりがな・漢文（返り点・送り仮名）・数式・原稿用紙も簡単に。</li>
-                <li id="la-s5">5. 印刷（PDF）・画像（PNG）・HTMLエクスポート・電子書籍（EPUB 3 対応）。</li>
+              <ul class="ruled-points" id="la-points-list">
+                <li id="la-s1" class="is-emphasis-red">・<strong>国語教材の作成</strong>：縦書き、ふりがな、原稿用紙、漢文（返り点・レ点）に対応</li>
+                <li id="la-s2" class="is-emphasis-blue">・<strong>理系教材の作成</strong>：数学・物理・化学の数式（LaTeX）や穴埋め枠の入力</li>
+                <li id="la-s3">・<strong>行が揃う基本レイアウト</strong>：ルーズリーフのように行間を固定、2段・3段組みでも左右の行がピタッと整列</li>
+                <li id="la-s4">・<strong>AI下書き連携</strong>：AIで作った原稿をそのまま紙面へ反映</li>
+                <li id="la-s5">・<strong>既存ファイルの読み込み</strong>：Word、Googleドキュメント、Markdown、テキストに対応</li>
+                <li id="la-s6">・<strong>多彩な書き出し</strong>：印刷用PDF、画像（PNG）、Webページ（HTML）、電子書籍（EPUB 3）</li>
+                <li id="la-s7">・<strong>ブラウザですぐ利用</strong>：インストール不要でPC・タブレット・スマホに対応、<a href="https://workspace.google.com/marketplace/app/linealigned/435629186234" target="_blank" rel="noopener">Google Workspace Marketplace 掲載</a></li>
               </ul>
 
-              <p class="product-lead" id="la-lead">見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置が揃います。印刷・SNS画像・HTMLエクスポート・Kindle向け縦書き電子書籍までブラウザだけで完結します。</p>
-
-              <div class="editorial-note"><span id="la-trust">インストール不要・Googleアカウント不要で、Androidタブレット・スマホ・Mac・Windows・Chromebook のブラウザからそのまま執筆できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。</span> <a href="https://workspace.google.com/marketplace/app/linealigned/435629186234" target="_blank" rel="noopener" id="la-gwm-link" style="color: var(--vivid-blue-dark); text-decoration: underline;">Google Workspace Marketplace 掲載（右上9点メニューに追加可）→</a></div>
-
               <div class="ink-actions">
-                <a href="/linealigned/" class="btn-ink-primary" id="la-btn-detail">詳しい説明・全22サンプルを見る</a>
-                <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="btn-ink-manual" id="la-btn-manual">使い方説明書（画面拡大ガイド）</a>
-                <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app">無料で始める</a>
+                <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app">無料で試す</a>
                 <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-ink-outline" id="la-btn-buy">製品版を購入（$7.00）</a>
               </div>
             </div>
 
             <aside class="vertical-specimen-frame" aria-label="組版実演">
+              <div class="math-specimen-top" id="h-math-specimen-box">
+                <div class="math-specimen-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28.200076 7.460192" width="28.2001mm" height="7.4602mm" role="img" aria-label="x = (-b ± √(b^2 - 4ac)) / 2a"><text x="1.105958" y="5.281789" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">x</text><rect x="2.975289" y="3.95799" width="1.876778" height="0.201083" fill="#111827"/><rect x="2.975289" y="4.72881" width="1.876778" height="0.201083" fill="#111827"/><rect x="6.352744" y="2.701219" width="1.876778" height="0.201083" fill="#111827"/><text x="9.16791" y="3.639608" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">b</text><rect x="11.119164" y="2.366081" width="1.340556" height="0.201083" fill="#111827"/><rect x="11.6889" y="1.796344" width="0.201083" height="1.340556" fill="#111827"/><rect x="11.119164" y="3.606094" width="1.340556" height="0.201083" fill="#111827"/><text x="16.756944" y="3.639608" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">b</text><text x="18.549937" y="2.433108" font-size="2.345972" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">2</text><rect x="20.082267" y="2.701219" width="1.876778" height="0.201083" fill="#111827"/><text x="23.642187" y="3.639608" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">4</text><text x="25.21734" y="3.639608" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">a</text><text x="26.691951" y="3.639608" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">c</text><path d="M 13.573125 2.264198 L 13.925021 2.057887 L 14.628812 3.639608 L 15.919097 0.201083 L 27.563312 0.201083" fill="none" stroke="#111827" stroke-width="0.201083" stroke-linecap="round" stroke-linejoin="round"/><text x="16.170451" y="7.35965" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">2</text><text x="17.745604" y="7.35965" font-size="3.351389" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">a</text><rect x="6.051119" y="4.3434" width="21.713276" height="0.201083" fill="#111827"/></svg></div>
+                <div class="math-specimen-row" id="h-math-row-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39.446122 7.084399" width="39.4461mm" height="7.0844mm" role="img" aria-label="0 ≦ x ≦ π, ∫_0^π sin x dx = [ア]"><text x="1.071033" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">0</text><path d="M 4.633932 2.498429 L 2.946243 3.082629 L 4.633932 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.946243" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="2.946243" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="6.509142" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">x</text><path d="M 10.072041 2.498429 L 8.384352 3.082629 L 10.072041 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.384352" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="8.384352" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="12.02839" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">π</text><text x="13.63494" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">,</text><path d="M 16.170079 5.912753 C 16.559546 6.776071 16.949012 6.159415 17.046379 3.569462 C 17.143746 0.979509 17.533212 0.362853 17.922679 1.226171" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><text x="18.742182" y="1.142436" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">π</text><text x="18.685385" y="6.987032" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">0</text><text x="22.264511" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">sin</text><text x="25.515476" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">x</text><text x="27.67918" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">d</text><text x="29.301957" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif" font-style="italic">x</text><rect x="31.112256" y="3.098856" width="1.817511" height="0.194733" fill="#111827"/><rect x="31.112256" y="3.845334" width="1.817511" height="0.194733" fill="#111827"/><text x="36.557577" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman','Noto Serif CJK JP','Yu Mincho',serif">ア</text><rect x="34.090955" y="0.940562" width="4.933244" height="0.194733" fill="#111827"/><rect x="34.090955" y="5.224695" width="4.933244" height="0.194733" fill="#111827"/><rect x="34.090955" y="0.940562" width="0.194733" height="4.478867" fill="#111827"/><rect x="38.829466" y="0.940562" width="0.194733" height="4.478867" fill="#111827"/></svg></div>
+              </div>
+              <div class="specimen-tier-divider" aria-hidden="true"></div>
               <div class="vertical-specimen-body serif-face" id="v-specimen-body">
                 <p class="v-col is-lead-title"><span><ruby>行間<rt>ぎょうかん</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>え、<ruby>縦<rt>たて</rt></ruby>に<ruby>組<rt>く</rt></ruby>む。</span></p>
-                <p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがなを</span></p>
-                <p class="v-col"><span><ruby>入<rt>い</rt></ruby>れても、<ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが</span></p>
-                <p class="v-col"><span><ruby>広<rt>ひろ</rt></ruby>がることはありません。</span></p>
-                <p class="v-col"><span><ruby>書<rt>か</rt></ruby>いた<ruby>文章<rt>ぶんしょう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>
+                <p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがな、</span></p>
+                <p class="v-col"><span><ruby>漢文<rt>かんぶん</rt></ruby>の<ruby>返<rt>かえ</rt></ruby>り<ruby>点<rt>てん</rt></ruby>を<ruby>入<rt>い</rt></ruby>れても</span></p>
+                <p class="v-col"><span><ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが<ruby>広<rt>ひろ</rt></ruby>がらず、</span></p>
                 <p class="v-col"><span><ruby>印刷<rt>いんさつ</rt></ruby>・<ruby>画像<rt>がぞう</rt></ruby>・ＨＴＭＬ・</span></p>
-                <p class="v-col"><span><ruby>縦書<rt>たてが</rt></ruby>き<ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>
+                <p class="v-col"><span><ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>
               </div>
-              <div class="vertical-specimen-caption" id="v-specimen-cap">縦書きの表示例（行間固定・ルビ付き）</div>
+              <div class="vertical-specimen-caption" id="v-specimen-cap">上：横書き数式 ／ 下：縦書き（行間固定・ルビ）</div>
               <div class="specimen-spec-dl">
                 <div class="specimen-spec-row"><span class="specimen-spec-label" id="spec-lbl-pitch">行間指定</span><span>4.0〜30.0 mm</span></div>
                 <div class="specimen-spec-row"><span class="specimen-spec-label" id="spec-lbl-in">読込形式</span><span>.docx / GDoc / .md / .txt</span></div>
@@ -1411,248 +1271,318 @@
               </div>
             </aside>
           </div>
-
-          <div class="section-rule-head">
-            <h3 class="section-rule-title serif-face" id="la-smp-heading">ブラウザですぐ開ける代表サンプル（登録・Googleログイン不要）</h3>
-            <span class="section-rule-note" id="la-smp-note">押すとサンプル入りのエディタが開きます</span>
-          </div>
-
-          <div class="sample-index-table">
-            <a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="sample-index-item is-wide-first">
-              <span class="sample-index-title" id="la-smp-t0">全機能見本（段組・表・ルビ・脚注）</span>
-              <span class="sample-index-sub" id="la-smp-s0">見出し・2〜3段組・縦横表・囲み枠・画像を網羅</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t1">古文・漢文・国語問題（B4横）</span>
-              <span class="sample-index-sub" id="la-smp-s1">合体返り点・ルビ外傍線・波線・空欄枠・解答表</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t2">原稿用紙・スマホ幅（200字詰め）</span>
-              <span class="sample-index-sub" id="la-smp-s2">緑マス目・ルビ欄つき小説・エッセイ（Googleサイト対応）</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t3">縦書き小説・B6判（のど余白・EPUB 3 対応）</span>
-              <span class="sample-index-sub" id="la-smp-s3">.txt / .md インポート・文庫〜A5書籍判型・Kindle出力</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=oshinagaki" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t4">縦書きお品書き（B5縦・飾り枠）</span>
-              <span class="sample-index-sub" id="la-smp-s4">全面透かし飾り枠＋料理名・価格の上下揃え縦書き表</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t5">会報・広報紙（縦書き＋横書き＋表）</span>
-              <span class="sample-index-sub" id="la-smp-s5">題字＋縦書き記事＋横書き囲み枠の混在レイアウト</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=certificate" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t6">賞状・証書・辞令・命名書（A4縦）</span>
-              <span class="sample-index-sub" id="la-smp-s6">金茶飾り枠透かし・表彰状／修了証／社訓など5種</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t7">数学・理科プリント（分数・ルート・∑・∫・行列）</span>
-              <span class="sample-index-sub" id="la-smp-s7">穴埋め枠・LaTeX連動・地の文の「＝」と揃う数式組版</span>
-            </a>
-            <a href="https://linealigned.wasabikarashi.com/?sample=korean" target="_blank" rel="noopener" class="sample-index-item">
-              <span class="sample-index-title" id="la-smp-t8">台湾直書・韓国縦書テスト（B4横）</span>
-              <span class="sample-index-sub" id="la-smp-s8">中央句読点・注音＋韓漢ルビ・傍線・空欄枠・解答表</span>
-            </a>
-          </div>
         </section>
       </div>
 
       <div class="sheet-folio">
         <span>wasabikarashi.com</span>
-        <span>1 / 4</span>
+        <span>1 / 3</span>
       </div>
     </article>
 
     <!-- ======================================================================
-         第2面（2 / 4）：Line-aligned 主な特徴 1〜6（読込・組版編：2列×3段・A4厳密収容）
+         第2面（2 / 3）：機能・サンプル・マニュアル統合一覧（全機能・全サンプル・全マニュアル網羅）＋ 料金
          ====================================================================== -->
     <article class="paper-sheet" id="sheet-p2">
       <div>
-        <div class="section-rule-head is-blue-rule">
-          <h2 class="section-rule-title serif-face" id="la-feat-heading">主な特徴（1〜6）：読み込みと行間固定・縦書き</h2>
-          <span class="section-rule-note" id="la-feat-note">画像クリックで拡大・見出しクリックで詳細へ移動</span>
+        <div class="section-rule-head">
+          <h2 class="section-rule-title serif-face" id="la-hub-heading">機能・サンプル・マニュアル</h2>
+          <span class="section-rule-note" id="la-hub-note">画面付きマニュアルをクリックすると、詳しい解説と印刷用ページが開きます</span>
         </div>
 
-        <div class="figure-catalog-grid">
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-01" id="la-vis-h0">1. Word（.docx）・Googleドキュメントをインポート</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/gdoc_word_import_p1.svg" data-zoom-src="/images/paper-editor/gdoc_word_import_p1.svg" alt="見出し・装飾・ルビなどの書式対応早見図" loading="eager">
-              <img src="/images/paper-editor/manual_02_import_4formats_boxes.png" data-zoom-src="/images/paper-editor/manual_02_import_4formats_boxes.png" alt="罫線グリッドに沿った枠として読み込んだ画面" loading="eager">
+        <div class="feature-hub-grid" id="featureHubGrid">
+
+          <!-- 1. 国語・古文・漢文テスト（先頭・赤強調） -->
+          <div class="feature-hub-card is-accent-red">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/kanbun-print.html">国語・古文・漢文テスト</a></h3>
+                <p class="feature-hub-desc">ふりがな、返り点・送り仮名、傍線、空欄枠、解答欄つきのB4横テストを作成できます。</p>
+              </div>
+              <img src="/images/paper-editor/kanbun_3box_closeup.png" data-zoom-src="/images/paper-editor/kanbun_3box_closeup.png" alt="漢字を囲む3枠の漢文・ふりがな入力" class="feature-hub-thumb" loading="eager">
             </div>
-            <p class="figure-caption" id="la-ba-cap0">左：見出し・ルビ・表などの書式対応早見図 ／ 右：罫線グリッドに沿った枠として読み込み</p>
-          </div>
-
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-02" id="la-vis-h1">2. Markdown（.md）・テキスト（.txt）をインポート</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/md_raw_source_closeup.png" data-zoom-src="/images/paper-editor/md_raw_source_closeup.png" alt="Markdown（.md）のテキスト原本" loading="eager">
-              <img src="/images/paper-editor/md_imported_vertical_closeup.png" data-zoom-src="/images/paper-editor/md_imported_vertical_closeup.png" alt="Markdown原本を読み込んだ後の縦書き紙面" loading="eager">
+            <div class="feature-hub-links">
+              <a href="/linealigned/kanbun-print.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=exam_b4" target="_blank" rel="noopener" class="hub-link-sample">古文・漢文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=korean" target="_blank" rel="noopener" class="hub-link-sample">多言語テスト</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
-            <p class="figure-caption" id="la-ba-cap1">左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）</p>
           </div>
 
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-03" id="la-vis-h2">3. ルーズリーフのように行間固定</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" data-zoom-src="/images/paper-editor/ba_01_before_word_7mm_clipped.png" alt="Wordの固定行間で文字が欠ける例" loading="eager">
-              <img src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" data-zoom-src="/images/paper-editor/ba_01_after_linealigned_7mm_clean.png" alt="Line-alignedで罫線に揃えた例" loading="eager">
+          <!-- 2. 数学・物理・化学の数式（LaTeX）（先頭・青強調） -->
+          <div class="feature-hub-card is-accent-blue">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/math-guide.html">数学・物理・化学の数式（LaTeX）</a></h3>
+                <p class="feature-hub-desc">分数・ルート・積分・行列・化学反応式を、穴埋め枠とLaTeX記法の両方で入力できます。</p>
+              </div>
+              <img src="/images/paper-editor/math_editor_panel_closeup.png" data-zoom-src="/images/paper-editor/math_editor_panel_closeup.png" alt="穴埋め枠とLaTeXが連動する数式パネル" class="feature-hub-thumb" loading="eager">
             </div>
-            <p class="figure-caption" id="la-ba-cap2">左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（文字が欠けず行の位置が揃う）</p>
-          </div>
-
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-04" id="la-vis-h3">4. 左右の行が揃う2段・3段組み</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/paper_medical_page1.png" data-zoom-src="/images/paper-editor/paper_medical_page1.png" alt="1段表題＋2段本文＋脚注の論文・学会予稿レイアウト" loading="lazy">
-              <img src="/images/paper-editor/paper_patent_page1.png" data-zoom-src="/images/paper-editor/paper_patent_page1.png" alt="左右の段で行位置が揃った特許明細書・技術資料レイアウト" loading="lazy">
+            <div class="feature-hub-links">
+              <a href="/linealigned/math-guide.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/?sample=math" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/math-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
-            <p class="figure-caption" id="la-ba-cap3">左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組み</p>
           </div>
 
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-05" id="la-vis-h4">5. 縦書き枠・横書き枠・表・画像を1ページに配置</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" data-zoom-src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦書き枠と横書き枠の混在配置・ドラッグ並び替え画面" loading="lazy">
-              <img src="/images/paper-editor/v121311_vertical_table_editor.png" data-zoom-src="/images/paper-editor/v121311_vertical_table_editor.png" alt="右から左へ並ぶ縦書きマス目で編集できる縦書き表エディタ" loading="lazy">
+          <!-- 3. AI下書き連携 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/ai-guide.html">AI下書き連携</a></h3>
+                <p class="feature-hub-desc">AIで作った下書きをそのまま紙面へ読み込み、縦書きや段組み・プリントに整えます。</p>
+              </div>
+              <img src="/images/paper-editor/ai_bridge_modal_closeup.png" data-zoom-src="/images/paper-editor/ai_bridge_modal_closeup.png" alt="AIで下書き・読み込み画面" class="feature-hub-thumb" loading="eager">
             </div>
-            <p class="figure-caption" id="la-ba-cap4">左：縦横枠の混在配置と並び替え（会報・広報紙） ／ 右：右から左へ並ぶ縦書き表エディタ</p>
-          </div>
-
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-06" id="la-vis-h5">6. ふりがな・漢文訓読・テスト・数式組版</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/kanbun_3box_closeup.png" data-zoom-src="/images/paper-editor/kanbun_3box_closeup.png" alt="親文字を囲む3枠でふりがな・送り仮名・返り点を入力する画面" loading="lazy">
-              <img src="/images/paper-editor/math_editor_panel_closeup.png" data-zoom-src="/images/paper-editor/math_editor_panel_closeup.png" alt="四角い穴埋め枠とLaTeX記法が連動する数式パネル画面" loading="lazy">
+            <div class="feature-hub-links">
+              <a href="/linealigned/ai-guide.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/?ai=1" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/ai-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
-            <p class="figure-caption" id="la-ba-cap5">左：漢字を囲む3枠の漢文・国語テスト組版 ／ 右：四角い穴埋め枠とLaTeXが連動する「＋数式」パネル</p>
           </div>
-        </div>
-      </div>
 
-      <div class="sheet-folio">
-        <span>wasabikarashi.com</span>
-        <span>2 / 4</span>
-      </div>
-    </article>
-
-    <!-- ======================================================================
-         第3面（3 / 4）：Line-aligned 主な特徴 7〜10（出力・モバイル執筆編）＋ 料金・利用案内
-         ====================================================================== -->
-    <article class="paper-sheet" id="sheet-p3">
-      <div>
-        <div class="section-rule-head is-blue-rule">
-          <h2 class="section-rule-title serif-face" id="la-feat-heading2">主な特徴（7〜10）：印刷・HTML・電子書籍とスマホ執筆</h2>
-          <span class="section-rule-note" id="la-feat-note2">印刷・単一HTML・EPUB 3・Android／スマホ対応</span>
-        </div>
-
-        <div class="figure-catalog-grid">
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-07" id="la-vis-h6">7. 印刷（PDF）・画像（PNG）出力</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/manual_08_book_gutter_header_nombre.png" data-zoom-src="/images/paper-editor/manual_08_book_gutter_header_nombre.png" alt="書籍判型・のど余白・柱・ページ番号とPDF/PNG出力画面" loading="lazy">
-              <img src="/images/paper-editor/showcase_noshi_4types.png" data-zoom-src="/images/paper-editor/showcase_noshi_4types.png" alt="表書きと氏名を編集して印刷できるA4のし紙サンプル" loading="lazy">
+          <!-- 4. 行間固定・2段／3段組み・論文 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/paper-layout.html">行間固定・2段／3段組み・論文</a></h3>
+                <p class="feature-hub-desc">見出しやルビを入れても行間が広がらず、左右の段で行の位置が揃う論文・技術資料を組めます。</p>
+              </div>
+              <img src="/images/paper-editor/paper_medical_page1.png" data-zoom-src="/images/paper-editor/paper_medical_page1.png" alt="2段組みの論文レイアウト" class="feature-hub-thumb" loading="eager">
             </div>
-            <p class="figure-caption" id="la-ba-cap6">左：書籍判型・のど余白・柱・ページ番号設定 ／ 右：表書き・氏名を編集できるA4のし紙見本</p>
-          </div>
-
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-08" id="la-vis-h7">8. HTMLエクスポート（選んだ書体のまま表示）</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" data-zoom-src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" alt="飾り枠の全面透かしと枠線なし縦書き表で組んだB5縦お品書き" loading="lazy">
-              <img src="/images/paper-editor/showcase_oshinagaki_single_html.png" data-zoom-src="/images/paper-editor/showcase_oshinagaki_single_html.png" alt="書体を内蔵したHTMLエクスポートでのWeb表示例" loading="lazy">
+            <div class="feature-hub-links">
+              <a href="/linealigned/paper-layout.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=paper_medical" target="_blank" rel="noopener" class="hub-link-sample">論文</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=paper_patent" target="_blank" rel="noopener" class="hub-link-sample">特許明細書</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=all_tags" target="_blank" rel="noopener" class="hub-link-sample">全機能見本</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/column-paper-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
-            <p class="figure-caption" id="la-ba-cap7">左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体を埋め込んだHTMLエクスポートのWeb表示</p>
           </div>
 
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-09" id="la-vis-h8">9. 縦書き電子書籍（EPUB 3 対応）</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/15_novel_b6_spread.png" data-zoom-src="/images/paper-editor/15_novel_b6_spread.png" alt="B6判・縦書き小説の見開き紙面" loading="lazy">
-              <img src="/images/paper-editor/15_epub_export_modal.png" data-zoom-src="/images/paper-editor/15_epub_export_modal.png" alt="表紙・自動目次・奥付を設定するEPUB 3書き出し画面" loading="lazy">
+          <!-- 5. Word・Googleドキュメントの読み込み -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/gdoc-word-import.html">Word・Googleドキュメントの読み込み</a></h3>
+                <p class="feature-hub-desc">Word（.docx）やGoogleドキュメントの見出し・表・数式・署名欄を読み込んで整えます。</p>
+              </div>
+              <img src="/images/paper-editor/manual_02_import_4formats_boxes.png" data-zoom-src="/images/paper-editor/manual_02_import_4formats_boxes.png" alt="ファイルを読み込んだ組版画面" class="feature-hub-thumb" loading="lazy">
             </div>
-            <p class="figure-caption" id="la-ba-cap8">左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3 書き出し設定</p>
-          </div>
-
-          <div class="figure-plate">
-            <div class="figure-plate-head"><a href="/linealigned/#merit-10" id="la-vis-h9">10. Androidタブレット・スマホ・PCのブラウザでそのまま執筆</a></div>
-            <div class="figure-pair">
-              <img src="/images/paper-editor/mobile_write_01_genko_board.png" data-zoom-src="/images/paper-editor/mobile_write_01_genko_board.png" alt="Androidブラウザでの縦書き原稿用紙表示とピンチ拡大画面" loading="lazy">
-              <img src="/images/paper-editor/mobile_write_02_flick_editor.png" data-zoom-src="/images/paper-editor/mobile_write_02_flick_editor.png" alt="キーボード表示中も広く書ける執筆画面" loading="lazy">
+            <div class="feature-hub-links">
+              <a href="/linealigned/gdoc-word-import.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=contract" target="_blank" rel="noopener" class="hub-link-sample">契約書・署名欄</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/file-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
             </div>
-            <p class="figure-caption" id="la-ba-cap9">左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面</p>
           </div>
-        </div>
 
-        <div class="manual-guides-box">
-          <div class="manual-guides-head">
-            <h3 class="manual-guides-title serif-face" id="la-guides-title">機能別の詳しい使い方ガイド（全14編・画面拡大図解）</h3>
-            <span class="manual-guides-sub" id="la-guides-sub">クリックすると各画面の拡大解説とPDF印刷ページが開きます</span>
+          <!-- 6. 原稿用紙・Markdownの読み込み -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/genko-markdown.html">原稿用紙・Markdownの読み込み</a></h3>
+                <p class="feature-hub-desc">Markdown（.md）やテキスト（.txt）を読み込み、200字・400字詰め原稿用紙として組めます。</p>
+              </div>
+              <img src="/images/paper-editor/md_imported_vertical_closeup.png" data-zoom-src="/images/paper-editor/md_imported_vertical_closeup.png" alt="Markdownを読み込んだ縦書き紙面" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/genko-markdown.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
           </div>
-          <p class="manual-guides-lead" id="la-guides-lead">機能が多いため、上部バーの8メニューと段落編集4パネル（数式対応仕様一覧含む）・専用書式2種（内容証明・罫紙／遺言書保管・相続一覧図）を分けて実機画面で詳しく解説しています。</p>
-          <div class="manual-guides-group">
-            <span class="manual-group-tag" id="la-guides-tag-top">上部バー（8編）</span>
-            <a href="https://linealigned.wasabikarashi.com/manual/file-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g1">1. ファイル・ドライブ</a>
-            <a href="/linealigned/ai-guide.html" class="manual-guide-chip" id="la-g1-ai">AIで下書き・読み込み →</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/sample-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g2">2. 見本（全22種）</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/paper-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g3">3. 用紙・余白・行間</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/blocks-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g4">4. ＋縦/横/表・並び替え</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/image-watermark-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g5">5. 画像・前面背面・透かし</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/view-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g6">6. 表示・原稿用紙・ヘッダー</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/export-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g7">7. 印刷・出力（8種・EPUB）</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/lang-license-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g8">8. 5言語・ライセンス</a>
+
+          <!-- 7. 縦書き小説・電子書籍（EPUB 3） -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/novel-kindle.html">縦書き小説・電子書籍（EPUB 3）</a></h3>
+                <p class="feature-hub-desc">書籍サイズでのど余白やページ番号を設定し、表紙・目次つきの縦書きEPUB 3を書き出せます。</p>
+              </div>
+              <img src="/images/paper-editor/15_novel_b6_spread.png" data-zoom-src="/images/paper-editor/15_novel_b6_spread.png" alt="縦書き小説の見開き画面" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/novel-kindle.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=novel" target="_blank" rel="noopener" class="hub-link-sample">小説</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=gsite_novel" target="_blank" rel="noopener" class="hub-link-sample">試し読み</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=script" target="_blank" rel="noopener" class="hub-link-sample">台本</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
           </div>
-          <div class="manual-guides-group">
-            <span class="manual-group-tag is-editor" id="la-guides-tag-ed">段落編集・専用書式（6編）</span>
-            <a href="https://linealigned.wasabikarashi.com/manual/char-format-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g9">9. 文字列（全23機能・ルビ訓読）</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/math-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g-math">10. 数式（穴埋め枠・対応LaTeX一覧）</a>
-            <a href="/linealigned/math-guide.html" class="manual-guide-chip" id="la-g-math-lp">数式仕様ガイド →</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/line-para-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g10">11. 行・段落・箱（リスト・段組）</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/table-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g11">12. 表エディタ（縦書き・横書き表）</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g12">13. 内容証明・罫紙・裁判書面</a>
-            <a href="/linealigned/koubunsho.html" class="manual-guide-chip" id="la-g12-lp">内容証明・罫紙の詳細案内 →</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/souzoku-guide.html" target="_blank" rel="noopener" class="manual-guide-chip" id="la-g13">14. 遺言書保管・相続一覧図</a>
-            <a href="/linealigned/souzoku.html" class="manual-guide-chip" id="la-g13-lp">遺言・相続の詳細案内 →</a>
-            <a href="/linealigned/#guides" class="manual-guide-chip is-all" id="la-g-all">各編の収録内容一覧を見る →</a>
+
+          <!-- 8. 会報・広報紙（縦書き・横書き・表・画像の混在） -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/school-newspaper.html">会報・広報紙（縦書き・横書き・表・画像の混在）</a></h3>
+                <p class="feature-hub-desc">1ページの中に縦書き枠、横書き枠、縦書き表、画像を並べて配置できます。</p>
+              </div>
+              <img src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" data-zoom-src="/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png" alt="縦横混在の会報レイアウト" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/school-newspaper.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=newspaper" target="_blank" rel="noopener" class="hub-link-sample">会報</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=image_layout" target="_blank" rel="noopener" class="hub-link-sample">画像配置</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label is-manual-label">画面付きマニュアル（</span><a href="https://linealigned.wasabikarashi.com/manual/blocks-guide.html" target="_blank" rel="noopener" class="hub-link-manual">枠追加</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/table-guide.html" target="_blank" rel="noopener" class="hub-link-manual">表編集</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/manual/image-watermark-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画像配置</a><span class="hub-paren-label is-manual-label">）</span></span>
+            </div>
           </div>
+
+          <!-- 9. お品書き・Webページ書き出し（書体内蔵HTML） -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/vertical-html.html">お品書き・Webページ書き出し（書体内蔵HTML）</a></h3>
+                <p class="feature-hub-desc">飾り枠の透かしと縦書き表でお品書きを作り、選んだ書体を埋め込んだHTMLや画像に出力できます。</p>
+              </div>
+              <img src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" data-zoom-src="/images/paper-editor/v121311_oshinagaki_frame_watermark.png" alt="飾り枠つき縦書きお品書き" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/vertical-html.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">B5お品書き</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki" target="_blank" rel="noopener" class="hub-link-sample">Webお品書き</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/oshinagaki-html-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
+          <!-- 10. 賞状・のし紙・封筒・式辞 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/envelope-noshi.html">賞状・のし紙・封筒・式辞</a></h3>
+                <p class="feature-hub-desc">飾り枠つきの賞状、表書きを編集できるのし紙、封筒宛名、式辞・芳名帳を印刷できます。</p>
+              </div>
+              <img src="/images/paper-editor/showcase_noshi_4types.png" data-zoom-src="/images/paper-editor/showcase_noshi_4types.png" alt="のし紙・賞状・封筒印刷見本" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/envelope-noshi.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <span class="hub-paren-group"><span class="hub-paren-label">サンプル（</span><a href="https://linealigned.wasabikarashi.com/?sample=certificate" target="_blank" rel="noopener" class="hub-link-sample">賞状</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=ceremony" target="_blank" rel="noopener" class="hub-link-sample">式辞</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=guestbook" target="_blank" rel="noopener" class="hub-link-sample">芳名帳</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=noshi" target="_blank" rel="noopener" class="hub-link-sample">のし紙</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=envelope" target="_blank" rel="noopener" class="hub-link-sample">縦封筒</a><span class="hub-in-gap"> </span><a href="https://linealigned.wasabikarashi.com/?sample=envelope_yoko" target="_blank" rel="noopener" class="hub-link-sample">横封筒</a><span class="hub-paren-label">）</span></span>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
+          <!-- 11. はがき・番組表・プログラム -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/program-postcard.html">はがき・番組表・プログラム</a></h3>
+                <p class="feature-hub-desc">案内はがきやイベントの進行表・プログラムを用紙サイズに合わせて作成できます。</p>
+              </div>
+              <img src="/images/paper-editor/postcard_invitation.svg" data-zoom-src="/images/paper-editor/postcard_invitation.svg" alt="はがき縦書き案内状・番組表" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/program-postcard.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/?sample=postcard" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
+          <!-- 12. タブレット・スマホでのブラウザ執筆 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/android-tablet.html">タブレット・スマホでのブラウザ執筆</a></h3>
+                <p class="feature-hub-desc">iPadやSurfaceがなくても、Androidタブレット・スマホ・PCのブラウザでそのまま執筆できます。</p>
+              </div>
+              <img src="/images/paper-editor/mobile_write_01_genko_board.png" data-zoom-src="/images/paper-editor/mobile_write_01_genko_board.png" alt="スマホ・タブレットでの原稿用紙執筆画面" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/android-tablet.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/?sample=gsite_genko" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
+          <!-- 13. 内容証明・罫紙・裁判書面 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/koubunsho.html">内容証明・罫紙・裁判書面</a></h3>
+                <p class="feature-hub-desc">文字数・行数規定に沿った内容証明郵便、定番罫紙、裁判書面をブラウザ内で作成できます。</p>
+              </div>
+              <img src="/images/paper-editor/koubunsho_01_naiyo_vertical.png" data-zoom-src="/images/paper-editor/koubunsho_01_naiyo_vertical.png" alt="内容証明・罫紙エディタ画面" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/koubunsho.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/koubunsho/" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
+          <!-- 14. 遺言書保管・相続一覧図 -->
+          <div class="feature-hub-card">
+            <div class="feature-hub-top">
+              <div class="feature-hub-text">
+                <h3 class="feature-hub-title"><a href="/linealigned/souzoku.html">遺言書保管・相続一覧図</a></h3>
+                <p class="feature-hub-desc">法務局の保管制度に沿った遺言書・財産目録と、法定相続情報一覧図をブラウザ内で作成できます。</p>
+              </div>
+              <img src="/images/paper-editor/souzoku_01_heir_ui.png" data-zoom-src="/images/paper-editor/souzoku_01_heir_ui.png" alt="遺言書保管・法定相続情報一覧図画面" class="feature-hub-thumb" loading="lazy">
+            </div>
+            <div class="feature-hub-links">
+              <a href="/linealigned/souzoku.html" class="hub-link-intro">機能紹介</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/souzoku/" target="_blank" rel="noopener" class="hub-link-sample">サンプルを試す</a>
+              <span class="hub-sep">／</span>
+              <a href="https://linealigned.wasabikarashi.com/manual/souzoku-guide.html" target="_blank" rel="noopener" class="hub-link-manual">画面付きマニュアル</a>
+            </div>
+          </div>
+
         </div>
 
         <div class="license-summary-box">
+          <div class="section-rule-head is-green-rule">
+            <h2 class="section-rule-title serif-face" id="la-price-heading">料金</h2>
+          </div>
+
           <div class="license-cols">
             <div class="license-pane">
               <div class="license-pane-title">
-                <span id="lic-free-title">無料お試し版（登録・ログイン不要）</span>
+                <span id="lic-free-title">無料お試し</span>
                 <span class="license-price-badge" id="lic-free-price">$0</span>
               </div>
-              <p class="license-pane-desc" id="lic-free-desc">全編集機能・全22サンプル・Word / Markdown / テキストの読み込み・1ページ分の保存と印刷を回数制限なく試せます。</p>
+              <p class="license-pane-desc" id="lic-free-desc">編集機能、サンプル、ファイル読み込み、1ページ分の保存と印刷を試せます。</p>
             </div>
             <div class="license-pane is-paid">
               <div class="license-pane-title">
-                <span id="lic-paid-title">製品版永久ライセンス（買い切り）</span>
+                <span id="lic-paid-title">買い切りライセンス</span>
                 <span class="license-price-badge" id="lic-paid-price">$7.00</span>
               </div>
-              <p class="license-pane-desc" id="lic-paid-desc">複数ページ制限を解除し、冊子印刷（PDF）・全ページPNG・HTMLエクスポート・縦書きEPUB 3出力が無制限になります。</p>
+              <p class="license-pane-desc" id="lic-paid-desc">複数ページの印刷（PDF）、全ページ画像（PNG）、HTML出力、電子書籍（EPUB 3）出力が使えます。</p>
             </div>
           </div>
 
           <div class="sheet-bottom-actions">
-            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app-bot">新規作成・ローカルファイルをインポート</a>
-            <a href="/linealigned/" class="btn-ink-primary" id="la-btn-more-lp">全22サンプル・詳しい説明を見る</a>
-            <a href="https://linealigned.wasabikarashi.com/manual/" target="_blank" rel="noopener" class="btn-ink-manual" id="la-btn-manual-bot">使い方説明書（画面拡大ガイド）</a>
-            <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-ink-outline" id="la-btn-buy-bot">製品版を購入（買い切り $7.00）</a>
+            <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="btn-ink-green" id="la-btn-app-bot">無料で試す</a>
+            <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="btn-ink-outline" id="la-btn-buy-bot">製品版を購入（$7.00）</a>
           </div>
         </div>
       </div>
 
       <div class="sheet-folio">
         <span>wasabikarashi.com</span>
-        <span>3 / 4</span>
+        <span>2 / 3</span>
       </div>
     </article>
 
     <!-- ======================================================================
-         第4面（4 / 4）：よみもの5作 ＋ わさびの書斎 ＋ からしのインテリア ＋ 奥付（2列組版でA4厳密収容）
+         第3面（3 / 3）：よみもの5作 ＋ わさびの書斎 ＋ からしのインテリア ＋ 奥付
          ====================================================================== -->
     <article class="paper-sheet" id="sheet-p4">
       <div>
@@ -1786,7 +1716,7 @@
         </footer>
         <div class="sheet-folio">
           <span>wasabikarashi.com</span>
-          <span>4 / 4</span>
+          <span>3 / 3</span>
         </div>
       </div>
     </article>
@@ -1799,67 +1729,292 @@
 
   <script>
     const DEFAULT_PORTAL_LANG = 'ja';
+    const GWM_LISTING_URL = 'https://workspace.google.com/marketplace/app/linealigned/435629186234';
+
+    const MATH_ROW2_SVG_JA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39.446122 7.084399" width="39.4461mm" height="7.0844mm" role="img" aria-label="0 ≦ x ≦ π, ∫_0^π sin x dx = [ア]"><text x="1.071033" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">0</text><path d="M 4.633932 2.498429 L 2.946243 3.082629 L 4.633932 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.946243" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="2.946243" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="6.509142" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><path d="M 10.072041 2.498429 L 8.384352 3.082629 L 10.072041 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.384352" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="8.384352" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="12.02839" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">π</text><text x="13.63494" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">,</text><path d="M 16.170079 5.912753 C 16.559546 6.776071 16.949012 6.159415 17.046379 3.569462 C 17.143746 0.979509 17.533212 0.362853 17.922679 1.226171" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><text x="18.742182" y="1.142436" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">π</text><text x="18.685385" y="6.987032" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">0</text><text x="22.264511" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">sin</text><text x="25.515476" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><text x="27.67918" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">d</text><text x="29.301957" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><rect x="31.112256" y="3.098856" width="1.817511" height="0.194733" fill="#111827"/><rect x="31.112256" y="3.845334" width="1.817511" height="0.194733" fill="#111827"/><text x="36.557577" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">ア</text><rect x="34.090955" y="0.940562" width="4.933244" height="0.194733" fill="#111827"/><rect x="34.090955" y="5.224695" width="4.933244" height="0.194733" fill="#111827"/><rect x="34.090955" y="0.940562" width="0.194733" height="4.478867" fill="#111827"/><rect x="38.829466" y="0.940562" width="0.194733" height="4.478867" fill="#111827"/></svg>';
+    const MATH_ROW2_SVG_INTL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37.888255 7.084399" width="37.8883mm" height="7.0844mm" role="img" aria-label="0 ≦ x ≦ π, ∫_0^π sin x dx = [2]"><text x="1.071033" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">0</text><path d="M 4.633932 2.498429 L 2.946243 3.082629 L 4.633932 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.946243" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="2.946243" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="6.509142" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><path d="M 10.072041 2.498429 L 8.384352 3.082629 L 10.072041 3.472095" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.384352" y="3.894018" width="1.687689" height="0.194733" fill="#111827"/><rect x="8.384352" y="4.348395" width="1.687689" height="0.194733" fill="#111827"/><text x="12.02839" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">π</text><text x="13.63494" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">,</text><path d="M 16.170079 5.912753 C 16.559546 6.776071 16.949012 6.159415 17.046379 3.569462 C 17.143746 0.979509 17.533212 0.362853 17.922679 1.226171" fill="none" stroke="#111827" stroke-width="0.194733" stroke-linecap="round" stroke-linejoin="round"/><text x="18.742182" y="1.142436" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">π</text><text x="18.685385" y="6.987032" font-size="2.271889" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">0</text><text x="22.264511" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">sin</text><text x="25.515476" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><text x="27.67918" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">d</text><text x="29.301957" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif" font-style="italic">x</text><rect x="31.112256" y="3.098856" width="1.817511" height="0.194733" fill="#111827"/><rect x="31.112256" y="3.845334" width="1.817511" height="0.194733" fill="#111827"/><text x="35.778644" y="4.380851" font-size="3.245556" fill="#111827" text-anchor="middle" font-family="\'STIX Two Text\',\'STIX Two Math\',\'Cambria Math\',\'Times New Roman\',\'Noto Serif CJK JP\',\'Yu Mincho\',serif">2</text><rect x="34.090955" y="1.589673" width="3.375378" height="0.194733" fill="#111827"/><rect x="34.090955" y="5.224695" width="3.375378" height="0.194733" fill="#111827"/><rect x="34.090955" y="1.589673" width="0.194733" height="3.829756" fill="#111827"/><rect x="37.271599" y="1.589673" width="0.194733" height="3.829756" fill="#111827"/></svg>';
 
     const VERTICAL_SPECIMEN_BY_LANG = {
       'ja': {
-        cap: '縦書きの表示例（行間固定・ルビ付き）',
+        cap: '上：横書き数式 ／ 下：縦書き（行間固定・ルビ）',
         lines: [
           '<p class="v-col is-lead-title"><span><ruby>行間<rt>ぎょうかん</rt></ruby>を<ruby>揃<rt>そろ</rt></ruby>え、<ruby>縦<rt>たて</rt></ruby>に<ruby>組<rt>く</rt></ruby>む。</span></p>',
-          '<p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがなを</span></p>',
-          '<p class="v-col"><span><ruby>入<rt>い</rt></ruby>れても、<ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが</span></p>',
-          '<p class="v-col"><span><ruby>広<rt>ひろ</rt></ruby>がることはありません。</span></p>',
-          '<p class="v-col"><span><ruby>書<rt>か</rt></ruby>いた<ruby>文章<rt>ぶんしょう</rt></ruby>をそのまま<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>み、</span></p>',
+          '<p class="v-col"><span><ruby>見出<rt>みだ</rt></ruby>しや<ruby>漢字<rt>かんじ</rt></ruby>のふりがな、</span></p>',
+          '<p class="v-col"><span><ruby>漢文<rt>かんぶん</rt></ruby>の<ruby>返<rt>かえ</rt></ruby>り<ruby>点<rt>てん</rt></ruby>を<ruby>入<rt>い</rt></ruby>れても</span></p>',
+          '<p class="v-col"><span><ruby>隣<rt>となり</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>だけが<ruby>広<rt>ひろ</rt></ruby>がらず、</span></p>',
           '<p class="v-col"><span><ruby>印刷<rt>いんさつ</rt></ruby>・<ruby>画像<rt>がぞう</rt></ruby>・ＨＴＭＬ・</span></p>',
-          '<p class="v-col"><span><ruby>縦書<rt>たてが</rt></ruby>き<ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>'
+          '<p class="v-col"><span><ruby>電子書籍<rt>でんししょせき</rt></ruby>へ<ruby>出力<rt>しゅつりょく</rt></ruby>します。</span></p>'
         ]
       },
       'zh-TW': {
-        cap: '直書顯示範例（固定行距・注音）',
+        cap: '上：橫排公式 ／ 下：直書（固定行距・注音）',
         lines: [
           '<p class="v-col is-lead-title"><span>對齊行距，端正直書。</span></p>',
-          '<p class="v-col"><span>即使加入標題或漢字注音，</span></p>',
-          '<p class="v-col"><span>亦不會只讓單行行距撐開，</span></p>',
+          '<p class="v-col"><span>加入標題、注音或返點，</span></p>',
+          '<p class="v-col"><span>亦不會令單行行距撐開，</span></p>',
           '<p class="v-col"><span>整頁行位始終保持整齊。</span></p>',
           '<p class="v-col"><span>直接匯入寫好的文件，</span></p>',
-          '<p class="v-col"><span>輸出列印、圖片、單檔網頁</span></p>',
-          '<p class="v-col"><span>與直書電子書。</span></p>'
+          '<p class="v-col"><span>輸出列印、網頁與電子書。</span></p>'
         ]
       },
       'zh-CN': {
-        cap: '竖排显示示例（固定行距・注音）',
+        cap: '上：横排公式 ／ 下：竖排（固定行距・注音）',
         lines: [
           '<p class="v-col is-lead-title"><span>对齐行距，端正竖排。</span></p>',
-          '<p class="v-col"><span>即使加入标题或汉字注音，</span></p>',
+          '<p class="v-col"><span>加入标题、注音或返点，</span></p>',
           '<p class="v-col"><span>也不会令单行行距失衡，</span></p>',
           '<p class="v-col"><span>整页行位始终保持整齐。</span></p>',
           '<p class="v-col"><span>直接导入写好的文档，</span></p>',
-          '<p class="v-col"><span>输出打印、图片、单文件网页</span></p>',
-          '<p class="v-col"><span>与竖排电子书。</span></p>'
+          '<p class="v-col"><span>输出打印、网页与电子书。</span></p>'
         ]
       },
       'ko': {
-        cap: '세로쓰기 표시 예 (줄간격 고정)',
+        cap: '위: 가로 수식 ／ 아래: 세로쓰기 (줄간격 고정)',
         lines: [
-          '<p class="v-col is-lead-title"><span>줄간격을 맞추어 세로로 조판하다.</span></p>',
-          '<p class="v-col"><span>제목이나 한자 독음을 넣어도</span></p>',
-          '<p class="v-col"><span>특정 줄만 벌어지지 않고</span></p>',
-          '<p class="v-col"><span>지면 전체의 줄 위치가 정렬됩니다.</span></p>',
-          '<p class="v-col"><span>작성한 글을 그대로 불러와</span></p>',
-          '<p class="v-col"><span>인쇄·이미지·단일 HTML·</span></p>',
-          '<p class="v-col"><span>세로쓰기 전자책으로 출력합니다.</span></p>'
+          '<p class="v-col is-lead-title"><span>줄간격을 맞춰 세로 조판.</span></p>',
+          '<p class="v-col"><span>제목이나 한자 독음을</span></p>',
+          '<p class="v-col"><span>넣어도 줄이 벌어지지 않고</span></p>',
+          '<p class="v-col"><span>지면 전체가 정렬됩니다.</span></p>',
+          '<p class="v-col"><span>작성한 글을 불러와</span></p>',
+          '<p class="v-col"><span>인쇄·HTML·전자책 출력.</span></p>'
         ]
       },
       'en': {
-        cap: 'Fixed Line-Spacing Layout Example',
+        cap: 'Top: LaTeX Math / Bottom: Fixed-Pitch Grid',
         lines: [
           '<p class="v-col is-lead-title"><span>Ruled-Grid Typesetting.</span></p>',
           '<p class="v-col"><span>Every line locks to a fixed mm</span></p>',
           '<p class="v-col"><span>baseline grid—headings, ruby,</span></p>',
           '<p class="v-col"><span>and columns stay aligned</span></p>',
-          '<p class="v-col"><span>without uneven stretching</span></p>',
-          '<p class="v-col"><span>or clipped ascenders.</span></p>'
+          '<p class="v-col"><span>without clipped ascenders.</span></p>'
         ]
       }
+    };
+
+    /* 14項目の統合ハブ定義（国語・理系教材を先頭強調、全機能ページ・全サンプル・全専用マニュアルを完全網羅） */
+    const HUB_CARDS_BASE = [
+      {
+        accent: 'red',
+        introHref: '/linealigned/kanbun-print.html',
+        thumb: '/images/paper-editor/kanbun_3box_closeup.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=exam_b4', label: { ja: '古文・漢文', en: 'Kanbun', 'zh-CN': '古文汉文', 'zh-TW': '古文漢文', ko: '고문·한문' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=korean', label: { ja: '多言語テスト', en: 'TW/KR Exam', 'zh-CN': '多语竖排试卷', 'zh-TW': '台韓直書試卷', ko: '다국어 시험지' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/kanbun-exam-guide.html', key: 'manual' }],
+        text: {
+          ja: ['国語・古文・漢文テスト', 'ふりがな、返り点・送り仮名、傍線、空欄枠、解答欄つきのB4横テストを作成できます。'],
+          en: ['Japanese & Kanbun Exam Sheets', 'Create B4 landscape exams with furigana, Kanbun return marks, outer side-lines, and blank boxes.'],
+          'zh-CN': ['语文·古文·汉文试卷', '制作含注音、汉文返点送假名、避开注音旁线、填空框与作答栏的 B4 横向试卷。'],
+          'zh-TW': ['國語・古文・漢文試卷', '製作含注音、漢文返點送假名、避開注音旁線、填空框與作答欄的 B4 橫向試卷。'],
+          ko: ['국어·고문·한문 시험지', '후리가나, 한문 반점·오쿠리가나, 방선, 빈칸 상자, 답안표가 포함된 B4 가로 시험지를 만듭니다.']
+        }
+      },
+      {
+        accent: 'blue',
+        introHref: '/linealigned/math-guide.html',
+        thumb: '/images/paper-editor/math_editor_panel_closeup.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=math', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/math-guide.html', key: 'manual' }],
+        text: {
+          ja: ['数学・物理・化学の数式（LaTeX）', '分数・ルート・積分・行列・化学反応式を、穴埋め枠とLaTeX記法の両方で入力できます。'],
+          en: ['Math, Physics & Chemistry (LaTeX)', 'Enter fractions, roots, integrals, matrices, and chemical equations via visual slots or LaTeX.'],
+          'zh-CN': ['数学·物理·化学公式（LaTeX）', '通过填空框与 LaTeX 语法双向输入分数、根号、积分、矩阵与化学反应式。'],
+          'zh-TW': ['數學・物理・化學公式（LaTeX）', '透過填空框與 LaTeX 語法雙向輸入分數、根號、積分、矩陣與化學反應式。'],
+          ko: ['수학·물리·화학 수식 (LaTeX)', '분수·루트·적분·행렬·화학 반응식을 빈칸 상자와 LaTeX 표기 모두로 입력할 수 있습니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/ai-guide.html',
+        thumb: '/images/paper-editor/ai_bridge_modal_closeup.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/?ai=1', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/ai-guide.html', key: 'manual' }],
+        text: {
+          ja: ['AI下書き連携', 'AIで作った下書きをそのまま紙面へ読み込み、縦書きや段組み・プリントに整えます。'],
+          en: ['AI Draft Integration', 'Load drafts generated with free browser AI straight into vertical pages, columns, or worksheets.'],
+          'zh-CN': ['AI草稿联动', '将常用免费 AI 生成的草稿直接读入版面，排成竖排、分栏或讲义试卷。'],
+          'zh-TW': ['AI草稿連動', '將常用免費 AI 產生的草稿直接讀入紙面，排成直書、分欄或講義試卷。'],
+          ko: ['AI 초안 연동', 'AI로 작성한 초안을 그대로 지면에 불러와 세로쓰기·다단·프린트로 정돈합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/paper-layout.html',
+        thumb: '/images/paper-editor/paper_medical_page1.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=paper_medical', label: { ja: '論文', en: 'Paper', 'zh-CN': '论文', 'zh-TW': '論文', ko: '논문' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=paper_patent', label: { ja: '特許明細書', en: 'Patent', 'zh-CN': '专利说明书', 'zh-TW': '專利說明書', ko: '특허명세서' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=all_tags', label: { ja: '全機能見本', en: 'All Features', 'zh-CN': '全功能范例', 'zh-TW': '全功能範例', ko: '전체 기능' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/column-paper-guide.html', key: 'manual' }],
+        text: {
+          ja: ['行間固定・2段／3段組み・論文', '見出しやルビを入れても行間が広がらず、左右の段で行の位置が揃う論文・技術資料を組めます。'],
+          en: ['Fixed Pitch, 2/3 Columns & Papers', 'Keep rows aligned across columns with footnotes and headings that never bloat or clip.'],
+          'zh-CN': ['固定行距·双栏／三栏·论文', '加入标题或注音也不会撑开单行，轻松编排左右行位对齐的学术论文与技术文档。'],
+          'zh-TW': ['固定行距・2欄／3欄・論文', '加入標題或注音也不會撐開單行，輕鬆編排左右行位對齊的學術論文與技術文件。'],
+          ko: ['줄간격 고정·2단/3단·논문', '제목이나 루비를 넣어도 줄이 벌어지지 않으며 좌우 단의 줄 위치가 맞는 논문을 조판합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/gdoc-word-import.html',
+        thumb: '/images/paper-editor/manual_02_import_4formats_boxes.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=contract', label: { ja: '契約書・署名欄', en: 'Contract', 'zh-CN': '合同签署栏', 'zh-TW': '合約簽署欄', ko: '계약서·서명란' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/file-guide.html', key: 'manual' }],
+        text: {
+          ja: ['Word・Googleドキュメントの読み込み', 'Word（.docx）やGoogleドキュメントの見出し・表・数式・署名欄を読み込んで整えます。'],
+          en: ['Word & Google Docs Import', 'Import headings, tables, Word equations, and signature blocks from .docx or Google Docs.'],
+          'zh-CN': ['读取 Word 与 Google 文档', '保留标题、表格、公式与签署栏格式导入 Word（.docx）与 Google 文档。'],
+          'zh-TW': ['讀取 Word 與 Google 文件', '保留標題、表格、公式與簽署欄格式匯入 Word（.docx）與 Google 文件。'],
+          ko: ['Word·Google 문서 불러오기', 'Word(.docx)와 Google 문서의 제목·표·수식·서명란을 그대로 불러와 정돈합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/genko-markdown.html',
+        thumb: '/images/paper-editor/md_imported_vertical_closeup.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=gsite_genko', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/genko-markdown-guide.html', key: 'manual' }],
+        text: {
+          ja: ['原稿用紙・Markdownの読み込み', 'Markdown（.md）やテキスト（.txt）を読み込み、200字・400字詰め原稿用紙として組めます。'],
+          en: ['Manuscript Grid & Markdown Import', 'Import Markdown (.md) or plain text (.txt) directly into 200- or 400-cell manuscript grids.'],
+          'zh-CN': ['方格稿纸·读取 Markdown', '导入 Markdown（.md）或纯文本（.txt），一键排为 200 字或 400 字方格稿纸。'],
+          'zh-TW': ['原稿紙・讀取 Markdown', '匯入 Markdown（.md）或純文字（.txt），直接排為 200 字或 400 字原稿紙。'],
+          ko: ['원고지·Markdown 불러오기', 'Markdown(.md)이나 텍스트(.txt)를 불러와 200자·400자 원고지로 조판할 수 있습니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/novel-kindle.html',
+        thumb: '/images/paper-editor/15_novel_b6_spread.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=novel', label: { ja: '小説', en: 'Novel', 'zh-CN': '小说', 'zh-TW': '小說', ko: '소설' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=gsite_novel', label: { ja: '試し読み', en: 'Web Preview', 'zh-CN': '网页试读', 'zh-TW': '網頁試讀', ko: '미리보기' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=script', label: { ja: '台本', en: 'Script', 'zh-CN': '剧本', 'zh-TW': '劇本', ko: '대본' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/novel-epub-manual.html', key: 'manual' }],
+        text: {
+          ja: ['縦書き小説・電子書籍（EPUB 3）', '書籍サイズでのど余白やページ番号を設定し、表紙・目次つきの縦書きEPUB 3を書き出せます。'],
+          en: ['Vertical Novels, Scripts & EPUB 3', 'Set book trim sizes, spine gutters, and page numbers, and export vertical EPUB 3 eBooks.'],
+          'zh-CN': ['竖排小说·剧本·电子书（EPUB 3）', '设置书籍开本、装订边距与页码，导出含封面与目录的竖排 EPUB 3 电子书。'],
+          'zh-TW': ['直書小說・劇本・電子書（EPUB 3）', '設定書籍開本、裝訂邊距與頁碼，匯出含封面與目錄的直書 EPUB 3 電子書。'],
+          ko: ['세로쓰기 소설·전자책 (EPUB 3)', '서적 판형과 제본 여백·쪽번호를 설정하고 표지·목차가 포함된 EPUB 3를 내보냅니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/school-newspaper.html',
+        thumb: '/images/paper-editor/manual_03_mixed_hv_boxes_and_reorder.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=newspaper', label: { ja: '会報', en: 'Bulletin', 'zh-CN': '会讯', 'zh-TW': '會訊', ko: '회보' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=image_layout', label: { ja: '画像配置', en: 'Image Wrap', 'zh-CN': '图片配置', 'zh-TW': '圖片配置', ko: '이미지 배치' } }
+        ],
+        manuals: [
+          { href: 'https://linealigned.wasabikarashi.com/manual/blocks-guide.html', label: { ja: '枠追加', en: 'Blocks', 'zh-CN': '区块', 'zh-TW': '區塊', ko: '상자 추가' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/table-guide.html', label: { ja: '表編集', en: 'Tables', 'zh-CN': '表格', 'zh-TW': '表格', ko: '표 편집' } },
+          { href: 'https://linealigned.wasabikarashi.com/manual/image-watermark-guide.html', label: { ja: '画像配置', en: 'Images', 'zh-CN': '图片', 'zh-TW': '圖片', ko: '이미지' } }
+        ],
+        text: {
+          ja: ['会報・広報紙（縦書き・横書き・表・画像の混在）', '1ページの中に縦書き枠、横書き枠、縦書き表、画像を並べて配置できます。'],
+          en: ['Newsletters (Mixed Blocks, Tables & Images)', 'Combine vertical text, horizontal callouts, right-to-left vertical tables, and wrapped images.'],
+          'zh-CN': ['会讯·宣传报（竖排·横排·表格·图片混排）', '在同一页内自由组合竖排框、横排框、竖排表格与环绕图片。'],
+          'zh-TW': ['會訊・宣傳報（直書・橫書・表格・圖片混排）', '在同一頁內自由組合直書框、橫書框、直書表格與文繞圖。'],
+          ko: ['회보·홍보지 (세로·가로·표·이미지 혼합)', '한 페이지 안에 세로 상자, 가로 상자, 세로쓰기 표, 이미지를 함께 배치할 수 있습니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/vertical-html.html',
+        thumb: '/images/paper-editor/v121311_oshinagaki_frame_watermark.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=oshinagaki', label: { ja: 'B5お品書き', en: 'B5 Menu', 'zh-CN': 'B5菜单', 'zh-TW': 'B5菜單', ko: 'B5 메뉴판' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=gsite_oshinagaki', label: { ja: 'Webお品書き', en: 'Web Menu', 'zh-CN': '网页菜单', 'zh-TW': '網頁菜單', ko: '웹 메뉴판' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/oshinagaki-html-guide.html', key: 'manual' }],
+        text: {
+          ja: ['お品書き・Webページ書き出し（書体内蔵HTML）', '飾り枠の透かしと縦書き表でお品書きを作り、選んだ書体を埋め込んだHTMLや画像に出力できます。'],
+          en: ['Menus & Font-Embedded HTML Export', 'Build framed vertical menus and export self-contained HTML pages that keep your chosen fonts.'],
+          'zh-CN': ['竖排菜单·网页导出（内嵌字体HTML）', '用花边框水印与竖排表制作菜单，导出内嵌所选字体的 HTML 网页或高清图片。'],
+          'zh-TW': ['直書菜單・網頁匯出（內嵌字體HTML）', '以花邊框浮水印與直書表製作菜單，匯出內嵌所選字體的 HTML 網頁或圖片。'],
+          ko: ['세로 메뉴판·웹페이지 출력 (서체 내장 HTML)', '장식 테두리와 세로 표로 메뉴판을 만들고 선택한 서체를 내장한 HTML로 출력합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/envelope-noshi.html',
+        thumb: '/images/paper-editor/showcase_noshi_4types.png',
+        samples: [
+          { href: 'https://linealigned.wasabikarashi.com/?sample=certificate', label: { ja: '賞状', en: 'Certificate', 'zh-CN': '奖状', 'zh-TW': '獎狀', ko: '상장' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=ceremony', label: { ja: '式辞', en: 'Speech', 'zh-CN': '致词', 'zh-TW': '致詞', ko: '식사' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=guestbook', label: { ja: '芳名帳', en: 'Guestbook', 'zh-CN': '芳名录', 'zh-TW': '芳名錄', ko: '방명록' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=noshi', label: { ja: 'のし紙', en: 'Noshi', 'zh-CN': '礼签纸', 'zh-TW': '熨斗紙', ko: '노시가미' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=envelope', label: { ja: '縦封筒', en: 'V-Envelope', 'zh-CN': '竖信封', 'zh-TW': '直信封', ko: '세로봉투' } },
+          { href: 'https://linealigned.wasabikarashi.com/?sample=envelope_yoko', label: { ja: '横封筒', en: 'H-Envelope', 'zh-CN': '横信封', 'zh-TW': '橫信封', ko: '가로봉투' } }
+        ],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/ceremony-envelope-guide.html', key: 'manual' }],
+        text: {
+          ja: ['賞状・のし紙・封筒・式辞', '飾り枠つきの賞状、表書きを編集できるのし紙、封筒宛名、式辞・芳名帳を印刷できます。'],
+          en: ['Certificates, Noshi, Envelopes & Speeches', 'Print ornamental certificates, gift-wrap noshi, foldable A4 envelopes, speeches, and guestbooks.'],
+          'zh-CN': ['奖状·礼签·信封·典礼致词', '打印带花边框奖状、可改表书姓名的礼签纸、A4折叠信封、致词与签到簿。'],
+          'zh-TW': ['獎狀・熨斗紙・信封・典禮致詞', '列印附花邊框獎狀、可改表書姓名的熨斗紙、A4摺疊信封、致詞與簽名簿。'],
+          ko: ['상장·노시가미·봉투·식사', '장식 테두리 상장, 표제 편집 노시가미, 정형 봉투, 식사·방명록을 인쇄할 수 있습니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/program-postcard.html',
+        thumb: '/images/paper-editor/postcard_invitation.svg',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=postcard', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/postcard-program-guide.html', key: 'manual' }],
+        text: {
+          ja: ['はがき・番組表・プログラム', '案内はがきやイベントの進行表・プログラムを用紙サイズに合わせて作成できます。'],
+          en: ['Postcards, Event Programs & Schedules', 'Design vertical greeting postcards and multi-tier stage or event programs to exact paper sizes.'],
+          'zh-CN': ['明信片·节目单·活动日程', '按明信片与各类纸张尺寸制作竖排邀请函与活动节目单。'],
+          'zh-TW': ['明信片・節目表・活動流程', '依明信片與各類紙張尺寸製作直書邀請函與活動節目表。'],
+          ko: ['엽서·프로그램·진행표', '안내 엽서나 행사 진행표·프로그램을 용지 크기에 맞춰 작성할 수 있습니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/android-tablet.html',
+        thumb: '/images/paper-editor/mobile_write_01_genko_board.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/?sample=gsite_genko', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/mobile-tablet-guide.html', key: 'manual' }],
+        text: {
+          ja: ['タブレット・スマホでのブラウザ執筆', 'iPadやSurfaceがなくても、Androidタブレット・スマホ・PCのブラウザでそのまま執筆できます。'],
+          en: ['Browser Writing on Tablets & Phones', 'Write and pinch-zoom smoothly in Android tablet, smartphone, Chromebook, and PC browsers.'],
+          'zh-CN': ['平板与手机浏览器直接撰写', '无需 iPad 或 Surface，在 Android 平板、手机与电脑浏览器中即可顺畅撰写。'],
+          'zh-TW': ['平板與手機瀏覽器直接撰寫', '無須 iPad 或 Surface，在 Android 平板、手機與電腦瀏覽器中即可順暢撰寫。'],
+          ko: ['태블릿·스마트폰 브라우저 집필', 'iPad나 Surface 없이도 Android 태블릿·스마트폰·PC 브라우저에서 그대로 집필합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/koubunsho.html',
+        thumb: '/images/paper-editor/koubunsho_01_naiyo_vertical.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/koubunsho/', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/koubunsho-guide.html', key: 'manual' }],
+        text: {
+          ja: ['内容証明・罫紙・裁判書面', '文字数・行数規定に沿った内容証明郵便、定番罫紙、裁判書面をブラウザ内で作成できます。'],
+          en: ['Certified Mail, Ruled & Pleading Paper', 'Browser-local editor for character-counted certified mail, ruled forms, and 28-line pleading paper.'],
+          'zh-CN': ['内容证明·罫纸·裁判书状', '在浏览器本地制作符合字数行数规定的内容证明、经典红蓝罫纸与法庭书状。'],
+          'zh-TW': ['內容證明・罫紙・裁判書狀', '於瀏覽器本機製作符合字數行數規定的內容證明、經典紅藍罫紙與法庭書狀。'],
+          ko: ['내용증명·괘지·재판 서면', '글자 수·행수 규정에 맞춘 내용증명, 정통 괘지, 재판 서면을 브라우저 내에서 작성합니다.']
+        }
+      },
+      {
+        introHref: '/linealigned/souzoku.html',
+        thumb: '/images/paper-editor/souzoku_01_heir_ui.png',
+        samples: [{ href: 'https://linealigned.wasabikarashi.com/souzoku/', key: 'try' }],
+        manuals: [{ href: 'https://linealigned.wasabikarashi.com/manual/souzoku-guide.html', key: 'manual' }],
+        text: {
+          ja: ['遺言書保管・相続一覧図', '法務局の保管制度に沿った遺言書・財産目録と、法定相続情報一覧図をブラウザ内で作成できます。'],
+          en: ['Wills Inventory & Inheritance Charts', 'Browser-local tool for statutory will inventories, ruled sheets, and legal heir relationship trees.'],
+          'zh-CN': ['遗嘱保管·法定继承一览图', '在浏览器本地制作符合法务局留白规定的财产目录、自书罫线纸与继承树状图。'],
+          'zh-TW': ['遺囑保管・法定繼承一覽圖', '於瀏覽器本機製作符合法務局留白規定的財產目錄、自書罫線紙與繼承樹狀圖。'],
+          ko: ['유언서 보관·상속 일람도', '법무국 보관 제도에 맞춘 재산목록·자서용 용지와 법정상속정보 일람도를 작성합니다.']
+        }
+      }
+    ];
+
+    const HUB_COMMON_LABELS = {
+      ja: { intro: '機能紹介', try: 'サンプルを試す', sampleGroup: 'サンプル', manual: '画面付きマニュアル', parenOpen: '（', parenClose: '）' },
+      en: { intro: 'Overview', try: 'Try Sample', sampleGroup: 'Samples', manual: 'Visual Manual', parenOpen: ' (', parenClose: ')' },
+      'zh-CN': { intro: '功能介绍', try: '试用范例', sampleGroup: '范例', manual: '画面图解手册', parenOpen: '（', parenClose: '）' },
+      'zh-TW': { intro: '功能介紹', try: '試用範例', sampleGroup: '範例', manual: '畫面圖解手冊', parenOpen: '（', parenClose: '）' },
+      ko: { intro: '기능 소개', try: '샘플 체험', sampleGroup: '샘플', manual: '화면 매뉴얼', parenOpen: '(', parenClose: ')' }
     };
 
     const PORTAL_I18N = {
@@ -1874,71 +2029,26 @@
         specLblIn: '読込形式',
         specLblOut: '出力形式',
         toolsHeading: 'ツール',
-        toolsSub: 'ブラウザですぐ使える行間固定・縦書き組版ソフト',
-        laTitle: 'Line-aligned — 行間固定・縦書き組版ソフト',
-        laS1: '1. iPad・Surface不要。Androidタブレット・スマホ・PCのブラウザでそのまま使える。',
-        laS2: '2. Word（.docx）・Googleドキュメント・Markdown（.md）・テキストをインポート。',
-        laS3: '3. ルーズリーフのように行間固定（左右の行が揃う2段・3段組み）。',
-        laS4: '4. 縦書きとふりがな・漢文（返り点・送り仮名）・数式・原稿用紙も簡単に。',
-        laS5: '5. 印刷（PDF）・画像（PNG）・HTMLエクスポート・電子書籍（EPUB 3 対応）。',
-        laLead: '見出しやふりがなを入れても特定の行だけ行間が広がらず、文字が欠けることもなくページ全体で行の位置が揃います。印刷・SNS画像・HTMLエクスポート・Kindle向け縦書き電子書籍までブラウザだけで完結します。',
-        laTrust: 'インストール不要・Googleアカウント不要で、Androidタブレット・スマホ・Mac・Windows・Chromebook のブラウザからそのまま執筆できます（買い切り $7.00 ／ Googleドキュメント読込・ドライブ保存を使う方のみ、その操作時だけGoogle連携を使用）。',
-        laGwmLink: 'Google Workspace Marketplace 掲載（右上9点メニューに追加可）→',
-        laBtnApp: '無料で始める',
-        laBtnDetail: '詳しい説明・全22サンプルを見る',
-        laBtnManual: '使い方説明書（画面拡大ガイド）',
+        toolsSub: '行間固定・縦書き組版ソフト',
+        laTitle: 'Line-aligned',
+        points: [
+          '・<strong>国語教材の作成</strong>：縦書き、ふりがな、原稿用紙、漢文（返り点・レ点）に対応',
+          '・<strong>理系教材の作成</strong>：数学・物理・化学の数式（LaTeX）や穴埋め枠の入力',
+          '・<strong>行が揃う基本レイアウト</strong>：ルーズリーフのように行間を固定、2段・3段組みでも左右の行がピタッと整列',
+          '・<strong>AI下書き連携</strong>：AIで作った原稿をそのまま紙面へ反映',
+          '・<strong>既存ファイルの読み込み</strong>：Word、Googleドキュメント、Markdown、テキストに対応',
+          '・<strong>多彩な書き出し</strong>：印刷用PDF、画像（PNG）、Webページ（HTML）、電子書籍（EPUB 3）',
+          '・<strong>ブラウザですぐ利用</strong>：インストール不要でPC・タブレット・スマホに対応、<a href="' + GWM_LISTING_URL + '" target="_blank" rel="noopener">Google Workspace Marketplace 掲載</a>'
+        ],
+        laBtnApp: '無料で試す',
         laBtnBuy: '製品版を購入（$7.00）',
-        laVisH0: '1. Word（.docx）・Googleドキュメントをインポート',
-        laVisH1: '2. Markdown（.md）・テキスト（.txt）をインポート',
-        laVisH2: '3. ルーズリーフのように行間固定',
-        laVisH3: '4. 左右の行が揃う2段・3段組み',
-        laVisH4: '5. 縦書き枠・横書き枠・表・画像を1ページに配置',
-        laVisH5: '6. ふりがな・漢文訓読・テスト・数式組版',
-        laVisH6: '7. 印刷（PDF）・画像（PNG）出力',
-        laVisH7: '8. HTMLエクスポート（選んだ書体のまま表示）',
-        laVisH8: '9. 縦書き電子書籍（EPUB 3 対応）',
-        laVisH9: '10. Androidタブレット・スマホ・PCのブラウザでそのまま執筆',
-        laBaCap0: '左：見出し・ルビ・表などの書式対応早見図 ／ 右：罫線グリッドに沿った枠として読み込み',
-        laBaCap1: '左：Markdown（.md）の原本 ／ 右：読み込み後の縦書き紙面（見出し・ルビ・箇条書きを反映）',
-        laBaCap2: '左：Wordの固定行間（見出し・ルビが欠ける） ／ 右：Line-aligned（文字が欠けず行の位置が揃う）',
-        laBaCap3: '左：論文・学会予稿（1段表題＋2段本文＋脚注） ／ 右：特許明細書・技術資料の2段組み',
-        laBaCap4: '左：縦横枠の混在配置と並び替え（会報・広報紙） ／ 右：右から左へ並ぶ縦書き表エディタ',
-        laBaCap5: '左：漢字を囲む3枠の漢文・国語テスト組版 ／ 右：四角い穴埋め枠とLaTeXが連動する「＋数式」パネル',
-        laBaCap6: '左：書籍判型・のど余白・柱・ページ番号設定 ／ 右：表書き・氏名を編集できるA4のし紙見本',
-        laBaCap7: '左：飾り枠透かしと枠線なし縦書き表のお品書き ／ 右：書体を埋め込んだHTMLエクスポートのWeb表示',
-        laBaCap8: '左：B6判・縦書き小説の見開き紙面 ／ 右：表紙・自動目次・奥付つきのEPUB 3 書き出し設定',
-        laBaCap9: '左：iPad・Surface不要、Androidブラウザで原稿用紙表示＆ピンチ拡大 ／ 右：キーボードに隠れない執筆画面',
-        laFeatHeading: '主な特徴（1〜6）：読み込みと行間固定・縦書き',
-        laFeatNote: '画像クリックで拡大・見出しクリックで詳細へ移動',
-        laFeatHeading2: '主な特徴（7〜10）：印刷・HTML・電子書籍とスマホ執筆',
-        laFeatNote2: '印刷・単一HTML・EPUB 3・Android／スマホ対応',
-        licFreeTitle: '無料お試し版（登録・ログイン不要）',
-        licFreeDesc: '全編集機能・全22サンプル・Word / Markdown / テキストの読み込み・1ページ分の保存と印刷を回数制限なく試せます。',
-        licPaidTitle: '製品版永久ライセンス（買い切り）',
-        licPaidDesc: '複数ページ制限を解除し、冊子印刷（PDF）・全ページPNG・HTMLエクスポート・縦書きEPUB 3出力が無制限になります。',
-        laSmpHeading: 'ブラウザですぐ開ける代表サンプル（登録・Googleログイン不要）',
-        laSmpNote: '押すとサンプル入りのエディタが開きます',
-        laSmpT0: '全機能見本（段組・表・ルビ・脚注）',
-        laSmpS0: '見出し・2〜3段組・縦横表・囲み枠・画像を網羅',
-        laSmpT1: '古文・漢文・国語問題（B4横）',
-        laSmpS1: '合体返り点・ルビ外傍線・波線・空欄枠・解答表',
-        laSmpT2: '原稿用紙・スマホ幅（200字詰め）',
-        laSmpS2: '緑マス目・ルビ欄つき小説・エッセイ（Googleサイト対応）',
-        laSmpT3: '縦書き小説・B6判（のど余白・EPUB 3 対応）',
-        laSmpS3: '.txt / .md インポート・文庫〜A5書籍判型・Kindle出力',
-        laSmpT4: '縦書きお品書き（B5縦・飾り枠）',
-        laSmpS4: '全面透かし飾り枠＋料理名・価格の上下揃え縦書き表',
-        laSmpT5: '会報・広報紙（縦書き＋横書き＋表）',
-        laSmpS5: '題字＋縦書き記事＋横書き囲み枠の混在レイアウト',
-        laSmpT6: '賞状・証書・辞令・命名書（A4縦）',
-        laSmpS6: '金茶飾り枠透かし・表彰状／修了証／社訓など5種',
-        laSmpT7: '数学・理科プリント（分数・ルート・∑・∫・行列）',
-        laSmpS7: '穴埋め枠・LaTeX連動・地の文の「＝」と揃う数式組版',
-        laSmpT8: '台湾直書・韓国縦書テスト（B4横）',
-        laSmpS8: '中央句読点・注音＋韓漢ルビ・傍線・空欄枠・解答表',
-        laBtnAppBot: '新規作成・ローカルファイルをインポート',
-        laBtnMoreLp: '全22サンプル・詳しい説明を見る',
-        laBtnBuyBot: '製品版を購入（買い切り $7.00）',
+        laHubHeading: '機能・サンプル・マニュアル',
+        laHubNote: '画面付きマニュアルをクリックすると、詳しい解説と印刷用ページが開きます',
+        laPriceHeading: '料金',
+        licFreeTitle: '無料お試し',
+        licFreeDesc: '編集機能、サンプル、ファイル読み込み、1ページ分の保存と印刷を試せます。',
+        licPaidTitle: '買い切りライセンス',
+        licPaidDesc: '複数ページの印刷（PDF）、全ページ画像（PNG）、HTML出力、電子書籍（EPUB 3）出力が使えます。',
         readingHeading: 'よみもの',
         readingSub: '歴史地図と連動して読む古典・世界文学シリーズ',
         tkTitle: '地図と一緒によむ三国志',
@@ -1995,71 +2105,26 @@
         specLblIn: 'Import',
         specLblOut: 'Export',
         toolsHeading: 'Tools',
-        toolsSub: 'Browser-based fixed line-spacing and vertical typesetting software',
-        laTitle: 'Line-aligned — Fixed Line-Spacing & Vertical Typesetting App',
-        laS1: '1. No iPad or Surface needed. Write directly in Android tablet, phone, and PC browsers.',
-        laS2: '2. Import Word (.docx), Google Docs, Markdown (.md), and plain text (.txt).',
-        laS3: '3. Fixed line spacing like ruled loose-leaf paper (aligned 2- and 3-column rows).',
-        laS4: '4. Vertical writing, furigana, Kanbun marks, math equations, and manuscript grids.',
-        laS5: '5. Export to Print (PDF), Image (PNG), HTML Export, and Vertical eBook (EPUB 3).',
-        laLead: 'Even with large headings or ruby annotations, single lines never stretch unevenly and text never clips—keeping row positions aligned across the page. From printouts and images to HTML export and vertical EPUB 3 books, everything runs in your browser.',
-        laTrust: 'No installation or Google account required—write directly in your Android tablet, phone, Mac, Windows, or Chromebook browser ($7.00 one-time purchase; Google sign-in is used only when opening Google Docs or saving to Google Drive).',
-        laGwmLink: 'Listed on Google Workspace Marketplace (9-dot menu launcher) →',
-        laBtnApp: 'Start Free',
-        laBtnDetail: 'Details & All 22 Samples',
-        laBtnManual: 'User Manual (Interactive Guide)',
-        laBtnBuy: 'Buy License ($7.00)',
-        laVisH0: '1. Import Word (.docx) & Google Docs',
-        laVisH1: '2. Import Markdown (.md) & Plain Text (.txt)',
-        laVisH2: '3. Fixed Line Spacing Like Ruled Loose-Leaf Paper',
-        laVisH3: '4. 2- & 3-Column Layouts with Aligned Rows',
-        laVisH4: '5. Combine Vertical/Horizontal Blocks, Tables & Images',
-        laVisH5: '6. Furigana, Kanbun Marks, Exams & Math Equations',
-        laVisH6: '7. Print (PDF) & Image (PNG) Export',
-        laVisH7: '8. HTML Export (Preserves Selected Fonts)',
-        laVisH8: '9. Vertical eBook (EPUB 3)',
-        laVisH9: '10. Write Directly in Android Tablet, Phone & PC Browsers',
-        laBaCap0: 'Left: Supported formatting tags overview / Right: Flowed into ruled grid blocks',
-        laBaCap1: 'Left: Raw Markdown (.md) source / Right: Imported vertical layout (headings, ruby & lists)',
-        laBaCap2: 'Left: Fixed line spacing in Word (clipped) / Right: Line-aligned (no clipping, rows stay aligned)',
-        laBaCap3: 'Left: Academic paper (1-col title + 2-col body + footnotes) / Right: Patent & technical spec',
-        laBaCap4: 'Left: Mixed blocks for newsletters & bulletins / Right: Right-to-left vertical table editor',
-        laBaCap5: 'Left: 3-box Kanbun & exam sheets / Right: Fill-in-the-blank +Math panel synced with LaTeX',
-        laBaCap6: 'Left: Book trim sizes, spine gutters & page numbers / Right: Editable A4 print templates',
-        laBaCap7: 'Left: B5 vertical menu with border watermark / Right: Identical Web display via HTML export',
-        laBaCap8: 'Left: B6 vertical novel spread / Right: EPUB 3 export with cover, auto TOC & colophon',
-        laBaCap9: 'Left: Manuscript grid & pinch-zoom in Android browser / Right: Clean writing area above keyboard',
-        laFeatHeading: '10 Key Features I: Document Import & Ruled Typesetting (1–6)',
-        laFeatNote: 'Click any image to enlarge · click headings for details',
-        laFeatHeading2: '10 Key Features II: 4 Export Formats & Mobile Writing (7–10)',
-        laFeatNote2: 'Print / PDF · Single HTML · EPUB 3 · Mobile & Tablet',
-        licFreeTitle: 'Free Trial Mode (No Sign-Up Needed)',
-        licFreeDesc: 'Try all editing features, all 22 samples, local file import (.docx / .md / .txt), and single-page export without time limits.',
-        licPaidTitle: 'Full Lifetime License (One-Time Purchase)',
-        licPaidDesc: 'Unlocks multi-page export for Print (PDF), all-page PNG images, font-embedded HTML export, and vertical EPUB 3 eBooks.',
-        laSmpHeading: 'Featured Live Samples (No Sign-Up or Google Login)',
-        laSmpNote: 'Click any item to launch the editor with that sample',
-        laSmpT0: 'All-Features Sample (Columns, Tables, Ruby & Footnotes)',
-        laSmpS0: 'Headings, 2/3 columns, merged tables, callouts & images',
-        laSmpT1: 'Classical Japanese & Kanbun Exam (B4 Landscape)',
-        laSmpS1: 'Combined return marks, outer side-lines, blank boxes & answer table',
-        laSmpT2: 'Mobile-Width Manuscript Grid (200 Cells)',
-        laSmpS2: '10×20 green ruled grid with ruby lane (ready for Google Sites)',
-        laSmpT3: 'Vertical Novel · B6 Book (Gutter & EPUB 3)',
-        laSmpS3: '.txt / .md import, 5 book trim sizes & Kindle export',
-        laSmpT4: 'Vertical Restaurant Menu (B5 + Frame Watermark)',
-        laSmpS4: 'Decorative border watermark + aligned dish & price vertical table',
-        laSmpT5: 'Newsletter & Bulletin (Vertical + Horizontal + Table)',
-        laSmpS5: 'Banner + vertical articles + stacked horizontal callout boxes',
-        laSmpT6: 'Certificates, Appointments & Motto (A4, 5 Types)',
-        laSmpS6: 'Gold-brown frame watermark for awards, diplomas & mottos',
-        laSmpT7: 'Math & Science Worksheet (Fractions, Roots, ∑, ∫, Matrices)',
-        laSmpS7: 'Visual slot & LaTeX sync · fraction bars aligned to body "="',
-        laSmpT8: 'Taiwan & Korean Vertical Exam (B4 Landscape)',
-        laSmpS8: 'Centered marks & Bopomofo + Hanja ruby, side-lines & blanks',
-        laBtnAppBot: 'New Document / Import Local File',
-        laBtnMoreLp: 'View All 22 Samples & Details',
-        laBtnBuyBot: 'Buy License ($7.00 One-Time)',
+        toolsSub: 'Fixed Line-Spacing & Vertical Typesetting App',
+        laTitle: 'Line-aligned',
+        points: [
+          '· <strong>Language Worksheets</strong>: Vertical writing, furigana, manuscript grids, and Kanbun marks',
+          '· <strong>STEM Worksheets</strong>: Math, physics, and chemistry equations (LaTeX) with visual fill-in slots',
+          '· <strong>Aligned Base Layout</strong>: Lock line spacing like ruled loose-leaf paper so 2- and 3-column rows stay aligned',
+          '· <strong>AI Draft Integration</strong>: Load drafts created with your everyday AI directly onto the page',
+          '· <strong>Import Existing Files</strong>: Supports Word (.docx), Google Docs, Markdown (.md), and plain text',
+          '· <strong>Versatile Export</strong>: Print PDF, PNG images, font-embedded HTML pages, and EPUB 3 eBooks',
+          '· <strong>Instant Browser Use</strong>: No install needed on PC, tablet, or phone · <a href="' + GWM_LISTING_URL + '" target="_blank" rel="noopener">Listed on Google Workspace Marketplace</a>'
+        ],
+        laBtnApp: 'Try for Free',
+        laBtnBuy: 'Buy Full Version ($7.00)',
+        laHubHeading: 'Features, Samples & Visual Manuals',
+        laHubNote: 'Click any visual manual to open screen-by-screen explanations and a printable PDF page',
+        laPriceHeading: 'Pricing',
+        licFreeTitle: 'Free Trial',
+        licFreeDesc: 'Try editing tools, samples, file import, and single-page saving and printing.',
+        licPaidTitle: 'One-Time License',
+        licPaidDesc: 'Unlocks multi-page Print (PDF), all-page PNG images, HTML export, and EPUB 3 eBook export.',
         readingHeading: 'Classics',
         readingSub: 'Classical & world literature readers linked with historical maps',
         tkTitle: 'Reading the Three Kingdoms with Maps',
@@ -2115,72 +2180,27 @@
         specLblPitch: '行距范围',
         specLblIn: '导入格式',
         specLblOut: '输出格式',
-        toolsHeading: '排版工具',
-        toolsSub: '打开浏览器即可使用的固定行距与竖排排版软件',
-        laTitle: 'Line-aligned — 固定行距与竖排排版软件',
-        laS1: '1. 无需 iPad 或 Surface，Android 平板、手机与电脑浏览器皆可直接使用。',
-        laS2: '2. 导入 Word（.docx）、Google 文档、Markdown（.md）与纯文本。',
-        laS3: '3. 像活页横线纸一样固定行距（左右行位对齐的双栏·三栏排版）。',
-        laS4: '4. 轻松编排竖排文字、注音、汉文训读（返点·送假名）、数式与方格稿纸。',
-        laS5: '5. 支持打印（PDF）、图片（PNG）、HTML 导出与竖排电子书（EPUB 3）。',
-        laLead: '加入大标题或注音时不会令单行行距失衡，文字也不会被裁切，整页行位保持整齐一致。从门店印刷、图片导出到 HTML 导出与竖排电子书，在浏览器中即可完成。',
-        laTrust: '免安装、无需 Google 账号，在 Android 平板、手机、Mac、Windows、Chromebook 浏览器中即可直接撰写与试用（买断制 $7.00；仅在读取 Google 文档或保存至云端硬盘时使用 Google 授权）。',
-        laGwmLink: '已上架 Google Workspace Marketplace（可加入右上角九宫格菜单）→',
-        laBtnApp: '免费开始',
-        laBtnDetail: '查看详细说明与全部 22 个范例',
-        laBtnManual: '操作说明书（画面放大指南）',
+        toolsHeading: '工具',
+        toolsSub: '固定行距与竖排排版软件',
+        laTitle: 'Line-aligned',
+        points: [
+          '・<strong>语文教材制作</strong>：支持竖排、注音、方格稿纸与汉文训读（返点）',
+          '・<strong>理科教材制作</strong>：支持数学·物理·化学公式（LaTeX）与填空框输入',
+          '・<strong>行位整齐的基础版面</strong>：像活页纸一样固定行距，双栏·三栏排版左右行位保持整齐',
+          '・<strong>AI草稿联动</strong>：将 AI 生成的文稿直接反映到版面',
+          '・<strong>读取既有文件</strong>：支持 Word、Google 文档、Markdown 与纯文本',
+          '・<strong>多样导出格式</strong>：打印 PDF、图片（PNG）、网页（HTML）、电子书（EPUB 3）',
+          '・<strong>打开浏览器即用</strong>：免安装支持电脑·平板·手机，<a href="' + GWM_LISTING_URL + '" target="_blank" rel="noopener">已上架 Google Workspace Marketplace</a>'
+        ],
+        laBtnApp: '免费试用',
         laBtnBuy: '购买正式版（$7.00）',
-        laVisH0: '1. 导入 Word（.docx）与 Google 文档',
-        laVisH1: '2. 导入 Markdown（.md）与纯文本（.txt）',
-        laVisH2: '3. 像活页横线纸一样固定行距',
-        laVisH3: '4. 左右行位对齐的双栏·三栏排版',
-        laVisH4: '5. 同一页混排竖排框·横排框·表格与图片',
-        laVisH5: '6. 注音·汉文训读·试卷与数式排版',
-        laVisH6: '7. 打印（PDF）与图片（PNG）输出',
-        laVisH7: '8. HTML 导出（保留所选字体外观）',
-        laVisH8: '9. 竖排电子书（支持 EPUB 3）',
-        laVisH9: '10. 在 Android 平板、手机与电脑浏览器直接撰写',
-        laBaCap0: '左：标题、注音、表格等格式支持一览 ／ 右：按网格线自动排入版面区块',
-        laBaCap1: '左：Markdown（.md）原始文本 ／ 右：读取后的竖排版面（保留标题、注音与列表）',
-        laBaCap2: '左：Word 固定行距（大字与注音被裁切） ／ 右：Line-aligned（文字不裁切且行位整齐）',
-        laBaCap3: '左：学术论文与预稿（单栏标题＋双栏正文＋脚注） ／ 右：专利说明书与技术文档双栏',
-        laBaCap4: '左：会讯·宣传报的竖横混排与拖拽排序 ／ 右：从右向左排列的竖排表格编辑器',
-        laBaCap5: '左：围绕汉字的三框汉文与试卷排版 ／ 右：填空方框与 LaTeX 联动的「＋数式」面板',
-        laBaCap6: '左：书籍开本、装订留白、页眉与页码设置 ／ 右：可编辑表书与姓名的 A4 礼签打印范例',
-        laBaCap7: '左：带花边框水印与无框线竖排表格的菜单 ／ 右：内嵌字体的 HTML 导出网页显示',
-        laBaCap8: '左：B6开本竖排小说对页预览 ／ 右：含封面、自动目录与版权页的 EPUB 3 导出设置',
-        laBaCap9: '左：在 Android 浏览器中显示稿纸与双指缩放 ／ 右：键盘不遮挡的清爽输入界面',
-        laFeatHeading: '10 项主要特点 Ⅰ：原稿导入与固定行距组版（1〜6）',
-        laFeatNote: '点击图片可放大 · 点击标题跳转详细说明',
-        laFeatHeading2: '10 项主要特点 Ⅱ：4 种导出格式与移动设备撰写（7〜10）',
-        laFeatNote2: '打印 PDF · 单文件 HTML · EPUB 3 · 手机与平板支持',
-        licFreeTitle: '免费试用版（免注册·免登录）',
-        licFreeDesc: '不限次数体验全部编辑功能、22 个内置范例、本地文件（.docx / .md / .txt）导入及单页导出与打印。',
-        licPaidTitle: '正式版永久授权（一次性买断）',
-        licPaidDesc: '解除多页页数限制，无限制导出多页打印（PDF）、全页图片（PNG）、HTML 网页与竖排 EPUB 3 电子书。',
-        laSmpHeading: '浏览器一键打开的代表范例（免注册·免登录 Google）',
-        laSmpNote: '点击即可打开载入该范例的编辑器',
-        laSmpT0: '全功能综合范例（分栏·表格·注音·脚注）',
-        laSmpS0: '涵盖标题、2〜3栏、合并表格、边框与图片环绕',
-        laSmpT1: '古文·汉文·语文试卷（B4横向）',
-        laSmpS1: '合体返点、避开注音外侧旁线、波浪线、填空框与作答表',
-        laSmpT2: '手机宽度方格稿纸（200字·10列×20字）',
-        laSmpS2: '绿格双外框附注音栏，支持一键嵌入 Google 协作平台',
-        laSmpT3: '竖排小说·B6开本（订口边距·支持 EPUB 3）',
-        laSmpS3: '.txt / .md 导入、5种书籍开本与 Kindle 电子书导出',
-        laSmpT4: '竖排菜单（B5竖向·花边框水印）',
-        laSmpS4: '整页花边框水印＋菜名居上、价格居下的无框线竖排表',
-        laSmpT5: '会讯·宣传报（竖排＋横排＋表格）',
-        laSmpS5: '刊头＋竖排正文＋横排专栏框混排与空位堆叠',
-        laSmpT6: '奖状·证书·聘书·命名书（A4竖向5种）',
-        laSmpS6: '金茶双层花边框水印，含表彰状、结业证与社训范例',
-        laSmpT7: '数学·理科讲义（分数·根号·∑·∫·矩阵）',
-        laSmpS7: '填空方框与 LaTeX 双向联动·分数线与正文「＝」对齐',
-        laSmpT8: '台湾直排·韩国竖排试卷（B4横向）',
-        laSmpS8: '居中标点与注音＋韩汉旁注、旁线、填空框与作答栏',
-        laBtnAppBot: '新建文档 / 导入本地文件',
-        laBtnMoreLp: '查看全部 22 个范例与详细说明',
-        laBtnBuyBot: '购买正式版（买断 $7.00）',
+        laHubHeading: '功能·范例·操作手册',
+        laHubNote: '点击画面图解手册即可打开带实机画面的详细说明与打印页',
+        laPriceHeading: '价格',
+        licFreeTitle: '免费试用',
+        licFreeDesc: '可体验编辑功能、内置范例、文件导入以及单页保存与打印。',
+        licPaidTitle: '买断制授权',
+        licPaidDesc: '可使用多页打印（PDF）、全页图片（PNG）、HTML 网页导出与电子书（EPUB 3）导出。',
         readingHeading: '经典阅读',
         readingSub: '结合历史地图阅读古典与世界名著系列',
         tkTitle: '配图共读三国志',
@@ -2236,72 +2256,27 @@
         specLblPitch: '行距範圍',
         specLblIn: '匯入格式',
         specLblOut: '匯出格式',
-        toolsHeading: '排版工具',
-        toolsSub: '開啟瀏覽器即可使用的固定行距與直書排版軟體',
-        laTitle: 'Line-aligned — 固定行距與直書排版軟體',
-        laS1: '1. 無須 iPad 或 Surface，Android 平板、手機與電腦瀏覽器皆可直接使用。',
-        laS2: '2. 匯入 Word（.docx）、Google 文件、Markdown（.md）與純文字。',
-        laS3: '3. 像活頁紙罫線一樣固定行距（左右行位對齊的 2 欄・3 欄排版）。',
-        laS4: '4. 輕鬆編排直書文字、振假名／注音、漢文訓讀（返點・送假名）、數式與原稿紙。',
-        laS5: '5. 支援列印（PDF）、圖片（PNG）、HTML 匯出與直書電子書（支援 EPUB 3）。',
-        laLead: '加入大標題或注音時不會只讓單行行距撐開，文字也不會遭到裁切，整頁行位保持整齊一致。從店家菜單列印、圖片輸出到 HTML 匯出與直書電子書，都在瀏覽器內一次完成。',
-        laTrust: '免安裝、無須 Google 帳號，在 Android 平板、手機、Mac、Windows、Chromebook 瀏覽器即可直接撰寫與試用（買斷制 $7.00；僅在讀取 Google 文件或儲存至雲端硬碟時使用 Google 授權）。',
-        laGwmLink: '已上架 Google Workspace Marketplace（可加入右上角九宮格選單）→',
-        laBtnApp: '免費開始',
-        laBtnDetail: '查看詳細說明與全部 22 個範例',
-        laBtnManual: '操作說明書（畫面放大指南）',
+        toolsHeading: '工具',
+        toolsSub: '固定行距與直書排版軟體',
+        laTitle: 'Line-aligned',
+        points: [
+          '・<strong>語文教材製作</strong>：支援直書、振假名／注音、原稿紙與漢文訓讀（返點）',
+          '・<strong>理科教材製作</strong>：支援數學・物理・化學公式（LaTeX）與填空框輸入',
+          '・<strong>行位整齊的基礎版面</strong>：像活頁紙一樣固定行距，2欄・3欄排版左右行位保持整齊',
+          '・<strong>AI草稿連動</strong>：將 AI 產生的原稿直接反映至紙面',
+          '・<strong>讀取既有檔案</strong>：支援 Word、Google 文件、Markdown 與純文字',
+          '・<strong>多元匯出格式</strong>：列印用 PDF、圖片（PNG）、網頁（HTML）、電子書（EPUB 3）',
+          '・<strong>開啟瀏覽器即用</strong>：免安裝支援電腦・平板・手機，<a href="' + GWM_LISTING_URL + '" target="_blank" rel="noopener">已上架 Google Workspace Marketplace</a>'
+        ],
+        laBtnApp: '免費試用',
         laBtnBuy: '購買正式版（$7.00）',
-        laVisH0: '1. 匯入 Word（.docx）與 Google 文件',
-        laVisH1: '2. 匯入 Markdown（.md）與純文字（.txt）',
-        laVisH2: '3. 像活頁紙罫線一樣固定行距',
-        laVisH3: '4. 左右行位對齊的 2 欄・3 欄排版',
-        laVisH4: '5. 同一頁配置直書框・橫書框・表格與圖片',
-        laVisH5: '6. 振假名／注音・漢文訓讀・試卷與數式排版',
-        laVisH6: '7. 列印（PDF）與圖片（PNG）輸出',
-        laVisH7: '8. HTML 匯出（保留所選字體外觀）',
-        laVisH8: '9. 直書電子書（支援 EPUB 3）',
-        laVisH9: '10. 在 Android 平板、手機與電腦瀏覽器直接撰寫',
-        laBaCap0: '左：標題、注音、表格等格式支援一覽 ／ 右：依罫線網格自動排入版面區塊',
-        laBaCap1: '左：Markdown（.md）原始文字 ／ 右：讀取後的直書版面（保留標題、注音與清單）',
-        laBaCap2: '左：Word 固定行距（標題與注音遭裁切） ／ 右：Line-aligned（文字不裁切且行位整齊）',
-        laBaCap3: '左：學術論文與預稿（單欄標題＋雙欄內文＋腳註） ／ 右：專利說明書與技術文件雙欄',
-        laBaCap4: '左：會訊・宣傳報的直橫混排與拖曳排序 ／ 右：由右至左排列的直書表格編輯器',
-        laBaCap5: '左：圍繞漢字的三框漢文與試卷排版 ／ 右：填空方框與 LaTeX 連動的「＋數式」面板',
-        laBaCap6: '左：書籍開本、裝訂留白、頁眉與頁碼設定 ／ 右：可個別編輯表書與姓名的 A4 禮品熨斗紙',
-        laBaCap7: '左：附花邊框浮水印與無框線直書表格的菜單 ／ 右：內嵌字體的 HTML 匯出網頁顯示',
-        laBaCap8: '左：B6開本直書小說跨頁預覽 ／ 右：含封面、自動目錄與版權頁的 EPUB 3 匯出設定',
-        laBaCap9: '左：在 Android 瀏覽器中顯示原稿紙與雙指縮放 ／ 右：鍵盤不遮擋的清晰撰寫畫面',
-        laFeatHeading: '10 項主要特點 Ⅰ：原稿匯入與固定行距組版（1〜6）',
-        laFeatNote: '點擊圖片可放大 ・ 點擊標題跳至詳細說明',
-        laFeatHeading2: '10 項主要特點 Ⅱ：4 種匯出格式與行動裝置撰寫（7〜10）',
-        laFeatNote2: '列印 PDF ・ 單檔 HTML ・ EPUB 3 ・ 手機與平板支援',
-        licFreeTitle: '免費試用版（免註冊・免登入）',
-        licFreeDesc: '不限次數體驗全部編輯功能、22 個內建範例、本機檔案（.docx / .md / .txt）匯入及單頁匯出與列印。',
-        licPaidTitle: '正式版永久授權（一次性買斷）',
-        licPaidDesc: '解除多頁頁數限制，無限制匯出多頁列印（PDF）、全頁圖片（PNG）、HTML 網頁與直書 EPUB 3 電子書。',
-        laSmpHeading: '瀏覽器一鍵開啟的代表範例（免註冊・免登入 Google）',
-        laSmpNote: '點擊即可開啟載入該範例的編輯器',
-        laSmpT0: '全功能綜合範例（多欄・表格・注音・腳註）',
-        laSmpS0: '涵蓋標題、2〜3欄、合併表格、框線與圖片配置',
-        laSmpT1: '古文・漢文・國語試卷（B4橫向）',
-        laSmpS1: '合體返點、避開注音外側旁線、波浪線、填空框與作答表',
-        laSmpT2: '手機寬度方格稿紙（200字・10列×20字）',
-        laSmpS2: '綠格雙外框附注音欄，支援一鍵嵌入 Google 協作平台',
-        laSmpT3: '直書小說・B6開本（裝訂邊・支援 EPUB 3）',
-        laSmpS3: '.txt / .md 匯入、5種書籍開本與 Kindle 電子書匯出',
-        laSmpT4: '直書菜單（B5直向・花邊框浮水印）',
-        laSmpS4: '滿版花邊框浮水印＋菜名居上、價格居下的無框線直書表',
-        laSmpT5: '會訊・宣傳報（直書＋橫書＋表格）',
-        laSmpS5: '刊頭＋直書內文＋橫書專欄框混排與下方空位堆疊',
-        laSmpT6: '獎狀・證書・聘書・命名書（A4直向5種）',
-        laSmpS6: '金茶雙層花邊框浮水印，含表彰狀、結業證與社訓範例',
-        laSmpT7: '數學・理科講義（分數・根號・∑・∫・矩陣）',
-        laSmpS7: '填空方框與 LaTeX 雙向連動・分數線與正文「＝」對齊',
-        laSmpT8: '台灣直書・韓國直排試卷（B4橫向）',
-        laSmpS8: '置中標點與注音＋韓漢旁註、旁線、填空框與作答欄',
-        laBtnAppBot: '新增文件 / 匯入本機檔案',
-        laBtnMoreLp: '查看全部 22 個範例與詳細說明',
-        laBtnBuyBot: '購買正式版（買斷 $7.00）',
+        laHubHeading: '功能・範例・操作手冊',
+        laHubNote: '點擊畫面圖解手冊即可開啟附實機畫面的詳細解說與列印用頁面',
+        laPriceHeading: '價格',
+        licFreeTitle: '免費試用',
+        licFreeDesc: '可體驗編輯功能、範例、檔案讀取以及單頁儲存與列印。',
+        licPaidTitle: '買斷制授權',
+        licPaidDesc: '可使用多頁列印（PDF）、全頁圖片（PNG）、HTML 匯出與電子書（EPUB 3）匯出。',
         readingHeading: '經典閱讀',
         readingSub: '結合歷史地圖閱讀古典與世界名著系列',
         tkTitle: '配圖共讀三國志',
@@ -2358,71 +2333,26 @@
         specLblIn: '가져오기',
         specLblOut: '내보내기',
         toolsHeading: '도구',
-        toolsSub: '브라우저에서 바로 사용하는 줄간격 고정·세로쓰기 조판 소프트웨어',
-        laTitle: 'Line-aligned — 줄간격 고정·세로쓰기 조판 소프트웨어',
-        laS1: '1. iPad·Surface 불필요. Android 태블릿·스마트폰·PC 브라우저에서 그대로 사용.',
-        laS2: '2. Word(.docx)·Google 문서·Markdown(.md)·텍스트 파일 가져오기.',
-        laS3: '3. 루즈리프 노트처럼 줄간격 고정 (좌우 줄이 맞는 2단·3단 조판).',
-        laS4: '4. 세로쓰기·후리가나·한문(반점·오쿠리가나)·수식·원고지도 간편하게.',
-        laS5: '5. 인쇄(PDF)·이미지(PNG)·HTML 내보내기·전자책(EPUB 3 지원).',
-        laLead: '큰 제목이나 루비를 넣어도 특정 줄만 벌어지거나 글자가 잘리지 않고 페이지 전체에서 줄 위치가 깔끔하게 정렬됩니다. 인쇄물·SNS 이미지·HTML 내보내기·세로쓰기 전자책까지 브라우저만으로 완성합니다.',
-        laTrust: '설치 및 Google 계정 없이 Android 태블릿·스마트폰·Mac·Windows·Chromebook 브라우저에서 바로 집필·체험할 수 있습니다(일시불 $7.00 / Google 문서 불러오기·드라이브 저장을 사용할 때만 Google 연동 사용).',
-        laGwmLink: 'Google Workspace Marketplace 등록 (우측 상단 앱 메뉴 추가 가능) →',
-        laBtnApp: '무료로 시작',
-        laBtnDetail: '상세 설명·전체 22개 샘플 보기',
-        laBtnManual: '사용 설명서 (화면 확대 가이드)',
+        toolsSub: '줄간격 고정·세로쓰기 조판 소프트웨어',
+        laTitle: 'Line-aligned',
+        points: [
+          '· <strong>어문 교재 작성</strong>: 세로쓰기, 후리가나, 원고지, 한문(반점·레점) 지원',
+          '· <strong>이과 교재 작성</strong>: 수학·물리·화학 수식(LaTeX) 및 빈칸 상자 입력',
+          '· <strong>줄이 맞는 기본 레이아웃</strong>: 루즈리프처럼 줄간격을 고정하여 2단·3단 조판에서도 좌우 줄이 정렬',
+          '· <strong>AI 초안 연동</strong>: AI로 만든 원고를 그대로 지면에 반영',
+          '· <strong>기존 파일 불러오기</strong>: Word, Google 문서, Markdown, 텍스트 지원',
+          '· <strong>다양한 내보내기</strong>: 인쇄용 PDF, 이미지(PNG), 웹페이지(HTML), 전자책(EPUB 3)',
+          '· <strong>브라우저에서 바로 이용</strong>: 설치 없이 PC·태블릿·스마트폰 지원, <a href="' + GWM_LISTING_URL + '" target="_blank" rel="noopener">Google Workspace Marketplace 등록</a>'
+        ],
+        laBtnApp: '무료로 체험',
         laBtnBuy: '정식판 구매 ($7.00)',
-        laVisH0: '1. Word(.docx)·Google 문서 가져오기',
-        laVisH1: '2. Markdown(.md)·텍스트(.txt) 가져오기',
-        laVisH2: '3. 루즈리프 노트처럼 줄간격 고정',
-        laVisH3: '4. 좌우 줄이 맞는 2단·3단 조판',
-        laVisH4: '5. 세로 상자·가로 상자·표·이미지를 한 페이지에 배치',
-        laVisH5: '6. 후리가나·한문 훈독·시험지·수식 조판',
-        laVisH6: '7. 인쇄(PDF)·이미지(PNG) 출력',
-        laVisH7: '8. HTML 내보내기 (선택한 서체 그대로 표시)',
-        laVisH8: '9. 세로쓰기 전자책 (EPUB 3 지원)',
-        laVisH9: '10. Android 태블릿·스마트폰·PC 브라우저에서 그대로 집필',
-        laBaCap0: '왼쪽: 제목·루비·표 등 서식 지원 일람 / 오른쪽: 괘선 그리드에 맞춘 칸으로 불러오기',
-        laBaCap1: '왼쪽: Markdown(.md) 원본 텍스트 / 오른쪽: 불러온 직후의 세로쓰기 지면(제목·루비·목록 반영)',
-        laBaCap2: '왼쪽: Word 고정 줄간격(제목·루비 잘림) / 오른쪽: Line-aligned(글자 잘림 없이 줄 위치 정렬)',
-        laBaCap3: '왼쪽: 학술 논문·예고(1단 제목 + 2단 본문 + 각주) / 오른쪽: 특허 명세서·기술 문서 2단',
-        laBaCap4: '왼쪽: 회보·홍보지의 세로·가로 혼합 배치 / 오른쪽: 우→좌 배열 세로쓰기 표 편집기',
-        laBaCap5: '왼쪽: 한자 주변 3칸 한문·시험 조판 / 오른쪽: 빈칸 상자와 LaTeX가 연동되는 「＋수식」 패널',
-        laBaCap6: '왼쪽: 서적 판형·제본 여백·머리말·쪽번호 설정 / 오른쪽: 표제·이름 편집 가능한 A4 인쇄 샘플',
-        laBaCap7: '왼쪽: 장식 테두리 워터마크와 세로 표 메뉴판 / 오른쪽: 선택한 서체를 포함한 HTML 내보내기 웹 표시',
-        laBaCap8: '왼쪽: B6판 세로쓰기 소설 펼침면 / 오른쪽: 표지·자동 목차·판권 포함 EPUB 3 출력 설정',
-        laBaCap9: '왼쪽: Android 브라우저의 원고지 표시 및 핀치 확대 / 오른쪽: 키보드에 가리지 않는 집필 화면',
-        laFeatHeading: '10가지 주요 특징 Ⅰ: 원고 가져오기 및 줄간격 고정 조판 (1~6)',
-        laFeatNote: '이미지 클릭 시 확대 · 제목 클릭 시 상세 이동',
-        laFeatHeading2: '10가지 주요 특징 Ⅱ: 4종 출력 형식 및 모바일 집필 (7~10)',
-        laFeatNote2: '인쇄 PDF · 단일 HTML · EPUB 3 · 모바일 지원',
-        licFreeTitle: '무료 체험판 (가입·로그인 불필요)',
-        licFreeDesc: '모든 편집 기능, 22개 샘플, 로컬 파일(.docx / .md / .txt) 가져오기 및 1페이지 출력·인쇄를 횟수 제한 없이 체험할 수 있습니다.',
-        licPaidTitle: '정식판 영구 라이선스 (일시불 구매)',
-        licPaidDesc: '다중 페이지 제한을 해제하여 책자 인쇄(PDF)·전체 PNG·HTML 내보내기·세로쓰기 EPUB 3 출력을 무제한으로 이용할 수 있습니다.',
-        laSmpHeading: '브라우저에서 바로 여는 대표 샘플 (가입·Google 로그인 불필요)',
-        laSmpNote: '누르면 해당 샘플이 담긴 에디터가 열립니다',
-        laSmpT0: '전체 기능 종합 샘플 (다단·표·루비·각주)',
-        laSmpS0: '제목·2~3단·셀 병합 표·글상자·이미지 배치 총망라',
-        laSmpT1: '고문·한문·국어 시험지 (B4 가로)',
-        laSmpS1: '합체 반점·루비 바깥 방선·물결선·빈칸 상자·답안표',
-        laSmpT2: '원고지·스마트폰 폭 (200자·10열×20자)',
-        laSmpS2: '초록 원고지 칸·루비칸 포함 (Google 사이트 게시 대응)',
-        laSmpT3: '세로 소설·B6판 (제본 여백·EPUB 3 지원)',
-        laSmpS3: '.txt / .md 가져오기, 5종 서적 판형 및 Kindle 출력',
-        laSmpT4: '세로쓰기 메뉴판 (B5 세로·장식 테두리)',
-        laSmpS4: '전면 장식 워터마크 + 요리명 상단·가격 하단 정렬 세로 표',
-        laSmpT5: '회보·홍보지 (세로쓰기＋가로쓰기＋표)',
-        laSmpS5: '제호 + 세로 본문 + 가로 글상자 혼합 레이아웃',
-        laSmpT6: '상장·수료증·사령장·명명서 (A4 세로 5종)',
-        laSmpS6: '장식 테두리 워터마크·표창장/수료증/사훈 등 5종 수록',
-        laSmpT7: '수학·과학 프린트 (분수·루트·∑·∫·행렬)',
-        laSmpS7: '빈칸 상자·LaTeX 연동 · 본문 「＝」와 분수선 높이 정렬',
-        laSmpT8: '대만 직서·한국 세로쓰기 시험지 (B4 가로)',
-        laSmpS8: '중앙 문장부호·주음 + 한자 독음·방선·빈칸·답안표',
-        laBtnAppBot: '새 문서 / 로컬 파일 가져오기',
-        laBtnMoreLp: '전체 22개 샘플·상세 설명 보기',
-        laBtnBuyBot: '정식판 구매 (일시불 $7.00)',
+        laHubHeading: '기능·샘플·매뉴얼',
+        laHubNote: '화면 매뉴얼을 클릭하면 화면이 포함된 상세 해설과 인쇄용 페이지가 열립니다',
+        laPriceHeading: '요금',
+        licFreeTitle: '무료 체험',
+        licFreeDesc: '편집 기능, 샘플, 파일 불러오기, 1페이지 저장 및 인쇄를 체험할 수 있습니다.',
+        licPaidTitle: '영구 라이선스 (일시불)',
+        licPaidDesc: '다중 페이지 인쇄(PDF), 전체 페이지 이미지(PNG), HTML 출력, 전자책(EPUB 3) 출력을 이용할 수 있습니다.',
         readingHeading: '읽을거리',
         readingSub: '역사 지도와 함께 읽는 고전·세계문학 시리즈',
         tkTitle: '지도와 함께 읽는 삼국지',
@@ -2483,70 +2413,17 @@
       'tools-heading': 'toolsHeading',
       'tools-sub': 'toolsSub',
       'la-title': 'laTitle',
-      'la-s1': 'laS1',
-      'la-s2': 'laS2',
-      'la-s3': 'laS3',
-      'la-s4': 'laS4',
-      'la-s5': 'laS5',
-      'la-lead': 'laLead',
-      'la-trust': 'laTrust',
-      'la-gwm-link': 'laGwmLink',
       'la-btn-app': 'laBtnApp',
-      'la-btn-detail': 'laBtnDetail',
-      'la-btn-manual': 'laBtnManual',
       'la-btn-buy': 'laBtnBuy',
-      'la-vis-h0': 'laVisH0',
-      'la-vis-h1': 'laVisH1',
-      'la-vis-h2': 'laVisH2',
-      'la-vis-h3': 'laVisH3',
-      'la-vis-h4': 'laVisH4',
-      'la-vis-h5': 'laVisH5',
-      'la-vis-h6': 'laVisH6',
-      'la-vis-h7': 'laVisH7',
-      'la-vis-h8': 'laVisH8',
-      'la-vis-h9': 'laVisH9',
-      'la-ba-cap0': 'laBaCap0',
-      'la-ba-cap1': 'laBaCap1',
-      'la-ba-cap2': 'laBaCap2',
-      'la-ba-cap3': 'laBaCap3',
-      'la-ba-cap4': 'laBaCap4',
-      'la-ba-cap5': 'laBaCap5',
-      'la-ba-cap6': 'laBaCap6',
-      'la-ba-cap7': 'laBaCap7',
-      'la-ba-cap8': 'laBaCap8',
-      'la-ba-cap9': 'laBaCap9',
-      'la-feat-heading': 'laFeatHeading',
-      'la-feat-note': 'laFeatNote',
-      'la-feat-heading2': 'laFeatHeading2',
-      'la-feat-note2': 'laFeatNote2',
+      'la-btn-app-bot': 'laBtnApp',
+      'la-btn-buy-bot': 'laBtnBuy',
+      'la-hub-heading': 'laHubHeading',
+      'la-hub-note': 'laHubNote',
+      'la-price-heading': 'laPriceHeading',
       'lic-free-title': 'licFreeTitle',
       'lic-free-desc': 'licFreeDesc',
       'lic-paid-title': 'licPaidTitle',
       'lic-paid-desc': 'licPaidDesc',
-      'la-smp-heading': 'laSmpHeading',
-      'la-smp-note': 'laSmpNote',
-      'la-smp-t0': 'laSmpT0',
-      'la-smp-s0': 'laSmpS0',
-      'la-smp-t1': 'laSmpT1',
-      'la-smp-s1': 'laSmpS1',
-      'la-smp-t2': 'laSmpT2',
-      'la-smp-s2': 'laSmpS2',
-      'la-smp-t3': 'laSmpT3',
-      'la-smp-s3': 'laSmpS3',
-      'la-smp-t4': 'laSmpT4',
-      'la-smp-s4': 'laSmpS4',
-      'la-smp-t5': 'laSmpT5',
-      'la-smp-s5': 'laSmpS5',
-      'la-smp-t6': 'laSmpT6',
-      'la-smp-s6': 'laSmpS6',
-      'la-smp-t7': 'laSmpT7',
-      'la-smp-s7': 'laSmpS7',
-      'la-smp-t8': 'laSmpT8',
-      'la-smp-s8': 'laSmpS8',
-      'la-btn-app-bot': 'laBtnAppBot',
-      'la-btn-more-lp': 'laBtnMoreLp',
-      'la-btn-manual-bot': 'laBtnManual',
-      'la-btn-buy-bot': 'laBtnBuyBot',
       'reading-heading': 'readingHeading',
       'reading-sub': 'readingSub',
       'tk-title': 'tkTitle',
@@ -2593,138 +2470,82 @@
       'ft-terms': 'terms'
     };
 
-    const GUIDE_BOX_I18N = {
-      ja: {
-        'la-guides-title': '機能別の詳しい使い方ガイド（全14編・画面拡大図解）',
-        'la-guides-sub': 'クリックすると各画面の拡大解説とPDF印刷ページが開きます',
-        'la-guides-lead': '機能が多いため、上部バーの8メニューと段落編集4パネル（数式対応仕様一覧含む）・専用書式2種（内容証明・罫紙／遺言書保管・相続一覧図）を分けて実機画面で詳しく解説しています。',
-        'la-guides-tag-top': '上部バー（8編）',
-        'la-guides-tag-ed': '段落編集・専用書式（6編）',
-        'la-g1': '1. ファイル・ドライブ',
-        'la-g1-ai': 'AIで下書き・読み込み →',
-        'la-g2': '2. 見本（全22種）',
-        'la-g3': '3. 用紙・余白・行間',
-        'la-g4': '4. ＋縦/横/表・並び替え',
-        'la-g5': '5. 画像・前面背面・透かし',
-        'la-g6': '6. 表示・原稿用紙・ヘッダー',
-        'la-g7': '7. 印刷・出力（8種・EPUB）',
-        'la-g8': '8. 5言語・ライセンス',
-        'la-g9': '9. 文字列（全23機能・ルビ訓読）',
-        'la-g-math': '10. 数式（穴埋め枠・対応LaTeX一覧）',
-        'la-g-math-lp': '数式仕様ガイド →',
-        'la-g10': '11. 行・段落・箱（リスト・段組）',
-        'la-g11': '12. 表エディタ（縦書き・横書き表）',
-        'la-g12': '13. 内容証明・罫紙・裁判書面',
-        'la-g12-lp': '内容証明・罫紙の詳細案内 →',
-        'la-g13': '14. 遺言書保管・相続一覧図',
-        'la-g13-lp': '遺言・相続の詳細案内 →',
-        'la-g-all': '各編の収録内容一覧を見る →'
-      },
-      en: {
-        'la-guides-title': 'Detailed Feature-by-Feature Visual Guides (14 Guides)',
-        'la-guides-sub': 'Interactive zoomable guides with A4 PDF print support (Japanese UI)',
-        'la-guides-lead': 'Each of the 8 top-bar menus, 4 paragraph/math editor panels, and 2 local-only legal tools (certified mail / ruled forms & wills / inheritance charts) has its own visual guide.',
-        'la-guides-tag-top': 'Top Bar (8)',
-        'la-guides-tag-ed': 'Editor & Forms (6)',
-        'la-g1': '1. File & Drive',
-        'la-g1-ai': 'Draft with AI & Load →',
-        'la-g2': '2. 22 Samples',
-        'la-g3': '3. Paper & Pitch',
-        'la-g4': '4. Blocks & Undo',
-        'la-g5': '5. Images & Watermarks',
-        'la-g6': '6. View & Genko Grid',
-        'la-g7': '7. Print, HTML & EPUB',
-        'la-g8': '8. 5 Languages & License',
-        'la-g9': '9. Character Format (23)',
-        'la-g-math': '10. Math Panel & LaTeX Spec',
-        'la-g-math-lp': 'Math & LaTeX Spec →',
-        'la-g10': '11. Line, Lists & Columns',
-        'la-g11': '12. Vertical/Horiz Tables',
-        'la-g12': '13. Legal & Ruled Forms',
-        'la-g12-lp': 'Legal & Ruled Forms Details →',
-        'la-g13': '14. Wills & Inheritance Charts',
-        'la-g13-lp': 'Wills & Inheritance Details →',
-        'la-g-all': 'View full guide index →'
-      },
-      'zh-CN': {
-        'la-guides-title': '各项功能详细操作指南（全 14 篇・实机画面缩放图解）',
-        'la-guides-sub': '点击打开实机画面缩放说明与 A4 双栏 PDF 打印页（日文界面）',
-        'la-guides-lead': '因排版功能丰富，特别将顶部工具栏 8 项菜单、段落编辑 4 个面板（含数式语法规格）与 2 项本地专用格式逐一拆分图解说明。',
-        'la-guides-tag-top': '顶部工具栏（8 篇）',
-        'la-guides-tag-ed': '段落编辑与专用格式（6 篇）',
-        'la-g1': '1. 文件与云端硬盘',
-        'la-g1-ai': 'AI草稿・读取指南 →',
-        'la-g2': '2. 22 种内置示例',
-        'la-g3': '3. 纸张・边距・行距',
-        'la-g4': '4. 增删区块与排序',
-        'la-g5': '5. 图片・前景背景・水印',
-        'la-g6': '6. 视图・稿纸・页眉页脚',
-        'la-g7': '7. 打印与 8 种导出・EPUB',
-        'la-g8': '8. 5 语言与正式版授权',
-        'la-g9': '9. 文字格式（23 项・注音）',
-        'la-g-math': '10. 数式（填空框・支持LaTeX一览）',
-        'la-g-math-lp': '数式规格详情 →',
-        'la-g10': '11. 行・清单・多栏・边框',
-        'la-g11': '12. 竖排/横排表格编辑器',
-        'la-g12': '13. 内容证明・罫纸・书状',
-        'la-g12-lp': '内容证明与罫纸详情 →',
-        'la-g13': '14. 遗嘱保管・法定继承图',
-        'la-g13-lp': '遗嘱与继承图详情 →',
-        'la-g-all': '查看全 14 篇内容一览 →'
-      },
-      'zh-TW': {
-        'la-guides-title': '各項功能詳細操作指南（全 14 篇・實機畫面縮放圖解）',
-        'la-guides-sub': '點擊開啟實機畫面縮放說明與 A4 雙欄 PDF 列印頁（日文介面）',
-        'la-guides-lead': '因排版功能豐富，特別將上方工具列 8 項選單、段落編輯 4 個面板（含數式語法規格）與 2 項本地專用格式逐一獨立圖解說明。',
-        'la-guides-tag-top': '上方工具列（8 篇）',
-        'la-guides-tag-ed': '段落編輯與專用格式（6 篇）',
-        'la-g1': '1. 檔案與雲端硬碟',
-        'la-g1-ai': 'AI草稿・讀取指南 →',
-        'la-g2': '2. 22 種內建範例',
-        'la-g3': '3. 紙張・邊界・行距',
-        'la-g4': '4. 新增區塊與排序',
-        'la-g5': '5. 圖片・前景背景・浮水印',
-        'la-g6': '6. 檢視・原稿紙・頁首頁尾',
-        'la-g7': '7. 列印與 8 種匯出・EPUB',
-        'la-g8': '8. 5 語言與正式版授權',
-        'la-g9': '9. 文字格式（23 項・注音）',
-        'la-g-math': '10. 數式（填空框・支援LaTeX一覽）',
-        'la-g-math-lp': '數式規格詳情 →',
-        'la-g10': '11. 行・清單・多欄・框線',
-        'la-g11': '12. 直書/橫書表格編輯器',
-        'la-g12': '13. 內容證明・罫紙・書狀',
-        'la-g12-lp': '內容證明與罫紙詳情 →',
-        'la-g13': '14. 遺囑保管・法定繼承圖',
-        'la-g13-lp': '遺囑與繼承圖詳情 →',
-        'la-g-all': '查看全 14 篇內容一覽 →'
-      },
-      ko: {
-        'la-guides-title': '기능별 상세 사용 가이드 (전 14편 · 화면 확대 도해)',
-        'la-guides-sub': '클릭하면 실기 화면 확대 해설과 A4 2열 PDF 인쇄 페이지가 열립니다(일본어 UI)',
-        'la-guides-lead': '상단 바 8개 메뉴와 문단 편집 4개 패널(수식 문법 사양 포함), 전용 서식 2종(내용증명·괘지 / 유언서 보관·상속 일람도)을 하나씩 나누어 실기 화면으로 자세히 해설했습니다.',
-        'la-guides-tag-top': '상단 바 (8편)',
-        'la-guides-tag-ed': '문단 편집·전용 서식 (6편)',
-        'la-g1': '1. 파일·드라이브',
-        'la-g1-ai': 'AI 초안·불러오기 안내 →',
-        'la-g2': '2. 샘플 (전 22종)',
-        'la-g3': '3. 용지·여백·줄간격',
-        'la-g4': '4. 블록 추가·정렬',
-        'la-g5': '5. 이미지·전면배면·워터마크',
-        'la-g6': '6. 보기·원고지·머리말',
-        'la-g7': '7. 인쇄·출력 (8종·EPUB)',
-        'la-g8': '8. 5개 국어·라이선스',
-        'la-g9': '9. 문자열 (23기능·루비)',
-        'la-g-math': '10. 수식 (빈칸 상자·LaTeX 일람)',
-        'la-g-math-lp': '수식 사양 안내 →',
-        'la-g10': '11. 행·목록·다단·테두리',
-        'la-g11': '12. 세로/가로 표 편집기',
-        'la-g12': '13. 내용증명·괘지·재판 서면',
-        'la-g12-lp': '내용증명·괘지 상세 안내 →',
-        'la-g13': '14. 유언서 보관·상속 일람도',
-        'la-g13-lp': '유언·상속 상세 안내 →',
-        'la-g-all': '전 14편 수록 내용 보기 →'
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGroupedActionLinks(entries, groupPrefix, linkClass, labelClass, labels, lang) {
+      if (entries.length === 1 && entries[0].key) {
+        return '<a href="' + escapeHtml(entries[0].href) + '" target="_blank" rel="noopener" class="' + linkClass + '">' + escapeHtml(labels[entries[0].key]) + '</a>';
       }
-    };
+      const inner = entries.map((entry) => {
+        const lbl = entry.label ? (entry.label[lang] || entry.label[DEFAULT_PORTAL_LANG]) : labels[entry.key];
+        return '<a href="' + escapeHtml(entry.href) + '" target="_blank" rel="noopener" class="' + linkClass + '">' + escapeHtml(lbl) + '</a>';
+      }).join('<span class="hub-in-gap"> </span>');
+      return (
+        '<span class="hub-paren-group">' +
+          '<span class="' + labelClass + '">' + escapeHtml(groupPrefix + labels.parenOpen) + '</span>' +
+          inner +
+          '<span class="' + labelClass + '">' + escapeHtml(labels.parenClose) + '</span>' +
+        '</span>'
+      );
+    }
+
+    function renderHubCards(lang) {
+      const grid = document.getElementById('featureHubGrid');
+      if (!grid) return;
+      const labels = HUB_COMMON_LABELS[lang] || HUB_COMMON_LABELS[DEFAULT_PORTAL_LANG];
+      const html = HUB_CARDS_BASE.map((item) => {
+        const pair = item.text[lang] || item.text[DEFAULT_PORTAL_LANG];
+        const title = escapeHtml(pair[0]);
+        const desc = escapeHtml(pair[1]);
+        const accentCls = item.accent === 'red' ? ' is-accent-red' : (item.accent === 'blue' ? ' is-accent-blue' : '');
+
+        const sampleLinks = renderGroupedActionLinks(item.samples, labels.sampleGroup, 'hub-link-sample', 'hub-paren-label', labels, lang);
+        const manualLinks = renderGroupedActionLinks(item.manuals, labels.manual, 'hub-link-manual', 'hub-paren-label is-manual-label', labels, lang);
+
+        return (
+          '<div class="feature-hub-card' + accentCls + '">' +
+            '<div class="feature-hub-top">' +
+              '<div class="feature-hub-text">' +
+                '<h3 class="feature-hub-title"><a href="' + escapeHtml(item.introHref) + '">' + title + '</a></h3>' +
+                '<p class="feature-hub-desc">' + desc + '</p>' +
+              '</div>' +
+              '<img src="' + escapeHtml(item.thumb) + '" data-zoom-src="' + escapeHtml(item.thumb) + '" alt="' + title + '" class="feature-hub-thumb" loading="lazy">' +
+            '</div>' +
+            '<div class="feature-hub-links">' +
+              '<a href="' + escapeHtml(item.introHref) + '" class="hub-link-intro">' + escapeHtml(labels.intro) + '</a>' +
+              '<span class="hub-sep">／</span>' +
+              sampleLinks +
+              '<span class="hub-sep">／</span>' +
+              manualLinks +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      grid.innerHTML = html;
+      bindZoomImages(grid);
+    }
+
+    function bindZoomImages(root) {
+      const modal = document.getElementById('portalZoomModal');
+      const modalImg = document.getElementById('portalZoomImg');
+      if (!modal || !modalImg) return;
+      (root || document).querySelectorAll('[data-zoom-src]').forEach((el) => {
+        if (el.dataset.zoomBound === '1') return;
+        el.dataset.zoomBound = '1';
+        el.addEventListener('click', () => {
+          const src = el.getAttribute('data-zoom-src');
+          if (!src) return;
+          modalImg.src = src;
+          modal.classList.add('is-open');
+        });
+      });
+    }
 
     function applyPortalLang(lang) {
       const target = PORTAL_I18N[lang] ? lang : DEFAULT_PORTAL_LANG;
@@ -2737,17 +2558,23 @@
         if (el) el.textContent = d[ID_MAP[domId]];
       });
 
-      const gd = GUIDE_BOX_I18N[target] || GUIDE_BOX_I18N[DEFAULT_PORTAL_LANG];
-      Object.keys(gd).forEach((domId) => {
-        const el = document.getElementById(domId);
-        if (el) el.textContent = gd[domId];
-      });
+      const pointsList = document.getElementById('la-points-list');
+      if (pointsList && Array.isArray(d.points)) {
+        pointsList.innerHTML = d.points.map((line, idx) => {
+          const cls = idx === 0 ? ' class="is-emphasis-red"' : (idx === 1 ? ' class="is-emphasis-blue"' : '');
+          return '<li id="la-s' + (idx + 1) + '"' + cls + '>' + line + '</li>';
+        }).join('');
+      }
+
+      renderHubCards(target);
 
       const spec = VERTICAL_SPECIMEN_BY_LANG[target] || VERTICAL_SPECIMEN_BY_LANG[DEFAULT_PORTAL_LANG];
       const specBody = document.getElementById('v-specimen-body');
       const specCap = document.getElementById('v-specimen-cap');
+      const mathRow2 = document.getElementById('h-math-row-2');
       if (specBody) specBody.innerHTML = spec.lines.join('');
       if (specCap) specCap.textContent = spec.cap;
+      if (mathRow2) mathRow2.innerHTML = target === 'ja' ? MATH_ROW2_SVG_JA : MATH_ROW2_SVG_INTL;
 
       const langSelect = document.getElementById('portalLangSelect');
       if (langSelect) {
@@ -2759,6 +2586,25 @@
     if (portalLangSelectEl) {
       portalLangSelectEl.addEventListener('change', (e) => applyPortalLang(e.target.value));
     }
+
+    (function initPortalImageZoom() {
+      const modal = document.getElementById('portalZoomModal');
+      const modalImg = document.getElementById('portalZoomImg');
+      if (!modal || !modalImg) return;
+
+      function closeZoom() {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      }
+
+      bindZoomImages(document);
+      modal.addEventListener('click', closeZoom);
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeZoom();
+        }
+      });
+    })();
 
     (function autoDetectLanguage() {
       const params = new URLSearchParams(window.location.search);
@@ -2779,33 +2625,6 @@
       } else {
         applyPortalLang('en');
       }
-    })();
-
-    (function initPortalImageZoom() {
-      const modal = document.getElementById('portalZoomModal');
-      const modalImg = document.getElementById('portalZoomImg');
-      if (!modal || !modalImg) return;
-
-      function closeZoom() {
-        modal.classList.remove('is-open');
-        modalImg.src = '';
-      }
-
-      document.querySelectorAll('[data-zoom-src]').forEach((el) => {
-        el.addEventListener('click', () => {
-          const src = el.getAttribute('data-zoom-src');
-          if (!src) return;
-          modalImg.src = src;
-          modal.classList.add('is-open');
-        });
-      });
-
-      modal.addEventListener('click', closeZoom);
-      document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape' && modal.classList.contains('is-open')) {
-          closeZoom();
-        }
-      });
     })();
   </script>
 </body>

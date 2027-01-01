@@ -1,6 +1,6 @@
 # わさびとからし（wasabikarashi.com）ホームページ構造・レイアウト仕組み (`SITE_STRUCTURE.md`)
 
-- **最終更新日**: 2026年12月31日
+- **最終更新日**: 2027年1月1日
 - **リポジトリ**: `C:\work\karashiwasabi.github.io`
 - **公開URL**: `https://wasabikarashi.com/`（GitHub Pages / `main` ブランチ）
 
@@ -11,9 +11,9 @@
 ### A. ホームページ本体（共通A4縦レイアウト・共通ヘッダーの対象）
 | 区分 | ファイル | 備考 |
 | :--- | :--- | :--- |
-| トップページ | `index.html` | 4シート構成・5言語対応（`ja` / `en` / `zh-CN` / `zh-TW` / `ko`） |
+| トップページ | `index.html` | 3シート構成・5言語対応（`ja` / `en` / `zh-CN` / `zh-TW` / `ko`）。第1面＝7つの要点（国語・理系先頭赤青太字）＋横書き数式＆縦書き2段実演枠＋2ボタン、第2面＝第2層全ページ直通の「機能・サンプル・マニュアル」14枠＋料金、第3面＝よみもの・書斎・インテリア |
 | 法務ページ | `privacy.html`, `terms.html` | トップと同一の机＋A4縦白紙＋共通ヘッダー |
-| ツール（Line-aligned） | `linealigned/index.html`, `linealigned/common.css`, ガイド11ページ（`math-guide.html` 含む）, 付属ローカルツール案内2ページ（`koubunsho.html`, `souzoku.html`） | `common.css` でA4縦・共通ヘッダー・角丸ゼロを一元管理 |
+| ツール（Line-aligned） | `linealigned/index.html`, `linealigned/common.css`, 用途・機能別ガイド12ページ（`ai-guide.html`・`math-guide.html` 含む）, 付属ローカルツール案内2ページ（`koubunsho.html`, `souzoku.html`） | トップからすべて同列の第2層として1クリック直通。`common.css` でA4縦・共通ヘッダー・角丸ゼロを一元管理 |
 | わさびの書斎 | `study/index.html`, `study/usb-c-wiring.html` | 灰茶の書斎トーンを維持しつつ、幅（`860px`）と共通ヘッダー構造を統一 |
 | からしのインテリア | `interior/index.html`, `interior/layouts.html` | 緑×からし色のインテリアトーンで、幅（`860px`）と共通ヘッダー構造を統一（第2話に実寸図解＋商品・書籍棚） |
 
