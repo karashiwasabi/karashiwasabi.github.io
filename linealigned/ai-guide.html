@@ -446,6 +446,98 @@
         font-weight: 700;
         margin-bottom: 4px;
       }
+      .spec-table td.prompt-action-cell {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed #cbd5e1;
+      }
+      .hp-prompt-copy-btn {
+        width: 100%;
+      }
+    }
+
+    .prompt-action-cell {
+      width: 156px;
+      text-align: center;
+      vertical-align: middle !important;
+    }
+    .hp-prompt-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .hp-prompt-copy-btn:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .hp-prompt-copy-btn.is-copied {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .hp-prompt-copy-status {
+      margin: 0 0 12px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.6;
+      border: 1px solid #86efac;
+      border-left: 4px solid var(--emerald);
+      background: var(--emerald-light);
+      color: #14532d;
+    }
+    .hp-prompt-copy-status.is-err {
+      border-color: #fca5a5;
+      border-left-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+    .ai-service-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #1f2937;
+    }
+    .ai-service-bar strong {
+      color: #111827;
+    }
+    .ai-ext-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary-hover);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+    .ai-ext-link:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .ai-ext-link.is-import {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .ai-ext-link.is-import:hover {
+      background: var(--emerald-hover);
+      border-color: var(--emerald-hover);
     }
   </style>
   <link rel="stylesheet" href="common.css">
@@ -479,13 +571,13 @@
       </div>
 
       <div class="quick-launch-card">
-        <div class="quick-launch-title">登録不要・Google ログイン不要で、「ファイル ＞ AIで下書き・読み込み」を今すぐ無料で試せます</div>
+        <div class="quick-launch-title">このページで7種類のAI用ルールをすぐ無料コピーでき、登録・Google ログイン不要でそのまま紙面に読み込めます</div>
         <div class="cta-grid">
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
-            エディタを開いて試す（無料）
+          <a href="#templates" class="cta-btn cta-btn-outline">
+            7種類のAI用ルールをコピー（無料）
           </a>
-          <a href="/linealigned/" class="cta-btn cta-btn-outline">
-            Line-aligned トップ・見本一覧へ
+          <a href="https://linealigned.wasabikarashi.com/?ai=1" target="_blank" rel="noopener" class="cta-btn cta-btn-emerald">
+            エディタの読み込み画面を開く
           </a>
           <a href="https://www.creem.io/payment/prod_6kNWLJ0KQZIOzDAifwrjBA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','click_buy_gumroad',{app:'line_editor'});" class="cta-btn cta-btn-primary">
             製品版を購入（買い切り $7.00）
@@ -538,12 +630,14 @@
 
     <section id="templates" class="phase-section">
       <div class="phase-header">
-        <span class="phase-badge step3">7種類の専用ルール</span>
-        <h2 class="phase-title">選べる7種類のルールと作れるもの</h2>
+        <span class="phase-badge step3">7種類の専用ルール（無料コピー）</span>
+        <h2 class="phase-title">選べる7種類のルールと作れるもの（その場でコピー可能）</h2>
       </div>
       <p class="phase-desc">
-        各ルールには実際の完成見本と同じ組み方（用紙サイズ・行間・表の揃え方・飾り枠の描き方など）があらかじめ組み込まれています。
+        各ルールには実際の完成見本と同じ組み方（用紙サイズ・行間・表の揃え方・問題と解答の改ページ2枚組・飾り枠の描き方など）があらかじめ組み込まれています。右側のボタンからそのままコピーして、普段お使いのAIに貼り付けられます。
       </p>
+
+      <div id="hpAiPromptCopyStatus" class="hp-prompt-copy-status" role="status" aria-live="polite" hidden></div>
 
       <div class="spec-table-wrap">
         <table class="spec-table">
@@ -551,39 +645,56 @@
             <tr>
               <th>種類</th>
               <th>AIで作れる下書きの内容</th>
+              <th>AI用ルール</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>原稿用紙・小説</strong></td>
-              <td>400字・200字の原稿用紙やB6小説サイズに、段落の字下げ・ふりがな・傍点が入った縦書き文章を読み込めます。</td>
+              <td>400字・200字の原稿用紙やB6小説サイズに、段落の字下げ・ふりがな・傍点が入った縦書き読み切り文章（原稿用紙2枚前後〜指定字数）を読み込めます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="genko_novel">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>古文・漢文・国語テスト</strong></td>
-              <td>B4横の試験用紙に、送り仮名・返り点・番号つきの傍線・空欄枠・解答欄の表が入った問題を作れます。</td>
+              <td>B4横の試験用紙に、1枚目の問題本紙（送り仮名・返り点・番号つき傍線・空欄枠・解答記入表）と、2枚目の【解答・解説】（書き下し文・現代語訳）が揃った実用2枚組を作れます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="kanbun_exam">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>数学・理科プリント</strong></td>
-              <td>A4縦の明朝体紙面に、分数・ルート・積分・行列などの数式と公式まとめ表が入った演習プリントを作れます。</td>
+              <td>A4縦の明朝体紙面に、1枚目の問題本紙（中学・高校〜大学レベルの数式や化学の <code>\ce{...}</code> 反応式・公式表）と、2枚目の【解答・解説】が揃った実用2枚組プリントを作れます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="math_sheet">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>賞状・式辞・案内状</strong></td>
               <td>金茶の飾り枠が入った表彰状・感謝状や、式辞・はがき案内状の下書きを縦書きで作れます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="certificate_ceremony">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>演劇・朗読台本</strong></td>
-              <td>B5横の縦書きで、上の段に役名、下の段にセリフとト書きが並ぶ上演台本を作れます。</td>
+              <td>B5横の縦書きで、1枚目の表紙・登場人物一覧と、2枚目以降の脚本本編（上の段に役名、下の段にセリフとト書き）が揃った上演台本を作れます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="script">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>縦書きお品書き</strong></td>
               <td>料理名を上、値段を下に揃えたお品書きを作れます。お店の雰囲気（和風・中華風・洋風など）を伝えると、色や角飾りを合わせた額縁も一緒に描かれます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="oshinagaki">ルールをコピー</button></td>
             </tr>
             <tr>
               <td><strong>その他（自由作成）</strong></td>
               <td>会報・お知らせ・議事録など、任意の用紙サイズで縦書き・横書きの文書を作れます。</td>
+              <td class="prompt-action-cell"><button type="button" class="hp-prompt-copy-btn" data-copy-ai-prompt="general">ルールをコピー</button></td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="ai-service-bar">
+        <strong>コピー後に開く：</strong>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="ai-ext-link">ChatGPT ↗</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="ai-ext-link">Gemini ↗</a>
+        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer" class="ai-ext-link">Copilot ↗</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="ai-ext-link">Claude ↗</a>
+        <a href="https://linealigned.wasabikarashi.com/?ai=1" target="_blank" rel="noopener" class="ai-ext-link is-import">エディタの読み込み画面を開く ↗</a>
       </div>
 
       <div class="info-box">
@@ -617,8 +728,8 @@
               <li><strong>1ページまでの原稿データ保存（<code>.json</code> / <code>.md</code> / <code>.txt</code>）</strong>を回数制限なく利用可能</li>
             </ul>
           </div>
-          <a href="https://linealigned.wasabikarashi.com/" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
-            無料でエディタを開く
+          <a href="https://linealigned.wasabikarashi.com/?ai=1" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">
+            無料でAI読み込み画面を開く
           </a>
         </div>
 
@@ -684,5 +795,6 @@
       document.getElementById('imageModal').style.display = 'none';
     }
   </script>
+  <script src="ai-prompts.js"></script>
 </body>
 </html>
